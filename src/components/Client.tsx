@@ -1,0 +1,153 @@
+'use client'
+
+import gsap from 'gsap'
+import { ScrollTrigger } from 'gsap/ScrollTrigger'
+import { useEffect, useRef, useState, type ReactNode } from 'react'
+
+/** Hero arch with the day / dusk switch. Opens at dusk after 17:00 Limassol time. */
+export function DayDusk({ caption, children }: { caption?: string; children?: ReactNode }) {
+  const [dusk, setDusk] = useState(false)
+  useEffect(() => {
+    try {
+      const h = Number(new Intl.DateTimeFormat('en-GB', { hour: 'numeric', hourCycle: 'h23', timeZone: 'Asia/Nicosia' }).format(new Date()))
+      if (h >= 17 || h < 6) setDusk(true)
+    } catch {}
+  }, [])
+  return (
+    <figure className={`ph arch heroimg${dusk ? ' dusk' : ''}`} id="heroimg">
+      {children}
+      <span className="sunh" />
+      {caption ? <figcaption>{caption}</figcaption> : null}
+      <div className="dn" role="group" aria-label="Time of day">
+        <button type="button" aria-pressed={!dusk} onClick={() => setDusk(false)}>
+          By day
+        </button>
+        <span className={`dn-div${dusk ? ' is-dusk' : ''}`} aria-hidden="true" />
+        <button type="button" aria-pressed={dusk} onClick={() => setDusk(true)}>
+          At dusk
+        </button>
+      </div>
+    </figure>
+  )
+}
+
+/** Sideways gallery: a native scroller with arrow keys and previous / next buttons. */
+export function Strip({ items, label, id }: { items: { image: string | null; caption: string }[]; label: string; id?: string }) {
+  const ref = useRef<HTMLDivElement>(null)
+  const by = (d: number) => ref.current?.scrollBy({ left: d * ref.current.clientWidth * 0.7, behavior: 'smooth' })
+  return (
+    <>
+      <div
+        className="strip"
+        id={id}
+        ref={ref}
+        tabIndex={0}
+        aria-label={label}
+        data-cur="Drag"
+        onKeyDown={(e) => {
+          if (e.key === 'ArrowRight') by(1)
+          if (e.key === 'ArrowLeft') by(-1)
+        }}
+      >
+        {items.map((c, i) => (
+          <figure key={i}>
+            <div className="ph">
+              {c.image ? (
+                // eslint-disable-next-line @next/next/no-img-element
+                <img className="img" src={c.image} alt={c.caption} loading="lazy" />
+              ) : null}
+            </div>
+            <figcaption>{c.caption}</figcaption>
+          </figure>
+        ))}
+      </div>
+      <div className="snav">
+        <button type="button" onClick={() => by(-1)} aria-label="Previous pictures">
+          ← Previous
+        </button>
+        <button type="button" onClick={() => by(1)} aria-label="Next pictures">
+          Next →
+        </button>
+      </div>
+    </>
+  )
+}
+
+/** Journal category filter: the list fades out, re-forms and rises back; the choice is kept in the address. */
+export function JournalFilter({ cats }: { cats: [string, string][] }) {
+  const [k, setK] = useState('all')
+  const apply = (v: string, animate = true) => {
+    setK(v)
+    const list = document.getElementById('jfull')
+    const empty = document.getElementById('jempty')
+    if (!list) return
+    const run = () => {
+      let n = 0
+      for (const r of list.querySelectorAll<HTMLElement>(':scope > a')) {
+        const show = v === 'all' || r.dataset.k === v
+        r.style.display = show ? '' : 'none'
+        if (show) n++
+      }
+      if (empty) empty.hidden = n > 0
+      const u = new URL(location.href)
+      if (v === 'all') u.searchParams.delete('k')
+      else u.searchParams.set('k', v)
+      history.replaceState(history.state, '', u)
+    }
+    const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches
+    if (!animate || reduce) return run()
+    gsap.to(list, {
+      opacity: 0,
+      duration: 0.4,
+      ease: 'csOut',
+      onComplete: () => {
+        run()
+        gsap.fromTo(list, { opacity: 0, y: '4vw' }, { opacity: 1, y: 0, duration: 1.2, ease: 'csOut', clearProps: 'transform', onComplete: () => ScrollTrigger.refresh() })
+      },
+    })
+  }
+  useEffect(() => {
+    const q = new URLSearchParams(location.search).get('k')
+    if (q && cats.some(([c]) => c === q)) apply(q, false)
+    const all = (e: Event) => (e.target as Element).closest('[data-jall]') && apply('all')
+    document.addEventListener('click', all)
+    return () => document.removeEventListener('click', all)
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [])
+  return (
+    <div className="filt" role="group" aria-label="Filter entries">
+      {[['all', 'All'] as [string, string], ...cats].map(([v, l]) => (
+        <button type="button" key={v} aria-pressed={k === v} onClick={() => apply(v)}>
+          {l}
+        </button>
+      ))}
+    </div>
+  )
+}
+
+/** Opens the enquiry pop-up with the project, residence and message filled in. */
+export function Prefill({ children, project, residence, msg, className = 'lnk' }: { children: ReactNode; project?: string; residence?: string; msg?: string; className?: string }) {
+  return (
+    <a className={className} href="#enquire" onClick={() => dispatchEvent(new CustomEvent('cs:prefill', { detail: { project, residence, msg } }))}>
+      {children}
+    </a>
+  )
+}
+
+/** Pulsing pins on a picture. Each opens a note: trailing the pointer on desktop, a sheet on phones. */
+export function Pins({ pins }: { pins?: { x: number; y: number; title: string; text: string }[] }) {
+  if (!pins?.length) return null
+  return (
+    <>
+      {pins.map((p) => (
+        <button type="button" className="ppin" key={p.title} style={{ left: `${p.x}%`, top: `${p.y}%` }} data-t={p.title} data-d={p.text} aria-label={`${p.title}. ${p.text}`}>
+          <span className="pulse" />
+          <span className="pulse" />
+          <span className="pin-dot">
+            <i />
+          </span>
+        </button>
+      ))}
+    </>
+  )
+}

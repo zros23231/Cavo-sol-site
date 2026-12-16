@@ -1,0 +1,290 @@
+{
+  "home": {
+    "kicker": "Residences on the Limassol coast",
+    "heading": "Homes that face *the sun.*",
+    "intro": "Cavo Sol designs and builds a small number of residences on the Limassol coast, each planned around where the light falls.",
+    "heroCaption": "Film goes here: the same view by day and at dusk, muted and looping",
+    "statementLabel": "Our approach",
+    "statement": "We start every plan with the path of the {sun} sun, then shape rooms, terraces and shade around it.",
+    "galleryLabel": "Limassol, in pictures",
+    "gallery": [
+      {
+        "image": null,
+        "caption": "The marina at seven in the evening"
+      },
+      {
+        "image": null,
+        "caption": "Limestone, linen and shade"
+      },
+      {
+        "image": null,
+        "caption": "Morning on the promenade"
+      },
+      {
+        "image": null,
+        "caption": "Terrace light, late afternoon"
+      },
+      {
+        "image": null,
+        "caption": "The old harbour"
+      }
+    ],
+    "numbersLabel": "Why Limassol",
+    "numbers": [
+      {
+        "value": 330,
+        "suffix": "",
+        "text": "About the number of sunny days a year in Cyprus."
+      },
+      {
+        "value": 50,
+        "suffix": "′",
+        "text": "About the drive to Larnaca or Paphos airport, in minutes."
+      },
+      {
+        "value": 2004,
+        "suffix": "",
+        "text": "EU member since then, with the euro as currency."
+      }
+    ],
+    "numbersNote": "Rounded public figures, to be checked before launch.",
+    "journalNote": "Sample entries to show the layout."
+  },
+  "projects": {
+    "title": "Projects",
+    "lede": "A small number of residences, each named for its place and drawn inside the same arch.",
+    "familyLabel": "One family",
+    "familyStatement": "Every project gets its own scene inside the same arch, so each one is distinct and clearly ours.",
+    "family": [
+      {
+        "emblem": "larnaca",
+        "name": "Larnaca"
+      },
+      {
+        "emblem": "paphos",
+        "name": "Paphos"
+      },
+      {
+        "emblem": "ayia-napa",
+        "name": "Ayia Napa"
+      },
+      {
+        "emblem": "protaras",
+        "name": "Protaras"
+      }
+    ],
+    "familyNote": "Concept marks for future projects, for review only. Names and places are not announced.",
+    "listNote": "N°2 is a placeholder row to show how the list grows."
+  },
+  "about": {
+    "title": "Built around *the light.*",
+    "heroCaption": "Photograph to come: the team on site, or the coast at first light",
+    "statement": "Cavo Sol is a Limassol developer making a few homes at a time, each designed around sun, sea and shade.",
+    "story": [
+      "Your company story goes here: who founded Cavo Sol, why Limassol, and what you have built before."
+    ],
+    "principles": [
+      {
+        "title": "Light first",
+        "text": "Plans start from where the sun rises and sets, so rooms stay bright in winter and cool in summer."
+      },
+      {
+        "title": "Clear terms",
+        "text": "Prices, payment plans and timelines shown up front, and kept in writing."
+      },
+      {
+        "title": "Here after the keys",
+        "text": "Help with residency, furnishing and property care once you have moved in."
+      }
+    ],
+    "team": [
+      {
+        "name": null,
+        "role": "Founder",
+        "photo": null
+      },
+      {
+        "name": null,
+        "role": "Director of sales",
+        "photo": null
+      },
+      {
+        "name": null,
+        "role": "Head of construction",
+        "photo": null
+      },
+      {
+        "name": null,
+        "role": "Client care",
+        "photo": null
+      }
+    ],
+    "teamNote": "Names, roles and portraits to come.",
+    "partners": "Architecture, engineering and construction partners are named here once you clear them."
+  },
+  "limassol": {
+    "title": "Living in *Limassol*",
+    "lede": "A working port, a marina, a long seafront and an old town, with the Troodos mountains an hour inland.",
+    "chapters": [
+      {
+        "title": "The *sea*",
+        "text": "A long, walkable seafront with swimming spots along the whole bay.",
+        "image": null,
+        "caption": "The seafront at sunset, photo to come"
+      },
+      {
+        "title": "The *marina*",
+        "text": "Yachts, restaurants and evening walks, a few minutes from Sol Marina.",
+        "image": null,
+        "caption": "Limassol Marina, photo to come"
+      },
+      {
+        "title": "The *old town*",
+        "text": "The castle, the old port and narrow streets of cafés and wine bars.",
+        "image": null,
+        "caption": "Old town at night, photo to come"
+      },
+      {
+        "title": "*Schools* and daily life",
+        "text": "International schools, hospitals and supermarkets within a short drive.",
+        "image": null,
+        "caption": "A school morning, photo to come"
+      },
+      {
+        "title": "The *mountains*",
+        "text": "Troodos villages, vineyards and winter snow, about an hour inland.",
+        "image": null,
+        "caption": "Troodos in winter, photo to come"
+      }
+    ],
+    "distances": [
+      {
+        "place": "Larnaca airport",
+        "time": "about 50′",
+        "x": 94,
+        "inland": false
+      },
+      {
+        "place": "Paphos airport",
+        "time": "about 50′",
+        "x": 6,
+        "inland": false
+      },
+      {
+        "place": "Nicosia",
+        "time": "about 60′",
+        "x": 74,
+        "inland": true
+      },
+      {
+        "place": "Troodos mountains",
+        "time": "about 60′",
+        "x": 28,
+        "inland": true
+      }
+    ],
+    "distancesNote": "Approximate drive times from central Limassol, to be checked against the Sol Marina site.",
+    "marquee": [
+      "The sea",
+      "The marina",
+      "The old town",
+      "The castle",
+      "Troodos",
+      "The promenade",
+      "Vineyards",
+      "The old port"
+    ]
+  },
+  "buying": {
+    "title": "From reservation *to keys.*",
+    "lede": "What happens, in order, when you buy a Cavo Sol residence.",
+    "steps": [
+      {
+        "mark": "10%",
+        "title": "Reserve",
+        "text": "Choose your residence and pay 10% to take it off the market."
+      },
+      {
+        "mark": "Contract",
+        "title": "Sign with your lawyer",
+        "text": "Your lawyer checks the title and contract before you sign."
+      },
+      {
+        "mark": "18",
+        "title": "Pay over 18 months",
+        "text": "The balance in instalments over eighteen months."
+      },
+      {
+        "mark": "Keys",
+        "title": "Handover",
+        "text": "A walk-through, a snag list, and your keys."
+      },
+      {
+        "mark": "After",
+        "title": "Settle in",
+        "text": "Residency, furnishing and property care, if you want them."
+      }
+    ],
+    "residency": {
+      "show": true,
+      "statement": "Buying new property in Cyprus can open a route to permanent residency for you and your family.",
+      "text": "Thresholds and conditions change, so the current rules will be confirmed by your lawyer before this section goes live."
+    },
+    "faq": [
+      {
+        "q": "Can foreign buyers purchase property in Cyprus?",
+        "a": "Yes. EU citizens buy on the same terms as Cypriots; non-EU buyers need a permit from the Council of Ministers, which your lawyer handles. Details to be confirmed by your lawyer."
+      },
+      {
+        "q": "What does the 10% reservation cover?",
+        "a": "It takes your chosen residence off the market. The balance is spread over 18 months, on a schedule we will confirm."
+      },
+      {
+        "q": "Do I need to be in Cyprus to buy?",
+        "a": "No. Viewings can be by video call and contracts signed by power of attorney through your lawyer."
+      },
+      {
+        "q": "Is VAT charged on new homes?",
+        "a": "New residential property carries VAT, and a reduced rate can apply to a main residence. Your lawyer will confirm what applies to you."
+      },
+      {
+        "q": "Can you help after I move in?",
+        "a": "Yes: furnishing, rental management and property care are planned as optional services."
+      }
+    ]
+  },
+  "contact": {
+    "title": "Come and *see the light.*",
+    "mapCaption": "Map of the office and the Sol Marina site"
+  },
+  "privacy": {
+    "title": "Privacy and cookies",
+    "intro": "This text is a layout placeholder. The final policy will be written or approved by your lawyer under the GDPR.",
+    "sections": [
+      {
+        "h": "Who we are",
+        "p": "Company name, registration number and contact for privacy questions."
+      },
+      {
+        "h": "What we collect",
+        "p": "What you enter in our enquiry form (name, email, phone, message and how you'd like a reply), and basic, anonymous site analytics if you allow them."
+      },
+      {
+        "h": "Why",
+        "p": "To answer your enquiry and send you the information you asked for."
+      },
+      {
+        "h": "How long we keep it",
+        "p": "Retention period to confirm."
+      },
+      {
+        "h": "Your rights",
+        "p": "To see, correct or delete your data, and to complain to the Cyprus data protection commissioner."
+      },
+      {
+        "h": "Cookies",
+        "p": "Which cookies the site uses and how to change your choice."
+      }
+    ]
+  }
+}

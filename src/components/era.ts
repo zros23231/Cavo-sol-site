@@ -1,0 +1,630 @@
+// Motion layer modelled on the patterns we measured on era-residence.com
+// (timings, eases and behaviours only; all code and content here are ours).
+// Called from Motion.tsx: `once()` at start-up, `page()` inside each page's
+// gsap.context so everything is reverted before the next page renders.
+
+import gsap from 'gsap'
+import { CustomEase } from 'gsap/CustomEase'
+import { ScrollTrigger } from 'gsap/ScrollTrigger'
+import { SplitText } from 'gsap/SplitText'
+import type Lenis from 'lenis'
+
+gsap.registerPlugin(ScrollTrigger, SplitText, CustomEase)
+// reveals often get an empty set (a heading with no italic word); that is expected
+gsap.config({ nullTargetWarn: false })
+
+/* ---------- tokens ---------- */
+export const D = { s: 0.4, m: 0.8, l: 1.2 }
+export const STAG = 0.1
+export const DELAY = 0.3
+CustomEase.create('csInOut', '0.75,0,0.25,1')
+CustomEase.create('csOut', '0.25,1,0.5,1')
+CustomEase.create('csIn', '0.5,0,0.75,0')
+CustomEase.create('csEase', '0.25,0.1,0.25,1')
+CustomEase.create('csDive', '0.6,0,0,1')
+CustomEase.create('csHor', '0.25,0,0.75,1')
+CustomEase.create(
+  'csLoad',
+  'M0,0,C0,0,0.13,0.34,0.238,0.442,0.305,0.506,0.322,0.514,0.396,0.54,0.478,0.568,0.468,0.56,0.522,0.584,0.572,0.606,0.61,0.719,0.714,0.826,0.798,0.912,1,1,1,1',
+)
+
+const desk = () => innerWidth >= 992
+/** A cached split is stale once its page context reverted it (its pieces are no longer inside). */
+const live = (e: Element, sp: SplitText | undefined, k: 'chars' | 'lines') => !!sp && (sp[k].length === 0 || e.contains(sp[k][0] as Element))
+type Mode = 'reveal' | 'hide' | 'initial'
+type El = Element & { _sp?: SplitText }
+
+/* ---------- text and block reveals ---------- */
+
+/** Display headings: letters turn in on their vertical axis; *italic* words swing in from the right. */
+export function chars(els: Element[] | NodeListOf<Element>, mode: Mode, delay = DELAY) {
+  ;[...els].forEach((e: El, i) => {
+    if (!e.textContent?.trim()) return
+    if (!live(e, e._sp, 'chars')) e._sp = SplitText.create(e, { type: 'words,chars', wordsClass: 'sw', charsClass: 'sc', smartWrap: true })
+    if (!e._sp) return
+    const all = e._sp.chars as HTMLElement[]
+    const acc = all.filter((c) => c.closest('em'))
+    const reg = all.filter((c) => !c.closest('em'))
+    const d = delay + i * STAG
+    if (mode === 'initial') {
+      gsap.set(reg, { opacity: 0, yPercent: 50, rotateY: 90 })
+      gsap.set(acc, { opacity: 0, rotateX: 90, x: '6vw', transformOrigin: 'center bottom' })
+    } else if (mode === 'reveal') {
+      gsap.fromTo(reg, { opacity: 0, yPercent: 50, rotateY: 90 }, { opacity: 1, yPercent: 0, rotateY: 0, duration: D.l, delay: d, stagger: STAG / 2, ease: 'csOut', overwrite: true })
+      gsap.fromTo(
+        acc,
+        { opacity: 0, rotateX: 90, x: '6vw', transformOrigin: 'center bottom' },
+        { opacity: 1, rotateX: 0, x: 0, duration: D.l, delay: d + reg.length * STAG * 0.25, stagger: STAG, ease: 'csOut', overwrite: true },
+      )
+    } else {
+      gsap.to(reg, { opacity: 0, yPercent: -50, rotateY: -90, duration: D.s, delay, stagger: STAG / 4, ease: 'csIn', overwrite: true })
+      gsap.to(acc, { opacity: 0, rotateX: -90, x: '-6vw', transformOrigin: 'center top', duration: D.s, delay, stagger: STAG / 2, ease: 'csIn', overwrite: true })
+    }
+  })
+}
+
+/** Paragraphs: each line rises out of its own mask. */
+export function lines(els: Element[] | NodeListOf<Element>, mode: Mode, delay = DELAY) {
+  ;[...els].forEach((e: El, i) => {
+    if (!e.textContent?.trim()) return
+    if (!live(e, e._sp, 'lines')) e._sp = SplitText.create(e, { type: 'lines', linesClass: 'sl', mask: 'lines' })
+    if (!e._sp) return
+    const l = e._sp.lines
+    if (mode === 'initial') gsap.set(l, { yPercent: 110 })
+    else if (mode === 'reveal') gsap.fromTo(l, { yPercent: 110 }, { yPercent: 0, duration: D.l, delay: delay + i * STAG, stagger: STAG, ease: 'csOut', overwrite: true })
+    else gsap.to(l, { yPercent: -110, duration: D.s, delay, stagger: STAG / 2, ease: 'csIn', overwrite: true })
+  })
+}
+
+/** Blocks: fade up. */
+export function blocks(els: Element[] | NodeListOf<Element>, mode: Mode, delay = DELAY) {
+  const a = [...els]
+  if (!a.length) return
+  const y = desk() ? '3.3vw' : '11vw'
+  if (mode === 'initial') gsap.set(a, { opacity: 0, y })
+  else if (mode === 'reveal') gsap.fromTo(a, { opacity: 0, y }, { opacity: 1, y: 0, duration: D.l, delay, stagger: STAG, ease: 'csOut', overwrite: true })
+  else gsap.to(a, { opacity: 0, duration: D.s, delay, stagger: STAG / 2, ease: 'csIn', overwrite: true })
+}
+
+/** Hairlines: draw from the top (vertical) or the left (horizontal). */
+export function rules(els: Element[] | NodeListOf<Element>, mode: Mode, delay = DELAY) {
+  const a = [...els] as HTMLElement[]
+  if (!a.length) return
+  const from = (e: HTMLElement) => (e.offsetWidth > e.offsetHeight ? 'inset(0% 100% 0% 0%)' : 'inset(0% 0% 100% 0%)')
+  if (mode === 'initial') a.forEach((e) => gsap.set(e, { clipPath: from(e) }))
+  else if (mode === 'reveal') a.forEach((e, i) => gsap.fromTo(e, { clipPath: from(e) }, { clipPath: 'inset(0% 0% 0% 0%)', duration: D.l, delay: delay + i * STAG, ease: 'csOut', overwrite: true }))
+  else gsap.to(a, { clipPath: 'inset(100% 0% 0% 0%)', duration: D.s, delay, ease: 'csIn', overwrite: true })
+}
+
+/** Pictures: a slanted curtain sweeps open while the picture settles from a zoom. */
+export function slides(els: Element[] | NodeListOf<Element>, mode: Mode, delay = DELAY) {
+  const a = [...els] as HTMLElement[]
+  if (!a.length) return
+  const inner = a.map((e) => e.querySelector('.img') ?? e.firstElementChild).filter(Boolean) as Element[]
+  if (mode === 'initial') {
+    gsap.set(a, { clipPath: 'polygon(100% 0%, 100% 0%, 101% 100%, 125% 100%)' })
+    gsap.set(inner, { scale: 1.5, xPercent: 25 })
+  } else if (mode === 'reveal') {
+    gsap.fromTo(a, { clipPath: 'polygon(100% 0%, 100% 0%, 101% 100%, 125% 100%)' }, { clipPath: 'polygon(0% 0%, 100% 0%, 100% 100%, 0% 100%)', duration: D.l, delay, ease: 'csInOut', overwrite: true })
+    gsap.fromTo(inner, { scale: 1.5, xPercent: 25 }, { scale: 1, xPercent: 0, duration: D.l, delay, ease: 'csInOut', overwrite: true })
+  } else {
+    gsap.fromTo(a, { clipPath: 'polygon(0% 0%, 100% 0%, 125% 100%, 0% 100%)' }, { clipPath: 'polygon(0% 0%, 0% 0%, 0% 100%, 0% 100%)', duration: D.l, delay, ease: 'csInOut', overwrite: true })
+    gsap.to(inner, { scale: 1.5, xPercent: -25, duration: D.l, delay, ease: 'csInOut', overwrite: true })
+  }
+}
+
+const KIND: Record<string, (e: Element[], m: Mode, d?: number) => void> = { h: chars, p: lines, c: blocks, l: rules, s: slides }
+
+/** Headings that always get the letter reveal, plus anything marked data-r. */
+const HEADINGS = '.ptitle,.heroline h1,.chap h2,.hs-card h2,.hs-title,.big2 h3,.enq h2,.sl-name,.amen-t,.arw-t,.ctab h2,.lost h1,.post-t'
+
+/** Everything in view animates on page leave. */
+export function hideVisible(root: Element) {
+  const vis = (e: Element) => {
+    const r = e.getBoundingClientRect()
+    return r.top < innerHeight && r.bottom > 0
+  }
+  chars([...root.querySelectorAll(HEADINGS + ',[data-r="h"]')].filter(vis), 'hide', 0)
+  lines([...root.querySelectorAll('[data-r="p"]')].filter(vis), 'hide', 0)
+  blocks([...root.querySelectorAll('[data-r="c"]')].filter(vis), 'hide', 0)
+}
+
+/* ---------- per page ---------- */
+export function page(root: HTMLElement, lenis: Lenis | null) {
+  const isDesk = desk()
+
+  // 1. reveals, grouped by their nearest [data-r-w] so groups stagger together
+  const groups = new Map<Element, Map<string, Element[]>>()
+  const add = (e: Element, k: string) => {
+    if (e.closest('.hs') && k !== 'p') return // horizontal chapters handle their own
+    const w = e.closest('[data-r-w]') ?? e
+    if (!groups.has(w)) groups.set(w, new Map())
+    const g = groups.get(w)!
+    if (!g.has(k)) g.set(k, [])
+    g.get(k)!.push(e)
+  }
+  for (const e of root.querySelectorAll(HEADINGS)) if (!e.hasAttribute('data-r')) add(e, 'h')
+  for (const e of root.querySelectorAll('[data-r]')) add(e, (e as HTMLElement).dataset.r!)
+  for (const e of root.querySelectorAll('.ph.flat:not([data-r])')) add(e, 's')
+  groups.forEach((g, w) => {
+    const hs = w.closest('[data-hscroll]') as (Element & { _tw?: gsap.core.Tween }) | null
+    g.forEach((list, k) => {
+      const fn = KIND[k]
+      if (!fn) return
+      fn(list, 'initial')
+      ScrollTrigger.create({
+        trigger: w,
+        containerAnimation: hs?._tw,
+        start: hs?._tw ? 'left right' : 'top bottom-=8%',
+        once: true,
+        onEnter: () => fn(list, 'reveal'),
+      })
+    })
+  })
+
+  // 2. parallax: pictures drift inside their frame; offset blocks float at their own pace
+  for (const w of root.querySelectorAll('[data-px-w]')) {
+    for (const img of w.querySelectorAll('.ph:not(.arch) .img')) {
+      gsap.fromTo(img, { yPercent: -10, scale: 1.2 }, { yPercent: 10, scale: 1.2, ease: 'none', scrollTrigger: { trigger: w, start: 'top bottom', end: 'bottom top', scrub: 0.5 } })
+    }
+  }
+  if (isDesk) {
+    for (const e of root.querySelectorAll<HTMLElement>('[data-px="down"],[data-px="up"]')) {
+      const s = e.dataset.px === 'down' ? 1 : -1
+      gsap.fromTo(e, { yPercent: -10 * s }, { yPercent: 10 * s, ease: 'none', scrollTrigger: { trigger: e, start: 'top 125%', end: 'bottom -25%', scrub: 0.5 } })
+    }
+  }
+
+  // 3. fixed chrome changes colour with the section underneath it
+  theme(root)
+
+  // 4. circle text: the words spread apart as the arch passes
+  for (const t of root.querySelectorAll('[data-circle-text]')) {
+    gsap.fromTo(t, { wordSpacing: '0vw' }, { wordSpacing: '3vw', ease: 'none', scrollTrigger: { trigger: t.closest('section') ?? t, start: 'top bottom', end: 'bottom top', scrub: true } })
+  }
+
+  // 5. home hero: the arch picture zooms and the wordmark drifts as you scroll away
+  const hz = root.querySelector<HTMLElement>('[data-hzoom]')
+  if (hz) {
+    const pic = hz.querySelector('.heroimg')
+    const inner = hz.querySelector('.heroimg .img, .heroimg .sky')
+    const chs = hz.querySelectorAll('.giant .ch')
+    const tl = gsap.timeline({ scrollTrigger: { trigger: hz, start: 'top top', end: 'bottom top', scrub: true } })
+    if (pic) tl.fromTo(pic, { scale: 1 }, { scale: 1.12, transformOrigin: '50% 75%', ease: 'csIn' }, 0)
+    if (inner) tl.fromTo(inner, { scale: 1 }, { scale: 1.35, transformOrigin: '50% 75%', ease: 'csIn' }, 0)
+    if (isDesk) chs.forEach((c, i) => tl.to(c, { yPercent: -40 - (i % 3) * 25, ease: 'none' }, 0))
+  }
+
+  // 6. sideways chapters, pinned while you scroll down (desktop)
+  for (const hs of root.querySelectorAll<HTMLElement & { _tw?: gsap.core.Tween }>('[data-hscroll]')) {
+    const track = hs.querySelector<HTMLElement>('.hs-track')!
+    if (!isDesk) {
+      for (const c of hs.querySelectorAll('.hs-card')) gsap.from(c, { opacity: 0, y: 60, duration: D.l, ease: 'csOut', scrollTrigger: { trigger: c, start: 'top 90%' } })
+      chars(hs.querySelectorAll('h2'), 'initial')
+      hs.querySelectorAll('h2').forEach((h) => ScrollTrigger.create({ trigger: h, start: 'top bottom', once: true, onEnter: () => chars([h], 'reveal') }))
+      continue
+    }
+    const dist = () => track.scrollWidth - innerWidth
+    const tw = gsap.to(track, {
+      x: () => -dist(),
+      ease: 'csHor',
+      scrollTrigger: { trigger: hs, start: 'top top', end: () => '+=' + dist(), pin: true, scrub: 0.25, invalidateOnRefresh: true },
+    })
+    hs._tw = tw
+    const tl = hs.querySelectorAll('.hs-line')
+    gsap.fromTo(tl, { xPercent: gsap.utils.wrap([-5, 25, -15]) }, { xPercent: gsap.utils.wrap([5, -25, 25]), ease: 'none', scrollTrigger: { trigger: hs, start: 'top top', end: () => '+=' + dist(), scrub: 0.25 } })
+    for (const c of hs.querySelectorAll('.hs-card')) {
+      const h = c.querySelectorAll('h2')
+      const ph = c.querySelectorAll('.ph')
+      chars(h, 'initial')
+      slides(ph, 'initial')
+      ScrollTrigger.create({
+        trigger: c,
+        containerAnimation: tw,
+        start: 'left 85%',
+        once: true,
+        onEnter: () => {
+          slides(ph, 'reveal', 0)
+          chars(h, 'reveal', 0.2)
+        },
+      })
+    }
+  }
+
+  // 7. route line draws itself, stops pop in order
+  for (const r of root.querySelectorAll('.route')) {
+    const p = r.querySelector<SVGPathElement>('path.coast')
+    if (p) {
+      const len = p.getTotalLength()
+      gsap.fromTo(p, { strokeDasharray: len, strokeDashoffset: len }, { strokeDashoffset: 0, duration: 2.4, ease: 'csOut', scrollTrigger: { trigger: r, start: 'top 85%' } })
+    }
+    gsap.from(r.querySelectorAll('.stop'), { opacity: 0, y: 20, duration: D.m, ease: 'csOut', stagger: 0.15, delay: 0.5, scrollTrigger: { trigger: r, start: 'top 85%' } })
+  }
+
+  // 8. architecture window: two frames part, then the picture grows to full width
+  for (const a of root.querySelectorAll<HTMLElement>('.arw')) {
+    const l = a.querySelector('.arw-l'),
+      r = a.querySelector('.arw-r'),
+      pic = a.querySelector('.arw-pic'),
+      t = a.querySelectorAll('.arw-t')
+    const tl = gsap.timeline({ scrollTrigger: { trigger: a, start: 'top bottom', end: 'bottom bottom', scrub: true } })
+    tl.fromTo(l, { xPercent: 0 }, { xPercent: -101, ease: 'csInOut' }, 0)
+      .fromTo(r, { xPercent: 0 }, { xPercent: 101, ease: 'csInOut' }, 0)
+      .fromTo(pic, { scale: 0.75, borderRadius: '50vw 50vw 0 0' }, { scale: 1, borderRadius: '0vw 0vw 0 0', ease: 'csInOut' }, 0)
+    void t
+  }
+
+  // 9. pinned amenities: the list lights up item by item, the picture follows, then zooms away
+  for (const am of root.querySelectorAll<HTMLElement>('.amen')) {
+    const items = [...am.querySelectorAll<HTMLElement>('.amen-list li')]
+    const caps = [...am.querySelectorAll<HTMLElement>('.amen-pic figcaption')]
+    const n = items.length
+    if (!n) continue
+    const set = (k: number) => {
+      items.forEach((it, j) => it.classList.toggle('on', j === k))
+      caps.forEach((c, j) => c.classList.toggle('on', j === k))
+      const cnt = am.querySelector('.amen-n')
+      if (cnt) cnt.textContent = String(k + 1).padStart(2, '0') + ' / ' + String(n).padStart(2, '0')
+    }
+    set(0)
+    if (isDesk) {
+      ScrollTrigger.create({ trigger: am, start: 'top top', end: () => '+=' + n * 0.6 * innerHeight, pin: true, scrub: true, onUpdate: (s) => set(Math.min(n - 1, Math.floor(s.progress * n))) })
+      for (const it of items) it.addEventListener('click', () => { const k = items.indexOf(it); const st = ScrollTrigger.getAll().find((x) => x.trigger === am && x.pin); if (st && lenis) lenis.scrollTo(st.start + ((k + 0.5) / n) * (st.end - st.start), { duration: 1.2 }) })
+    } else {
+      for (const it of items) it.addEventListener('click', () => set(items.indexOf(it)))
+    }
+  }
+
+  // 10. footer: the last section recedes into a window while the footer rises
+  const foot = document.querySelector<HTMLElement>('footer')
+  const clipT = document.querySelector<HTMLElement>('#enquire .enq-in')
+  if (foot) {
+    const inner = foot.querySelector('.f-in')
+    const tl = gsap.timeline({ scrollTrigger: { trigger: foot, start: 'top bottom', end: 'top 20%', scrub: 0.5 } })
+    if (clipT) tl.fromTo(clipT, { clipPath: 'inset(0% 0% 0% 0% round 0px)' }, { clipPath: isDesk ? 'inset(6% 14% 0% 14% round 24px)' : 'inset(3% 6% 0% 6% round 16px)', ease: 'none' }, 0)
+    if (inner) tl.fromTo(inner, { opacity: 0, scale: 0.9 }, { opacity: 1, scale: 1, ease: 'none' }, 0)
+    const sd = document.getElementById('sdown')
+    if (sd) gsap.fromTo(sd, { opacity: 1 }, { opacity: 0, ease: 'none', scrollTrigger: { trigger: foot, start: 'top bottom', end: 'top 60%', scrub: true } })
+  }
+
+  // 11. video plays only while on screen
+  for (const v of root.querySelectorAll('video')) {
+    ScrollTrigger.create({ trigger: v, start: 'top bottom', end: 'bottom top', onToggle: (s) => (s.isActive ? v.play().catch(() => {}) : v.pause()) })
+  }
+
+  // 12. snap to near-full-screen sections when scrolling stops (desktop)
+  const snaps = [...root.querySelectorAll<HTMLElement>('[data-snap]')]
+  if (snaps.length && lenis && isDesk) {
+    let t: ReturnType<typeof setTimeout>
+    const onS = () => {
+      clearTimeout(t)
+      t = setTimeout(() => {
+        let best: HTMLElement | null = null,
+          bv = 0
+        for (const e of snaps) {
+          const r = e.getBoundingClientRect()
+          const v = (Math.min(r.bottom, innerHeight) - Math.max(r.top, 0)) / Math.min(e.offsetHeight, innerHeight)
+          if (v > 0.6 && v < 0.98 && v > bv) {
+            bv = v
+            best = e
+          }
+        }
+        if (best) lenis.scrollTo(best, { duration: D.l, easing: gsap.parseEase('csEase') })
+      }, 120)
+    }
+    lenis.on('scroll', onS)
+    ScrollTrigger.create({ onKill: () => lenis.off('scroll', onS) } as ScrollTrigger.Vars)
+  }
+
+  // 13. sliders, tips and pins are wired per page
+  for (const s of root.querySelectorAll<HTMLElement>('[data-slider]')) slider(s)
+  pins(root)
+  accordions(root)
+  linkHovers(root)
+}
+
+/* ---------- header, rail and scroll cue follow the section colour ---------- */
+function theme(root: HTMLElement) {
+  const chrome = [...document.querySelectorAll<HTMLElement>('[data-theme]')]
+  const secs = [...root.querySelectorAll<HTMLElement>('[data-bg]'), ...document.querySelectorAll<HTMLElement>('#enquire[data-bg], footer[data-bg]')]
+  for (const el of chrome) {
+    const y = () => {
+      const r = el.getBoundingClientRect()
+      return r.top + Math.min(r.height, 80) / 2
+    }
+    const apply = (v: string) => (el.dataset.on = v)
+    apply('light')
+    for (const s of secs) {
+      ScrollTrigger.create({
+        trigger: s,
+        start: () => `top top+=${y()}`,
+        end: () => `bottom top+=${y()}`,
+        onEnter: () => apply(s.dataset.bg!),
+        onEnterBack: () => apply(s.dataset.bg!),
+      })
+    }
+  }
+}
+
+/* ---------- autoplay slider with progress, numbers and a curtain between slides ---------- */
+function slider(root: HTMLElement) {
+  const slides_ = [...root.querySelectorAll<HTMLElement>('[data-slide]')]
+  const n = slides_.length
+  if (n < 2) return
+  const cur = root.querySelector('[data-s-cur]'),
+    nxt = root.querySelector('[data-s-next]'),
+    bar = root.querySelector<HTMLElement>('[data-s-bar]')
+  let k = 0,
+    busy = false,
+    timer: ReturnType<typeof setInterval> | undefined
+  const AUTO = 6
+  // split every slide's text now, inside the page context, so it is cleaned up on leaving
+  slides_.slice(1).forEach((sl) => {
+    chars(sl.querySelectorAll('.sl-name'), 'initial')
+    lines(sl.querySelectorAll('[data-sp]'), 'initial')
+    blocks(sl.querySelectorAll('[data-sc]'), 'initial')
+  })
+  gsap.set(slides_, { display: 'none', position: 'absolute' })
+  gsap.set(slides_[0], { display: '', position: 'relative' })
+  const nums = () => {
+    if (cur) cur.textContent = String(k + 1).padStart(2, '0')
+    if (nxt) nxt.textContent = String(((k + 1) % n) + 1).padStart(2, '0')
+    root.querySelectorAll('[data-s-dot]').forEach((d, j) => d.setAttribute('aria-current', String(j === k)))
+  }
+  const go = (to: number) => {
+    if (busy || to === k) return
+    busy = true
+    const a = slides_[k],
+      b = slides_[to]
+    k = to
+    nums()
+    const q = (e: Element, s: string) => e.querySelectorAll(s)
+    gsap
+      .timeline({ onComplete: () => { busy = false } })
+      .set(b, { display: '', position: 'relative', zIndex: 1 })
+      .set(a, { position: 'absolute', zIndex: 0, top: 0, left: 0, right: 0 })
+      .add(() => {
+        chars(q(b, '.sl-name'), 'initial')
+        lines(q(b, '[data-sp]'), 'initial')
+        blocks(q(b, '[data-sc]'), 'initial')
+        chars(q(a, '.sl-name'), 'hide', 0)
+        lines(q(a, '[data-sp]'), 'hide', 0)
+        blocks(q(a, '[data-sc]'), 'hide', 0)
+        slides(q(a, '.ph'), 'hide', 0)
+        slides(q(b, '.ph'), 'reveal', 0)
+      })
+      .to({}, { duration: D.m })
+      .add(() => {
+        chars(q(b, '.sl-name'), 'reveal', 0)
+        lines(q(b, '[data-sp]'), 'reveal', 0)
+        blocks(q(b, '[data-sc]'), 'reveal', D.s)
+      })
+      .to({}, { duration: D.l })
+      .set(a, { display: 'none', zIndex: 'auto' })
+  }
+  const bump = () => {
+    if (bar) gsap.fromTo(bar, { scaleX: 0 }, { scaleX: 1, duration: AUTO, ease: 'none', transformOrigin: 'left center' })
+  }
+  const stop = () => {
+    clearInterval(timer)
+    if (bar) {
+      gsap.killTweensOf(bar)
+      gsap.set(bar, { scaleX: 0 })
+    }
+  }
+  const start = () => {
+    stop()
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return
+    bump()
+    timer = setInterval(() => {
+      go((k + 1) % n)
+      bump()
+    }, AUTO * 1000)
+  }
+  nums()
+  root.querySelector('[data-s-prev]')?.addEventListener('click', () => { go((k - 1 + n) % n); start() })
+  root.querySelector('[data-s-nextb]')?.addEventListener('click', () => { go((k + 1) % n); start() })
+  root.querySelectorAll<HTMLElement>('[data-s-dot]').forEach((d, j) => d.addEventListener('click', () => { go(j); start() }))
+  // pause while the visitor is reading or focused inside
+  root.addEventListener('pointerenter', stop)
+  root.addEventListener('pointerleave', start)
+  root.addEventListener('focusin', stop)
+  ScrollTrigger.create({ trigger: root, start: 'top 80%', end: 'bottom 20%', onToggle: (s) => (s.isActive ? start() : stop()), onKill: stop } as ScrollTrigger.Vars)
+}
+
+/* ---------- picture pins: pulse, open a note that trails the pointer (desktop) or a sheet (phone) ---------- */
+function pins(root: HTMLElement) {
+  const tip = document.getElementById('ftip')
+  const sheet = document.getElementById('psheet')
+  const ps = [...root.querySelectorAll<HTMLElement>('.ppin')]
+  if (!ps.length) return
+  for (const p of ps) {
+    const rings = p.querySelectorAll('.pulse')
+    gsap.fromTo(rings, { opacity: 0.9, scale: 1 }, { opacity: 0, scale: 2.4, duration: D.l * 1.4, ease: 'csIn', stagger: 0.35, repeat: -1 })
+  }
+  if (!tip || !sheet) return
+  const fill = (el: HTMLElement, p: HTMLElement) => {
+    el.querySelector('h4')!.textContent = p.dataset.t ?? ''
+    el.querySelector('p')!.textContent = p.dataset.d ?? ''
+  }
+  if (desk() && matchMedia('(pointer:fine)').matches) {
+    const xTo = gsap.quickTo(tip, 'x', { duration: D.l * 2, ease: 'power3' }),
+      yTo = gsap.quickTo(tip, 'y', { duration: D.l * 2, ease: 'power3' })
+    const edge = (x: number, y: number) => {
+      const r = tip.getBoundingClientRect()
+      tip.classList.toggle('left', x + r.width + 40 > innerWidth)
+      tip.classList.toggle('top', y + r.height > innerHeight)
+    }
+    const move = (e: PointerEvent) => {
+      xTo(e.clientX)
+      yTo(e.clientY)
+      edge(e.clientX, e.clientY)
+    }
+    for (const p of ps) {
+      p.addEventListener('pointerenter', (e) => {
+        fill(tip, p)
+        gsap.set(tip, { x: e.clientX, y: e.clientY })
+        edge(e.clientX, e.clientY)
+        tip.classList.add('on')
+        addEventListener('pointermove', move)
+      })
+      p.addEventListener('pointerleave', () => {
+        tip.classList.remove('on')
+        removeEventListener('pointermove', move)
+      })
+    }
+  }
+  // keyboard: the note sits beside the focused pin
+  for (const p of ps) {
+    p.addEventListener('focus', () => {
+      if (!desk()) return
+      const r = p.getBoundingClientRect()
+      fill(tip, p)
+      gsap.set(tip, { x: r.right, y: r.top + r.height / 2 })
+      tip.classList.add('on')
+    })
+    p.addEventListener('blur', () => tip.classList.remove('on'))
+  }
+  for (const p of ps)
+    p.addEventListener('click', () => {
+      if (desk() && matchMedia('(pointer:fine)').matches) return
+      fill(sheet, p)
+      sheet.hidden = false
+      gsap.fromTo(sheet.querySelector('.ps-card'), { yPercent: 125 }, { yPercent: 0, duration: D.l, ease: 'csOut' })
+      gsap.fromTo(sheet.querySelector('.ps-over'), { opacity: 0 }, { opacity: 1, duration: D.l, ease: 'csOut' })
+      sheet.querySelector<HTMLElement>('button')?.focus()
+    })
+}
+
+export function closeSheet() {
+  const sheet = document.getElementById('psheet')
+  if (!sheet || sheet.hidden) return
+  gsap.to(sheet.querySelector('.ps-card'), { yPercent: 125, duration: D.m, ease: 'csIn', onComplete: () => { sheet.hidden = true } })
+  gsap.to(sheet.querySelector('.ps-over'), { opacity: 0, duration: D.m, ease: 'csIn' })
+}
+
+/* ---------- questions open with a measured height and their answer rises line by line ---------- */
+function accordions(root: HTMLElement) {
+  for (const d of root.querySelectorAll<HTMLDetailsElement>('.faq details, .res details')) {
+    const sum = d.querySelector('summary')!
+    const body = d.querySelector<HTMLElement>('.a, .body')
+    if (!body) continue
+    lines(body.querySelectorAll('p'), 'initial')
+    sum.addEventListener('click', (e) => {
+      e.preventDefault()
+      const open = !d.open
+      // close any sibling that is open
+      if (open) for (const o of d.parentElement!.querySelectorAll<HTMLDetailsElement>('details[open]')) if (o !== d) shut(o)
+      if (open) {
+        d.open = true
+        gsap.fromTo(body, { height: 0, overflow: 'hidden' }, { height: 'auto', duration: D.l, ease: 'csOut', clearProps: 'height,overflow', onComplete: () => ScrollTrigger.refresh() })
+        lines(body.querySelectorAll('p'), 'reveal', 0.1)
+      } else shut(d)
+    })
+  }
+  function shut(d: HTMLDetailsElement) {
+    const body = d.querySelector<HTMLElement>('.a, .body')!
+    gsap.fromTo(body, { height: body.offsetHeight, overflow: 'hidden' }, { height: 0, duration: D.m, ease: 'csOut', onComplete: () => { d.open = false; gsap.set(body, { clearProps: 'height,overflow' }); ScrollTrigger.refresh() } })
+  }
+}
+
+/* ---------- text links: letters turn away and back while the underline retracts ---------- */
+function linkHovers(root: ParentNode) {
+  if (!matchMedia('(hover:hover) and (pointer:fine)').matches) return
+  for (const a of root.querySelectorAll<HTMLElement & { _sp?: SplitText }>('.lnk .lt, [data-roll] .lt')) {
+    const host = a.closest<HTMLElement>('.lnk, [data-roll]')!
+    if ((a as HTMLElement & { _lh?: boolean })._lh && live(a, a._sp, 'chars')) continue
+    a._sp = SplitText.create(a, { type: 'chars', charsClass: 'lc' })
+    ;(a as HTMLElement & { _lh?: boolean })._lh = true
+    const ch = a._sp.chars
+    host.addEventListener('pointerenter', () => {
+      gsap
+        .timeline({ overwrite: true })
+        .to(ch, { opacity: 0, x: '0.3em', yPercent: -25, rotateY: -90, duration: D.s, ease: 'csIn', stagger: STAG / 4 })
+        .fromTo(ch, { opacity: 0, x: '-0.3em', yPercent: 25, rotateY: 90 }, { opacity: 1, x: 0, yPercent: 0, rotateY: 0, duration: D.m, ease: 'csOut', stagger: STAG / 4 }, D.s * 0.6)
+    })
+  }
+}
+
+/* ---------- once: rotating badge, scroll rail, magnetic buttons ---------- */
+export function once(lenis: Lenis | null) {
+  const offs: (() => void)[] = []
+
+  // badge turns slowly; scrolling speeds it up and sets its direction
+  const ring = document.querySelector<HTMLElement>('.badge-ring')
+  if (ring) {
+    const sp = { v: 24 }
+    let dir = 1,
+      rot = 0,
+      t: ReturnType<typeof setTimeout>
+    const tick = (_: number, dt: number) => {
+      rot += sp.v * (Math.min(dt, 100) / 1000)
+      gsap.set(ring, { rotation: rot })
+    }
+    gsap.ticker.add(tick)
+    offs.push(() => gsap.ticker.remove(tick))
+    lenis?.on('scroll', ({ velocity }: { velocity: number }) => {
+      if (velocity) dir = velocity > 0 ? 1 : -1
+      gsap.to(sp, { v: dir * (24 + 8 * Math.abs(velocity)), duration: 0.3, ease: 'csOut', overwrite: true })
+      clearTimeout(t)
+      t = setTimeout(() => gsap.to(sp, { v: 24 * dir, duration: D.l, ease: 'csOut' }), 100)
+    })
+  }
+
+  // scroll rail: the sun is the thumb, its number is how far down you are; drag or click to travel
+  const rail = document.getElementById('rail')
+  if (rail && lenis) {
+    const lab = rail.querySelector('.rail-n')!
+    const upd = () => {
+      const max = document.documentElement.scrollHeight - innerHeight
+      const p = max > 0 ? Math.min(1, Math.max(0, scrollY / max)) : 0
+      rail.style.setProperty('--p', String(p))
+      lab.textContent = String(Math.round(p * 100)).padStart(2, '0')
+    }
+    lenis.on('scroll', upd)
+    addEventListener('resize', upd)
+    upd()
+    const thumb = rail.querySelector<HTMLElement>('.rail-t')!
+    let drag = false
+    const to = (y: number, dur: number) => {
+      const r = rail.getBoundingClientRect()
+      const p = Math.max(0, Math.min(1, (y - r.top) / r.height))
+      lenis.scrollTo(p * (document.documentElement.scrollHeight - innerHeight), { duration: dur })
+    }
+    thumb.addEventListener('pointerdown', (e) => {
+      drag = true
+      thumb.setPointerCapture(e.pointerId)
+      document.documentElement.classList.add('grabbing')
+    })
+    thumb.addEventListener('pointermove', (e) => drag && to(e.clientY, 1.6))
+    thumb.addEventListener('pointerup', () => {
+      drag = false
+      document.documentElement.classList.remove('grabbing')
+    })
+    rail.querySelector('.rail-hit')?.addEventListener('click', (e) => to((e as MouseEvent).clientY, 2.4))
+  }
+
+  // magnetic buttons: follow the pointer, spring back
+  if (desk() && matchMedia('(pointer:fine)').matches) {
+    for (const m of document.querySelectorAll<HTMLElement>('[data-mag]')) magnet(m)
+  }
+  return () => offs.forEach((f) => f())
+}
+
+export function magnet(m: HTMLElement) {
+  if ((m as HTMLElement & { _mag?: boolean })._mag) return
+  ;(m as HTMLElement & { _mag?: boolean })._mag = true
+  const inner = m.querySelectorAll('span, i')
+  m.addEventListener('pointermove', (e) => {
+    const r = m.getBoundingClientRect()
+    const s = Number(m.dataset.mag) || 22
+    const x = ((e.clientX - r.left) / r.width - 0.5) * (s / 16),
+      y = ((e.clientY - r.top) / r.height - 0.5) * (s / 16)
+    gsap.to(m, { x: x + 'em', y: y + 'em', duration: 1.6, ease: 'power4.out' })
+    gsap.to(inner, { x: x * 0.6 + 'em', y: y * 0.6 + 'em', duration: 2, ease: 'power4.out' })
+  })
+  m.addEventListener('pointerleave', () => {
+    gsap.to(m, { x: 0, y: 0, duration: 1.6, ease: 'elastic.out(1,0.3)' })
+    gsap.to(inner, { x: 0, y: 0, duration: 1.6, ease: 'elastic.out(1,0.3)' })
+  })
+}

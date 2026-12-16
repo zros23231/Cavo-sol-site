@@ -1,0 +1,248 @@
+import type { Metadata } from 'next'
+import { notFound } from 'next/navigation'
+
+import { Pins, Prefill, Strip } from '@/components/Client'
+import { Arrow, CircleLink, Crumb, Note, Ph, Ticks, TypeSlider } from '@/components/bits'
+import { Lockup } from '@/components/marks'
+import { Italic } from '@/lib/text'
+import { STATUS, announcedProjects, eur, getProject, inWords } from '@/lib/content'
+
+export const dynamicParams = false
+export const generateStaticParams = () => announcedProjects.map((p) => ({ slug: p.slug }))
+
+type Props = { params: Promise<{ slug: string }> }
+
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const p = getProject((await params).slug)
+  return p ? { title: p.seo?.title ?? p.name, description: p.seo?.description ?? p.summary } : {}
+}
+
+const tbc = (v: unknown, fmt: (x: never) => string = (x) => String(x)) =>
+  v == null ? <b className="tbc">to confirm</b> : <b>{fmt(v as never)}</b>
+
+export default async function ProjectPage({ params }: Props) {
+  const p = getProject((await params).slug)
+  if (!p) notFound()
+  const pay = p.payment
+  return (
+    <>
+      <section className="phero g" data-bg="light">
+        <Crumb items={[['Cavo Sol', '/'], ['Projects', '/projects/'], [`N°${p.number}`]]} />
+        <h1 className="pmark" style={{ margin: '28px 0 0' }}>
+          <Lockup emblem={p.emblem} name={p.name} sub={p.byline} />
+        </h1>
+        <div className="facts">
+          <div>
+            <span>Location</span>
+            <b>{p.location}</b>
+          </div>
+          <div>
+            <span>Residences</span>
+            {tbc(p.residencesCount)}
+          </div>
+          <div>
+            <span>From</span>
+            {tbc(p.fromPrice, eur)}
+          </div>
+          <div>
+            <span>Delivery</span>
+            {tbc(p.delivery)}
+          </div>
+        </div>
+        {p.twin?.enabled && (
+          <div className="pcta">
+            <Arrow href={`/projects/${p.slug}/explore/`}>Explore the building in 3D and choose a residence</Arrow>
+            <CircleLink href={`/projects/${p.slug}/explore/`}>Open in 3D</CircleLink>
+          </div>
+        )}
+        <Ph
+          className="arch pinned"
+          src={p.heroImage}
+          caption={p.heroCaption}
+          style={{ height: 'clamp(320px,70vh,820px)', marginTop: 'clamp(24px,3vw,40px)' }}
+        >
+          <Pins pins={p.pins} />
+        </Ph>
+      </section>
+
+      <section className="sec g" data-bg="light">
+        <div className="statement-wrap">
+          <p className="cap">The project</p>
+          <div>
+            <p className="statement rv">{p.statement}</p>
+            {p.description?.map((d, i) => (
+              <p className="soft" style={{ marginTop: i ? 0 : 28 }} key={i} data-r="p">
+                {d}
+              </p>
+            ))}
+            <div className="links">
+              <Prefill project={p.name}>
+                <span className="lt">Enquire</span> <i>→</i>
+              </Prefill>
+              <Arrow href="#viewing">Book a viewing</Arrow>
+              <Arrow href="#enquire" wa>
+                WhatsApp
+              </Arrow>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {pay && (
+        <section className="sec g" style={{ paddingTop: 0 }} data-bg="light">
+          <p className="cap" style={{ marginBottom: 20 }}>
+            Payment plan
+          </p>
+          <div className="pay" style={{ borderTop: '1px solid var(--ink)', paddingTop: 28 }}>
+            <b data-pct={pay.deposit}>{pay.deposit}%</b>
+            <div>
+              <p className="payline">on reservation, then the balance over {inWords(pay.months)} months.</p>
+              <Ticks months={pay.months} />
+            </div>
+            <span />
+            <div className="tl">
+              <span>Reservation</span>
+              <span>Month {pay.months}</span>
+            </div>
+          </div>
+          <Note>{pay.note}</Note>
+        </section>
+      )}
+
+      {p.types?.length ? (
+        <section className="sec g sldr" data-bg="warm">
+          <TypeSlider
+            label="Residence types"
+            items={p.types}
+            action={(name) => (
+              <Prefill project={p.name} msg={`I'd like to know more about ${name} at ${p.name}.`}>
+                <span className="lt">Ask about {name}</span> <i>→</i>
+              </Prefill>
+            )}
+          />
+        </section>
+      ) : null}
+
+      {p.types?.length ? (
+        <section className="sec g" data-bg="light">
+          <p className="cap" style={{ marginBottom: 20 }}>
+            Compare residences
+          </p>
+          <div className="idx res">
+            <div className="head">
+              <span>Residence</span>
+              <span>Bedrooms</span>
+              <span className="x">Size</span>
+              <span className="x">Status</span>
+              <span />
+            </div>
+            <div>
+              {p.types.map((u) => (
+                <details key={u.name}>
+                  <summary>
+                    <span className="t">{u.name}</span>
+                    <span>{u.beds}</span>
+                    <span className="x">{u.size}</span>
+                    <span className="x">{STATUS[u.status] ?? u.status}</span>
+                  </summary>
+                  <div className="body">
+                    <div className="ph">
+                      <span className="pc">Plan to come</span>
+                    </div>
+                    <div>
+                      <p className="soft">Plan, orientation, terrace size and price appear here once confirmed.</p>
+                      {p.twin?.enabled && <Arrow href={`/projects/${p.slug}/explore/`}>See them on the building</Arrow>}
+                      <br />
+                      <Prefill project={p.name} msg={`I'd like to know more about ${u.name} at ${p.name}.`}>
+                        <span className="lt">Ask about {u.name}</span> <i>→</i>
+                      </Prefill>
+                    </div>
+                  </div>
+                </details>
+              ))}
+            </div>
+          </div>
+          <Note>{p.typesNote}</Note>
+        </section>
+      ) : null}
+
+      <section className="sec g" style={{ paddingTop: 0 }} data-bg="light">
+        <p className="cap" style={{ marginBottom: 20 }}>
+          Location
+        </p>
+        <div data-px-w="">
+          <Ph className="flat" src={p.mapImage} caption={p.mapCaption} style={{ aspectRatio: '16/7' }} />
+        </div>
+      </section>
+
+      {p.amenities?.length ? (
+        <section className="amen g dark" data-bg="dark" aria-label="Amenities">
+          <div className="amen-pic">
+            <Ph className="archs">
+              {p.amenities.map((a, i) => (
+                <figcaption key={a} className={i ? '' : 'on'}>
+                  {a}, photograph to come
+                </figcaption>
+              ))}
+            </Ph>
+          </div>
+          <div className="amen-side">
+            <p className="cap">Amenities</p>
+            <h2 className="amen-t">
+              Everything <em>within the gates.</em>
+            </h2>
+            <span className="amen-n cap" aria-hidden="true">
+              01 / {String(p.amenities.length).padStart(2, '0')}
+            </span>
+            <ul className="amen-list">
+              {p.amenities.map((a) => (
+                <li key={a}>{a}</li>
+              ))}
+            </ul>
+            <Note>{p.amenitiesNote}</Note>
+          </div>
+        </section>
+      ) : null}
+
+      {p.architecture ? (
+        <section className="arw" data-bg="light" aria-label="Architecture">
+          <div className="arw-sticky">
+            <div className="arw-pic">
+              <Ph src={p.architecture.image} caption={p.architecture.caption} />
+            </div>
+            <div className="arw-l" aria-hidden="true" />
+            <div className="arw-r" aria-hidden="true" />
+            <div className="arw-copy g">
+              <h2 className="arw-t">
+                <Italic text={p.architecture.title} />
+              </h2>
+              <p data-r="p">{p.architecture.text}</p>
+            </div>
+          </div>
+        </section>
+      ) : null}
+
+      {p.gallery?.length ? (
+        <section className="g" style={{ paddingBlock: 'clamp(72px,12vw,180px)' }} data-bg="light">
+          <p className="cap" style={{ marginBottom: 20 }}>
+            Gallery
+          </p>
+          <Strip items={p.gallery} label="Gallery" />
+        </section>
+      ) : null}
+
+      <section className="g" id="viewing" style={{ paddingBottom: 'clamp(72px,12vw,180px)' }} data-bg="light">
+        <div className="big2" data-dim="">
+          <Prefill className="dimi" project={p.name} msg={`Please send me the ${p.name} brochure.`}>
+            <h3>Get the brochure →</h3>
+            <p className="soft">Plans, specification and the payment schedule in one PDF.</p>
+          </Prefill>
+          <Prefill className="dimi" project={p.name} msg={`I'd like to book a viewing at ${p.name}.`}>
+            <h3>Book a viewing →</h3>
+            <p className="soft">On site, at our office, or by video call.</p>
+          </Prefill>
+        </div>
+      </section>
+    </>
+  )
+}

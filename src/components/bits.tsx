@@ -1,0 +1,165 @@
+import type { CSSProperties, ReactNode } from 'react'
+
+import { STATUS } from '@/lib/content'
+
+/** Photo window. Shows the picture when there is one, otherwise a soft placeholder with its caption. */
+export function Ph({
+  src,
+  alt = '',
+  caption,
+  className = '',
+  style,
+  children,
+  video,
+}: {
+  src?: string | null
+  alt?: string
+  caption?: string
+  className?: string
+  style?: CSSProperties
+  children?: ReactNode
+  video?: string | null
+}) {
+  return (
+    <figure className={`ph ${className}`} style={{ margin: 0, ...style }}>
+      {video ? (
+        <video className="img" src={video} autoPlay muted loop playsInline aria-hidden="true" />
+      ) : src ? (
+        // eslint-disable-next-line @next/next/no-img-element
+        <img className="img" src={src} alt={alt} loading="lazy" decoding="async" />
+      ) : null}
+      {children}
+      {caption && !src && !video ? <figcaption>{caption}</figcaption> : null}
+    </figure>
+  )
+}
+
+export function Arrow({ href, children, wa, className = 'lnk' }: { href: string; children: ReactNode; wa?: boolean; className?: string }) {
+  return (
+    <a className={className} href={href} data-wa={wa ? '' : undefined}>
+      <span className="lt">{children}</span> <i>→</i>
+    </a>
+  )
+}
+
+export function Crumb({ items }: { items: [string, string?][] }) {
+  return (
+    <nav className="crumb" aria-label="Breadcrumb">
+      {items.map(([label, href], i) => (
+        <span key={i} style={{ display: 'contents' }}>
+          {i > 0 && <span aria-hidden="true">/</span>}
+          {href ? <a href={href}>{label}</a> : <span aria-current="page">{label}</span>}
+        </span>
+      ))}
+    </nav>
+  )
+}
+
+export function Note({ children }: { children?: ReactNode }) {
+  if (!children) return null
+  return <p className="cap note">{children}</p>
+}
+
+export function Ticks({ months = 18 }: { months?: number }) {
+  return (
+    <div className="ticks" aria-hidden="true" style={{ gridTemplateColumns: `repeat(${months},minmax(0,1fr))` }}>
+      {Array.from({ length: months }, (_, i) => (
+        <i key={i} />
+      ))}
+    </div>
+  )
+}
+
+/** Inner page opening: breadcrumb, large title (with *italic* words) and an optional lede. */
+export function PageHead({ crumb, title, lede, children, className = '' }: { crumb: string; title: ReactNode; lede?: string; children?: ReactNode; className?: string }) {
+  return (
+    <section className={`phero g ${className}`} data-bg="light">
+      <Crumb items={[['Cavo Sol', '/'], [crumb]]} />
+      <h1 className="ptitle">{title}</h1>
+      {lede ? (
+        <p className="lede soft" data-r="p">
+          {lede}
+        </p>
+      ) : null}
+      {children}
+    </section>
+  )
+}
+
+/** Circular call to action: a hairline ring whose arc grows on hover. */
+export function CircleLink({ href, children, onClickPrefill }: { href: string; children: ReactNode; onClickPrefill?: boolean }) {
+  return (
+    <a className="cbtn" href={href} data-mag="" data-prefill={onClickPrefill ? '' : undefined}>
+      <svg viewBox="0 0 210 210" aria-hidden="true">
+        <circle cx="105" cy="105" r="103.5" className="ring" />
+        <circle cx="105" cy="105" r="103.5" className="arc" />
+      </svg>
+      <span>{children}</span>
+    </a>
+  )
+}
+
+/** Slider of residence types: plays on its own, pauses while you read, curtains between slides. */
+export function TypeSlider({
+  label,
+  items,
+  action,
+}: {
+  label: string
+  items: { name: string; beds: string; size: string; status: string; image?: string | null }[]
+  action?: (name: string) => ReactNode
+}) {
+  const n = items.length
+  return (
+    <div className="sl" data-slider="" aria-roledescription="carousel" aria-label={label}>
+      <div className="sl-head">
+        <p className="cap">{label}</p>
+        <div className="sl-pag">
+          <button type="button" data-s-prev="" aria-label="Previous residence type">
+            ←
+          </button>
+          <span data-s-cur="">01</span>
+          <span className="sl-bar" aria-hidden="true">
+            <i data-s-bar="" />
+          </span>
+          <span data-s-next="">{String(Math.min(2, n)).padStart(2, '0')}</span>
+          <button type="button" data-s-nextb="" aria-label="Next residence type">
+            →
+          </button>
+        </div>
+      </div>
+      <div className="sl-stage">
+        {items.map((t, i) => (
+          <article data-slide="" key={t.name} aria-roledescription="slide" aria-label={`${i + 1} of ${n}: ${t.name}`}>
+            <div className="sl-grid">
+              <dl className="sl-l">
+                <dt className="cap" data-sc="">
+                  Bedrooms
+                </dt>
+                <dd data-sc="">{t.beds}</dd>
+                <dt className="cap" data-sc="">
+                  Size
+                </dt>
+                <dd data-sc="">{t.size}</dd>
+              </dl>
+              <Ph className="sl-ph" src={t.image} caption="Plan to come" />
+              <div className="sl-r">
+                <p className="cap" data-sc="">
+                  {STATUS[t.status] ?? t.status}
+                </p>
+                <p data-sp="">Plan, orientation, terrace and price appear here once confirmed.</p>
+                <div data-sc="">{action?.(t.name)}</div>
+              </div>
+            </div>
+            <h3 className="sl-name">{t.name}</h3>
+          </article>
+        ))}
+      </div>
+      <div className="sl-dots" aria-hidden="true">
+        {items.map((t) => (
+          <i data-s-dot="" key={t.name} />
+        ))}
+      </div>
+    </div>
+  )
+}

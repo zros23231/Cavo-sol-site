@@ -1,0 +1,35 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "cavo-sol-site",
+  "main": "worker/index.ts",
+  "compatibility_date": "2026-12-01",
+  "compatibility_flags": ["nodejs_compat"],
+  "observability": { "enabled": true },
+  // The site itself: static pages built by `next build` into out/.
+  // Served straight from Cloudflare's edge without running any code.
+  "assets": {
+    "directory": "./out",
+    "binding": "ASSETS",
+    "html_handling": "auto-trailing-slash",
+    "not_found_handling": "404-page",
+    // Only the enquiry endpoint runs the Worker.
+    "run_worker_first": ["/api/*"],
+  },
+  // Enquiries are saved here as well as emailed, so none is ever lost.
+  "d1_databases": [
+    {
+      "binding": "D1",
+      "database_id": "61572878-e3d1-46eb-ac1f-2fed08e71386",
+      "database_name": "cavo-sol",
+    },
+  ],
+  // Enquiry emails go through Cloudflare Email Service, which needs the Workers
+  // Paid plan. Until then enquiries are only saved to D1. To switch email on:
+  // upgrade, onboard cavosol.com.cy in Email Service, then uncomment this.
+  // "send_email": [{ "name": "EMAIL" }],
+  "vars": {
+    "SITE_URL": "https://cavosol.com.cy",
+    "MAIL_FROM": "enquiries@cavosol.com.cy",
+    "MAIL_TO": "moshokir@cavo-sol.com",
+  },
+}

@@ -1,0 +1,188 @@
+import { DayDusk, Prefill, Strip } from '@/components/Client'
+import { Arrow, CircleLink, Note, Ph, Ticks, TypeSlider } from '@/components/bits'
+import { Giant, Lockup, Mark } from '@/components/marks'
+import { CATEGORY, STAGE, featuredProject as p, inWords, monthYear, pages, posts } from '@/lib/content'
+import { Italic, WithSun } from '@/lib/text'
+
+export default function Home() {
+  const h = pages.home
+  const pay = p.payment
+  return (
+    <>
+      <section className="hero g" data-hzoom="" data-bg="light">
+        <div className="meta cap">
+          <span>{h.kicker}</span>
+          <a href={`/projects/${p.slug}/`}>
+            N°{p.number} {p.name}, {STAGE[p.stage].toLowerCase()} →
+          </a>
+        </div>
+        <Giant />
+        <DayDusk caption={h.heroCaption} />
+        <div className="heroline">
+          <h1>
+            <Italic text={h.heading} />
+          </h1>
+          <div>
+            <p className="soft">{h.intro}</p>
+            <Arrow href={`/projects/${p.slug}/`}>Discover {p.name}</Arrow>
+          </div>
+        </div>
+      </section>
+
+      <section className="archsec" data-bg="warm">
+        <div className="archsec-bg" aria-hidden="true" />
+        <div className="archsec-in g">
+          <svg className="ctext" viewBox="0 0 1000 500" aria-hidden="true">
+            <defs>
+              <path id="carc" d="M90 500 A410 410 0 0 1 910 500" />
+            </defs>
+            <text data-circle-text="">
+              <textPath href="#carc" startOffset="50%" textAnchor="middle">
+                Homes that face the sun
+              </textPath>
+            </text>
+          </svg>
+          <div className="archsec-mid">
+            <span className="cap">Limassol</span>
+            <Mark emblem="cs" />
+            <span className="cap">Cyprus</span>
+          </div>
+          <span className="vline" data-r="l" aria-hidden="true" />
+          <div className="statement-wrap">
+            <p className="cap">{h.statementLabel}</p>
+            <p className="statement">
+              <WithSun text={h.statement} />
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section className="sec g featsec" data-bg="light" data-snap="">
+        <div className="feat">
+          <a href={`/projects/${p.slug}/`} aria-label={`${p.name} project page`} className="imgcard" data-cur="View">
+            <Ph className="archs" src={p.heroImage} caption="Photograph to come" />
+          </a>
+          <div>
+            <div className="no">
+              <span>N°{p.number}</span>
+              <span>{p.location}</span>
+              <span>{STAGE[p.stage]}</span>
+            </div>
+            <Lockup emblem={p.emblem} name={p.name} sub={p.byline} />
+            <p className="soft" style={{ marginTop: 28 }}>
+              {p.summary}
+            </p>
+            <dl className="rows">
+              <div>
+                <dt>Location</dt>
+                <dd>{p.location}</dd>
+              </div>
+              <div>
+                <dt>Residences</dt>
+                <dd className={p.residencesCount ? '' : 'it soft'}>{p.residencesCount ?? 'to confirm'}</dd>
+              </div>
+              <div>
+                <dt>Delivery</dt>
+                <dd className={p.delivery ? '' : 'it soft'}>{p.delivery ?? 'to confirm'}</dd>
+              </div>
+            </dl>
+            {pay && (
+              <div className="pay">
+                <b data-pct={pay.deposit}>{pay.deposit}%</b>
+                <div>
+                  <p style={{ margin: '0 0 10px' }}>to reserve, then the balance over {inWords(pay.months)} months.</p>
+                  <Ticks months={pay.months} />
+                </div>
+                <span />
+                <div className="tl">
+                  <span>Reservation</span>
+                  <span>Month {pay.months}</span>
+                </div>
+              </div>
+            )}
+            <div className="links">
+              <Arrow href={`/projects/${p.slug}/`}>View the project</Arrow>
+              {p.twin?.enabled && <Arrow href={`/projects/${p.slug}/explore/`}>Explore in 3D</Arrow>}
+              <Arrow href={`/projects/${p.slug}/#viewing`}>Book a viewing</Arrow>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {p.types?.length ? (
+        <section className="sec g sldr" data-bg="warm">
+          <TypeSlider
+            label={`Residences at ${p.name}`}
+            items={p.types}
+            action={(name) => (
+              <Prefill project={p.name} msg={`I'd like to know more about ${name} at ${p.name}.`}>
+                <span className="lt">Ask about {name}</span> <i>→</i>
+              </Prefill>
+            )}
+          />
+        </section>
+      ) : null}
+
+      <section className="g pin dark" id="pin" style={{ paddingBlock: 'clamp(40px,6vw,80px)' }} data-bg="dark">
+        <p className="cap" style={{ marginBottom: 20 }}>
+          {h.galleryLabel}
+        </p>
+        <span className="count" aria-hidden="true">
+          01 / {String(h.gallery.length).padStart(2, '0')}
+        </span>
+        <Strip items={h.gallery} label="Photographs" />
+      </section>
+
+      <section className="sec g" data-bg="light">
+        <p className="cap" style={{ marginBottom: 20 }}>
+          {h.numbersLabel}
+        </p>
+        <div className="nums">
+          {h.numbers.map((n) => (
+            <div key={n.text}>
+              <b>
+                <span data-n={n.value}>{n.value}</span>
+                {n.suffix}
+              </b>
+              <p className="soft">{n.text}</p>
+            </div>
+          ))}
+        </div>
+        <Note>{h.numbersNote}</Note>
+      </section>
+
+      <section className="sec g" style={{ paddingTop: 0 }} data-bg="light">
+        <div className="sechead">
+          <p className="cap" style={{ margin: 0 }}>
+            Journal
+          </p>
+          <Arrow href="/journal/">All entries</Arrow>
+        </div>
+        <div className="idx" data-dim="">
+          {posts.slice(0, 3).map((j) => (
+            <a href={`/journal/${j.slug}/`} key={j.slug} data-dim-item="">
+              <span className="cap d">{monthYear(j.date)}</span>
+              <span className="t">{j.title}</span>
+              <span className="cap k">{CATEGORY[j.category]}</span>
+              <span aria-hidden="true">→</span>
+            </a>
+          ))}
+        </div>
+        <Note>{h.journalNote}</Note>
+      </section>
+
+      {p.twin?.enabled && (
+        <section className="ctab sunb" data-bg="sun">
+          <div className="g ctab-in">
+            <p className="cap">{p.name} in 3D</p>
+            <h2>
+              Choose your residence <em>on the building.</em>
+            </h2>
+            <p data-r="p">Turn the building, see which homes are free, check the light at any hour, and book a viewing from the residence you like.</p>
+            <CircleLink href={`/projects/${p.slug}/explore/`}>Open the 3D view</CircleLink>
+          </div>
+        </section>
+      )}
+    </>
+  )
+}

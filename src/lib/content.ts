@@ -1,0 +1,145 @@
+// Site content. For now it lives in /content/*.json; the admin panel (cms/)
+// stores the same shapes, so only this file changes when it goes live.
+import pagesJson from '@content/pages.json'
+import postsJson from '@content/posts.json'
+import projectsJson from '@content/projects.json'
+import residencesJson from '@content/residences.json'
+import settingsJson from '@content/settings.json'
+
+export type Status = 'available' | 'reserved' | 'sold'
+
+export type Residence = {
+  code: string
+  project: string
+  floor: number
+  slot: number
+  type: string
+  beds: number
+  baths: number
+  area: number
+  terrace: number
+  facing: string
+  status: Status
+  price: number
+  showPrice: boolean
+  floorPlan: string | null
+  interior: string[]
+  views: string[]
+  tour: string | null
+}
+
+export type Poi = { title: string; text: string; opens: string; pos: [number, number, number] }
+
+export type Twin = {
+  enabled: boolean
+  model: string | null
+  standIn: boolean
+  latitude: number
+  northAngle: number
+  start: { angle: number; distance: number; tilt: number }
+  pois: Poi[]
+  sampleNote?: string
+}
+
+export type Project = {
+  slug: string
+  number: number
+  name: string
+  byline: string
+  location: string
+  stage: 'planning' | 'reserving' | 'construction' | 'completed' | 'soldout'
+  featured: boolean
+  announced: boolean
+  emblem: string
+  summary?: string
+  statement?: string
+  description?: string[]
+  heroImage?: string | null
+  heroCaption?: string
+  residencesCount?: number | null
+  fromPrice?: number | null
+  delivery?: string | null
+  payment?: { deposit: number; months: number; note?: string }
+  types?: { name: string; beds: string; size: string; status: string }[]
+  typesNote?: string
+  amenities?: string[]
+  amenitiesNote?: string
+  mapImage?: string | null
+  mapCaption?: string
+  gallery?: { image: string | null; caption: string }[]
+  brochure?: string | null
+  twin?: Twin
+  pins?: { x: number; y: number; title: string; text: string }[]
+  architecture?: { title: string; text: string; caption: string; image?: string | null }
+  seo?: { title?: string; description?: string }
+}
+
+export type Post = {
+  slug: string
+  title: string
+  date: string
+  category: 'construction' | 'guide' | 'buying' | 'news'
+  excerpt: string
+  cover: string | null
+  body: string[]
+  sample?: boolean
+}
+
+export type Settings = {
+  company: string
+  legalName: string
+  city: string
+  email: string
+  phone: string | null
+  whatsapp: string | null
+  telegram: string | null
+  address: string | null
+  hours: string | null
+  languages: string[]
+  replyTime: string
+}
+
+export const settings = settingsJson as Settings
+export const pages = pagesJson
+export const projects = (projectsJson as Project[]).slice().sort((a, b) => a.number - b.number)
+export const residences = residencesJson as Residence[]
+export const posts = (postsJson as Post[]).slice().sort((a, b) => b.date.localeCompare(a.date))
+
+export const announcedProjects = projects.filter((p) => p.announced)
+export const featuredProject = projects.find((p) => p.featured && p.announced) ?? announcedProjects[0]
+export const getProject = (slug: string) => announcedProjects.find((p) => p.slug === slug)
+export const residencesOf = (slug: string) => residences.filter((r) => r.project === slug)
+export const getPost = (slug: string) => posts.find((p) => p.slug === slug)
+
+export const STAGE: Record<Project['stage'], string> = {
+  planning: 'In planning',
+  reserving: 'Now reserving',
+  construction: 'Under construction',
+  completed: 'Completed',
+  soldout: 'Sold out',
+}
+export const CATEGORY: Record<Post['category'], string> = {
+  construction: 'Construction',
+  guide: 'Guide',
+  buying: 'Buying',
+  news: 'News',
+}
+export const STATUS: Record<string, string> = {
+  available: 'Available',
+  few: 'Few left',
+  reserved: 'Reserved',
+  sold: 'Sold',
+}
+
+const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']
+export const monthYear = (iso: string) => {
+  const [y, m] = iso.split('-').map(Number)
+  return `${MONTHS[m - 1]} ${y}`
+}
+export const longDate = (iso: string) => {
+  const [y, m, d] = iso.split('-').map(Number)
+  return `${d} ${MONTHS[m - 1]} ${y}`
+}
+export const eur = (n: number) => '€' + Math.round(n).toLocaleString('en-GB')
+export const words = ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve', 'thirteen', 'fourteen', 'fifteen', 'sixteen', 'seventeen', 'eighteen', 'nineteen', 'twenty', 'twenty-one', 'twenty-two', 'twenty-three', 'twenty-four']
+export const inWords = (n: number) => words[n] ?? String(n)

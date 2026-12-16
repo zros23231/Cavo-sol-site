@@ -1,0 +1,25 @@
+import type { Metadata } from 'next'
+
+import { Crumb } from '@/components/bits'
+import { pages } from '@/lib/content'
+
+const P = pages.privacy
+export const metadata: Metadata = { title: 'Privacy and cookies' }
+
+export default function Privacy() {
+  return (
+    <section className="phero g" style={{ paddingBottom: 'clamp(72px,12vw,180px)' }} data-bg="light">
+      <Crumb items={[['Cavo Sol', '/'], [P.title]]} />
+      <h1 className="ptitle">{P.title}</h1>
+      <div className="legal">
+        <p className="soft">{P.intro}</p>
+        {P.sections.map((s) => (
+          <div key={s.h}>
+            <h3>{s.h}</h3>
+            <p>{s.p}</p>
+          </div>
+        ))}
+      </div>
+    </section>
+  )
+}

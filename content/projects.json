@@ -1,0 +1,206 @@
+[
+  {
+    "slug": "sol-marina",
+    "number": 1,
+    "name": "Sol Marina",
+    "byline": "By Cavo Sol",
+    "location": "Limassol",
+    "stage": "reserving",
+    "featured": true,
+    "announced": true,
+    "emblem": "sm",
+    "summary": "Residences by the marina, open to the sea and the afternoon light.",
+    "statement": "Residences facing the sea and the afternoon light.",
+    "description": [
+      "A short description of the building, the architecture and the setting goes here once you send it."
+    ],
+    "heroImage": null,
+    "heroCaption": "Render goes here once cleared. Until then, a site photograph.",
+    "residencesCount": null,
+    "fromPrice": null,
+    "delivery": null,
+    "payment": {
+      "deposit": 10,
+      "months": 18,
+      "note": "Whether the 18 months are equal instalments or follow construction stages is still to be confirmed."
+    },
+    "types": [
+      {
+        "name": "Residence A",
+        "beds": "1 bedroom",
+        "size": "about 60 m²",
+        "status": "available"
+      },
+      {
+        "name": "Residence B",
+        "beds": "2 bedrooms",
+        "size": "about 95 m²",
+        "status": "available"
+      },
+      {
+        "name": "Residence C",
+        "beds": "3 bedrooms",
+        "size": "about 140 m²",
+        "status": "reserved"
+      },
+      {
+        "name": "Penthouse",
+        "beds": "3 bedrooms, roof terrace",
+        "size": "about 180 m²",
+        "status": "available"
+      }
+    ],
+    "typesNote": "Sample rows to show the layout. Real types, sizes and availability to come.",
+    "amenities": [
+      "Pool and sun deck",
+      "Gym",
+      "Covered parking",
+      "Storage rooms",
+      "Gardens",
+      "Lifts and video entry",
+      "Solar water heating",
+      "EV charging"
+    ],
+    "amenitiesNote": "Typical items to show the layout, not confirmed.",
+    "mapImage": null,
+    "mapCaption": "Map of the site, marina, beaches and airports",
+    "gallery": [
+      {
+        "image": null,
+        "caption": "Site view, photo or cleared render"
+      },
+      {
+        "image": null,
+        "caption": "Residence interior, photo or cleared render"
+      },
+      {
+        "image": null,
+        "caption": "Terrace, photo or cleared render"
+      },
+      {
+        "image": null,
+        "caption": "Pool deck, photo or cleared render"
+      },
+      {
+        "image": null,
+        "caption": "The marina, photo or cleared render"
+      }
+    ],
+    "brochure": null,
+    "twin": {
+      "model": null,
+      "standIn": true,
+      "latitude": 34.7,
+      "northAngle": 0,
+      "start": {
+        "angle": -0.55,
+        "distance": 82,
+        "tilt": 0.2
+      },
+      "pois": [
+        {
+          "title": "Sol Marina",
+          "text": "Open the building and choose a residence.",
+          "opens": "building",
+          "pos": [
+            0,
+            30,
+            0
+          ]
+        },
+        {
+          "title": "Pool and sun deck",
+          "text": "Photograph or cleared render to come.",
+          "opens": "card",
+          "pos": [
+            0,
+            1.5,
+            21
+          ]
+        },
+        {
+          "title": "Gardens",
+          "text": "Planting plan and photographs to come.",
+          "opens": "card",
+          "pos": [
+            -34,
+            1.5,
+            8
+          ]
+        },
+        {
+          "title": "Seafront promenade",
+          "text": "Walking distance to be confirmed against the site.",
+          "opens": "card",
+          "pos": [
+            10,
+            1.5,
+            60
+          ]
+        },
+        {
+          "title": "Marina",
+          "text": "Berths, restaurants and evening walks. Distance to be confirmed.",
+          "opens": "card",
+          "pos": [
+            96,
+            1.5,
+            104
+          ]
+        },
+        {
+          "title": "Parking entrance",
+          "text": "Covered parking and storage rooms below the building.",
+          "opens": "card",
+          "pos": [
+            28,
+            1.5,
+            -16
+          ]
+        }
+      ],
+      "enabled": true,
+      "sampleNote": "Stand-in model and sample data. The real Sol Marina model replaces it once cleared."
+    },
+    "seo": {
+      "title": "Sol Marina, Limassol",
+      "description": "Residences by the Limassol marina, open to the sea and the afternoon light. Reserve with 10% and pay the balance over 18 months."
+    },
+    "pins": [
+      {
+        "x": 30,
+        "y": 70,
+        "title": "Pool and sun deck",
+        "text": "Photograph or cleared render to come."
+      },
+      {
+        "x": 62,
+        "y": 46,
+        "title": "Terraces facing the sun",
+        "text": "Orientation and terrace sizes to be confirmed per residence."
+      },
+      {
+        "x": 78,
+        "y": 76,
+        "title": "Gardens",
+        "text": "Planting plan and photographs to come."
+      }
+    ],
+    "architecture": {
+      "title": "The *architecture*",
+      "text": "Clean lines, deep terraces and shade where the afternoon sun is strongest. Architecture drawings and renders appear here once they are cleared.",
+      "caption": "Cleared architecture render to come"
+    }
+  },
+  {
+    "slug": "n2",
+    "number": 2,
+    "name": "To be announced",
+    "byline": "By Cavo Sol",
+    "location": "Cyprus",
+    "stage": "planning",
+    "featured": false,
+    "announced": false,
+    "emblem": "cs"
+  }
+]

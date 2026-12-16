@@ -1,0 +1,13 @@
+node_modules/
+.next/
+out/
+.wrangler/
+.open-next/
+.env
+.env*.local
+.dev.vars
+*.tsbuildinfo
+next-env.d.ts
+.DS_Store
+/test-results/
+/shots/

@@ -1,0 +1,63 @@
+import type { Metadata } from 'next'
+
+import { PageHead, Ph } from '@/components/bits'
+import { Prefill } from '@/components/Client'
+import { Mark } from '@/components/marks'
+import { pages, settings } from '@/lib/content'
+import { Italic } from '@/lib/text'
+
+const C = pages.contact
+export const metadata: Metadata = { title: 'Contact', description: `Talk to Cavo Sol in ${settings.city}.` }
+
+export default function Contact() {
+  const s = settings
+  return (
+    <>
+      <PageHead crumb="Contact" title={<Italic text={C.title} />}>
+        <div className="cgrid" data-dim="">
+          <div data-dim-item="">
+            <p className="cap">Sales</p>
+            <p className="cbig">{s.phone ? <a href={`tel:${s.phone}`}>{s.phone}</a> : 'Phone to come'}</p>
+            {s.whatsapp ? (
+              <a className="lnk" href={`https://wa.me/${s.whatsapp.replace(/\D/g, '')}`} target="_blank" rel="noopener">
+                WhatsApp us <i>→</i>
+              </a>
+            ) : (
+              <Prefill msg="" className="lnk">
+                Ask for a call back <i>→</i>
+              </Prefill>
+            )}
+          </div>
+          <div data-dim-item="">
+            <p className="cap">Email</p>
+            <p className="cbig">
+              <a href={`mailto:${s.email}`} style={{ overflowWrap: 'anywhere' }}>
+                {s.email}
+              </a>
+            </p>
+            <Prefill className="lnk">
+              Or use the form <i>→</i>
+            </Prefill>
+          </div>
+          <div data-dim-item="">
+            <p className="cap">Office</p>
+            <p className="cbig">{s.address ?? 'Limassol'}</p>
+            <p className="soft">{s.hours ?? 'Street address and opening hours to come.'}</p>
+          </div>
+        </div>
+        <div className="cmap" data-px-w="">
+          <Ph caption={C.mapCaption} style={{ aspectRatio: '16/7', marginTop: 'clamp(32px,4vw,56px)' }} className="flat" />
+          <div className="mpin" style={{ left: '52%', top: '48%' }} aria-hidden="true">
+            <span className="mpin-c">
+              <Mark emblem="cs" />
+              <span>
+                <b>Cavo Sol</b>
+                <span>Office, address to come</span>
+              </span>
+            </span>
+          </div>
+        </div>
+      </PageHead>
+    </>
+  )
+}

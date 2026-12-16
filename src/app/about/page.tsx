@@ -1,0 +1,72 @@
+import type { Metadata } from 'next'
+
+import { Note, PageHead, Ph } from '@/components/bits'
+import { pages } from '@/lib/content'
+import { Italic, plain } from '@/lib/text'
+
+const a = pages.about
+export const metadata: Metadata = { title: 'About', description: plain(a.statement) }
+
+export default function About() {
+  return (
+    <>
+      <PageHead crumb="About" title={<Italic text={a.title} />}>
+        <div data-px-w="" className="about-hero">
+          <Ph className="arch" caption={a.heroCaption} style={{ height: 'clamp(300px,64vh,760px)', marginTop: 'clamp(24px,3vw,40px)' }} />
+        </div>
+      </PageHead>
+      <section className="sec g" data-bg="light">
+        <div className="statement-wrap">
+          <p className="cap">Our story</p>
+          <div>
+            <p className="statement">{a.statement}</p>
+            {a.story.map((t, i) => (
+              <p className="soft" style={{ marginTop: 28 }} key={i} data-r="p">
+                {t}
+              </p>
+            ))}
+          </div>
+        </div>
+      </section>
+      <section className="sec g dark" style={{ paddingTop: 'clamp(56px,8vw,120px)' }} data-bg="dark">
+        <p className="cap" style={{ marginBottom: 20 }}>
+          What we hold to
+        </p>
+        <div className="princ" data-dim="">
+          {a.principles.map((p, i) => (
+            <div key={p.title} data-dim-item="">
+              <span className="pn">{String(i + 1).padStart(2, '0')}</span>
+              <h3>{p.title}</h3>
+              <p className="soft">{p.text}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+      <section className="sec g" data-bg="light">
+        <p className="cap" style={{ marginBottom: 20 }}>
+          The people
+        </p>
+        <div className="team">
+          {a.team.map((r, i) => (
+            <figure key={i} data-px={i % 2 ? 'up' : 'down'}>
+              <Ph src={r.photo} />
+              <figcaption>
+                {r.name || 'Name to come'}
+                <span>{r.role}</span>
+              </figcaption>
+            </figure>
+          ))}
+        </div>
+        <Note>{a.teamNote}</Note>
+      </section>
+      <section className="sec g" style={{ paddingTop: 0 }} data-bg="light">
+        <div className="statement-wrap">
+          <p className="cap">Partners</p>
+          <p className="soft" style={{ fontSize: 20 }} data-r="p">
+            {a.partners}
+          </p>
+        </div>
+      </section>
+    </>
+  )
+}
