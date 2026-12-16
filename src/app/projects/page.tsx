@@ -16,7 +16,7 @@ export default function Projects() {
         <div className="plist" data-dim="">
           {projects.map((x) =>
             x.announced ? (
-              <a href={`/projects/${x.slug}/`} className="prow" key={x.slug} data-hov={x.heroImage ?? ''} data-dim-item="">
+              <a href={`/projects/${x.slug}/`} className="prow" key={x.slug} data-hov={x.cardImage ?? x.heroImage ?? ''} data-dim-item="">
                 <span className="cap">N°{x.number}</span>
                 <Lockup emblem={x.emblem} name={x.name} sub={`${x.location} · ${x.byline}`} size="sm" />
                 <span className="cap">{STAGE[x.stage]}</span>

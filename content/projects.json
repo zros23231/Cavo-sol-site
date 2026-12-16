@@ -15,6 +15,7 @@
       "A short description of the building, the architecture and the setting goes here once you send it."
     ],
     "heroImage": null,
+    "cardImage": "/media/mood/07-sol-marina-table.webp",
     "heroCaption": "Render goes here once cleared. Until then, a site photograph.",
     "residencesCount": null,
     "fromPrice": null,
@@ -29,25 +30,29 @@
         "name": "Residence A",
         "beds": "1 bedroom",
         "size": "about 60 m²",
-        "status": "available"
+        "status": "available",
+        "image": "/media/mood/08-residence-a.webp"
       },
       {
         "name": "Residence B",
         "beds": "2 bedrooms",
         "size": "about 95 m²",
-        "status": "available"
+        "status": "available",
+        "image": "/media/mood/09-residence-b.webp"
       },
       {
         "name": "Residence C",
         "beds": "3 bedrooms",
         "size": "about 140 m²",
-        "status": "reserved"
+        "status": "reserved",
+        "image": "/media/mood/10-residence-c.webp"
       },
       {
         "name": "Penthouse",
         "beds": "3 bedrooms, roof terrace",
         "size": "about 180 m²",
-        "status": "available"
+        "status": "available",
+        "image": "/media/mood/11-penthouse.webp"
       }
     ],
     "typesNote": "Sample rows to show the layout. Real types, sizes and availability to come.",

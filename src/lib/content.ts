@@ -55,6 +55,8 @@ export type Project = {
   statement?: string
   description?: string[]
   heroImage?: string | null
+  /** Picture for the project card on Home and Projects (a mood image until real photography is cleared). */
+  cardImage?: string | null
   heroCaption?: string
   residencesCount?: number | null
   fromPrice?: number | null

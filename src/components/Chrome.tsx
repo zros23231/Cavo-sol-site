@@ -191,6 +191,7 @@ export function Footer() {
           <span>
             © {new Date().getFullYear()} {settings.legalName}
           </span>
+          <span className="moodnote">Pictures are mood images, not photographs of our developments.</span>
           <a href="#top" className="totop" data-roll="">
             <span className="lt">To top</span> ↑
           </a>

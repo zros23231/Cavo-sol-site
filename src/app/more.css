@@ -397,7 +397,7 @@ header[data-on=peach]{--bg:#f6d8c2;--ink:#1b120b;--soft:#6b4733;--hair:#e8bc9b}
 .col-i figcaption{font-size:13px}
 .col-i1{left:5vw;top:14vh;width:clamp(180px,21vw,380px);aspect-ratio:4/5;z-index:1}
 .col-i2{right:6vw;top:40vh;width:clamp(150px,16vw,300px);aspect-ratio:3/4;z-index:3}
-.col-i3{left:24vw;top:118vh;width:clamp(150px,15vw,280px);aspect-ratio:4/5;z-index:3}
+.col-i3{left:8vw;top:112vh;width:clamp(150px,15vw,280px);aspect-ratio:4/5;z-index:3}
 .col-i4{right:16vw;top:150vh;width:clamp(200px,24vw,440px);aspect-ratio:2/3;z-index:1}
 .col-i1 .ph,.col-i4 .ph{border-radius:50vw 50vw 0 0}
 @media(max-width:991px){
@@ -419,3 +419,4 @@ header[data-on=peach]{--bg:#f6d8c2;--ink:#1b120b;--soft:#6b4733;--hair:#e8bc9b}
 .heroimg.dusk .hi-dusk{opacity:1}
 .sech{margin-bottom:clamp(28px,4vw,56px)}
 html{overflow-x:clip}
+.legal-line{flex-wrap:wrap}.moodnote{font-size:13px}@media(min-width:900px){.moodnote{flex:1;text-align:center}}

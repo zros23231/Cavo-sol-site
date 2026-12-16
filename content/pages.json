@@ -13,19 +13,19 @@
       "link": "Living in Limassol",
       "items": [
         {
-          "image": null,
+          "image": "/media/mood/03-collage-olive.webp",
           "caption": "Olive shadow on limestone"
         },
         {
-          "image": null,
+          "image": "/media/mood/04-collage-masts.webp",
           "caption": "Masts at golden hour"
         },
         {
-          "image": null,
+          "image": "/media/mood/05-collage-ladder.webp",
           "caption": "A ladder into the sea"
         },
         {
-          "image": null,
+          "image": "/media/mood/06-collage-linen.webp",
           "caption": "Linen in the sea breeze"
         }
       ]
@@ -33,23 +33,23 @@
     "galleryLabel": "Limassol, in pictures",
     "gallery": [
       {
-        "image": null,
+        "image": "/media/mood/12-gallery-marina.webp",
         "caption": "The marina at seven in the evening"
       },
       {
-        "image": null,
+        "image": "/media/mood/13-gallery-linen.webp",
         "caption": "Limestone, linen and shade"
       },
       {
-        "image": null,
+        "image": "/media/mood/14-gallery-promenade.webp",
         "caption": "Morning on the promenade"
       },
       {
-        "image": null,
+        "image": "/media/mood/15-gallery-terrace.webp",
         "caption": "Terrace light, late afternoon"
       },
       {
-        "image": null,
+        "image": "/media/mood/16-gallery-harbour.webp",
         "caption": "The old harbour"
       }
     ],
@@ -73,8 +73,8 @@
     ],
     "numbersNote": "Rounded public figures, to be checked before launch.",
     "journalNote": "Sample entries to show the layout.",
-    "heroDay": null,
-    "heroDusk": null
+    "heroDay": "/media/mood/01-hero-day.webp",
+    "heroDusk": "/media/mood/02-hero-dusk.webp"
   },
   "projects": {
     "title": "Projects",
@@ -155,31 +155,31 @@
       {
         "title": "The *sea*",
         "text": "A long, walkable seafront with swimming spots along the whole bay.",
-        "image": null,
+        "image": "/media/mood/17-limassol-sea.webp",
         "caption": "The seafront at sunset, photo to come"
       },
       {
         "title": "The *marina*",
         "text": "Yachts, restaurants and evening walks, a few minutes from Sol Marina.",
-        "image": null,
+        "image": "/media/mood/18-limassol-marina.webp",
         "caption": "Limassol Marina, photo to come"
       },
       {
         "title": "The *old town*",
         "text": "The castle, the old port and narrow streets of cafés and wine bars.",
-        "image": null,
+        "image": "/media/mood/19-limassol-old-town.webp",
         "caption": "Old town at night, photo to come"
       },
       {
         "title": "*Schools* and daily life",
         "text": "International schools, hospitals and supermarkets within a short drive.",
-        "image": null,
+        "image": "/media/mood/20-limassol-market.webp",
         "caption": "A school morning, photo to come"
       },
       {
         "title": "The *mountains*",
         "text": "Troodos villages, vineyards and winter snow, about an hour inland.",
-        "image": null,
+        "image": "/media/mood/21-limassol-mountains.webp",
         "caption": "Troodos in winter, photo to come"
       }
     ],

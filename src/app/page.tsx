@@ -84,7 +84,7 @@ export default function Home() {
       <section className="sec g featsec" data-bg="light" data-snap="">
         <div className="feat">
           <a href={`/projects/${p.slug}/`} aria-label={`${p.name} project page`} className="imgcard" data-cur="View">
-            <Ph className="archs" src={p.heroImage} caption="Photograph to come" />
+            <Ph className="archs" src={p.cardImage ?? p.heroImage} caption="Photograph to come" />
           </a>
           <div>
             <div className="no">
