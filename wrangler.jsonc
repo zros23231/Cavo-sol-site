@@ -30,6 +30,24 @@
   // Paid plan. Until then enquiries are only saved to D1. To switch email on:
   // upgrade, onboard cavosol.com.cy in Email Service, then uncomment this.
   // "send_email": [{ "name": "EMAIL" }],
+  // Pull-request previews (`npx wrangler preview`, the branch deploy command in Workers Builds) need their own
+  // bindings. They share the site's D1 for now (a preview enquiry is saved with its preview page address in
+  // `page`); give previews their own database later if test enquiries get in the way. No Stega key here, so a
+  // preview never sends a lead to Stega.
+  "previews": {
+    "vars": {
+      "SITE_URL": "https://cavosol.com.cy",
+      "MAIL_FROM": "enquiries@cavosol.com.cy",
+      "MAIL_TO": "moshokir@cavo-sol.com",
+    },
+    "d1_databases": [
+      {
+        "binding": "D1",
+        "database_id": "61572878-e3d1-46eb-ac1f-2fed08e71386",
+        "database_name": "cavo-sol",
+      },
+    ],
+  },
   "vars": {
     "SITE_URL": "https://cavosol.com.cy",
     "MAIL_FROM": "enquiries@cavosol.com.cy",
