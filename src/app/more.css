@@ -1108,6 +1108,7 @@ i.ar{display:inline-flex;font-style:normal;vertical-align:-.22em}
 .bpk-g{margin-top:-12px}
 .bpk-cols{display:flex;justify-content:space-between;height:clamp(30px,3vw,42px);grid-column:2 / span 2;padding:0 6px;border-bottom:1px solid currentColor;position:relative}
 .bpk-cols::after{content:"";position:absolute;left:-30px;right:-12px;bottom:-1px;height:1px;background:currentColor}
+@media(max-width:600px){.bpk-cols::after{right:0}}
 .bpk-cols i{width:1px;background:currentColor;opacity:.7}
 @media(prefers-reduced-motion:reduce){.bpk-fill,.bpk-c{transition-duration:.01s}}
 /* team portraits to come: a warm arch window with the role's arch icon */
@@ -1124,3 +1125,6 @@ i.ar{display:inline-flex;font-style:normal;vertical-align:-.22em}
 .res-pts li .ic{width:18px;height:18px;margin-top:3px}
 .cbig.cmail{font-size:clamp(20px,2.1vw,32px);white-space:nowrap}
 @media(max-width:420px){.cbig.cmail{font-size:clamp(18px,5.6vw,24px)}}
+
+/* footer: the first column (address, email, phone) spans the row on phones so the email stays on one line */
+@media(max-width:700px){.fcols>div:first-child{grid-column:1/-1}.fcols a.ic-l{white-space:nowrap}}

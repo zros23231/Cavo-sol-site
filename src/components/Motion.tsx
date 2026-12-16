@@ -138,7 +138,7 @@ export function Motion({ places = {} }: { places?: Record<string, string> }) {
       if (!mwin || i === mcur) return
       mcur = i
       const a = menu.querySelectorAll<HTMLElement>('nav a')[i]
-      if (mcap && a) mcap.textContent = [a.querySelector('small')?.textContent, a.querySelector('.ml')?.textContent].filter(Boolean).join('  ·  ')
+      if (mcap && a) mcap.textContent = [a.querySelector('small')?.textContent, a.querySelector('.ml .r1')?.textContent].filter(Boolean).join('  ·  ')
       const im = mwin.querySelector<HTMLImageElement>(`.m-img[data-i="${i}"]`)
       if (!im) return
       im.style.zIndex = String(++mz)
