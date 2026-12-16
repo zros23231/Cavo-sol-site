@@ -45,7 +45,9 @@ async function enquire(req: Request, env: Env, ctx: ExecutionContext) {
   for (const k of FIELDS) d[k] = String(raw[k] ?? '').trim().slice(0, MAX[k] ?? 200)
   if (!d.name) return json({ ok: false, field: 'name', error: 'Add your name so we know who to reply to.' }, 422)
   if (!/^\S+@\S+\.\S+$/.test(d.email)) return json({ ok: false, field: 'email', error: 'Add an email like name@example.com.' }, 422)
-  if (raw.consent !== 'on' && raw.consent !== 'true' && raw.consent !== '1') return json({ ok: false, field: 'consent', error: 'Tick the box so we can contact you.' }, 422)
+  // the form's checkbox sends value="yes"; JSON clients may send true
+  const consent = String(raw.consent ?? '').toLowerCase()
+  if (!['yes', 'on', 'true', '1'].includes(consent)) return json({ ok: false, field: 'consent', error: 'Tick the box so we can contact you.' }, 422)
 
   const id = crypto.randomUUID()
   const at = new Date().toISOString()

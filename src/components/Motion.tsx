@@ -350,6 +350,34 @@ export function Motion() {
           L.remove()
           st.lenis?.start()
         }
+        // the mark leaves the stage and settles into the turning seal at the top-left, as the header writes itself in
+        const seal = document.querySelector<SVGElement>('#hdr .hs-mark')
+        const ring = document.querySelector('#hdr .hseal .badge-ring')
+        const hdrItems = document.querySelectorAll('#hdr .hr > *')
+        if (seal) gsap.set(seal, { opacity: 0 })
+        if (ring) gsap.set(ring, { opacity: 0, scale: 0.7 })
+        gsap.set(hdrItems, { opacity: 0 })
+        const toSeal = (dur: number) => {
+          const a = lem.getBoundingClientRect()
+          document.body.append(lem)
+          gsap.set(lem, { position: 'fixed', left: a.left, top: a.top, width: a.width, height: a.height, zIndex: 52, margin: 0, pointerEvents: 'none' })
+          if (ring) gsap.to(ring, { opacity: 1, scale: 1, duration: 1.1, ease: 'csOut', delay: dur * 0.65 })
+          gsap.fromTo(hdrItems, { opacity: 0, y: -14 }, { opacity: 1, y: 0, duration: 0.8, ease: 'csOut', stagger: 0.08, delay: dur * 0.6 })
+          if (!seal) return void gsap.to(lem, { opacity: 0, duration: 0.6, onComplete: () => lem.remove() })
+          const b = seal.getBoundingClientRect()
+          gsap.to(lem, {
+            x: b.left + b.width / 2 - (a.left + a.width / 2),
+            y: b.top + b.height / 2 - (a.top + a.height / 2),
+            scale: b.height / a.height,
+            transformOrigin: '50% 50%',
+            duration: dur,
+            ease: 'csInOut',
+            onComplete: () => {
+              gsap.to(seal, { opacity: 1, duration: 0.3, ease: 'csOut' })
+              gsap.to(lem, { opacity: 0, duration: 0.3, ease: 'csOut', onComplete: () => lem.remove() })
+            },
+          })
+        }
 
         if (hero) {
           // the window flies to the hero and takes its shape
@@ -364,7 +392,7 @@ export function Motion() {
             document.body.append(win)
             gsap.set(hero, { visibility: 'hidden' })
             const dn = hero.querySelector('.dn')
-            gsap.to(lem, { opacity: 0, scale: 1.08, transformOrigin: '50% 60%', duration: 0.7, ease: 'csIn' })
+            toSeal(1.3)
             gsap.to(L, { backgroundColor: 'rgba(255,255,255,0)', duration: 0.9, delay: 0.35, ease: 'csOut' })
             gsap.to(win, {
               left: b.left,
@@ -387,7 +415,7 @@ export function Motion() {
           }, t)
         } else {
           // inner pages: the stage lifts away like a curtain
-          tl.to(lem, { opacity: 0, y: -30, duration: 0.6, ease: 'csIn' }, t)
+          tl.add(() => toSeal(1.15), t)
             .to(win, { opacity: 0, y: -30, duration: 0.6, ease: 'csIn' }, t)
             .to(L, { clipPath: 'inset(0% 0% 100% 0%)', duration: 1.1, ease: 'csInOut' }, t + 0.2)
             .add(() => build(), t + 0.45)

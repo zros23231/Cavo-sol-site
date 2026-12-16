@@ -1,4 +1,4 @@
-import { announcedProjects, settings } from '@/lib/content'
+import { announcedProjects, homes, settings } from '@/lib/content'
 
 import { ArchMark, Badge, Giant } from './marks'
 
@@ -7,6 +7,7 @@ const nav = () => {
   const pic = (k: string) => settings.menuPictures?.[k] ?? null
   return [
     ...(main ? [{ href: `/projects/${main.slug}/`, label: main.name, k: `N°${main.number}`, pic: main.cardImage ?? main.heroImage ?? null }] : []),
+    ...(homes.length ? [{ href: '/residences/', label: 'Residences', k: String(homes.length).padStart(2, '0'), pic: pic('residences') ?? '/media/mood/13-gallery-linen.webp' }] : []),
     ...(main?.twin?.enabled ? [{ href: `/projects/${main.slug}/explore/`, label: `Explore ${main.name}`, k: '3D', pic: pic('explore') }] : []),
     { href: '/projects/', label: 'Projects', k: '', pic: pic('projects') },
     { href: '/about/', label: 'About', k: '', pic: pic('about') },
@@ -23,19 +24,31 @@ export function Header() {
   return (
     <>
       <header id="hdr" data-theme="">
-        <a className="brand hbrand" href="/" aria-label="Cavo Sol home">
-          <ArchMark uid="qHdr" className="hb-mark" />
-          <span className="hb-name">
-            <span className="t5">Cavo Sol</span>
-            <span className="hb-sub">Limassol · Cyprus</span>
-          </span>
+        <a className="hseal" href="/" aria-label="Cavo Sol home">
+          <Badge uid="hcirc">
+            <ArchMark uid="qHdr" className="hb-mark hs-mark" />
+          </Badge>
         </a>
         <div className="hr">
-          {main && (
-            <a className="hlink" href={`/projects/${main.slug}/${main.twin?.enabled ? 'explore/' : ''}`} data-roll="">
-              <span className="lt">{main.twin?.enabled ? 'Choose a residence' : main.name}</span>
-            </a>
-          )}
+          <div className="hr-main">
+            {homes.length ? (
+              <a className="hbig" href="/residences/" data-roll="">
+                <span className="lt">Choose a residence</span>
+              </a>
+            ) : main ? (
+              <a className="hbig" href={`/projects/${main.slug}/`} data-roll="">
+                <span className="lt">{main.name}</span>
+              </a>
+            ) : null}
+            <span className="hr-sub">
+              <a className="henq" href="#enquire" data-roll="">
+                <span className="lt">Book a viewing</span>
+              </a>
+              <a href="/contact/" data-roll="">
+                <span className="lt">Contact</span>
+              </a>
+            </span>
+          </div>
           {langs.length > 1 && (
             <div className="lang" role="group" aria-label="Language">
               {langs.map((l) => (
@@ -45,12 +58,6 @@ export function Header() {
               ))}
             </div>
           )}
-          <a className="henq" href="#enquire" data-mag="">
-            <span className="disc" style={{ width: 9, height: 9, marginRight: 8, verticalAlign: 1 }} />
-            <span data-roll="">
-              <span className="lt">Enquire</span>
-            </span>
-          </a>
           <button type="button" id="mopen" aria-expanded="false" aria-controls="menu" data-roll="">
             <span className="lt">Menu</span>
             <span className="mi" aria-hidden="true">
@@ -62,12 +69,10 @@ export function Header() {
       </header>
       <div className="menu" id="menu" role="dialog" aria-modal="true" aria-label="Menu">
         <div className="top">
-          <span className="brand hbrand">
-            <ArchMark uid="qMenu" className="hb-mark" />
-            <span className="hb-name">
-              <span className="t5">Cavo Sol</span>
-              <span className="hb-sub">Limassol · Cyprus</span>
-            </span>
+          <span className="hseal">
+            <Badge uid="mcirc">
+              <ArchMark uid="qMenu" className="hb-mark hs-mark" />
+            </Badge>
           </span>
           <button type="button" id="mclose" className="mclose" data-roll="">
             <span className="lt">Close</span>

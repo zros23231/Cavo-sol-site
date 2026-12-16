@@ -5,7 +5,7 @@ import { Pins, Prefill, Strip } from '@/components/Client'
 import { Arrow, CircleLink, Crumb, Note, Ph, Ticks, TypeSlider } from '@/components/bits'
 import { Lockup } from '@/components/marks'
 import { Italic } from '@/lib/text'
-import { STATUS, announcedProjects, eur, getProject, inWords } from '@/lib/content'
+import { STATUS, announcedProjects, eur, floorWord, getProject, homesOf, inWords, priceText } from '@/lib/content'
 
 export const dynamicParams = false
 export const generateStaticParams = () => announcedProjects.map((p) => ({ slug: p.slug }))
@@ -23,6 +23,7 @@ const tbc = (v: unknown, fmt: (x: never) => string = (x) => String(x)) =>
 export default async function ProjectPage({ params }: Props) {
   const p = getProject((await params).slug)
   if (!p) notFound()
+  const hs = homesOf(p.slug).sort((a, b) => a.floor - b.floor || a.code.localeCompare(b.code))
   const pay = p.payment
   return (
     <>
@@ -89,7 +90,7 @@ export default async function ProjectPage({ params }: Props) {
       </section>
 
       {pay && (
-        <section className="sec g sandb" data-bg="sand">
+        <section className="sec g sandb" data-bg="sand" id="plan">
           <h2 className="bigt bigt-s sech">
             The payment <em>plan</em>
           </h2>
@@ -114,53 +115,55 @@ export default async function ProjectPage({ params }: Props) {
           <TypeSlider
             label="Residence types"
             items={p.types}
-            action={(name) => (
-              <Prefill project={p.name} msg={`I'd like to know more about ${name} at ${p.name}.`}>
-                <span className="lt">Ask about {name}</span> <i>→</i>
-              </Prefill>
-            )}
+            action={(name, href) =>
+              href ? (
+                <Arrow href={href}>See the homes</Arrow>
+              ) : (
+                <Prefill project={p.name} msg={`I'd like to know more about ${name} at ${p.name}.`}>
+                  <span className="lt">Ask about {name}</span> <i>→</i>
+                </Prefill>
+              )
+            }
           />
         </section>
       ) : null}
 
-      {p.types?.length ? (
-        <section className="sec g" data-bg="light">
+      {hs.length ? (
+        <section className="sec g" data-bg="light" id="residences">
           <h2 className="bigt bigt-s sech">
-            Compare <em>residences</em>
+            Every <em>residence</em>
           </h2>
-          <div className="idx res">
-            <div className="head">
-              <span>Residence</span>
-              <span>Bedrooms</span>
-              <span className="x">Size</span>
-              <span className="x">Status</span>
-              <span />
+          <div className="hl" role="table" aria-label={`Residences at ${p.name}`}>
+            <div className="hl-r hl-h" role="row">
+              <span role="columnheader">No.</span>
+              <span role="columnheader">Floor</span>
+              <span role="columnheader" className="x">Layout</span>
+              <span role="columnheader">Size</span>
+              <span role="columnheader" className="x">Status</span>
+              <span role="columnheader" className="x">Price</span>
+              <span aria-hidden="true" />
             </div>
-            <div>
-              {p.types.map((u) => (
-                <details key={u.name}>
-                  <summary>
-                    <span className="t">{u.name}</span>
-                    <span>{u.beds}</span>
-                    <span className="x">{u.size}</span>
-                    <span className="x">{STATUS[u.status] ?? u.status}</span>
-                  </summary>
-                  <div className="body">
-                    <div className="ph">
-                      <span className="pc">Plan to come</span>
-                    </div>
-                    <div>
-                      <p className="soft">Plan, orientation, terrace size and price appear here once confirmed.</p>
-                      {p.twin?.enabled && <Arrow href={`/projects/${p.slug}/explore/`}>See them on the building</Arrow>}
-                      <br />
-                      <Prefill project={p.name} msg={`I'd like to know more about ${u.name} at ${p.name}.`}>
-                        <span className="lt">Ask about {u.name}</span> <i>→</i>
-                      </Prefill>
-                    </div>
-                  </div>
-                </details>
-              ))}
-            </div>
+            {hs.map((h) => (
+              <a className="hl-r" role="row" key={h.id} href={`/residences/${h.id}/`} data-hov={h.l.plan ?? ''} data-st={h.status}>
+                <span role="cell" className="hl-no">{h.code}</span>
+                <span role="cell">{floorWord(h.floor)}</span>
+                <span role="cell" className="x">{h.l.name}</span>
+                <span role="cell">
+                  {h.l.beds} bed / {h.l.area} m²
+                </span>
+                <span role="cell" className="x hl-st">
+                  <i aria-hidden="true" />
+                  {STATUS[h.status]}
+                </span>
+                <span role="cell" className="x">{priceText(h)}</span>
+                <span role="cell" className="hl-go" aria-hidden="true">
+                  →
+                </span>
+              </a>
+            ))}
+          </div>
+          <div className="hl-more">
+            <Arrow href={`/residences/?project=${p.slug}`}>Filter and compare</Arrow>
           </div>
           <Note>{p.typesNote}</Note>
         </section>
