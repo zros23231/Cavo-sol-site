@@ -301,7 +301,8 @@ export function page(root: HTMLElement, lenis: Lenis | null) {
   if (foot) {
     const inner = foot.querySelector('.f-in')
     const tl = gsap.timeline({ scrollTrigger: { trigger: foot, start: 'top bottom', end: 'top 20%', scrub: 0.5 } })
-    if (clipT) tl.fromTo(clipT, { clipPath: 'inset(0% 0% 0% 0% round 0px)' }, { clipPath: isDesk ? 'inset(6% 14% 0% 14% round 24px)' : 'inset(3% 6% 0% 6% round 16px)', ease: 'none' }, 0)
+    // it shrinks as a whole into a rounded card, so nothing in the form is ever cut off
+    if (clipT) tl.fromTo(clipT, { scale: 1, borderRadius: 0 }, { scale: isDesk ? 0.86 : 0.94, borderRadius: isDesk ? 28 : 18, transformOrigin: '50% 0%', ease: 'none' }, 0)
     if (inner) tl.fromTo(inner, { opacity: 0, scale: 0.9 }, { opacity: 1, scale: 1, ease: 'none' }, 0)
     const sd = document.getElementById('sdown')
     if (sd) gsap.fromTo(sd, { opacity: 1 }, { opacity: 0, ease: 'none', scrollTrigger: { trigger: foot, start: 'top bottom', end: 'top 60%', scrub: true } })

@@ -31,7 +31,7 @@ type S = {
   G: typeof gsap | null
 }
 
-export function Motion() {
+export function Motion({ places = {} }: { places?: Record<string, string> }) {
   const router = useRouter()
   const pathname = usePathname()
   const s = useRef<S>({
@@ -86,6 +86,10 @@ export function Motion() {
       // the seal and Menu never leave; going down, the links beside Menu step aside, going up they return
       if (Math.abs(y - last) > 4) hdr.classList.toggle('down', y > last && y > 300 && !document.body.classList.contains('menu-on') && !document.documentElement.classList.contains('locked'))
       last = y
+      // the booking pill: after the first screen, and out of the way once the form is in view
+      const enq = document.getElementById('enquire')
+      const byForm = enq ? enq.getBoundingClientRect().top < innerHeight * 0.92 : false
+      document.documentElement.classList.toggle('bvp-on', y > innerHeight * 0.75 && !byForm)
     }
     on(window, 'scroll', onScroll, { passive: true })
     onScroll()
@@ -230,6 +234,7 @@ export function Motion() {
       const a = (e.target as Element).closest<HTMLAnchorElement>('a[href]')
       if (!a) return
       if (a.hasAttribute('data-wa')) dispatchEvent(new CustomEvent('cs:prefill', { detail: { via: 'WhatsApp' } }))
+      else if (a.dataset.ask !== undefined || a.dataset.via) dispatchEvent(new CustomEvent('cs:prefill', { detail: { msg: a.dataset.ask, via: a.dataset.via } }))
       if (a.target || a.hasAttribute('download') || a.hasAttribute('data-no-wipe')) return
       const raw = a.getAttribute('href') ?? ''
       if (raw === '#enquire' && !a.closest('#emod')) {
@@ -565,12 +570,17 @@ export function Motion() {
       return
     }
     const w = document.getElementById('wipe')!
+    // the wipe names where you are going
+    const to = document.getElementById('wto')
+    if (to) to.textContent = places[norm(href.split('?')[0])] ?? ''
     // the pointer's picture and bubble don't follow you onto the next page
     st.G.to(['#hov', '#cur'], { opacity: 0, scale: 0.8, duration: 0.25, overwrite: true })
     era.hideVisible(document.getElementById('main')!)
-    st.G.timeline({ delay: 0.15 })
+    const wt = st.G.timeline({ delay: 0.15 })
       .to(w, { clipPath: 'inset(0% 0 0 0 round 0vw 0vw 0 0)', duration: 0.8, ease: WIPE })
       .fromTo(w.querySelector('.wm'), { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.4 }, '-=.4')
+    if (to?.textContent) wt.fromTo(to, { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.35, ease: 'csOut' }, '-=.25')
+    wt
       .add(() => {
         const wm = w.querySelector('.w-mark')
         if (wm) era.drawMark(wm).timeScale(3)

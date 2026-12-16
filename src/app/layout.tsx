@@ -7,7 +7,7 @@ import { EnquireModal, EnquireSection } from '@/components/Enquire'
 import { LiveHomes } from '@/components/LiveHomes'
 import { Motion } from '@/components/Motion'
 import { ArchMark, Sprite } from '@/components/marks'
-import { pages, settings } from '@/lib/content'
+import { announcedProjects, homes, pages, posts, settings } from '@/lib/content'
 
 import './site.css'
 import './more.css'
@@ -39,6 +39,21 @@ export const viewport: Viewport = {
 
 // Runs before first paint: skip the intro on repeat visits and with reduced motion.
 const boot = `try{var d=document.documentElement;d.classList.add('js');if(matchMedia('(prefers-reduced-motion: reduce)').matches)d.classList.add('rm');if(sessionStorage.getItem('cs-intro')==='1')d.classList.add('seen');history.scrollRestoration='manual'}catch(e){}`
+
+// Names the page wipe shows on its way to each page
+const places: Record<string, string> = {
+  '/projects': 'Projects',
+  '/residences': 'Residences',
+  '/about': 'About',
+  '/living-in-limassol': 'Living in Limassol',
+  '/buying-in-cyprus': 'Buying in Cyprus',
+  '/journal': 'Journal',
+  '/contact': 'Contact',
+  '/privacy': 'Privacy and cookies',
+  ...Object.fromEntries(announcedProjects.flatMap((p) => [[`/projects/${p.slug}`, p.name], [`/projects/${p.slug}/explore`, `${p.name} in 3D`]])),
+  ...Object.fromEntries(homes.map((h) => [`/residences/${h.id}`, `${h.p.name}, residence ${h.code}`])),
+  ...Object.fromEntries(posts.map((p) => [`/journal/${p.slug}`, p.title])),
+}
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
@@ -127,6 +142,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
           <span className="brand wm">
             <ArchMark uid="qWipe" className="w-mark" />
             <span className="t5">Cavo Sol</span>
+            <span className="w-to" id="wto" />
           </span>
         </div>
         <div className="cur" id="cur" aria-hidden="true">
@@ -144,13 +160,30 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         <Footer />
         <EnquireModal email={settings.email} replyTime={settings.replyTime} />
         <Tips />
+        {/* once the first screen is passed, booking stays one click away (desktop); hides by the form and footer */}
+        <a className="bvp" id="bvp" href="#enquire" data-ask="I would like to book a viewing." tabIndex={-1}>
+          <span className="bvp-dot" aria-hidden="true" />
+          <span className="bvp-t">
+            <b>Book a viewing</b>
+            <small>No obligation. {settings.replyTime}</small>
+          </span>
+        </a>
         <div className="mbar">
-          <a href="#enquire">Enquire</a>
-          <a href="#enquire" data-wa="">
-            {settings.whatsapp ? 'WhatsApp' : 'Call back'}
+          <a href="#enquire" data-ask="I would like to book a viewing.">
+            <span className="bvp-dot" aria-hidden="true" />
+            Book a viewing
           </a>
+          {settings.whatsapp ? (
+            <a href="#enquire" data-wa="">
+              WhatsApp
+            </a>
+          ) : (
+            <a href="#enquire" data-ask="Please call me back." data-via="Phone">
+              Call back
+            </a>
+          )}
         </div>
-        <Motion />
+        <Motion places={places} />
         <LiveHomes />
         <noscript>
           <style>{`.loader,.rail,.sdown{display:none}`}</style>
