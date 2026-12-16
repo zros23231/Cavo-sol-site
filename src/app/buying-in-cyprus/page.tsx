@@ -7,6 +7,7 @@ import { LocalTime } from '@/components/LocalTime'
 import { pages, settings } from '@/lib/content'
 import { Italic } from '@/lib/text'
 import { Ar, Icon, type IconName } from '@/components/icons'
+import { StegaServices } from '@/components/StegaServices'
 
 const B = pages.buying
 export const metadata: Metadata = { title: 'Buying in Cyprus', description: B.lede }
@@ -72,6 +73,7 @@ export default function Buying() {
             Book a video viewing <Ar />
           </Prefill>
         </p>
+        <StegaServices />
       </section>
       {B.residency.show && (
         <section className="sec g sunb" data-bg="sun">

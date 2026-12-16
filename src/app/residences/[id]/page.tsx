@@ -17,6 +17,7 @@ import {
   type Home,
 } from '@/lib/content'
 import { Door, Icon, type IconName } from '@/components/icons'
+import { StegaServices } from '@/components/StegaServices'
 
 const FACT_ICON: Record<string, IconName> = {
   Bedrooms: 'bed',
@@ -161,6 +162,7 @@ export default async function ResidencePage({ params }: Props) {
               <b>{pay.deposit}%</b> on reservation, the balance over {inWords(pay.months)} months.
             </p>
           ) : null}
+          <StegaServices compact />
         </aside>
 
         <div className="rz-main">

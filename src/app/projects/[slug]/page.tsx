@@ -9,6 +9,7 @@ import { Lockup } from '@/components/marks'
 import { Italic } from '@/lib/text'
 import { STATUS, announcedProjects, eur, floorWord, getProject, homesOf, inWords, pages, priceText } from '@/lib/content'
 import { Ar, Icon, iconFor } from '@/components/icons'
+import { StegaVerified } from '@/components/StegaServices'
 
 export const dynamicParams = false
 export const generateStaticParams = () => announcedProjects.map((p) => ({ slug: p.slug }))
@@ -54,6 +55,7 @@ export default async function ProjectPage({ params }: Props) {
             {tbc(p.delivery)}
           </div>
         </div>
+        <StegaVerified project={p.slug} />
         {p.twin?.enabled && (
           <div className="pcta">
             <Arrow href={`/projects/${p.slug}/explore/`}>Explore the building in 3D and choose a residence</Arrow>
