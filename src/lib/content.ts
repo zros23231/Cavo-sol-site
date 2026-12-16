@@ -95,6 +95,9 @@ export type Project = {
   /** Picture for the project card on Home and Projects (a mood image until real photography is cleared). */
   cardImage?: string | null
   heroCaption?: string
+  /** Labelled mood picture shown in the hero arch until a cleared render or aerial exists. */
+  heroMood?: string | null
+  heroMoodCaption?: string
   residencesCount?: number | null
   fromPrice?: number | null
   delivery?: string | null
@@ -113,7 +116,8 @@ export type Project = {
   layouts?: Layout[]
   building?: { floors: number; perFloor: number; ground: string; roof: string; plansNote?: string }
   pins?: { x: number; y: number; title: string; text: string }[]
-  architecture?: { title: string; text: string; caption: string; image?: string | null }
+  /** kind "plan": a cleared drawing on warm paper, set beside the title instead of full-bleed. */
+  architecture?: { title: string; text: string; caption: string; image?: string | null; kind?: 'plan' | 'render' }
   seo?: { title?: string; description?: string }
 }
 

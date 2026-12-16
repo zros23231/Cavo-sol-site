@@ -61,12 +61,16 @@ export default async function ProjectPage({ params }: Props) {
           </div>
         )}
         <Ph
-          className="arch pinned"
-          src={p.heroImage}
-          caption={p.heroCaption}
+          className={`arch pinned${!p.heroImage && p.heroMood ? ' mood' : ''}`}
+          src={p.heroImage ?? p.heroMood}
+          caption={p.heroImage ? p.heroCaption : (p.heroMoodCaption ?? p.heroCaption)}
           style={{ height: 'clamp(320px,70vh,820px)', marginTop: 'clamp(24px,3vw,40px)' }}
         >
-          <Pins pins={p.pins} />
+          {p.heroImage ? (
+            <Pins pins={p.pins} />
+          ) : p.heroMood && p.heroMoodCaption ? (
+            <figcaption className="mood-cap">{p.heroMoodCaption}</figcaption>
+          ) : null}
         </Ph>
       </section>
 
@@ -194,6 +198,11 @@ export default async function ProjectPage({ params }: Props) {
           <div className="amen-pic">
             <Ph className="archs">
               {p.amenities.map((a, i) => (
+                <span key={`i${a}`} className={`amen-ic${i ? '' : ' on'}`} aria-hidden="true">
+                  <Icon name={iconFor(a, 'home')} />
+                </span>
+              ))}
+              {p.amenities.map((a, i) => (
                 <figcaption key={a} className={i ? '' : 'on'}>
                   {a}, photograph to come
                 </figcaption>
@@ -222,10 +231,16 @@ export default async function ProjectPage({ params }: Props) {
       ) : null}
 
       {p.architecture ? (
-        <section className="arw" data-bg="light" aria-label="Architecture">
+        <section className={`arw${p.architecture.kind === 'plan' ? ' arw--plan' : ''}`} data-bg="light" aria-label="Architecture">
           <div className="arw-sticky">
             <div className="arw-pic">
-              <Ph src={p.architecture.image} caption={p.architecture.caption} />
+              <Ph
+                src={p.architecture.image}
+                caption={p.architecture.caption}
+                alt={p.architecture.kind === 'plan' ? p.architecture.caption : ''}
+              >
+                {p.architecture.kind === 'plan' && p.architecture.image ? <figcaption>{p.architecture.caption}</figcaption> : null}
+              </Ph>
             </div>
             <div className="arw-l" aria-hidden="true" />
             <div className="arw-r" aria-hidden="true" />
@@ -239,12 +254,12 @@ export default async function ProjectPage({ params }: Props) {
         </section>
       ) : null}
 
-      {p.gallery?.length ? (
+      {p.gallery?.some((g) => g.image) ? (
         <section className="g sandb" style={{ paddingBlock: 'clamp(72px,12vw,180px)' }} data-bg="sand">
           <h2 className="bigt bigt-s sech">
             In <em>pictures</em>
           </h2>
-          <Strip items={p.gallery} label="Gallery" />
+          <Strip items={p.gallery.filter((g) => g.image)} label="Gallery" />
         </section>
       ) : null}
 

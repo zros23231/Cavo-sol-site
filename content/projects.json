@@ -18,6 +18,8 @@
     "heroImage": null,
     "cardImage": "/media/mood/07-sol-marina-table.webp",
     "heroCaption": "Render goes here once cleared. Until then, a site photograph.",
+    "heroMood": "/media/mood/17-limassol-sea.webp",
+    "heroMoodCaption": "Mood picture: the Limassol shore at sunset, about 1.2 km from the site. Renders of Sol Marina to come.",
     "residencesCount": 8,
     "fromPrice": null,
     "delivery": null,
@@ -161,8 +163,10 @@
     "pins": [],
     "architecture": {
       "title": "The *architecture*",
-      "text": "Clean lines, deep terraces and shade where the afternoon sun is strongest. Architecture drawings and renders appear here once they are cleared.",
-      "caption": "Cleared architecture render to come"
+      "text": "A small building with a calm rhythm: parking under the building, then four floors with two mirrored homes on each. Every living room opens onto a 15 m² balcony. Renders follow once they are cleared.",
+      "caption": "Typical floor, floors 1 to 4: Residence A on the left, Residence B on the right.",
+      "image": "/media/plans/sol-marina/floor.webp",
+      "kind": "plan"
     },
     "layouts": [
       {

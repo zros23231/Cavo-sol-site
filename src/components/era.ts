@@ -278,11 +278,13 @@ export function page(root: HTMLElement, lenis: Lenis | null) {
   for (const am of root.querySelectorAll<HTMLElement>('.amen')) {
     const items = [...am.querySelectorAll<HTMLElement>('.amen-list li')]
     const caps = [...am.querySelectorAll<HTMLElement>('.amen-pic figcaption')]
+    const ics = [...am.querySelectorAll<HTMLElement>('.amen-pic .amen-ic')]
     const n = items.length
     if (!n) continue
     const set = (k: number) => {
       items.forEach((it, j) => it.classList.toggle('on', j === k))
       caps.forEach((c, j) => c.classList.toggle('on', j === k))
+      ics.forEach((c, j) => c.classList.toggle('on', j === k))
       const cnt = am.querySelector('.amen-n')
       if (cnt) cnt.textContent = String(k + 1).padStart(2, '0') + ' / ' + String(n).padStart(2, '0')
     }
