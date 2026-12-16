@@ -4,6 +4,7 @@
 // button, and the plan viewer that opens a full-screen picture viewer with zoom.
 import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
 import { Ar, Icon } from './icons'
+import { srcSet } from '@/lib/img'
 
 export type Card = {
   id: string
@@ -340,9 +341,27 @@ export function ResidenceGrid({
                   <span className="rc-plan" aria-hidden="true">
                     <span className="rc-arch">
                       {/* eslint-disable-next-line @next/next/no-img-element */}
-                      {it.c.plan ? <img className="rc-pl" src={it.c.plan} alt="" loading="lazy" decoding="async" /> : null}
+                      {it.c.plan ? (
+                        <img
+                          className="rc-pl"
+                          src={it.c.plan}
+                          alt=""
+                          loading="lazy"
+                          decoding="async"
+                        />
+                      ) : null}
                       {/* eslint-disable-next-line @next/next/no-img-element */}
-                      {it.c.mood ? <img className="rc-mood" src={it.c.mood} alt="" loading="lazy" decoding="async" /> : null}
+                      {it.c.mood ? (
+                        <img
+                          className="rc-mood"
+                          src={it.c.mood}
+                          srcSet={srcSet(it.c.mood)}
+                          sizes="(max-width: 700px) 92vw, 30vw"
+                          alt=""
+                          loading="lazy"
+                          decoding="async"
+                        />
+                      ) : null}
                     </span>
                   </span>
                   <span className="rc-meta">
@@ -422,18 +441,20 @@ export function PlanViewer({ shots, download }: { shots: Shot[]; download?: stri
   const s = shots[i]
   return (
     <div className="pv">
-      <div className="pv-tabs" role="tablist" aria-label="Plan">
-        {shots.map((x, k) => (
-          <button
-            type="button"
-            role="tab"
-            key={x.src}
-            aria-selected={k === i}
-            onClick={() => setI(k)}
-          >
-            {x.title}
-          </button>
-        ))}
+      <div className="pv-tabs">
+        <div className="pv-tl" role="tablist" aria-label="Plan">
+          {shots.map((x, k) => (
+            <button
+              type="button"
+              role="tab"
+              key={x.src}
+              aria-selected={k === i}
+              onClick={() => setI(k)}
+            >
+              {x.title}
+            </button>
+          ))}
+        </div>
         {download ? (
           <a className="pv-dl" href={download} download>
             Download plan
@@ -585,7 +606,9 @@ export function Viewer({
       </div>
       <div className="lb-foot">
         {n > 1 ? (
-          <button type="button" onClick={() => go(-1)} aria-label="Previous picture"><Icon name="arrow" className="flip" /></button>
+          <button type="button" onClick={() => go(-1)} aria-label="Previous picture">
+            <Icon name="arrow" className="flip" />
+          </button>
         ) : (
           <span />
         )}
@@ -593,7 +616,9 @@ export function Viewer({
           {z > 1 ? 'Drag to look around, tap to zoom out' : 'Tap the picture to zoom in'}
         </span>
         {n > 1 ? (
-          <button type="button" onClick={() => go(1)} aria-label="Next picture"><Icon name="arrow" /></button>
+          <button type="button" onClick={() => go(1)} aria-label="Next picture">
+            <Icon name="arrow" />
+          </button>
         ) : (
           <span />
         )}

@@ -18,6 +18,7 @@ export default function Buying() {
     <>
       <PageHead crumb="Buying in Cyprus" title={<Italic text={B.title} />} lede={B.lede} />
       <section className="g sec" style={{ paddingTop: 'clamp(32px,4vw,56px)' }} data-bg="light">
+        <h2 className="sr">How buying works, step by step</h2>
         <div className="steps" id="steps">
           <div className="track" aria-hidden="true">
             <i className="fill" />

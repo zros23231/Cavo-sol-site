@@ -69,6 +69,7 @@ export default async function ProjectPage({ params }: Props) {
         )}
         <Ph
           className={`arch pinned${!p.heroImage && p.heroMood ? ' mood' : ''}`}
+          sizes="100vw"
           src={p.heroImage ?? p.heroMood}
           caption={p.heroImage ? p.heroCaption : (p.heroMoodCaption ?? p.heroCaption)}
           style={{ height: 'clamp(320px,70vh,820px)', marginTop: 'clamp(24px,3vw,40px)' }}
@@ -148,30 +149,30 @@ export default async function ProjectPage({ params }: Props) {
           <h2 className="bigt bigt-s sech">
             Every <em>residence</em>
           </h2>
-          <div className="hl" role="table" aria-label={`Residences at ${p.name}`}>
-            <div className="hl-r hl-h" role="row">
-              <span role="columnheader">No.</span>
-              <span role="columnheader">Floor</span>
-              <span role="columnheader" className="x">Layout</span>
-              <span role="columnheader">Size</span>
-              <span role="columnheader" className="x">Status</span>
-              <span role="columnheader" className="x">Price</span>
+          <div className="hl" role="group" aria-label={`Residences at ${p.name}`}>
+            <div className="hl-r hl-h" aria-hidden="true">
+              <span>No.</span>
+              <span>Floor</span>
+              <span className="x">Layout</span>
+              <span>Size</span>
+              <span className="x">Status</span>
+              <span className="x">Price</span>
               <span aria-hidden="true" />
             </div>
             {hs.map((h) => (
-              <a className="hl-r" role="row" key={h.id} href={`/residences/${h.id}/`} data-hov={h.l.plan ?? ''} data-st={h.status} data-home={`${h.project}:${h.code}`}>
-                <span role="cell" className="hl-no">{h.code}</span>
-                <span role="cell">{floorWord(h.floor)}</span>
-                <span role="cell" className="x">{h.l.name}</span>
-                <span role="cell">
+              <a className="hl-r" key={h.id} href={`/residences/${h.id}/`} data-hov={h.l.plan ?? ''} data-st={h.status} data-home={`${h.project}:${h.code}`}>
+                <span className="hl-no"><span className="sr">Residence </span>{h.code}</span>
+                <span>{floorWord(h.floor)}</span>
+                <span className="x">{h.l.name}</span>
+                <span>
                   {h.l.beds} bed / {h.l.area} m²
                 </span>
-                <span role="cell" className="x hl-st">
+                <span className="x hl-st">
                   <i aria-hidden="true" />
                   <span data-st-text="">{STATUS[h.status]}</span>
                 </span>
-                <span role="cell" className="x">{priceText(h)}</span>
-                <span role="cell" className="hl-go" aria-hidden="true"><Icon name="arrow" /></span>
+                <span className="x">{priceText(h)}</span>
+                <span className="hl-go" aria-hidden="true"><Icon name="arrow" /></span>
               </a>
             ))}
           </div>

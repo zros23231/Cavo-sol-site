@@ -16,7 +16,12 @@ import './site.css'
 import './more.css'
 import { Ld, siteLd } from '@/components/Ld'
 
-const display = Italiana({ weight: '400', subsets: ['latin'], variable: '--f-display', display: 'swap' })
+const display = Italiana({
+  weight: '400',
+  subsets: ['latin'],
+  variable: '--f-display',
+  display: 'swap',
+})
 const serif = Bodoni_Moda({
   subsets: ['latin'],
   style: ['normal', 'italic'],
@@ -24,7 +29,12 @@ const serif = Bodoni_Moda({
   variable: '--f-serif',
   display: 'swap',
 })
-const sans = Jost({ weight: ['300', '400', '500'], subsets: ['latin', 'cyrillic'], variable: '--f-sans', display: 'swap' })
+const sans = Jost({
+  weight: ['300', '400', '500'],
+  subsets: ['latin', 'cyrillic'],
+  variable: '--f-sans',
+  display: 'swap',
+})
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://cavosol.com.cy'),
@@ -61,14 +71,25 @@ const places: Record<string, string> = {
   '/journal': 'Journal',
   '/contact': 'Contact',
   '/privacy': 'Privacy and cookies',
-  ...Object.fromEntries(announcedProjects.flatMap((p) => [[`/projects/${p.slug}`, p.name], [`/projects/${p.slug}/explore`, `${p.name} in 3D`]])),
-  ...Object.fromEntries(homes.map((h) => [`/residences/${h.id}`, `${h.p.name}, residence ${h.code}`])),
+  ...Object.fromEntries(
+    announcedProjects.flatMap((p) => [
+      [`/projects/${p.slug}`, p.name],
+      [`/projects/${p.slug}/explore`, `${p.name} in 3D`],
+    ]),
+  ),
+  ...Object.fromEntries(
+    homes.map((h) => [`/residences/${h.id}`, `${h.p.name}, residence ${h.code}`]),
+  ),
   ...Object.fromEntries(posts.map((p) => [`/journal/${p.slug}`, p.title])),
 }
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
-    <html lang="en" className={`${display.variable} ${serif.variable} ${sans.variable}`} suppressHydrationWarning>
+    <html
+      lang="en"
+      className={`${display.variable} ${serif.variable} ${sans.variable}`}
+      suppressHydrationWarning
+    >
       <head>
         <script dangerouslySetInnerHTML={{ __html: boot }} />
       </head>
@@ -80,7 +101,11 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         <div className="loader" id="loader" aria-hidden="true">
           <div className="l-c">
             <div className="l-mk">
-              <svg viewBox="-2 -2 104 154" id="lem" dangerouslySetInnerHTML={{ __html: LOADER_MARK }} />
+              <svg
+                viewBox="-2 -2 104 154"
+                id="lem"
+                dangerouslySetInnerHTML={{ __html: LOADER_MARK }}
+              />
               <div className="l-win" id="lwin">
                 {(pages.home.introImages ?? []).map((src) => (
                   // eslint-disable-next-line @next/next/no-img-element
@@ -129,32 +154,40 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         <EnquireModal email={settings.email} replyTime={settings.replyTime} />
         <Tips />
         {/* once the first screen is passed, booking stays one click away (desktop); hides by the form and footer */}
-        <a className="bvp" id="bvp" href="#enquire" data-ask="I would like to book a viewing." tabIndex={-1}>
-          <span className="bvp-dot" aria-hidden="true">
-            <Icon name="calendar" />
-          </span>
-          <span className="bvp-t">
-            <b>Book a viewing</b>
-            <small>No obligation. {settings.replyTime}</small>
-          </span>
-        </a>
-        <div className="mbar">
-          <a href="#enquire" data-ask="I would like to book a viewing.">
-            <Icon name="calendar" />
-            Book a viewing
+        <aside aria-label="Quick contact">
+          <a
+            className="bvp"
+            id="bvp"
+            href="#enquire"
+            data-ask="I would like to book a viewing."
+            tabIndex={-1}
+          >
+            <span className="bvp-dot" aria-hidden="true">
+              <Icon name="calendar" />
+            </span>
+            <span className="bvp-t">
+              <b>Book a viewing</b>
+              <small>No obligation. {settings.replyTime}</small>
+            </span>
           </a>
-          {settings.whatsapp ? (
-            <a href="#enquire" data-wa="">
-              <Icon name="chat" />
-              WhatsApp
+          <div className="mbar">
+            <a href="#enquire" data-ask="I would like to book a viewing.">
+              <Icon name="calendar" />
+              Book a viewing
             </a>
-          ) : (
-            <a href="#enquire" data-ask="Please call me back." data-via="Phone">
-              <Icon name="phone" />
-              Call back
-            </a>
-          )}
-        </div>
+            {settings.whatsapp ? (
+              <a href="#enquire" data-wa="">
+                <Icon name="chat" />
+                WhatsApp
+              </a>
+            ) : (
+              <a href="#enquire" data-ask="Please call me back." data-via="Phone">
+                <Icon name="phone" />
+                Call back
+              </a>
+            )}
+          </div>
+        </aside>
         <Motion places={places} />
         <LiveHomes />
         <noscript>

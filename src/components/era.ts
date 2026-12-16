@@ -37,10 +37,15 @@ type El = Element & { _sp?: SplitText }
 /* ---------- text and block reveals ---------- */
 
 /** Display headings: letters turn in on their vertical axis; *italic* words swing in from the right. */
+/** SplitText labels the split element for screen readers, but a label is not allowed on a plain
+ *  paragraph or div (and is ignored there), so only headings, links and buttons get it; elsewhere the
+ *  split words stay readable as they are. */
+export const ariaFor = (el: Element): 'auto' | 'none' => (/^(H[1-6]|A|BUTTON|LABEL)$/.test(el.tagName) ? 'auto' : 'none')
+
 export function chars(els: Element[] | NodeListOf<Element>, mode: Mode, delay = DELAY) {
   ;[...els].forEach((e: El, i) => {
     if (!e.textContent?.trim()) return
-    if (!live(e, e._sp, 'chars')) e._sp = SplitText.create(e, { type: 'words,chars', wordsClass: 'sw', charsClass: 'sc', smartWrap: true })
+    if (!live(e, e._sp, 'chars')) e._sp = SplitText.create(e, { type: 'words,chars', wordsClass: 'sw', charsClass: 'sc', smartWrap: true, aria: ariaFor(e) })
     if (!e._sp) return
     const all = e._sp.chars as HTMLElement[]
     const acc = all.filter((c) => c.closest('em'))
@@ -80,7 +85,7 @@ export function drawMark(svg: Element, vars: gsap.TimelineVars = {}) {
 export function lines(els: Element[] | NodeListOf<Element>, mode: Mode, delay = DELAY) {
   ;[...els].forEach((e: El, i) => {
     if (!e.textContent?.trim()) return
-    if (!live(e, e._sp, 'lines')) e._sp = SplitText.create(e, { type: 'lines', linesClass: 'sl', mask: 'lines' })
+    if (!live(e, e._sp, 'lines')) e._sp = SplitText.create(e, { type: 'lines', linesClass: 'sl', mask: 'lines', aria: ariaFor(e) })
     if (!e._sp) return
     const l = e._sp.lines
     if (mode === 'initial') gsap.set(l, { yPercent: 110 })

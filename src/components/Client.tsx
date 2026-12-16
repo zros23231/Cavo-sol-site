@@ -6,6 +6,7 @@ import { useEffect, useRef, useState, type ReactNode } from 'react'
 
 import { duskNow } from '@/lib/dusk'
 import { Icon } from './icons'
+import { srcSet } from '@/lib/img'
 
 /** Hero arch with the day / dusk switch. Opens at dusk after 17:00 Limassol time. */
 export function DayDusk({ caption, children, day, dusk: duskImg }: { caption?: string; children?: ReactNode; day?: string | null; dusk?: string | null }) {
@@ -19,9 +20,9 @@ export function DayDusk({ caption, children, day, dusk: duskImg }: { caption?: s
       {day && duskImg ? (
         <>
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img className="img hi-day" src={day} alt="" fetchPriority="high" />
+          <img className="img hi-day" src={day} srcSet={srcSet(day)} sizes="(max-width: 700px) 100vw, 64vw" alt="" fetchPriority="high" />
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img className="img hi-dusk" src={duskImg} alt="" />
+          <img className="img hi-dusk" src={duskImg} srcSet={srcSet(duskImg)} sizes="(max-width: 700px) 100vw, 64vw" alt="" loading="lazy" />
         </>
       ) : (
         <>
@@ -65,7 +66,7 @@ export function Strip({ items, label, id }: { items: { image: string | null; cap
             <div className="ph">
               {c.image ? (
                 // eslint-disable-next-line @next/next/no-img-element
-                <img className="img" src={c.image} alt={c.caption} loading="lazy" />
+                <img className="img" src={c.image} srcSet={srcSet(c.image)} sizes="(max-width: 700px) 80vw, 34vw" alt={c.caption} loading="lazy" />
               ) : null}
             </div>
             <figcaption>{c.caption}</figcaption>

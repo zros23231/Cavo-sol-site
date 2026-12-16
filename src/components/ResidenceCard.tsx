@@ -2,6 +2,7 @@ import { STATUS, floorWord, priceText, type Home } from '@/lib/content'
 
 import { SaveButton } from './Residences'
 import { Ar, Icon } from './icons'
+import { srcSet } from '@/lib/img'
 
 /** A residence card for server pages (home strip, similar options). Matches the cards on /residences/. */
 export function ResidenceCard({ h, i = 0, save = false, project = false }: { h: Home; i?: number; save?: boolean; project?: boolean }) {
@@ -24,7 +25,7 @@ export function ResidenceCard({ h, i = 0, save = false, project = false }: { h: 
             {/* eslint-disable-next-line @next/next/no-img-element */}
             {h.l.plan ? <img className="rc-pl" src={h.l.plan} alt="" loading="lazy" decoding="async" /> : null}
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            {h.l.mood ? <img className="rc-mood" src={h.l.mood} alt="" loading="lazy" decoding="async" /> : null}
+            {h.l.mood ? <img className="rc-mood" src={h.l.mood} srcSet={srcSet(h.l.mood)} sizes="(max-width: 700px) 92vw, 30vw" alt="" loading="lazy" decoding="async" /> : null}
           </span>
         </span>
         <span className="rc-meta">

@@ -29,7 +29,7 @@ export default async function Post({ params }: { params: Promise<{ slug: string 
         </p>
         <h1 className="ptitle post-t">{p.title}</h1>
         <div data-px-w="">
-          <Ph className="flat post-cover" src={p.cover} caption="Photograph to come" />
+          <Ph className="flat post-cover" sizes="(max-width: 700px) 100vw, 80vw" src={p.cover} caption="Photograph to come" />
         </div>
         <div className="post-body">
           {p.body.map((t, k) => (

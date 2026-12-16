@@ -592,7 +592,7 @@ export function Motion({ places = {} }: { places?: Record<string, string> }) {
     if (!G) return
     const fine = st.fine
     st.ctx = gsap.context(() => {
-      const split = (el: Element) => SplitText.create(el, { type: 'lines', mask: 'lines', linesClass: 'line' })
+      const split = (el: Element) => SplitText.create(el, { type: 'lines', mask: 'lines', linesClass: 'line', aria: era.ariaFor(el) })
       // giant wordmark letters rise
       // (not when the intro has just flown its own letters into them)
       for (const w of root.querySelectorAll('.giant')) {
@@ -617,7 +617,7 @@ export function Motion({ places = {} }: { places?: Record<string, string> }) {
       }
       // statements: words light up as you read down
       for (const stmt of root.querySelectorAll('.statement:not(.rv)')) {
-        const sp = SplitText.create(stmt, { type: 'words', wordsClass: 'word' })
+        const sp = SplitText.create(stmt, { type: 'words', wordsClass: 'word', aria: era.ariaFor(stmt) })
         G.to(sp.words, { opacity: 1, stagger: 0.1, ease: 'none', scrollTrigger: { trigger: stmt, start: 'top 80%', end: 'bottom 45%', scrub: true } })
       }
       // arch windows open from a narrow arch as they scroll in, picture drifts inside (the hero is already open: the intro lands on it)

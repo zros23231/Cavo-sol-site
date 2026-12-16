@@ -233,11 +233,11 @@ export function Enquire({ email, replyTime, modal = false, onSent }: { email: st
 /** The section at the foot of every page. */
 export function EnquireSection({ email, replyTime }: { email: string; replyTime: string }) {
   return (
-    <section className="sec g" id="enquire" data-bg="light">
+    <section className="sec g" id="enquire" data-bg="light" aria-labelledby="enq-h">
       <div className="enq-in">
         <div className="enq">
           <div>
-            <h2>Talk to us.</h2>
+            <h2 id="enq-h">Talk to us.</h2>
             <p className="soft" style={{ marginTop: 20 }}>
               Tell us how you&apos;d like to hear back. {replyTime}
             </p>

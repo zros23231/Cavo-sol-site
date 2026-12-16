@@ -90,7 +90,7 @@ export default function Home() {
         <div className="col-imgs">
           {c.items.map((it, i) => (
             <div className={`col-i col-i${i + 1}`} data-speed={SPEEDS[i % SPEEDS.length]} key={i}>
-              <Ph className="flat" src={it.image} caption={it.caption} />
+              <Ph className="flat" sizes="(max-width: 700px) 50vw, 24vw" src={it.image} caption={it.caption} />
             </div>
           ))}
         </div>

@@ -4,6 +4,7 @@ import { ArchMark, Badge, Giant } from './marks'
 import { Sound } from './Sound'
 import { StegaMark } from './StegaMark'
 import { Icon } from './icons'
+import { small } from '@/lib/img'
 
 const nav = () => {
   const main = announcedProjects[0]
@@ -56,14 +57,14 @@ export function Header() {
       <header id="hdr" data-theme="">
         {settings.music?.tracks.some(playable) ? (
           <Sound label={settings.music.label} note={settings.music.note} tracks={settings.music.tracks.filter(playable)}>
-            <a className="hseal" href="/" aria-label="Cavo Sol home">
+            <a className="hseal" href="/" aria-label="Cavo Sol · Limassol · Cyprus · home">
               <Badge uid="hcirc">
                 <ArchMark uid="qHdr" className="hb-mark hs-mark" />
               </Badge>
             </a>
           </Sound>
         ) : (
-          <a className="hseal" href="/" aria-label="Cavo Sol home">
+          <a className="hseal" href="/" aria-label="Cavo Sol · Limassol · Cyprus · home">
             <Badge uid="hcirc">
               <ArchMark uid="qHdr" className="hb-mark hs-mark" />
             </Badge>
@@ -146,7 +147,7 @@ export function Header() {
                       key={n.href}
                       className="m-img"
                       data-i={i}
-                      data-src={n.pic}
+                      data-src={small(n.pic)}
                       alt=""
                       decoding="async"
                     />
@@ -302,7 +303,7 @@ export function Footer() {
             <span>Technology partner</span>
             <StegaMark label="" height={14} />
           </span>
-          <a href="#top" className="totop seal" aria-label="Back to top">
+          <a href="#top" className="totop seal" aria-label="Cavo Sol · Limassol · Cyprus · back to top">
             <Badge uid="fcirc">
               <span className="seal-up">↑</span>
             </Badge>

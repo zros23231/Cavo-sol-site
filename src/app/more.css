@@ -1128,3 +1128,10 @@ i.ar{display:inline-flex;font-style:normal;vertical-align:-.22em}
 
 /* footer: the first column (address, email, phone) spans the row on phones so the email stays on one line */
 @media(max-width:700px){.fcols>div:first-child{grid-column:1/-1}.fcols a.ic-l{white-space:nowrap}}
+/* small grey text on the beige statement band: darker so it reads (WCAG AA) */
+.archsec .cap,.archsec .soft{color:#5e5852}
+.pv-tl{display:flex;align-items:center;gap:22px}
+/* contrast: the step numbers on Buying (small orange text) and the resting amenity names on dark */
+.abr-n{color:#b5461b}
+.amen-list li{opacity:.58}
+.sunb .cap,.ctab .ctab-pk .cap{color:#1f1a17;opacity:1}

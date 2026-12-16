@@ -1,0 +1,219 @@
+{
+ "/media/mood/01-hero-day.webp": {
+  "w": 2560,
+  "v": [
+   [
+    "/media/mood/01-hero-day-720.webp",
+    720
+   ],
+   [
+    "/media/mood/01-hero-day-1280.webp",
+    1280
+   ]
+  ]
+ },
+ "/media/mood/02-hero-dusk.webp": {
+  "w": 2560,
+  "v": [
+   [
+    "/media/mood/02-hero-dusk-720.webp",
+    720
+   ],
+   [
+    "/media/mood/02-hero-dusk-1280.webp",
+    1280
+   ]
+  ]
+ },
+ "/media/mood/03-collage-olive.webp": {
+  "w": 1120,
+  "v": [
+   [
+    "/media/mood/03-collage-olive-720.webp",
+    720
+   ]
+  ]
+ },
+ "/media/mood/04-collage-masts.webp": {
+  "w": 1050,
+  "v": [
+   [
+    "/media/mood/04-collage-masts-720.webp",
+    720
+   ]
+  ]
+ },
+ "/media/mood/05-collage-ladder.webp": {
+  "w": 1120,
+  "v": [
+   [
+    "/media/mood/05-collage-ladder-720.webp",
+    720
+   ]
+  ]
+ },
+ "/media/mood/06-collage-linen.webp": {
+  "w": 1000,
+  "v": [
+   [
+    "/media/mood/06-collage-linen-720.webp",
+    720
+   ]
+  ]
+ },
+ "/media/mood/07-sol-marina-table.webp": {
+  "w": 1280,
+  "v": [
+   [
+    "/media/mood/07-sol-marina-table-720.webp",
+    720
+   ]
+  ]
+ },
+ "/media/mood/08-residence-a.webp": {
+  "w": 1120,
+  "v": [
+   [
+    "/media/mood/08-residence-a-720.webp",
+    720
+   ]
+  ]
+ },
+ "/media/mood/09-residence-b.webp": {
+  "w": 1120,
+  "v": [
+   [
+    "/media/mood/09-residence-b-720.webp",
+    720
+   ]
+  ]
+ },
+ "/media/mood/10-residence-c.webp": {
+  "w": 1120,
+  "v": [
+   [
+    "/media/mood/10-residence-c-720.webp",
+    720
+   ]
+  ]
+ },
+ "/media/mood/11-penthouse.webp": {
+  "w": 1120,
+  "v": [
+   [
+    "/media/mood/11-penthouse-720.webp",
+    720
+   ]
+  ]
+ },
+ "/media/mood/12-gallery-marina.webp": {
+  "w": 1040,
+  "v": [
+   [
+    "/media/mood/12-gallery-marina-720.webp",
+    720
+   ]
+  ]
+ },
+ "/media/mood/13-gallery-linen.webp": {
+  "w": 1300,
+  "v": [
+   [
+    "/media/mood/13-gallery-linen-720.webp",
+    720
+   ]
+  ]
+ },
+ "/media/mood/14-gallery-promenade.webp": {
+  "w": 1040,
+  "v": [
+   [
+    "/media/mood/14-gallery-promenade-720.webp",
+    720
+   ]
+  ]
+ },
+ "/media/mood/15-gallery-terrace.webp": {
+  "w": 1300,
+  "v": [
+   [
+    "/media/mood/15-gallery-terrace-720.webp",
+    720
+   ]
+  ]
+ },
+ "/media/mood/16-gallery-harbour.webp": {
+  "w": 1040,
+  "v": [
+   [
+    "/media/mood/16-gallery-harbour-720.webp",
+    720
+   ]
+  ]
+ },
+ "/media/mood/17-limassol-sea.webp": {
+  "w": 2000,
+  "v": [
+   [
+    "/media/mood/17-limassol-sea-720.webp",
+    720
+   ],
+   [
+    "/media/mood/17-limassol-sea-1280.webp",
+    1280
+   ]
+  ]
+ },
+ "/media/mood/18-limassol-marina.webp": {
+  "w": 2000,
+  "v": [
+   [
+    "/media/mood/18-limassol-marina-720.webp",
+    720
+   ],
+   [
+    "/media/mood/18-limassol-marina-1280.webp",
+    1280
+   ]
+  ]
+ },
+ "/media/mood/19-limassol-old-town.webp": {
+  "w": 2000,
+  "v": [
+   [
+    "/media/mood/19-limassol-old-town-720.webp",
+    720
+   ],
+   [
+    "/media/mood/19-limassol-old-town-1280.webp",
+    1280
+   ]
+  ]
+ },
+ "/media/mood/20-limassol-market.webp": {
+  "w": 2000,
+  "v": [
+   [
+    "/media/mood/20-limassol-market-720.webp",
+    720
+   ],
+   [
+    "/media/mood/20-limassol-market-1280.webp",
+    1280
+   ]
+  ]
+ },
+ "/media/mood/21-limassol-mountains.webp": {
+  "w": 2000,
+  "v": [
+   [
+    "/media/mood/21-limassol-mountains-720.webp",
+    720
+   ],
+   [
+    "/media/mood/21-limassol-mountains-1280.webp",
+    1280
+   ]
+  ]
+ }
+}

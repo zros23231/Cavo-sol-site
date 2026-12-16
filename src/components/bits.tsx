@@ -4,6 +4,7 @@ import { STATUS } from '@/lib/content'
 
 import { Cutout, type CutArt } from './Cutout'
 import { Ar, Icon } from './icons'
+import { srcSet } from '@/lib/img'
 
 /** Photo window. Shows the picture when there is one, otherwise a soft placeholder with its caption. */
 export function Ph({
@@ -14,6 +15,7 @@ export function Ph({
   style,
   children,
   video,
+  sizes = '(max-width: 700px) 100vw, 50vw',
 }: {
   src?: string | null
   alt?: string
@@ -22,14 +24,17 @@ export function Ph({
   style?: CSSProperties
   children?: ReactNode
   video?: string | null
+  /** how wide the picture shows, so the browser can pick a smaller copy */
+  sizes?: string
 }) {
+  const set = srcSet(src)
   return (
     <figure className={`ph ${className}`} style={{ margin: 0, ...style }}>
       {video ? (
         <video className="img" src={video} autoPlay muted loop playsInline aria-hidden="true" />
       ) : src ? (
         // eslint-disable-next-line @next/next/no-img-element
-        <img className="img" src={src} alt={alt} loading="lazy" decoding="async" />
+        <img className="img" src={src} srcSet={set} sizes={set ? sizes : undefined} alt={alt} loading="lazy" decoding="async" />
       ) : null}
       {children}
       {caption && !src && !video ? <figcaption>{caption}</figcaption> : null}
