@@ -199,8 +199,25 @@ export function Enquire({ email, replyTime, modal = false, onSent }: { email: st
       <div className="thanks" role="status">
         {state === 'sent' && (
           <>
+            {/* a small sunrise in the arch: the enquiry has landed */}
+            <svg className="ty-mark" viewBox="0 0 64 92" aria-hidden="true">
+              <defs>
+                <clipPath id={`${p}tyc`}>
+                  <path d="M6,64 V32 A26,26 0 0 1 58,32 V64 Z" />
+                </clipPath>
+              </defs>
+              <g clipPath={`url(#${p}tyc)`}>
+                <circle className="ty-sun" cx="32" cy="64" r="11" />
+              </g>
+              <path className="ty-arch" d="M2,90 V32 A30,30 0 0 1 62,32 V90" pathLength="1" />
+              <path className="ty-hz" d="M2,64 H62" pathLength="1" />
+            </svg>
             <h3>Thank you. We have your enquiry.</h3>
-            <p className="soft">{replyTime}</p>
+            <ol className="ty-next">
+              <li>{replyTime}</li>
+              <li>We send you the plans and the payment schedule.</li>
+              <li>We arrange a viewing on site, at our office or by video call.</li>
+            </ol>
             <button type="button" className="lnk" onClick={() => setState('idle')}>
               <span className="lt">Send another</span> <i>→</i>
             </button>

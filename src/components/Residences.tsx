@@ -20,6 +20,7 @@ export type Card = {
   status: 'available' | 'reserved' | 'sold'
   price: string
   plan: string | null
+  mood?: string | null
 }
 
 export type Story = {
@@ -336,11 +337,12 @@ export function ResidenceGrid({
                     </span>
                   </span>
                   <span className="rc-plan" aria-hidden="true">
-                    <span className="rc-sun" />
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                    {it.c.plan ? (
-                      <img src={it.c.plan} alt="" loading="lazy" decoding="async" />
-                    ) : null}
+                    <span className="rc-arch">
+                      {/* eslint-disable-next-line @next/next/no-img-element */}
+                      {it.c.plan ? <img className="rc-pl" src={it.c.plan} alt="" loading="lazy" decoding="async" /> : null}
+                      {/* eslint-disable-next-line @next/next/no-img-element */}
+                      {it.c.mood ? <img className="rc-mood" src={it.c.mood} alt="" loading="lazy" decoding="async" /> : null}
+                    </span>
                   </span>
                   <span className="rc-meta">
                     <b>
@@ -351,6 +353,7 @@ export function ResidenceGrid({
                   <span className="rc-foot">
                     <span>
                       {it.c.projectName}, {it.c.layoutName}
+                      {it.c.balcony ? ` · ${it.c.balcony} m² balconies` : ''}
                     </span>
                     <span>{it.c.price}</span>
                   </span>

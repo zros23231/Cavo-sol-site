@@ -572,17 +572,20 @@ header.solid #mopen{background:var(--bg);border-radius:999px;padding:8px 14px;bo
 .rc-st i,.hl-st i,.rz-st dd i{width:7px;height:7px;border-radius:50%;background:var(--sun);flex:none}
 [data-st=reserved] .rc-st i,[data-st=reserved] .hl-st i,.rz-st[data-st=reserved] dd i{background:none;box-shadow:inset 0 0 0 1px currentColor}
 [data-st=sold] .rc-st i,[data-st=sold] .hl-st i,.rz-st[data-st=sold] dd i{background:var(--hair)}
-.rc-plan{position:relative;display:block;margin:clamp(14px,1.6vw,24px) 0;overflow:hidden;min-height:240px}
-.rc-plan img{position:absolute;inset:6% 10%;width:80%;height:88%;object-fit:contain;transition:transform var(--dur-l) var(--out)}
-.rc-sun{position:absolute;left:8%;right:8%;top:10%;bottom:0;background:#fff4ea;border-radius:999px 999px 0 0;transform:translateY(102%);transition:transform var(--dur-m) var(--out)}
-[data-st=sold] .rc-plan img{opacity:.45}
+.rc-plan{position:relative;display:block;margin:clamp(14px,1.6vw,24px) 0;min-height:260px}
+/* the plan lives in a warm arch window with a hairline inner arch, like the brand mark */
+.rc-arch{position:absolute;inset:2% 8% 0;border-radius:999px 999px 0 0;background:#f8f0e7;overflow:hidden;isolation:isolate}
+.rc-arch::after{content:"";position:absolute;inset:7px 7px 0;border:1px solid rgba(31,26,23,.14);border-bottom:0;border-radius:999px 999px 0 0;pointer-events:none;z-index:2;transition:border-color var(--dur-m) var(--out)}
+.rc-pl{position:absolute;inset:16% 12% 5%;width:76%;height:79%;object-fit:contain;mix-blend-mode:multiply;transition:transform var(--dur-l) var(--out)}
+.rc-mood{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;clip-path:inset(100% 0 0 0);transform:scale(1.12);transition:clip-path var(--dur-m) var(--w),transform var(--dur-l) var(--out)}
+[data-st=sold] .rc-pl{opacity:.45}
 .rc-meta{display:flex;justify-content:space-between;align-items:baseline;gap:12px;border-top:1px solid var(--hair);padding-top:14px}
 .rc-meta b{font:400 clamp(18px,1.5vw,22px) var(--f-serif),serif}
 .rc-meta span,.rc-foot{font-size:14px;color:var(--soft)}
 .rc-foot{display:flex;justify-content:space-between;gap:12px;margin-top:4px}
 .rc-go{position:absolute;left:50%;top:52%;width:96px;height:96px;border-radius:50%;background:var(--ink);color:var(--bg);display:grid;place-items:center;font:500 11px var(--f-sans),sans-serif;letter-spacing:.24em;text-transform:uppercase;transform:translate(-50%,-50%) scale(0);transition:transform var(--dur-s) var(--out);pointer-events:none}
 .rc-go i{font-style:normal;display:none}
-@media(hover:hover){.rc:hover .rc-sun{transform:none}.rc:hover .rc-plan img{transform:scale(1.04)}.rc:hover .rc-go{transform:translate(-50%,-50%) scale(1)}}
+@media(hover:hover){.rc:hover .rc-pl{transform:scale(1.05)}.rc:hover .rc-mood{clip-path:inset(0 0 0 0);transform:none}.rc:hover .rc-arch::after{border-color:rgba(255,255,255,.7)}.rc:hover .rc-go{transform:translate(-50%,-50%) scale(1)}}
 .rc-save{position:absolute;top:clamp(10px,1vw,16px);right:clamp(10px,1vw,16px);width:44px;height:44px;display:grid;place-items:center;border:0;background:none;cursor:pointer;color:var(--ink)}
 .heart{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.3;transition:fill var(--dur-s) var(--out),stroke var(--dur-s) var(--out),transform var(--dur-s) var(--out)}
 .heart.on{fill:var(--sun);stroke:var(--sun);transform:scale(1.08)}
@@ -706,7 +709,7 @@ html.lb-open{overflow:hidden}
 .lb-stage img{position:absolute;inset:2vw;width:calc(100% - 4vw);height:calc(100% - 4vw);object-fit:contain;transition:transform var(--dur-m) var(--out);animation:lb-img var(--dur-m) var(--out) both;will-change:transform}
 .lb-foot{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:12px max(4vw,16px) 20px}
 .lb-foot .cap{margin:0;color:#6f6a64}
-@media(prefers-reduced-motion:reduce){.rc,.rs,.lb,.lb-stage img{animation:none}.rc-plan img,.rc-sun,.lb-stage img,.pv-fig img{transition:none}}
+@media(prefers-reduced-motion:reduce){.rc,.rs,.lb,.lb-stage img{animation:none}.rc-pl,.rc-mood,.lb-stage img,.pv-fig img{transition:none}}
 .rz-hgrid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(24px,5vw,96px);align-items:end}
 .rz-pic .ph{aspect-ratio:4/5;max-height:72vh;margin-left:auto}
 .rz-pic .cap{margin:12px 0 0;font-size:13px}
@@ -949,3 +952,23 @@ body.menu-on .bvp,.locked .bvp,body:has(.xp) .bvp{opacity:0;pointer-events:none}
 
 /* consent tick: big enough to hit, ink so it reads on white */
 form input[type=checkbox]{width:18px;height:18px;accent-color:#1f1a17;flex:none}
+
+/* ---------- thank-you: a sunrise in the arch, then what happens next ---------- */
+.thanks .ty-mark{display:block;width:56px;height:80px;margin:0 0 22px;overflow:visible}
+.ty-arch,.ty-hz{fill:none;stroke:var(--ink);stroke-width:1.2;stroke-dasharray:1;stroke-dashoffset:1;animation:ty-draw 1.2s var(--w) forwards}
+.ty-hz{stroke:var(--sun);animation-delay:.5s;animation-duration:.8s}
+.ty-sun{fill:var(--sun);transform:translateY(24px);animation:ty-rise 1.6s var(--e) .7s forwards}
+@keyframes ty-draw{to{stroke-dashoffset:0}}
+@keyframes ty-rise{to{transform:translateY(0)}}
+.thanks h3{animation:ty-in .8s var(--e) .4s both}
+.ty-next{list-style:none;margin:18px 0 26px;padding:0;display:grid;gap:10px;counter-reset:ty;max-width:44ch}
+.ty-next li{counter-increment:ty;display:grid;grid-template-columns:28px 1fr;gap:10px;color:var(--soft);font-size:15px;animation:ty-in .8s var(--e) both}
+.ty-next li::before{content:"0" counter(ty);font:400 12px/1.9 var(--f-sans),sans-serif;letter-spacing:.12em;color:var(--ink)}
+.ty-next li:nth-child(1){animation-delay:.7s}.ty-next li:nth-child(2){animation-delay:.82s}.ty-next li:nth-child(3){animation-delay:.94s}
+@keyframes ty-in{from{opacity:0;transform:translateY(14px)}}
+.rm .ty-arch,.rm .ty-hz{animation:none;stroke-dashoffset:0}.rm .ty-sun{animation:none;transform:none}.rm .thanks h3,.rm .ty-next li{animation:none}
+@media(prefers-reduced-motion:reduce){.ty-arch,.ty-hz{animation:none;stroke-dashoffset:0}.ty-sun{animation:none;transform:none}.thanks h3,.ty-next li{animation:none}}
+.thanks button.lnk{background:none;border:0;padding:0;font:inherit;color:inherit;cursor:pointer;min-height:44px}
+/* a unit beside a big number: small caps on the cap line, not a stray prime */
+.nums b .nsuf{font:500 max(11px,.16em)/1 var(--f-sans),sans-serif;letter-spacing:.24em;text-transform:uppercase;margin-left:.5em;vertical-align:top;position:relative;top:.55em}
+.fpartner .stega-mark{padding-block:15px;margin-block:-15px}

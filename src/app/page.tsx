@@ -203,7 +203,7 @@ export default function Home() {
             <div key={n.text}>
               <b>
                 <span data-n={n.value}>{n.value}</span>
-                {n.suffix}
+                {n.suffix ? <small className="nsuf">{n.suffix}</small> : null}
               </b>
               <p className="soft">{n.text}</p>
             </div>

@@ -17,10 +17,14 @@ export function ResidenceCard({ h, i = 0, save = false, project = false }: { h: 
             <span data-st-text="">{STATUS[h.status]}</span>
           </span>
         </span>
+        {/* the plan sits in an arch window; on hover the mood picture rises over it */}
         <span className="rc-plan" aria-hidden="true">
-          <span className="rc-sun" />
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          {h.l.plan ? <img src={h.l.plan} alt="" loading="lazy" decoding="async" /> : null}
+          <span className="rc-arch">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            {h.l.plan ? <img className="rc-pl" src={h.l.plan} alt="" loading="lazy" decoding="async" /> : null}
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            {h.l.mood ? <img className="rc-mood" src={h.l.mood} alt="" loading="lazy" decoding="async" /> : null}
+          </span>
         </span>
         <span className="rc-meta">
           <b>
@@ -29,7 +33,10 @@ export function ResidenceCard({ h, i = 0, save = false, project = false }: { h: 
           <span>{floorWord(h.floor)} floor</span>
         </span>
         <span className="rc-foot">
-          <span>{project ? `${h.p.name}, ${h.l.name}` : h.l.name}</span>
+          <span>
+            {project ? `${h.p.name}, ${h.l.name}` : h.l.name}
+            {h.l.balcony ? ` · ${h.l.balcony} m² balconies` : ''}
+          </span>
           <span>{priceText(h)}</span>
         </span>
         <span className="rc-go" aria-hidden="true">

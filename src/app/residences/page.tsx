@@ -27,6 +27,7 @@ export default function Residences() {
     status: h.status,
     price: priceText(h),
     plan: h.l.plan,
+    mood: h.l.mood ?? null,
   }))
   const p = featuredProject
   const pay = p.payment
