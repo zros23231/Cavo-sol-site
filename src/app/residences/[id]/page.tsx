@@ -120,11 +120,16 @@ export default async function ResidencePage({ params }: Props) {
         <aside className="rz-facts" aria-label="Key facts">
           <dl>
             {facts.map(([k, v]) => (
-              <div key={k} className={k === 'Status' ? `rz-st st-${h.status}` : undefined}>
+              <div
+                key={k}
+                className={k === 'Status' ? 'rz-st' : undefined}
+                data-st={k === 'Status' ? h.status : undefined}
+                data-home={k === 'Status' ? `${h.project}:${h.code}` : undefined}
+              >
                 <dt>{k}</dt>
                 <dd>
                   {k === 'Status' ? <i aria-hidden="true" /> : null}
-                  {v}
+                  <span data-st-text={k === 'Status' ? '' : undefined}>{v}</span>
                 </dd>
               </div>
             ))}

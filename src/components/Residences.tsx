@@ -22,12 +22,32 @@ export type Card = {
   plan: string | null
 }
 
-export type Story = { kind: 'sun' | 'pic' | 'line'; big?: string; title: string; text?: string; href: string; link: string; image?: string | null; caption?: string }
+export type Story = {
+  kind: 'sun' | 'pic' | 'line'
+  big?: string
+  title: string
+  text?: string
+  href: string
+  link: string
+  image?: string | null
+  caption?: string
+}
 
 const KEY = 'cs-homes'
-const STATUS: Record<Card['status'], string> = { available: 'Available', reserved: 'Reserved', sold: 'Sold' }
+const STATUS: Record<Card['status'], string> = {
+  available: 'Available',
+  reserved: 'Reserved',
+  sold: 'Sold',
+}
 type Sort = 'floor' | 'floor-desc' | 'code'
-type F = { project: string; layout: string; floor: number; status: string; saved: boolean; sort: Sort }
+type F = {
+  project: string
+  layout: string
+  floor: number
+  status: string
+  saved: boolean
+  sort: Sort
+}
 const BLANK: F = { project: '', layout: '', floor: 0, status: '', saved: false, sort: 'floor' }
 
 /* ---------- saved homes, shared by the grid and the residence pages ---------- */
@@ -66,7 +86,13 @@ export function SaveButton({ id, label, big }: { id: string; label: string; big?
   const [saved, toggle] = useSaved()
   const on = saved.includes(id)
   return (
-    <button type="button" className={big ? 'savebig' : 'rc-save'} aria-pressed={on} onClick={() => toggle(id)} aria-label={big ? undefined : `${on ? 'Remove' : 'Save'} ${label}`}>
+    <button
+      type="button"
+      className={big ? 'savebig' : 'rc-save'}
+      aria-pressed={on}
+      onClick={() => toggle(id)}
+      aria-label={big ? undefined : `${on ? 'Remove' : 'Save'} ${label}`}
+    >
       <Heart on={on} />
       {big ? <span>{on ? 'Saved to your list' : 'Save to your list'}</span> : null}
     </button>
@@ -74,13 +100,30 @@ export function SaveButton({ id, label, big }: { id: string; label: string; big?
 }
 
 /* ---------- the grid ---------- */
-function Chips<T extends string | number>({ label, value, opts, set }: { label: string; value: T; opts: { v: T; l: string }[]; set: (v: T) => void }) {
+function Chips<T extends string | number>({
+  label,
+  value,
+  opts,
+  set,
+}: {
+  label: string
+  value: T
+  opts: { v: T; l: string }[]
+  set: (v: T) => void
+}) {
   return (
     <div className="rf-g" role="group" aria-label={label}>
       <span className="rf-l">{label}</span>
       <div className="rf-c">
         {opts.map((o) => (
-          <button type="button" key={String(o.v)} aria-pressed={value === o.v} onClick={() => set(value === o.v ? (typeof o.v === 'number' ? (0 as T) : ('' as T)) : o.v)}>
+          <button
+            type="button"
+            key={String(o.v)}
+            aria-pressed={value === o.v}
+            onClick={() =>
+              set(value === o.v ? (typeof o.v === 'number' ? (0 as T) : ('' as T)) : o.v)
+            }
+          >
             {o.l}
           </button>
         ))}
@@ -89,8 +132,42 @@ function Chips<T extends string | number>({ label, value, opts, set }: { label: 
   )
 }
 
-export function ResidenceGrid({ cards, stories, contact }: { cards: Card[]; stories: Story[]; contact: ReactNode }) {
+export function ResidenceGrid({
+  cards: base,
+  stories,
+  contact,
+}: {
+  cards: Card[]
+  stories: Story[]
+  contact: ReactNode
+}) {
   const [f, setF] = useState<F>(BLANK)
+  // live availability from Stega replaces the statuses in the content once it answers
+  const [live, setLive] = useState<Record<string, Card['status']>>({})
+  useEffect(() => {
+    const on = (e: Event) => {
+      const { project, homes } = (
+        e as CustomEvent<{ project: string; homes: Record<string, { status: Card['status'] }> }>
+      ).detail
+      setLive((x) => {
+        const n = { ...x }
+        for (const [code, v] of Object.entries(homes))
+          if (STATUS[v.status]) n[`${project}-${code}`] = v.status
+        return n
+      })
+    }
+    addEventListener('cs:homes', on)
+    return () => removeEventListener('cs:homes', on)
+  }, [])
+  const cards = useMemo(
+    () =>
+      base.map((c) =>
+        live[c.id] && live[c.id] !== c.status
+          ? { ...c, status: live[c.id], price: live[c.id] === 'sold' ? 'Sold' : c.price }
+          : c,
+      ),
+    [base, live],
+  )
   const [ready, setReady] = useState(false)
   const [saved, toggle] = useSaved()
   const set = (p: Partial<F>) => setF((x) => ({ ...x, ...p }))
@@ -104,7 +181,9 @@ export function ResidenceGrid({ cards, stories, contact }: { cards: Card[]; stor
       floor: Number(q.get('floor')) || 0,
       status: q.get('status') ?? '',
       saved: q.get('saved') === '1',
-      sort: (['floor', 'floor-desc', 'code'].includes(q.get('sort') ?? '') ? q.get('sort') : 'floor') as Sort,
+      sort: (['floor', 'floor-desc', 'code'].includes(q.get('sort') ?? '')
+        ? q.get('sort')
+        : 'floor') as Sort,
     })
     setReady(true)
   }, [])
@@ -121,14 +200,42 @@ export function ResidenceGrid({ cards, stories, contact }: { cards: Card[]; stor
     history.replaceState(history.state, '', location.pathname + (s ? '?' + s : ''))
   }, [f, ready])
 
-  const projects = useMemo(() => [...new Map(cards.map((c) => [c.project, c.projectName])).entries()], [cards])
-  const layouts = useMemo(() => [...new Map(cards.filter((c) => !f.project || c.project === f.project).map((c) => [c.layout, c.layoutName])).entries()], [cards, f.project])
-  const floors = useMemo(() => [...new Set(cards.map((c) => c.floor))].sort((a, b) => a - b), [cards])
+  const projects = useMemo(
+    () => [...new Map(cards.map((c) => [c.project, c.projectName])).entries()],
+    [cards],
+  )
+  const layouts = useMemo(
+    () => [
+      ...new Map(
+        cards
+          .filter((c) => !f.project || c.project === f.project)
+          .map((c) => [c.layout, c.layoutName]),
+      ).entries(),
+    ],
+    [cards, f.project],
+  )
+  const floors = useMemo(
+    () => [...new Set(cards.map((c) => c.floor))].sort((a, b) => a - b),
+    [cards],
+  )
   const statuses = useMemo(() => [...new Set(cards.map((c) => c.status))], [cards])
 
   const shown = cards
-    .filter((c) => (!f.project || c.project === f.project) && (!f.layout || c.layout === f.layout) && (!f.floor || c.floor === f.floor) && (!f.status || c.status === f.status) && (!f.saved || saved.includes(c.id)))
-    .sort((a, b) => (f.sort === 'floor-desc' ? b.floor - a.floor || a.code.localeCompare(b.code) : f.sort === 'code' ? a.code.localeCompare(b.code) : a.floor - b.floor || a.code.localeCompare(b.code)))
+    .filter(
+      (c) =>
+        (!f.project || c.project === f.project) &&
+        (!f.layout || c.layout === f.layout) &&
+        (!f.floor || c.floor === f.floor) &&
+        (!f.status || c.status === f.status) &&
+        (!f.saved || saved.includes(c.id)),
+    )
+    .sort((a, b) =>
+      f.sort === 'floor-desc'
+        ? b.floor - a.floor || a.code.localeCompare(b.code)
+        : f.sort === 'code'
+          ? a.code.localeCompare(b.code)
+          : a.floor - b.floor || a.code.localeCompare(b.code),
+    )
   const blank = JSON.stringify({ ...f, sort: 'floor' }) === JSON.stringify(BLANK)
 
   // story cards sit after the 2nd and 5th home (and stay in place while filtering)
@@ -142,14 +249,49 @@ export function ResidenceGrid({ cards, stories, contact }: { cards: Card[]; stor
 
   return (
     <>
+      {[...new Set(base.map((c) => c.project))].map((p) => (
+        <span key={p} data-live-project={p} hidden />
+      ))}
       <div className="rf g" data-r="c">
-        {projects.length > 1 && <Chips label="Project" value={f.project} opts={projects.map(([v, l]) => ({ v, l }))} set={(v) => set({ project: v, layout: '' })} />}
-        <Chips label="Layout" value={f.layout} opts={layouts.map(([v, l]) => ({ v, l: l.replace(/^Residence /, '') }))} set={(v) => set({ layout: v })} />
-        <Chips label="Floor" value={f.floor} opts={floors.map((v) => ({ v, l: String(v) }))} set={(v) => set({ floor: v })} />
-        {statuses.length > 1 && <Chips label="Status" value={f.status} opts={statuses.map((v) => ({ v, l: STATUS[v] }))} set={(v) => set({ status: v })} />}
+        {projects.length > 1 && (
+          <Chips
+            label="Project"
+            value={f.project}
+            opts={projects.map(([v, l]) => ({ v, l }))}
+            set={(v) => set({ project: v, layout: '' })}
+          />
+        )}
+        <Chips
+          label="Layout"
+          value={f.layout}
+          opts={layouts.map(([v, l]) => ({ v, l: l.replace(/^Residence /, '') }))}
+          set={(v) => set({ layout: v })}
+        />
+        <Chips
+          label="Floor"
+          value={f.floor}
+          opts={floors.map((v) => ({ v, l: String(v) }))}
+          set={(v) => set({ floor: v })}
+        />
+        {statuses.length > 1 && (
+          <Chips
+            label="Status"
+            value={f.status}
+            opts={statuses.map((v) => ({ v, l: STATUS[v] }))}
+            set={(v) => set({ status: v })}
+          />
+        )}
         <div className="rf-g rf-end">
-          <button type="button" className="rf-saved" aria-pressed={f.saved} onClick={() => set({ saved: !f.saved })}>
-            <Heart on={f.saved} /> Saved <span className="rf-n">{saved.filter((s) => cards.some((c) => c.id === s)).length}</span>
+          <button
+            type="button"
+            className="rf-saved"
+            aria-pressed={f.saved}
+            onClick={() => set({ saved: !f.saved })}
+          >
+            <Heart on={f.saved} /> Saved{' '}
+            <span className="rf-n">
+              {saved.filter((s) => cards.some((c) => c.id === s)).length}
+            </span>
           </button>
           <label className="rf-sort">
             <span className="rf-l">Sort</span>
@@ -176,7 +318,12 @@ export function ResidenceGrid({ cards, stories, contact }: { cards: Card[]; stor
         <ul className="rgrid g" key={JSON.stringify(f)}>
           {items.map((it, n) =>
             it.t === 'c' ? (
-              <li className="rc" key={it.c.id} style={{ ['--i' as string]: n }} data-st={it.c.status}>
+              <li
+                className="rc"
+                key={it.c.id}
+                style={{ ['--i' as string]: n }}
+                data-st={it.c.status}
+              >
                 <a href={`/residences/${it.c.id}/`} className="rc-a">
                   <span className="rc-top">
                     <span className="rc-no">
@@ -191,7 +338,9 @@ export function ResidenceGrid({ cards, stories, contact }: { cards: Card[]; stor
                   <span className="rc-plan" aria-hidden="true">
                     <span className="rc-sun" />
                     {/* eslint-disable-next-line @next/next/no-img-element */}
-                    {it.c.plan ? <img src={it.c.plan} alt="" loading="lazy" decoding="async" /> : null}
+                    {it.c.plan ? (
+                      <img src={it.c.plan} alt="" loading="lazy" decoding="async" />
+                    ) : null}
                   </span>
                   <span className="rc-meta">
                     <b>
@@ -212,7 +361,11 @@ export function ResidenceGrid({ cards, stories, contact }: { cards: Card[]; stor
                 <SaveButton id={it.c.id} label={`residence ${it.c.code}`} />
               </li>
             ) : (
-              <li className={`rs rs-${it.s.kind}`} key={'s' + it.i} style={{ ['--i' as string]: n }}>
+              <li
+                className={`rs rs-${it.s.kind}`}
+                key={'s' + it.i}
+                style={{ ['--i' as string]: n }}
+              >
                 <a href={it.s.href}>
                   {it.s.kind === 'pic' ? (
                     <span className="rs-pic">
@@ -233,8 +386,14 @@ export function ResidenceGrid({ cards, stories, contact }: { cards: Card[]; stor
         </ul>
       ) : (
         <div className="rempty g">
-          <p className="rempty-t">{f.saved ? 'Nothing saved yet.' : 'No residence matches these filters.'}</p>
-          <p className="soft">{f.saved ? 'Tap the heart on any residence to keep it here.' : 'Clear a filter, or tell us what you are looking for and we will let you know when it comes up.'}</p>
+          <p className="rempty-t">
+            {f.saved ? 'Nothing saved yet.' : 'No residence matches these filters.'}
+          </p>
+          <p className="soft">
+            {f.saved
+              ? 'Tap the heart on any residence to keep it here.'
+              : 'Clear a filter, or tell us what you are looking for and we will let you know when it comes up.'}
+          </p>
           <div className="rempty-a">
             <button type="button" className="lnk" onClick={() => setF(BLANK)}>
               <span className="lt">Show all residences</span> <i>→</i>
@@ -258,7 +417,13 @@ export function PlanViewer({ shots, download }: { shots: Shot[]; download?: stri
     <div className="pv">
       <div className="pv-tabs" role="tablist" aria-label="Plan">
         {shots.map((x, k) => (
-          <button type="button" role="tab" key={x.src} aria-selected={k === i} onClick={() => setI(k)}>
+          <button
+            type="button"
+            role="tab"
+            key={x.src}
+            aria-selected={k === i}
+            onClick={() => setI(k)}
+          >
             {x.title}
           </button>
         ))}
@@ -268,10 +433,22 @@ export function PlanViewer({ shots, download }: { shots: Shot[]; download?: stri
           </a>
         ) : null}
       </div>
-      <button type="button" className="pv-fig" onClick={() => setOpen(true)} aria-label={`Open ${s.title.toLowerCase()} full screen`} data-cur="Zoom">
+      <button
+        type="button"
+        className="pv-fig"
+        onClick={() => setOpen(true)}
+        aria-label={`Open ${s.title.toLowerCase()} full screen`}
+        data-cur="Zoom"
+      >
         {shots.map((x, k) => (
           // eslint-disable-next-line @next/next/no-img-element
-          <img key={x.src} src={x.src} alt={x.alt} className={k === i ? 'on' : ''} decoding="async" />
+          <img
+            key={x.src}
+            src={x.src}
+            alt={x.alt}
+            className={k === i ? 'on' : ''}
+            decoding="async"
+          />
         ))}
         <span className="pv-z" aria-hidden="true">
           <svg viewBox="0 0 24 24">
@@ -285,7 +462,15 @@ export function PlanViewer({ shots, download }: { shots: Shot[]; download?: stri
   )
 }
 
-export function Viewer({ shots, start, onClose }: { shots: Shot[]; start: number; onClose: () => void }) {
+export function Viewer({
+  shots,
+  start,
+  onClose,
+}: {
+  shots: Shot[]
+  start: number
+  onClose: () => void
+}) {
   const [i, setI] = useState(start)
   const [z, setZ] = useState(1)
   const [o, setO] = useState({ x: 0, y: 0 })
@@ -303,7 +488,8 @@ export function Viewer({ shots, start, onClose }: { shots: Shot[]; start: number
   )
   useEffect(() => {
     back.current = document.activeElement as HTMLElement
-    const lenis = (window as unknown as { __lenis?: { stop: () => void; start: () => void } }).__lenis
+    const lenis = (window as unknown as { __lenis?: { stop: () => void; start: () => void } })
+      .__lenis
     lenis?.stop()
     document.documentElement.classList.add('lb-open')
     box.current?.querySelector<HTMLElement>('.lb-x')?.focus()
@@ -338,7 +524,13 @@ export function Viewer({ shots, start, onClose }: { shots: Shot[]; start: number
   }
   const s = shots[i]
   return (
-    <div className="lb" role="dialog" aria-modal="true" aria-label={`${s.title}, picture ${i + 1} of ${n}`} ref={box}>
+    <div
+      className="lb"
+      role="dialog"
+      aria-modal="true"
+      aria-label={`${s.title}, picture ${i + 1} of ${n}`}
+      ref={box}
+    >
       <div className="lb-top">
         <span className="lb-n">
           {String(i + 1).padStart(2, '0')} <i>/</i> {String(n).padStart(2, '0')}
@@ -376,7 +568,13 @@ export function Viewer({ shots, start, onClose }: { shots: Shot[]; start: number
         }}
       >
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img key={s.src} src={s.src} alt={s.alt} draggable={false} style={{ transform: `translate(${o.x}px,${o.y}px) scale(${z})` }} />
+        <img
+          key={s.src}
+          src={s.src}
+          alt={s.alt}
+          draggable={false}
+          style={{ transform: `translate(${o.x}px,${o.y}px) scale(${z})` }}
+        />
       </div>
       <div className="lb-foot">
         {n > 1 ? (
@@ -386,7 +584,9 @@ export function Viewer({ shots, start, onClose }: { shots: Shot[]; start: number
         ) : (
           <span />
         )}
-        <span className="cap">{z > 1 ? 'Drag to look around, tap to zoom out' : 'Tap the picture to zoom in'}</span>
+        <span className="cap">
+          {z > 1 ? 'Drag to look around, tap to zoom out' : 'Tap the picture to zoom in'}
+        </span>
         {n > 1 ? (
           <button type="button" onClick={() => go(1)} aria-label="Next picture">
             →

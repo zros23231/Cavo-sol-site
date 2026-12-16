@@ -4,6 +4,7 @@ import type { ReactNode } from 'react'
 
 import { Footer, Header, Rail, Tips } from '@/components/Chrome'
 import { EnquireModal, EnquireSection } from '@/components/Enquire'
+import { LiveHomes } from '@/components/LiveHomes'
 import { Motion } from '@/components/Motion'
 import { ArchMark, Sprite } from '@/components/marks'
 import { LOADER_MARK } from '@/components/sprite'
@@ -104,6 +105,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
           </a>
         </div>
         <Motion />
+        <LiveHomes />
         <noscript>
           <style>{`.loader,.rail,.sdown{display:none}`}</style>
         </noscript>

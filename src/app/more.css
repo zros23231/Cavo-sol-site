@@ -558,8 +558,8 @@ header.solid .hr #mopen{margin-top:0}
 .rc-no small{font:500 10.5px var(--f-sans),sans-serif;letter-spacing:.3em;text-transform:uppercase;vertical-align:top;margin-right:.6em;position:relative;top:.5em}
 .rc-st,.hl-st,.rz-facts .rz-st dd{display:inline-flex;align-items:center;gap:8px;font:500 10.5px var(--f-sans),sans-serif;letter-spacing:.26em;text-transform:uppercase}
 .rc-st i,.hl-st i,.rz-st dd i{width:7px;height:7px;border-radius:50%;background:var(--sun);flex:none}
-[data-st=reserved] .rc-st i,[data-st=reserved] .hl-st i,.st-reserved dd i{background:none;box-shadow:inset 0 0 0 1px currentColor}
-[data-st=sold] .rc-st i,[data-st=sold] .hl-st i,.st-sold dd i{background:var(--hair)}
+[data-st=reserved] .rc-st i,[data-st=reserved] .hl-st i,.rz-st[data-st=reserved] dd i{background:none;box-shadow:inset 0 0 0 1px currentColor}
+[data-st=sold] .rc-st i,[data-st=sold] .hl-st i,.rz-st[data-st=sold] dd i{background:var(--hair)}
 .rc-plan{position:relative;display:block;margin:clamp(14px,1.6vw,24px) 0;overflow:hidden;min-height:240px}
 .rc-plan img{position:absolute;inset:6% 10%;width:80%;height:88%;object-fit:contain;transition:transform var(--dur-l) var(--out)}
 .rc-sun{position:absolute;left:8%;right:8%;top:10%;bottom:0;background:#fff4ea;border-radius:999px 999px 0 0;transform:translateY(102%);transition:transform var(--dur-m) var(--out)}
@@ -744,3 +744,6 @@ header[data-on=sand],.rail[data-on=sand]{--bg:#efe5d8;--ink:#1b140f;--soft:#6e5f
 @media(max-width:900px){.hres-head{grid-template-columns:minmax(0,1fr)}}
 .hres-row{padding-bottom:0}
 .rgrid:not(.g){padding-inline:0}
+.fpartner{display:inline-flex;align-items:center;gap:10px;white-space:nowrap}
+.fpartner .stega-mark{display:inline-flex;align-items:center;color:var(--ink);opacity:.85;transition:opacity var(--dur-s) var(--out)}
+.fpartner .stega-mark:hover{opacity:1}

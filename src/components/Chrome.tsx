@@ -2,14 +2,42 @@ import { announcedProjects, homes, settings } from '@/lib/content'
 
 import { ArchMark, Badge, Giant } from './marks'
 import { Sound } from './Sound'
+import { StegaMark } from './StegaMark'
 
 const nav = () => {
   const main = announcedProjects[0]
   const pic = (k: string) => settings.menuPictures?.[k] ?? null
   return [
-    ...(main ? [{ href: `/projects/${main.slug}/`, label: main.name, k: `N°${main.number}`, pic: main.cardImage ?? main.heroImage ?? null }] : []),
-    ...(homes.length ? [{ href: '/residences/', label: 'Residences', k: String(homes.length).padStart(2, '0'), pic: pic('residences') ?? '/media/mood/13-gallery-linen.webp' }] : []),
-    ...(main?.twin?.enabled ? [{ href: `/projects/${main.slug}/explore/`, label: `Explore ${main.name}`, k: '3D', pic: pic('explore') }] : []),
+    ...(main
+      ? [
+          {
+            href: `/projects/${main.slug}/`,
+            label: main.name,
+            k: `N°${main.number}`,
+            pic: main.cardImage ?? main.heroImage ?? null,
+          },
+        ]
+      : []),
+    ...(homes.length
+      ? [
+          {
+            href: '/residences/',
+            label: 'Residences',
+            k: String(homes.length).padStart(2, '0'),
+            pic: pic('residences') ?? '/media/mood/13-gallery-linen.webp',
+          },
+        ]
+      : []),
+    ...(main?.twin?.enabled
+      ? [
+          {
+            href: `/projects/${main.slug}/explore/`,
+            label: `Explore ${main.name}`,
+            k: '3D',
+            pic: pic('explore'),
+          },
+        ]
+      : []),
     { href: '/projects/', label: 'Projects', k: '', pic: pic('projects') },
     { href: '/about/', label: 'About', k: '', pic: pic('about') },
     { href: '/living-in-limassol/', label: 'Living in Limassol', k: '', pic: pic('limassol') },
@@ -108,7 +136,14 @@ export function Header() {
                 {nav().map((n, i) =>
                   n.pic ? (
                     // eslint-disable-next-line @next/next/no-img-element
-                    <img key={n.href} className="m-img" data-i={i} data-src={n.pic} alt="" decoding="async" />
+                    <img
+                      key={n.href}
+                      className="m-img"
+                      data-i={i}
+                      data-src={n.pic}
+                      alt=""
+                      decoding="async"
+                    />
                   ) : null,
                 )}
               </div>
@@ -159,7 +194,14 @@ export function Tips() {
           <p />
         </div>
       </div>
-      <div className="psheet" id="psheet" hidden role="dialog" aria-modal="true" aria-label="Detail">
+      <div
+        className="psheet"
+        id="psheet"
+        hidden
+        role="dialog"
+        aria-modal="true"
+        aria-label="Detail"
+      >
         <div className="ps-over" data-close-sheet="" />
         <div className="ps-card">
           <h4 />
@@ -241,7 +283,13 @@ export function Footer() {
           <span>
             © {new Date().getFullYear()} {settings.legalName}
           </span>
-          <span className="moodnote">Pictures are mood images, not photographs of our developments.</span>
+          <span className="moodnote">
+            Pictures are mood images, not photographs of our developments.
+          </span>
+          <span className="fpartner">
+            <span>Technology partner</span>
+            <StegaMark label="" height={14} />
+          </span>
           <a href="#top" className="totop seal" aria-label="Back to top">
             <Badge uid="fcirc">
               <span className="seal-up">↑</span>

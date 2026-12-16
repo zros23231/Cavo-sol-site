@@ -5,7 +5,7 @@ import { SaveButton } from './Residences'
 /** A residence card for server pages (home strip, similar options). Matches the cards on /residences/. */
 export function ResidenceCard({ h, i = 0, save = false, project = false }: { h: Home; i?: number; save?: boolean; project?: boolean }) {
   return (
-    <li className="rc" data-st={h.status} style={{ ['--i' as string]: i }}>
+    <li className="rc" data-st={h.status} data-home={`${h.project}:${h.code}`} style={{ ['--i' as string]: i }}>
       <a href={`/residences/${h.id}/`} className="rc-a">
         <span className="rc-top">
           <span className="rc-no">
@@ -14,7 +14,7 @@ export function ResidenceCard({ h, i = 0, save = false, project = false }: { h: 
           </span>
           <span className="rc-st">
             <i />
-            {STATUS[h.status]}
+            <span data-st-text="">{STATUS[h.status]}</span>
           </span>
         </span>
         <span className="rc-plan" aria-hidden="true">

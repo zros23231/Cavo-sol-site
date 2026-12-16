@@ -144,7 +144,7 @@ export default async function ProjectPage({ params }: Props) {
               <span aria-hidden="true" />
             </div>
             {hs.map((h) => (
-              <a className="hl-r" role="row" key={h.id} href={`/residences/${h.id}/`} data-hov={h.l.plan ?? ''} data-st={h.status}>
+              <a className="hl-r" role="row" key={h.id} href={`/residences/${h.id}/`} data-hov={h.l.plan ?? ''} data-st={h.status} data-home={`${h.project}:${h.code}`}>
                 <span role="cell" className="hl-no">{h.code}</span>
                 <span role="cell">{floorWord(h.floor)}</span>
                 <span role="cell" className="x">{h.l.name}</span>
@@ -153,7 +153,7 @@ export default async function ProjectPage({ params }: Props) {
                 </span>
                 <span role="cell" className="x hl-st">
                   <i aria-hidden="true" />
-                  {STATUS[h.status]}
+                  <span data-st-text="">{STATUS[h.status]}</span>
                 </span>
                 <span role="cell" className="x">{priceText(h)}</span>
                 <span role="cell" className="hl-go" aria-hidden="true">
