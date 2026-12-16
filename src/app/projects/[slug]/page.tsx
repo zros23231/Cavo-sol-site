@@ -10,6 +10,8 @@ import { Italic } from '@/lib/text'
 import { STATUS, announcedProjects, eur, floorWord, getProject, homesOf, inWords, pages, priceText } from '@/lib/content'
 import { Ar, Icon, iconFor } from '@/components/icons'
 import { StegaVerified } from '@/components/StegaServices'
+import { seo } from '@/lib/seo'
+import { Ld, projectLd } from '@/components/Ld'
 
 export const dynamicParams = false
 export const generateStaticParams = () => announcedProjects.map((p) => ({ slug: p.slug }))
@@ -18,7 +20,9 @@ type Props = { params: Promise<{ slug: string }> }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const p = getProject((await params).slug)
-  return p ? { title: p.seo?.title ?? p.name, description: p.seo?.description ?? p.summary } : {}
+  return p
+    ? seo({ path: `/projects/${p.slug}/`, title: p.seo?.title ?? p.name, description: p.seo?.description ?? p.summary, card: `project-${p.slug}` })
+    : {}
 }
 
 const tbc = (v: unknown, fmt: (x: never) => string = (x) => String(x)) =>
@@ -31,6 +35,7 @@ export default async function ProjectPage({ params }: Props) {
   const pay = p.payment
   return (
     <>
+      <Ld data={projectLd(p, homesOf(p.slug).length)} />
       <section className="phero g" data-bg="light">
         <Cutout art="blossom" at="pjhero" tilt={-4} sway={7} depth={0.5} eager />
         <Crumb items={[['Cavo Sol', '/'], ['Projects', '/projects/'], [`N°${p.number}`]]} />

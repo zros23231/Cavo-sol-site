@@ -7,9 +7,10 @@ import { Mark } from '@/components/marks'
 import { featuredProject as fp, pages, settings } from '@/lib/content'
 import { Italic } from '@/lib/text'
 import { Ar } from '@/components/icons'
+import { seo } from '@/lib/seo'
 
 const C = pages.contact
-export const metadata: Metadata = { title: 'Contact', description: `Talk to Cavo Sol in ${settings.city}.` }
+export const metadata: Metadata = seo({ path: '/contact/', title: 'Contact', description: `Talk to Cavo Sol in ${settings.city}. Book a viewing or ask us anything.`, card: 'contact' })
 
 export default function Contact() {
   const s = settings

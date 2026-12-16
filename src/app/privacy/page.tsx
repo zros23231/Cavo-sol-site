@@ -2,9 +2,10 @@ import type { Metadata } from 'next'
 
 import { Crumb } from '@/components/bits'
 import { pages } from '@/lib/content'
+import { seo } from '@/lib/seo'
 
 const P = pages.privacy
-export const metadata: Metadata = { title: 'Privacy and cookies' }
+export const metadata: Metadata = seo({ path: '/privacy/', title: 'Privacy and cookies' })
 
 export default function Privacy() {
   return (

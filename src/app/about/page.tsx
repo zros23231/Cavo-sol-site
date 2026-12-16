@@ -4,9 +4,10 @@ import { Note, PageHead, Ph } from '@/components/bits'
 import { Icon, type IconName } from '@/components/icons'
 import { pages } from '@/lib/content'
 import { Italic, plain } from '@/lib/text'
+import { seo } from '@/lib/seo'
 
 const a = pages.about
-export const metadata: Metadata = { title: 'About', description: plain(a.statement) }
+export const metadata: Metadata = seo({ path: '/about/', title: 'About', description: plain(a.statement), card: 'about' })
 
 export default function About() {
   return (

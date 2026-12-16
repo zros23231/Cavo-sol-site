@@ -10,9 +10,11 @@ import { Motion } from '@/components/Motion'
 import { ArchMark, Sprite } from '@/components/marks'
 import { LOADER_MARK } from '@/components/sprite'
 import { announcedProjects, homes, pages, posts, settings } from '@/lib/content'
+import { indexing } from '@/lib/seo'
 
 import './site.css'
 import './more.css'
+import { Ld, siteLd } from '@/components/Ld'
 
 const display = Italiana({ weight: '400', subsets: ['latin'], variable: '--f-display', display: 'swap' })
 const serif = Bodoni_Moda({
@@ -29,8 +31,15 @@ export const metadata: Metadata = {
   title: { default: 'Cavo Sol · Residences on the Limassol coast', template: '%s · Cavo Sol' },
   description:
     'Cavo Sol designs and builds a small number of residences on the Limassol coast, each planned around where the light falls.',
-  openGraph: { siteName: 'Cavo Sol', type: 'website', locale: 'en_GB' },
-  robots: { index: false, follow: false }, // preview: switch on at launch
+  openGraph: {
+    siteName: 'Cavo Sol',
+    type: 'website',
+    locale: 'en_GB',
+    images: [{ url: '/og/home.jpg', width: 1200, height: 630, alt: 'Cavo Sol, Limassol' }],
+  },
+  twitter: { card: 'summary_large_image', images: ['/og/home.jpg'] },
+  // Preview: pages say noindex until settings.indexing is switched on at launch.
+  robots: indexing ? { index: true, follow: true } : { index: false, follow: false },
 }
 
 export const viewport: Viewport = {
@@ -64,6 +73,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         <script dangerouslySetInnerHTML={{ __html: boot }} />
       </head>
       <body>
+        <Ld data={siteLd()} />
         <Sprite />
         {/* intro: the arch mark draws, Limassol plays inside it, then the window lands as the hero,
             the name flies into the giant letters and the mark settles into the seal */}

@@ -59,5 +59,7 @@
         "src": null
       }
     ]
-  }
+  },
+  "indexing": false,
+  "_indexingNote": "Set indexing to true at launch so Google and others may list the site. Until then every page says noindex."
 }

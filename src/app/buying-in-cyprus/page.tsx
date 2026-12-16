@@ -8,9 +8,10 @@ import { pages, settings } from '@/lib/content'
 import { Italic } from '@/lib/text'
 import { Ar, Icon, type IconName } from '@/components/icons'
 import { StegaServices } from '@/components/StegaServices'
+import { seo } from '@/lib/seo'
 
 const B = pages.buying
-export const metadata: Metadata = { title: 'Buying in Cyprus', description: B.lede }
+export const metadata: Metadata = seo({ path: '/buying-in-cyprus/', title: 'Buying in Cyprus', description: B.lede, card: 'buying' })
 
 export default function Buying() {
   return (

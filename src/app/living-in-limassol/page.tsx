@@ -4,9 +4,10 @@ import { PageHead, Ph } from '@/components/bits'
 import { CoastMap, type MapStop } from '@/components/CoastMap'
 import { pages } from '@/lib/content'
 import { Italic } from '@/lib/text'
+import { seo } from '@/lib/seo'
 
 const L = pages.limassol
-export const metadata: Metadata = { title: 'Living in Limassol', description: L.lede }
+export const metadata: Metadata = seo({ path: '/living-in-limassol/', title: 'Living in Limassol', description: L.lede, card: 'living' })
 
 export default function Limassol() {
   return (

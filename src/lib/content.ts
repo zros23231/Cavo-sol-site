@@ -149,6 +149,8 @@ export type Settings = {
   /** Music picker on the header seal. A track plays from a Spotify link (spotify) or a
    *  licensed file of our own (src); tracks with neither are not shown. */
   music?: { label: string; note?: string; tracks: Track[] }
+  /** false until launch: every page says noindex */
+  indexing?: boolean
 }
 export type Track = {
   title: string

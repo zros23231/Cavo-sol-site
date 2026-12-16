@@ -4,8 +4,9 @@ import { Note, PageHead } from '@/components/bits'
 import { JournalFilter } from '@/components/Client'
 import { CATEGORY, monthYear, posts } from '@/lib/content'
 import { Icon } from '@/components/icons'
+import { seo } from '@/lib/seo'
 
-export const metadata: Metadata = { title: 'Journal', description: 'Building news, guides to Limassol and notes on buying in Cyprus.' }
+export const metadata: Metadata = seo({ path: '/journal/', title: 'Journal', description: 'Building news, guides to Limassol and notes on buying in Cyprus.', card: 'journal' })
 
 export default function Journal() {
   const cats = [...new Set(posts.map((p) => p.category))].map((c) => [c, CATEGORY[c]] as [string, string])

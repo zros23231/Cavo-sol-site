@@ -4,13 +4,14 @@ import { notFound } from 'next/navigation'
 import { Crumb, Note, Ph } from '@/components/bits'
 import { CATEGORY, getPost, longDate, posts } from '@/lib/content'
 import { Ar } from '@/components/icons'
+import { seo } from '@/lib/seo'
 
 export const dynamicParams = false
 export const generateStaticParams = () => posts.map((p) => ({ slug: p.slug }))
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const p = getPost((await params).slug)
-  return p ? { title: p.title, description: p.excerpt } : {}
+  return p ? seo({ path: `/journal/${p.slug}/`, title: p.title, description: p.excerpt, card: 'journal' }) : {}
 }
 
 export default async function Post({ params }: { params: Promise<{ slug: string }> }) {

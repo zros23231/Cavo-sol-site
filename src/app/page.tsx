@@ -7,6 +7,9 @@ import { CATEGORY, STAGE, featuredProject as p, homes, homesOf, inWords, monthYe
 import { Italic, WithSun } from '@/lib/text'
 import { HousePick } from '@/components/HousePick'
 import { Ar, Door, Icon } from '@/components/icons'
+import { seo } from '@/lib/seo'
+
+export const metadata = seo({ path: '/', description: pages.home.intro })
 
 /** How fast each collage picture travels past the pinned title (1 = a third of the screen either way). */
 const SPEEDS = [0.9, -0.35, 1.3, 0.5]

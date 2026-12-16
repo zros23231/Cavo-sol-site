@@ -5,11 +5,14 @@ import { Crumb } from '@/components/bits'
 import { ResidenceGrid, type Card, type Story } from '@/components/Residences'
 import { featuredProject, floorWord, homes, inWords, priceText } from '@/lib/content'
 import { Ar } from '@/components/icons'
+import { seo } from '@/lib/seo'
 
-export const metadata: Metadata = {
+export const metadata: Metadata = seo({
+  path: '/residences/',
   title: 'Choose a residence',
   description: 'Every Cavo Sol residence for sale, with its plan, floor and size. Filter, save the ones you like and request a viewing.',
-}
+  card: 'residences',
+})
 
 export default function Residences() {
   const cards: Card[] = homes.map((h) => ({

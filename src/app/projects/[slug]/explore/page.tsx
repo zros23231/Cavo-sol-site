@@ -3,6 +3,7 @@ import { notFound } from 'next/navigation'
 
 import Explorer from '@/components/Explorer'
 import { announcedProjects, getProject, twinSampleOf } from '@/lib/content'
+import { seo } from '@/lib/seo'
 
 export const dynamicParams = false
 export const generateStaticParams = () => announcedProjects.filter((p) => p.twin?.enabled).map((p) => ({ slug: p.slug }))
@@ -11,7 +12,9 @@ type Props = { params: Promise<{ slug: string }> }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const p = getProject((await params).slug)
-  return p ? { title: `Choose a residence at ${p.name}`, description: `Turn ${p.name} in 3D, see the light by hour and season, and choose a residence.` } : {}
+  return p
+    ? seo({ path: `/projects/${p.slug}/explore/`, title: `Choose a residence at ${p.name}`, description: `Turn ${p.name} in 3D, see the light by hour and season, and choose a residence.`, card: `project-${p.slug}` })
+    : {}
 }
 
 export default async function ExplorePage({ params }: Props) {

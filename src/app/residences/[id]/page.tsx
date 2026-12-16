@@ -18,6 +18,8 @@ import {
 } from '@/lib/content'
 import { Door, Icon, type IconName } from '@/components/icons'
 import { StegaServices } from '@/components/StegaServices'
+import { seo } from '@/lib/seo'
+import { Ld, homeLd } from '@/components/Ld'
 
 const FACT_ICON: Record<string, IconName> = {
   Bedrooms: 'bed',
@@ -37,10 +39,12 @@ type Props = { params: Promise<{ id: string }> }
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const h = getHome((await params).id)
   if (!h) return {}
-  return {
+  return seo({
+    path: `/residences/${h.id}/`,
     title: `No. ${h.code}, ${h.p.name}`,
     description: `${h.l.beds} bedrooms, about ${h.l.area} m² on the ${floorWord(h.floor).toLowerCase()} floor of ${h.p.name}, ${h.p.location}. Plan, rooms and viewing requests.`,
-  }
+    card: `residence-${h.project}-${h.code}`,
+  })
 }
 
 /** Other homes worth a look: same layout first, then the nearest floors. */
@@ -102,6 +106,7 @@ export default async function ResidencePage({ params }: Props) {
   const msg = `I'd like to view residence No. ${h.code} at ${p.name}.`
   return (
     <>
+      <Ld data={homeLd(h)} />
       <section className="phero g rz-head" data-bg="light">
         <Crumb items={[['Cavo Sol', '/'], ['Residences', '/residences/'], [`No. ${h.code}`]]} />
         <div className="rz-hgrid">

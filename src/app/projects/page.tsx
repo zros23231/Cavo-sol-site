@@ -5,8 +5,9 @@ import { Lockup, Mark } from '@/components/marks'
 import { STAGE, pages, projects } from '@/lib/content'
 import { Italic } from '@/lib/text'
 import { Icon } from '@/components/icons'
+import { seo } from '@/lib/seo'
 
-export const metadata: Metadata = { title: 'Projects', description: pages.projects.lede }
+export const metadata: Metadata = seo({ path: '/projects/', title: 'Projects', description: pages.projects.lede, card: 'projects' })
 
 export default function Projects() {
   const p = pages.projects
