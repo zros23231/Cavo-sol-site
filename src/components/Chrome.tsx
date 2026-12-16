@@ -1,6 +1,7 @@
 import { announcedProjects, homes, settings } from '@/lib/content'
 
 import { ArchMark, Badge, Giant } from './marks'
+import { Sound } from './Sound'
 
 const nav = () => {
   const main = announcedProjects[0]
@@ -24,11 +25,21 @@ export function Header() {
   return (
     <>
       <header id="hdr" data-theme="">
-        <a className="hseal" href="/" aria-label="Cavo Sol home">
-          <Badge uid="hcirc">
-            <ArchMark uid="qHdr" className="hb-mark hs-mark" />
-          </Badge>
-        </a>
+        {settings.music?.tracks.some((x) => x.src) ? (
+          <Sound label={settings.music.label} tracks={settings.music.tracks}>
+            <a className="hseal" href="/" aria-label="Cavo Sol home">
+              <Badge uid="hcirc">
+                <ArchMark uid="qHdr" className="hb-mark hs-mark" />
+              </Badge>
+            </a>
+          </Sound>
+        ) : (
+          <a className="hseal" href="/" aria-label="Cavo Sol home">
+            <Badge uid="hcirc">
+              <ArchMark uid="qHdr" className="hb-mark hs-mark" />
+            </Badge>
+          </a>
+        )}
         <div className="hr">
           <div className="hr-main">
             {homes.length ? (

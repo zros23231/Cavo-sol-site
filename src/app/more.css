@@ -702,3 +702,38 @@ html.lb-open{overflow:hidden}
 .lb-stage.zoomed:active img{transition:none}.lb-stage.zoomed:active{cursor:grabbing}
 header[data-on=peach],.rail[data-on=peach]{--bg:#f6d8c2;--ink:#1b120b;--soft:#6b4733;--hair:#e8bc9b;color:var(--ink)}
 header[data-on=sand],.rail[data-on=sand]{--bg:#efe5d8;--ink:#1b140f;--soft:#6e5f52;--hair:#dacbb8;color:var(--ink)}
+@media(min-width:992px){.sdown{left:calc(max(2vw,14px) - 10px);gap:8px}}
+
+/* ---------- music on the seal: hover the mark (or tap the small button) to choose a Cypriot track ---------- */
+.snd{position:relative;flex:none}
+.snd-btn{position:absolute;right:-2px;bottom:-2px;width:30px;height:30px;border-radius:50%;border:1px solid var(--hair);background:var(--bg);color:var(--ink);display:grid;place-items:center;cursor:pointer;padding:0;transition:transform var(--dur-s) var(--out),border-color var(--dur-s) var(--out),background-color var(--dur-s) var(--out)}
+.snd-btn:hover,.snd.open .snd-btn{border-color:var(--ink);transform:scale(1.08)}
+.snd.on .snd-btn{background:var(--sun);border-color:var(--sun);color:#1b120b}
+@media(max-width:991px){.snd-btn{width:44px;height:44px;right:-48px;bottom:auto;top:50%;margin-top:-22px;border-color:transparent;background:none}.snd.on .snd-btn{background:none;border-color:transparent;color:var(--sun)}}
+.snd-bars{display:flex;align-items:flex-end;gap:2px;height:11px}
+.snd-bars i{width:2px;height:40%;background:currentColor;border-radius:1px;transform-origin:bottom}
+.snd-bars i:nth-child(2){height:75%}.snd-bars i:nth-child(3){height:55%}.snd-bars i:nth-child(4){height:30%}
+.snd.on .snd-btn .snd-bars i,.snd-bars.sm i{animation:sndb .9s ease-in-out infinite alternate}
+.snd-bars i:nth-child(2){animation-delay:-.3s!important}.snd-bars i:nth-child(3){animation-delay:-.6s!important}.snd-bars i:nth-child(4){animation-delay:-.15s!important}
+@keyframes sndb{from{transform:scaleY(.25)}to{transform:scaleY(1)}}
+.snd-panel{position:absolute;left:0;top:calc(100% + 12px);width:min(320px,calc(100vw - 32px));background:var(--bg);color:var(--ink);border:1px solid var(--hair);padding:16px 18px 14px;z-index:5;box-shadow:0 24px 48px -24px rgba(27,18,11,.25);transform-origin:top left;animation:sndin var(--dur-s) var(--out) both}
+.snd-panel[hidden]{display:none}
+.snd-panel::before{content:"";position:absolute;left:0;right:0;top:-14px;height:14px}
+@keyframes sndin{from{opacity:0;transform:translateY(-8px)}}
+.snd-h{display:flex;justify-content:space-between;align-items:center;margin:0 0 8px;font:500 10.5px var(--f-sans),sans-serif;letter-spacing:.26em;text-transform:uppercase;color:var(--soft)}
+.snd-now{color:var(--sun)}
+.snd-panel ol{list-style:none;margin:0;padding:0;border-top:1px solid var(--ink)}
+.snd-panel li{border-bottom:1px solid var(--hair)}
+.snd-t{width:100%;display:grid;grid-template-columns:28px minmax(0,1fr) 20px;align-items:center;gap:10px;padding:10px 0;min-height:52px;border:0;background:none;color:inherit;text-align:left;cursor:pointer;transition:padding var(--dur-s) var(--out)}
+.snd-t:not(:disabled):hover{padding-left:6px}
+.snd-t:disabled{cursor:default}
+.snd-n{font:400 13px var(--f-sans),sans-serif;color:var(--soft);font-variant-numeric:tabular-nums}
+.snd-x{display:grid}
+.snd-x b{font:400 19px/1.15 var(--f-serif),serif}
+.snd-x small{font-size:12.5px;color:var(--soft)}
+.snd-t:disabled b{color:var(--soft)}
+.snd-t.is-on b{color:var(--ink)}
+.snd-s{justify-self:end;font-size:10px;color:var(--sun)}
+.snd-f{margin:10px 0 0;font-size:12.5px;color:var(--soft)}
+@media(max-width:991px){.snd-panel{top:calc(100% + 8px)}}
+@media(prefers-reduced-motion:reduce){.snd-bars i{animation:none!important}.snd-panel{animation:none}}

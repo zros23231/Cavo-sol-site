@@ -22,5 +22,36 @@
     "journal": "/media/mood/19-limassol-old-town.webp",
     "contact": "/media/mood/02-hero-dusk.webp"
   },
-  "_menuNote": "menuPictures: the picture shown in the menu's arch when a link is hovered. The featured project uses its own card image."
+  "_menuNote": "menuPictures: the picture shown in the menu's arch when a link is hovered. The featured project uses its own card image.",
+  "music": {
+    "_note": "Hover the seal to pick a track. Add a licensed recording's path (e.g. /media/music/syrtos.mp3) to src; tracks with src null show 'Recording to come'.",
+    "label": "Sounds of Cyprus",
+    "tracks": [
+      {
+        "title": "Syrtos",
+        "note": "Traditional Cypriot dance",
+        "src": null
+      },
+      {
+        "title": "Sousta",
+        "note": "Traditional Cypriot dance",
+        "src": null
+      },
+      {
+        "title": "Ballos",
+        "note": "Traditional Cypriot dance",
+        "src": null
+      },
+      {
+        "title": "Tatsia",
+        "note": "Traditional Cypriot dance",
+        "src": null
+      },
+      {
+        "title": "Antikristos",
+        "note": "Traditional Cypriot dance",
+        "src": null
+      }
+    ]
+  }
 }

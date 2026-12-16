@@ -140,7 +140,10 @@ export type Settings = {
   replyTime: string
   /** Picture shown in the menu's arch per link (keys: explore, projects, about, limassol, buying, journal, contact). */
   menuPictures?: Record<string, string | null>
+  /** Music picker on the header seal. Only tracks with a licensed recording (src) can play. */
+  music?: { label: string; tracks: Track[] }
 }
+export type Track = { title: string; note?: string; src: string | null; credit?: string }
 
 export const settings = settingsJson as Settings
 export const pages = pagesJson

@@ -353,7 +353,7 @@ export function Motion() {
         // the mark leaves the stage and settles into the turning seal at the top-left, as the header writes itself in
         const seal = document.querySelector<SVGElement>('#hdr .hs-mark')
         const ring = document.querySelector('#hdr .hseal .badge-ring')
-        const hdrItems = document.querySelectorAll('#hdr .hr > *')
+        const hdrItems = document.querySelectorAll('#hdr .hr > *, #hdr .snd-btn')
         if (seal) gsap.set(seal, { opacity: 0 })
         if (ring) gsap.set(ring, { opacity: 0, scale: 0.7 })
         gsap.set(hdrItems, { opacity: 0 })
