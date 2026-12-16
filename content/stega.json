@@ -1,20 +1,20 @@
 {
   "_about": "Links between this site and Stega (Cavo Sol's own platform). Ids come from Stega: the project id and unit ids from the Stega CRM API (or scripts/stega-sync.mjs), the embed id from the project's viewer screen in Stega. Leave a value null until Stega has it. twin: 'standin' shows the site's own 3D stand-in, 'stega' shows Stega's 3D twin (only once the owner clears the model).",
-  "origin": null,
+  "origin": "https://stega-web.vercel.app",
   "projects": {
     "sol-marina": {
-      "projectId": null,
+      "projectId": "b12e28a4-397e-411d-b3db-e586cefedd7a",
       "embedId": null,
       "twin": "standin",
       "units": {
-        "101": null,
-        "102": null,
-        "201": null,
-        "202": null,
-        "301": null,
-        "302": null,
-        "401": null,
-        "402": null
+        "101": "990eac4a-c173-463b-a6f9-5c0dd2681edf",
+        "102": "696d4c7e-6b22-47ec-ba89-2dfd69c6281f",
+        "201": "c2c7675e-9a23-4de8-8149-108e9cb481fd",
+        "202": "8546345c-dac7-425d-a551-057ae3a3d1a0",
+        "301": "c150c5ac-62a6-401e-9036-4edc3bf9e84c",
+        "302": "5cc0e5fc-a20d-4add-aff7-e9354876b4cc",
+        "401": "096181c8-02da-4c36-9827-a03624d14a21",
+        "402": "5232ddf0-28e3-48fa-a51c-aef6acf9c80b"
       }
     }
   }
