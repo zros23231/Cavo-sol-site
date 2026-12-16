@@ -1,4 +1,4 @@
-import { announcedProjects, homes, settings } from '@/lib/content'
+import { announcedProjects, homes, playable, settings } from '@/lib/content'
 
 import { ArchMark, Badge, Giant } from './marks'
 import { Sound } from './Sound'
@@ -53,8 +53,8 @@ export function Header() {
   return (
     <>
       <header id="hdr" data-theme="">
-        {settings.music?.tracks.some((x) => x.src) ? (
-          <Sound label={settings.music.label} tracks={settings.music.tracks}>
+        {settings.music?.tracks.some(playable) ? (
+          <Sound label={settings.music.label} note={settings.music.note} tracks={settings.music.tracks.filter(playable)}>
             <a className="hseal" href="/" aria-label="Cavo Sol home">
               <Badge uid="hcirc">
                 <ArchMark uid="qHdr" className="hb-mark hs-mark" />

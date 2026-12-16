@@ -1,28 +1,91 @@
 'use client'
 
 // Music on the seal: hover (or tap the small sound button) to open a short list of
-// Cypriot tracks. Nothing plays until you choose; choosing the playing track again,
-// or the sound button, mutes it. The last choice is remembered between visits.
+// Cypriot songs. Nothing loads or plays until a song is chosen; choosing the playing
+// song again, or the sound button, pauses it. The last song is remembered between
+// visits but never starts by itself.
+//
+// Songs with a Spotify link play through Spotify's official embed (iFrame API), which
+// only loads on that first choice, so no Spotify code or cookies reach a visitor who
+// never picks a song. Spotify plays full songs to signed-in listeners and a preview to
+// everyone else. A track with src plays a licensed file of our own instead.
 import gsap from 'gsap'
-import { useEffect, useRef, useState, type PointerEvent as RPE, type ReactNode } from 'react'
+import { useCallback, useEffect, useRef, useState, type PointerEvent as RPE, type ReactNode } from 'react'
 
 import type { Track } from '@/lib/content'
 
 const KEY = 'cs-sound'
+const SP_API = 'https://open.spotify.com/embed/iframe-api/v1'
 
-export function Sound({ label, tracks, children }: { label: string; tracks: Track[]; children: ReactNode }) {
+type SpUpdate = { playingURI?: string; isPaused: boolean; isBuffering: boolean; duration: number; position: number }
+type SpCtrl = {
+  loadUri(uri: string): void
+  play(): void
+  pause(): void
+  resume(): void
+  destroy(): void
+  addListener(ev: 'ready' | 'playback_update', fn: (e: { data: SpUpdate }) => void): void
+}
+type SpApi = { createController(el: HTMLElement, o: { uri: string; width?: string | number; height?: string | number }, cb: (c: SpCtrl) => void): void }
+
+declare global {
+  interface Window {
+    onSpotifyIframeApiReady?: (api: SpApi) => void
+  }
+}
+
+let spApi: Promise<SpApi> | null = null
+function loadSpotify() {
+  spApi ??= new Promise<SpApi>((res, rej) => {
+    window.onSpotifyIframeApiReady = res
+    const s = document.createElement('script')
+    s.src = SP_API
+    s.async = true
+    s.onerror = () => {
+      spApi = null
+      s.remove()
+      rej(new Error('Spotify did not load'))
+    }
+    document.body.appendChild(s)
+  })
+  return spApi
+}
+
+/** "https://open.spotify.com/intl-de/track/ID?si=…" or "spotify:track:ID" → "spotify:track:ID" */
+function spotifyUri(v?: string | null) {
+  const m = v?.match(/(track|album|playlist|episode)[/:]([A-Za-z0-9]{22})/)
+  return m ? `spotify:${m[1]}:${m[2]}` : null
+}
+
+type State = 'idle' | 'loading' | 'playing' | 'paused' | 'blocked' | 'error'
+
+export function Sound({ label, note, tracks, children }: { label: string; note?: string; tracks: Track[]; children: ReactNode }) {
   const [open, setOpen] = useState(false)
   const [cur, setCur] = useState<number | null>(null)
-  const [playing, setPlaying] = useState(false)
+  const [st, setSt] = useState<State>('idle')
+  const [spOn, setSpOn] = useState(false)
   const audio = useRef<HTMLAudioElement | null>(null)
+  const sp = useRef<SpCtrl | null>(null)
+  const spBox = useRef<HTMLDivElement>(null)
+  const want = useRef<string | null>(null) // Spotify URI we asked to play and have not heard start yet
+  const wait = useRef<ReturnType<typeof setTimeout>>(undefined)
+  const last = useRef<number | null>(null) // the song chosen on an earlier visit
   const wrap = useRef<HTMLDivElement>(null)
   const t = useRef<ReturnType<typeof setTimeout>>(undefined)
-  const anyAudio = tracks.some((x) => x.src)
+  const playing = st === 'playing' || st === 'loading'
+  const anySp = tracks.some((x) => x.spotify && !x.src)
+
+  const save = useCallback((i: number, on: boolean) => {
+    try {
+      localStorage.setItem(KEY, JSON.stringify({ t: tracks[i]?.title, on }))
+    } catch {}
+  }, [tracks])
 
   useEffect(() => {
     try {
       const v = JSON.parse(localStorage.getItem(KEY) || 'null')
-      if (v && typeof v.i === 'number' && tracks[v.i]?.src) setCur(v.i)
+      const i = v ? tracks.findIndex((x) => x.title === v.t) : -1
+      if (i >= 0) last.current = i
     } catch {}
     const a = new Audio()
     a.loop = true
@@ -33,6 +96,8 @@ export function Sound({ label, tracks, children }: { label: string; tracks: Trac
       a.src = ''
     }
   }, [tracks])
+
+  useEffect(() => () => sp.current?.destroy(), [])
 
   useEffect(() => {
     if (!open) return
@@ -55,29 +120,97 @@ export function Sound({ label, tracks, children }: { label: string; tracks: Trac
     const a = audio.current!
     gsap.to(a, { volume: v, duration: v ? 0.8 : 0.4, ease: 'none', overwrite: true, onComplete: then })
   }
-  const play = (i: number) => {
+  const stopAudio = () => {
     const a = audio.current
-    const tr = tracks[i]
-    if (!a || !tr?.src) return
-    if (cur === i && playing) {
-      fadeTo(0, () => a.pause())
-      setPlaying(false)
-      localStorage.setItem(KEY, JSON.stringify({ i, on: false }))
+    if (a && !a.paused) fadeTo(0, () => a.pause())
+  }
+
+  // If the browser will not let Spotify start on its own, say so and leave its own play button to the visitor.
+  const watch = () => {
+    clearTimeout(wait.current)
+    wait.current = setTimeout(() => {
+      if (want.current) setSt('blocked')
+    }, 6000)
+  }
+
+  const spPlay = (i: number, uri: string) => {
+    want.current = uri
+    setSt('loading')
+    setSpOn(true)
+    watch()
+    const c = sp.current
+    if (c) {
+      if (cur === i) c.resume()
+      else {
+        c.loadUri(uri)
+        c.play()
+      }
       return
     }
-    if (cur !== i || !a.src.endsWith(tr.src)) a.src = tr.src
-    a.volume = 0
-    a.play()
-      .then(() => fadeTo(0.7))
-      .catch(() => setPlaying(false))
-    setCur(i)
-    setPlaying(true)
-    localStorage.setItem(KEY, JSON.stringify({ i, on: true }))
+    loadSpotify()
+      .then((api) => {
+        const host = document.createElement('div')
+        spBox.current?.replaceChildren(host)
+        api.createController(host, { uri, width: '100%', height: 80 }, (ctrl) => {
+          sp.current = ctrl
+          ctrl.addListener('ready', () => {
+            if (want.current) ctrl.play()
+          })
+          ctrl.addListener('playback_update', ({ data }) => {
+            if (data.isBuffering) return
+            if (!data.isPaused) {
+              want.current = null
+              clearTimeout(wait.current)
+              setSt('playing')
+            } else if (!want.current) setSt('paused')
+          })
+        })
+      })
+      .catch(() => {
+        want.current = null
+        setSt('error')
+      })
   }
-  // the small button: mute or resume what was playing, otherwise open the list
+
+  const play = (i: number) => {
+    const tr = tracks[i]
+    if (!tr) return
+    // the playing song again: pause it
+    if (cur === i && playing) {
+      want.current = null
+      if (tr.src) fadeTo(0, () => audio.current?.pause())
+      else sp.current?.pause()
+      setSt('paused')
+      save(i, false)
+      return
+    }
+    setCur(i)
+    save(i, true)
+    if (tr.src) {
+      sp.current?.pause()
+      const a = audio.current!
+      if (!a.src.endsWith(tr.src)) a.src = tr.src
+      a.volume = 0
+      setSt('playing')
+      a.play()
+        .then(() => fadeTo(0.7))
+        .catch(() => setSt('blocked'))
+      return
+    }
+    const uri = spotifyUri(tr.spotify)
+    if (!uri) return
+    stopAudio()
+    spPlay(i, uri)
+  }
+
+  // The small button. With a mouse the list already opens on hover, so a click pauses or
+  // resumes the chosen song. On touch and from the keyboard it opens and closes the list.
+  const ptr = useRef('')
   const quick = () => {
-    if (playing && cur !== null) return play(cur)
-    if (!playing && cur !== null && tracks[cur]?.src && !open) return play(cur)
+    const mouse = ptr.current === 'mouse'
+    ptr.current = ''
+    if (mouse && cur !== null && (playing || st === 'paused')) return play(cur)
+    if (mouse && cur === null && last.current !== null) return play(last.current)
     setOpen((o) => !o)
   }
   // hover opens and closes the list for a mouse only; touch uses the button
@@ -89,8 +222,20 @@ export function Sound({ label, tracks, children }: { label: string; tracks: Trac
   const hoverClose = (e: RPE) => {
     if (e.pointerType !== 'mouse') return
     clearTimeout(t.current)
-    t.current = setTimeout(() => setOpen(false), 380)
+    // the pointer may only have moved onto the Spotify player, which is still inside
+    t.current = setTimeout(() => !wrap.current?.matches(':hover') && setOpen(false), 380)
   }
+
+  const now = cur !== null ? tracks[cur] : null
+  const status = st === 'loading' ? 'Loading' : st === 'playing' ? 'Playing' : st === 'paused' && now ? 'Paused' : null
+  const foot =
+    st === 'blocked'
+      ? 'Your browser held the song back. Press play on the player above.'
+      : st === 'error'
+        ? 'Spotify could not be reached just now. Please try again in a moment.'
+        : anySp
+          ? 'Songs play through Spotify only when you choose one: in full if you are signed in to Spotify, otherwise as a preview. Spotify may set its own cookies.'
+          : 'Music plays only when you choose it. Choose it again to pause.'
 
   return (
     <div className={`snd${open ? ' open' : ''}${playing ? ' on' : ''}`} ref={wrap} onPointerEnter={hoverOpen} onPointerLeave={hoverClose}>
@@ -100,7 +245,8 @@ export function Sound({ label, tracks, children }: { label: string; tracks: Trac
         className="snd-btn"
         aria-expanded={open}
         aria-controls="snd-list"
-        aria-label={playing && cur !== null ? `Mute ${tracks[cur].title}` : `${label}: choose music`}
+        aria-label={playing && now ? `Pause ${now.title}` : `${label}: choose a song`}
+        onPointerDown={(e) => (ptr.current = e.pointerType)}
         onClick={quick}
         onKeyDown={(e) => {
           if (e.key === 'ArrowDown') {
@@ -120,34 +266,43 @@ export function Sound({ label, tracks, children }: { label: string; tracks: Trac
       <div className="snd-panel" id="snd-list" role="group" aria-label={label} hidden={!open}>
         <p className="snd-h">
           <span>{label}</span>
-          {playing && cur !== null ? <span className="snd-now">Playing</span> : null}
+          {status ? (
+            <span className="snd-now" aria-live="polite">
+              {status}
+            </span>
+          ) : null}
         </p>
+        {note ? <p className="snd-sub">{note}</p> : null}
         <ol>
-          {tracks.map((tr, i) => (
-            <li key={tr.title}>
-              <button type="button" className={`snd-t${cur === i && playing ? ' is-on' : ''}`} aria-pressed={cur === i && playing} disabled={!tr.src} onClick={() => play(i)}>
-                <span className="snd-n">{String(i + 1).padStart(2, '0')}</span>
-                <span className="snd-x">
-                  <b>{tr.title}</b>
-                  <small>{tr.src ? (tr.credit ?? tr.note) : `${tr.note ? tr.note + '. ' : ''}Recording to come`}</small>
-                </span>
-                <span className="snd-s" aria-hidden="true">
-                  {cur === i && playing ? (
-                    <span className="snd-bars sm">
-                      <i />
-                      <i />
-                      <i />
-                      <i />
-                    </span>
-                  ) : tr.src ? (
-                    '▶'
-                  ) : null}
-                </span>
-              </button>
-            </li>
-          ))}
+          {tracks.map((tr, i) => {
+            const on = cur === i && playing
+            return (
+              <li key={tr.title}>
+                <button type="button" className={`snd-t${on ? ' is-on' : ''}`} aria-pressed={on} onClick={() => play(i)}>
+                  <span className="snd-n">{String(i + 1).padStart(2, '0')}</span>
+                  <span className="snd-x">
+                    <b>{tr.title}</b>
+                    <small>{[tr.artist, tr.year].filter(Boolean).join(' · ') || tr.credit || tr.note}</small>
+                  </span>
+                  <span className="snd-s" aria-hidden="true">
+                    {on ? (
+                      <span className="snd-bars sm">
+                        <i />
+                        <i />
+                        <i />
+                        <i />
+                      </span>
+                    ) : (
+                      '▶'
+                    )}
+                  </span>
+                </button>
+              </li>
+            )
+          })}
         </ol>
-        <p className="snd-f">{anyAudio ? 'Music plays only when you choose it. Choose it again to mute.' : 'Recordings are being licensed and arrive soon.'}</p>
+        <div className="snd-sp" ref={spBox} hidden={!spOn} />
+        <p className="snd-f">{foot}</p>
       </div>
     </div>
   )

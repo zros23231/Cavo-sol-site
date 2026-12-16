@@ -140,10 +140,22 @@ export type Settings = {
   replyTime: string
   /** Picture shown in the menu's arch per link (keys: explore, projects, about, limassol, buying, journal, contact). */
   menuPictures?: Record<string, string | null>
-  /** Music picker on the header seal. Only tracks with a licensed recording (src) can play. */
-  music?: { label: string; tracks: Track[] }
+  /** Music picker on the header seal. A track plays from a Spotify link (spotify) or a
+   *  licensed file of our own (src); tracks with neither are not shown. */
+  music?: { label: string; note?: string; tracks: Track[] }
 }
-export type Track = { title: string; note?: string; src: string | null; credit?: string }
+export type Track = {
+  title: string
+  artist?: string
+  year?: number
+  note?: string
+  /** Spotify song link (Share > Copy song link) or spotify:track:… URI. */
+  spotify?: string | null
+  /** Path to a licensed recording we host, e.g. /media/music/syrtos.mp3. */
+  src?: string | null
+  credit?: string
+}
+export const playable = (t: Track) => Boolean(t.src || t.spotify)
 
 export const settings = settingsJson as Settings
 export const pages = pagesJson

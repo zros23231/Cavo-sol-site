@@ -197,25 +197,33 @@
         "place": "Larnaca airport",
         "time": "about 50′",
         "x": 94,
-        "inland": false
+        "inland": false,
+        "lon": 33.63,
+        "lat": 34.875
       },
       {
         "place": "Paphos airport",
         "time": "about 50′",
         "x": 6,
-        "inland": false
+        "inland": false,
+        "lon": 32.486,
+        "lat": 34.718
       },
       {
         "place": "Nicosia",
         "time": "about 60′",
         "x": 74,
-        "inland": true
+        "inland": true,
+        "lon": 33.365,
+        "lat": 35.17
       },
       {
         "place": "Troodos mountains",
         "time": "about 60′",
         "x": 28,
-        "inland": true
+        "inland": true,
+        "lon": 32.864,
+        "lat": 34.936
       }
     ],
     "distancesNote": "Approximate drive times from central Limassol, to be checked against the Sol Marina site.",
@@ -228,7 +236,13 @@
       "The promenade",
       "Vineyards",
       "The old port"
-    ]
+    ],
+    "home": {
+      "label": "Limassol",
+      "sub": "Sol Marina, Agios Ioannis",
+      "lon": 33.03,
+      "lat": 34.69
+    }
   },
   "buying": {
     "title": "From reservation *to keys.*",
@@ -318,7 +332,7 @@
       },
       {
         "h": "Cookies",
-        "p": "Which cookies the site uses and how to change your choice."
+        "p": "The site itself sets no cookies. If you choose a song from the music list on our mark, it plays through Spotify, which may set its own cookies."
       }
     ]
   }

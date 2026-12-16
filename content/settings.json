@@ -24,33 +24,39 @@
   },
   "_menuNote": "menuPictures: the picture shown in the menu's arch when a link is hovered. The featured project uses its own card image.",
   "music": {
-    "_note": "Hover the seal to pick a track. Add a licensed recording's path (e.g. /media/music/syrtos.mp3) to src; tracks with src null show 'Recording to come'.",
+    "_note": "Hover the seal to pick a song. Each song plays through Spotify: paste a Spotify song link (in Spotify: Share > Copy song link) into spotify. A licensed file of our own can go in src instead. Songs with neither are hidden.",
     "label": "Sounds of Cyprus",
+    "note": "Feel-good songs Cyprus took to Eurovision",
     "tracks": [
       {
-        "title": "Syrtos",
-        "note": "Traditional Cypriot dance",
-        "src": null
+        "title": "Fuego",
+        "artist": "Eleni Foureira",
+        "year": 2018,
+        "spotify": "https://open.spotify.com/track/6IarMQSFxLwurxLYqjS7VW"
       },
       {
-        "title": "Sousta",
-        "note": "Traditional Cypriot dance",
-        "src": null
+        "title": "Jalla",
+        "artist": "Antigoni",
+        "year": 2026,
+        "spotify": "https://open.spotify.com/track/1h2xmg6pH7r5pr2prKmWGc"
       },
       {
-        "title": "Ballos",
-        "note": "Traditional Cypriot dance",
-        "src": null
+        "title": "La La Love",
+        "artist": "Ivi Adamou",
+        "year": 2012,
+        "spotify": "https://open.spotify.com/track/2iNYruEF3JYpVvsxz21QW5"
       },
       {
-        "title": "Tatsia",
-        "note": "Traditional Cypriot dance",
-        "src": null
+        "title": "Replay",
+        "artist": "Tamta",
+        "year": 2019,
+        "spotify": "https://open.spotify.com/track/2UOyQB26wSQzM0jiTcUg50"
       },
       {
-        "title": "Antikristos",
-        "note": "Traditional Cypriot dance",
-        "src": null
+        "title": "Liar",
+        "artist": "Silia Kapsis",
+        "year": 2024,
+        "spotify": "https://open.spotify.com/track/2baom41b0oVnIIh3tR8R4y"
       }
     ]
   }
