@@ -196,34 +196,34 @@
       {
         "place": "Larnaca airport",
         "time": "about 50′",
-        "x": 94,
         "inland": false,
         "lon": 33.63,
-        "lat": 34.875
+        "lat": 34.875,
+        "side": "r"
       },
       {
         "place": "Paphos airport",
         "time": "about 50′",
-        "x": 6,
         "inland": false,
         "lon": 32.486,
-        "lat": 34.718
+        "lat": 34.718,
+        "side": "b"
       },
       {
         "place": "Nicosia",
         "time": "about 60′",
-        "x": 74,
         "inland": true,
         "lon": 33.365,
-        "lat": 35.17
+        "lat": 35.17,
+        "side": "r"
       },
       {
         "place": "Troodos mountains",
         "time": "about 60′",
-        "x": 28,
         "inland": true,
         "lon": 32.864,
-        "lat": 34.936
+        "lat": 34.936,
+        "side": "t"
       }
     ],
     "distancesNote": "Approximate drive times from central Limassol, to be checked against the Sol Marina site.",

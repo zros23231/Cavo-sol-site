@@ -104,6 +104,8 @@ export type Project = {
   amenities?: string[]
   amenitiesNote?: string
   mapImage?: string | null
+  /** Rough position for the island map (longitude, latitude). */
+  geo?: { lon: number; lat: number }
   mapCaption?: string
   gallery?: { image: string | null; caption: string }[]
   brochure?: string | null

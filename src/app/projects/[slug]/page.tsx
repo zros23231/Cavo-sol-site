@@ -3,9 +3,10 @@ import { notFound } from 'next/navigation'
 
 import { Pins, Prefill, Strip } from '@/components/Client'
 import { Arrow, CircleLink, Crumb, Note, Ph, Ticks, TypeSlider } from '@/components/bits'
+import { CoastMap, type MapStop } from '@/components/CoastMap'
 import { Lockup } from '@/components/marks'
 import { Italic } from '@/lib/text'
-import { STATUS, announcedProjects, eur, floorWord, getProject, homesOf, inWords, priceText } from '@/lib/content'
+import { STATUS, announcedProjects, eur, floorWord, getProject, homesOf, inWords, pages, priceText } from '@/lib/content'
 
 export const dynamicParams = false
 export const generateStaticParams = () => announcedProjects.map((p) => ({ slug: p.slug }))
@@ -173,9 +174,18 @@ export default async function ProjectPage({ params }: Props) {
         <h2 className="bigt bigt-s sech">
           The <em>location</em>
         </h2>
-        <div data-px-w="">
-          <Ph className="flat" src={p.mapImage} caption={p.mapCaption} style={{ aspectRatio: '16/7' }} />
-        </div>
+        {p.geo ? (
+          <CoastMap
+            home={{ label: p.name, sub: p.location, ...p.geo }}
+            stops={pages.limassol.distances as MapStop[]}
+            title={`By car from ${p.name}`}
+            note={pages.limassol.distancesNote}
+          />
+        ) : (
+          <div data-px-w="">
+            <Ph className="flat" src={p.mapImage} caption={p.mapCaption} style={{ aspectRatio: '16/7' }} />
+          </div>
+        )}
       </section>
 
       {p.amenities?.length ? (

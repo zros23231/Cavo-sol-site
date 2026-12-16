@@ -281,6 +281,10 @@
       "ground": "Covered parking",
       "roof": "Roof",
       "plansNote": "Plans from the architect's proposal. Areas are approximate and may change in the final design."
+    },
+    "geo": {
+      "lon": 33.035,
+      "lat": 34.688
     }
   },
   {

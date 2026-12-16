@@ -1,7 +1,7 @@
 import type { Metadata } from 'next'
 
-import { Note, PageHead, Ph } from '@/components/bits'
-import { Mark } from '@/components/marks'
+import { PageHead, Ph } from '@/components/bits'
+import { CoastMap, type MapStop } from '@/components/CoastMap'
 import { pages } from '@/lib/content'
 import { Italic } from '@/lib/text'
 
@@ -9,7 +9,6 @@ const L = pages.limassol
 export const metadata: Metadata = { title: 'Living in Limassol', description: L.lede }
 
 export default function Limassol() {
-  const stops = [...L.distances].sort((a, b) => a.x - b.x)
   return (
     <>
       <PageHead crumb="Living in Limassol" title={<Italic text={L.title} />} lede={L.lede} />
@@ -66,31 +65,7 @@ export default function Limassol() {
         <h2 className="bigt bigt-s sech">
           Getting <em>here</em>
         </h2>
-        <div className="route" aria-hidden="true">
-          <svg viewBox="0 0 1000 220" preserveAspectRatio="none" className="route-svg">
-            <path className="coast" d="M0 150 C 70 140 110 175 170 168 S 300 120 360 150 S 450 200 500 178 S 620 120 690 150 S 820 196 880 160 S 960 130 1000 140" />
-          </svg>
-          {stops.map((d) => (
-            <div className={`stop${d.inland ? ' in' : ''}`} style={{ left: `${d.x}%` }} key={d.place}>
-              <i />
-              <span className="cap">{d.place}</span>
-              <b>{d.time}</b>
-            </div>
-          ))}
-          <div className="stop home" style={{ left: '50%' }}>
-            <Mark emblem="cs" />
-            <span className="cap">Limassol</span>
-          </div>
-        </div>
-        <div className="idx dist">
-          {L.distances.map((d) => (
-            <div key={d.place}>
-              <span className="t">{d.place}</span>
-              <b>{d.time}</b>
-            </div>
-          ))}
-        </div>
-        <Note>{L.distancesNote}</Note>
+        <CoastMap home={L.home} stops={L.distances as MapStop[]} title="By car from Limassol" note={L.distancesNote} />
       </section>
     </>
   )
