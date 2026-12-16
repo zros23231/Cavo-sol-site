@@ -126,7 +126,12 @@ export function Header() {
             {nav().map((n) => (
               <a href={n.href} key={n.href} data-dim-item="">
                 <small>{n.k}</small>
-                <span className="ml">{n.label}</span>
+                <span className="ml">
+                  <span className="r1">{n.label}</span>
+                  <span className="r2" aria-hidden="true">
+                    {n.label}
+                  </span>
+                </span>
               </a>
             ))}
           </nav>

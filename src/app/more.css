@@ -747,3 +747,10 @@ header[data-on=sand],.rail[data-on=sand]{--bg:#efe5d8;--ink:#1b140f;--soft:#6e5f
 .fpartner{display:inline-flex;align-items:center;gap:10px;white-space:nowrap}
 .fpartner .stega-mark{display:inline-flex;align-items:center;color:var(--ink);opacity:.85;transition:opacity var(--dur-s) var(--out)}
 .fpartner .stega-mark:hover{opacity:1}
+/* menu links: two copies, the letters roll from the upright face to the italic one */
+.menu nav .ml{position:relative;display:inline-block;overflow:hidden;padding:.04em .12em .1em 0;margin:-.04em -.12em -.1em 0;vertical-align:bottom}
+.menu nav .r1{display:inline-block}
+.menu nav .r2{position:absolute;left:0;top:.04em;font-family:var(--f-serif),serif;font-style:italic;font-size:.92em;white-space:nowrap;visibility:hidden}
+.menu nav a:hover,.menu nav a:focus-visible{font-size:var(--mf);font-style:normal;font-family:var(--f-display),serif}
+@media(hover:none),(pointer:coarse){.menu nav .r2{display:none}}
+@media(prefers-reduced-motion:reduce){.menu nav .r2{display:none}}

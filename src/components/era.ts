@@ -629,6 +629,30 @@ export function once(lenis: Lenis | null) {
     rail.querySelector('.rail-hit')?.addEventListener('click', (e) => to((e as MouseEvent).clientY, 2.4))
   }
 
+  // menu links roll letter by letter into an italic copy, as on Era
+  if (matchMedia('(hover:hover) and (pointer:fine)').matches) {
+    for (const ml of document.querySelectorAll<HTMLElement>('.menu nav .ml')) {
+      const a = ml.querySelector<HTMLElement>('.r1'),
+        b = ml.querySelector<HTMLElement>('.r2')
+      if (!a || !b || ml.dataset.rolled) continue
+      ml.dataset.rolled = '1'
+      const c1 = SplitText.create(a, { type: 'chars', charsClass: 'rc1' }).chars
+      const c2 = SplitText.create(b, { type: 'chars', charsClass: 'rc2' }).chars
+      gsap.set(c2, { yPercent: 115 })
+      b.style.visibility = 'visible'
+      const host = ml.closest('a')!
+      const go = (on: boolean) => {
+        const v = { duration: D.s + 0.1, ease: 'csInOut', stagger: 0.022, overwrite: true }
+        gsap.to(c1, { yPercent: on ? -115 : 0, ...v })
+        gsap.to(c2, { yPercent: on ? 0 : 115, ...v })
+      }
+      host.addEventListener('pointerenter', () => go(true))
+      host.addEventListener('pointerleave', () => go(false))
+      host.addEventListener('focus', () => go(true))
+      host.addEventListener('blur', () => go(false))
+    }
+  }
+
   // magnetic buttons: follow the pointer, spring back
   if (desk() && matchMedia('(pointer:fine)').matches) {
     for (const m of document.querySelectorAll<HTMLElement>('[data-mag]')) magnet(m)
