@@ -52,5 +52,8 @@
     "SITE_URL": "https://cavosol.com.cy",
     "MAIL_FROM": "enquiries@cavosol.com.cy",
     "MAIL_TO": "moshokir@cavo-sol.com",
+    // Stega (Cavo Sol's platform): enquiries go into its CRM and live home status comes from it. The key is the
+    // secret STEGA_API_KEY, never a var.
+    "STEGA_API_BASE": "https://stega-web.vercel.app",
   },
 }
