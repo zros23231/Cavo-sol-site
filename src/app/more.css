@@ -1135,3 +1135,5 @@ i.ar{display:inline-flex;font-style:normal;vertical-align:-.22em}
 .abr-n{color:#b5461b}
 .amen-list li{opacity:.58}
 .sunb .cap,.ctab .ctab-pk .cap{color:#1f1a17;opacity:1}
+/* keyboard focus on the orange bands: an ink ring, since the sun ring would vanish there */
+.sunb :focus-visible{outline-color:#1f1a17}

@@ -271,7 +271,7 @@ export default async function ProjectPage({ params }: Props) {
         </section>
       ) : null}
 
-      <section className="g" id="viewing" style={{ paddingBottom: 'clamp(72px,12vw,180px)' }} data-bg="light">
+      <section className="g" id="viewing" style={{ paddingBottom: 'clamp(16px,3vw,48px)' }} data-bg="light">
         <Cutout art="almond" at="viewing" tilt={6} sway={8} delay={2} depth={0.8} />
         <div className="big2" data-dim="">
           <Prefill className="dimi" project={p.name} msg={`Please send me the ${p.name} brochure.`}>
