@@ -3,6 +3,7 @@
 // Residences: the filterable grid (with story cards between the homes), the save
 // button, and the plan viewer that opens a full-screen picture viewer with zoom.
 import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
+import { Ar, Icon } from './icons'
 
 export type Card = {
   id: string
@@ -348,7 +349,10 @@ export function ResidenceGrid({
                     <b>
                       {it.c.beds} bed / {it.c.area} m²
                     </b>
-                    <span>{it.c.floorName} floor</span>
+                    <span>
+                      <Icon name="floor" />
+                      {it.c.floorName} floor
+                    </span>
                   </span>
                   <span className="rc-foot">
                     <span>
@@ -358,7 +362,7 @@ export function ResidenceGrid({
                     <span>{it.c.price}</span>
                   </span>
                   <span className="rc-go" aria-hidden="true">
-                    View <i>→</i>
+                    View <Ar />
                   </span>
                 </a>
                 <SaveButton id={it.c.id} label={`residence ${it.c.code}`} />
@@ -380,7 +384,7 @@ export function ResidenceGrid({
                   <span className="rs-t">{it.s.title}</span>
                   {it.s.text ? <span className="rs-x">{it.s.text}</span> : null}
                   <span className="rs-l">
-                    <span className="lt">{it.s.link}</span> <i>→</i>
+                    <span className="lt">{it.s.link}</span> <Ar />
                   </span>
                 </a>
               </li>
@@ -399,7 +403,7 @@ export function ResidenceGrid({
           </p>
           <div className="rempty-a">
             <button type="button" className="lnk" onClick={() => setF(BLANK)}>
-              <span className="lt">Show all residences</span> <i>→</i>
+              <span className="lt">Show all residences</span> <Ar />
             </button>
             {contact}
           </div>
@@ -581,9 +585,7 @@ export function Viewer({
       </div>
       <div className="lb-foot">
         {n > 1 ? (
-          <button type="button" onClick={() => go(-1)} aria-label="Previous picture">
-            ←
-          </button>
+          <button type="button" onClick={() => go(-1)} aria-label="Previous picture"><Icon name="arrow" className="flip" /></button>
         ) : (
           <span />
         )}
@@ -591,9 +593,7 @@ export function Viewer({
           {z > 1 ? 'Drag to look around, tap to zoom out' : 'Tap the picture to zoom in'}
         </span>
         {n > 1 ? (
-          <button type="button" onClick={() => go(1)} aria-label="Next picture">
-            →
-          </button>
+          <button type="button" onClick={() => go(1)} aria-label="Next picture"><Icon name="arrow" /></button>
         ) : (
           <span />
         )}

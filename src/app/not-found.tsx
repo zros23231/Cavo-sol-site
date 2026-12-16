@@ -1,4 +1,5 @@
 import { Mark } from '@/components/marks'
+import { Ar } from '@/components/icons'
 
 export default function NotFound() {
   return (
@@ -9,7 +10,7 @@ export default function NotFound() {
       </h1>
       <p className="soft">The link may be old, or the page may have moved.</p>
       <a className="lnk" href="/">
-        Back to the shore <i>→</i>
+        Back to the shore <Ar />
       </a>
     </section>
   )

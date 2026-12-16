@@ -5,6 +5,7 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { useEffect, useRef, useState, type ReactNode } from 'react'
 
 import { duskNow } from '@/lib/dusk'
+import { Icon } from './icons'
 
 /** Hero arch with the day / dusk switch. Opens at dusk after 17:00 Limassol time. */
 export function DayDusk({ caption, children, day, dusk: duskImg }: { caption?: string; children?: ReactNode; day?: string | null; dusk?: string | null }) {
@@ -73,10 +74,10 @@ export function Strip({ items, label, id }: { items: { image: string | null; cap
       </div>
       <div className="snav">
         <button type="button" onClick={() => by(-1)} aria-label="Previous pictures">
-          ← Previous
+          <Icon name="arrow" className="flip" /> Previous
         </button>
         <button type="button" onClick={() => by(1)} aria-label="Next pictures">
-          Next →
+          Next <Icon name="arrow" />
         </button>
       </div>
     </>

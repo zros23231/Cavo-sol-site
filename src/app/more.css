@@ -630,9 +630,7 @@ header.solid #mopen{background:var(--bg);border-radius:999px;padding:8px 14px;bo
 .rz-facts dt{font:500 10.5px var(--f-sans),sans-serif;letter-spacing:.26em;text-transform:uppercase;color:var(--soft)}
 .rz-facts dd{margin:0;font:400 18px var(--f-serif),serif;text-align:right}
 .rz-acts{display:grid;gap:10px;margin-top:26px}
-.rz-cta{display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:58px;padding:0 22px;background:var(--ink);color:var(--bg);font-size:16px;transition:background-color var(--dur-s) var(--out),color var(--dur-s) var(--out)}
-.rz-cta i{font-style:normal;transition:transform var(--dur-s) var(--out)}
-.rz-cta:hover{background:var(--sun);color:#1b120b}.rz-cta:hover i{transform:translateX(6px)}
+.rz-cta{display:flex;width:100%}
 .savebig{display:flex;justify-content:center;align-items:center;gap:10px;min-height:52px;border:1px solid var(--hair);background:none;cursor:pointer;color:var(--ink);font:400 15px var(--f-sans),sans-serif;transition:border-color var(--dur-s) var(--out)}
 .savebig:hover{border-color:var(--ink)}
 .rz-pay{font-size:14px;color:var(--soft);margin-top:20px}
@@ -822,7 +820,7 @@ header[data-on=sand],.rail[data-on=sand]{--bg:#efe5d8;--ink:#1b140f;--soft:#6e5f
 .cm-key li.act{padding-left:6px}
 .cm-n{width:22px;height:22px;border-radius:50%;border:1px solid var(--ink);display:grid;place-items:center;font:500 10.5px/1 var(--f-sans),sans-serif;transition:background-color var(--dur-s) var(--out),color var(--dur-s) var(--out)}
 .cm-key li.act .cm-n{background:var(--ink);color:var(--bg)}
-.cm-key b{font:400 clamp(22px,2.2vw,30px)/1 var(--f-serif),serif}
+.cm-key b{font:400 clamp(19px,1.7vw,25px)/1 var(--f-serif),serif;white-space:nowrap}
 .cm-note{margin:14px 0 0;font-size:13px;color:var(--soft)}
 @media(max-width:991px){.cm-pin .cm-l,.cm-gl{display:none}.cm-pin>i{width:20px;height:20px;margin:-10px 0 0 -10px;font-size:10px}.cm-coast{stroke-width:2.6}.cm-route{stroke-width:3.4}.cm-grid{stroke-width:2}}
 @media(max-width:600px){.cm-home small,.cm-north{display:none}.cm-sea{font-size:12px}.cm-home b{font-size:15px}}
@@ -973,3 +971,80 @@ form input[type=checkbox]{width:18px;height:18px;accent-color:#1f1a17;flex:none}
 /* a unit beside a big number: small caps on the cap line, not a stray prime */
 .nums b .nsuf{font:500 max(11px,.16em)/1 var(--f-sans),sans-serif;letter-spacing:.24em;text-transform:uppercase;margin-left:.5em;vertical-align:top;position:relative;top:.55em}
 .fpartner .stega-mark{padding-block:15px;margin-block:-15px}
+
+/* ---------- the arch icon system (src/components/icons.tsx): 24 grid, one hairline, a sun dot ---------- */
+.ic{width:1.25em;height:1.25em;flex:none;fill:none;stroke:currentColor;stroke-width:var(--icw,1.25px);stroke-linecap:round;stroke-linejoin:round;vertical-align:-.27em;overflow:visible}
+.ic *{vector-effect:non-scaling-stroke}
+.ic .s{fill:var(--sun);stroke:none}
+.ic.flip{transform:scaleX(-1)}
+i.ar{display:inline-flex;font-style:normal;vertical-align:-.22em}
+.ar .ic{width:1.1em;height:1.1em}
+.ic-l{display:inline-flex;align-items:center;gap:10px}
+.ic-l .ic{width:18px;height:18px}
+
+/* ---------- arch buttons: the colour rises as an arch; the icon lives in a small arch door
+   standing on the button's floor, and the sun rises inside it on hover ---------- */
+.ab{position:relative;display:inline-flex;align-items:stretch;justify-content:space-between;gap:24px;min-height:58px;padding:0 10px 0 26px;border:0;border-radius:0;font:400 16px/1.2 var(--f-sans),sans-serif;letter-spacing:.01em;text-align:left;cursor:pointer;overflow:hidden;isolation:isolate;transition:color .4s var(--e)}
+@media(hover:hover){.ab:hover{transition:color .45s var(--e) .28s}}
+.ab-t{align-self:center;position:relative}
+.ab-fill{position:absolute;left:0;right:0;top:100%;height:100%;border-radius:50% 50% 0 0/100% 100% 0 0;z-index:-1;transition:top .7s var(--w),border-radius .7s var(--w)}
+.door{position:relative;align-self:flex-end;display:grid;place-items:center;flex:none;width:36px;height:44px;border-radius:18px 18px 0 0;overflow:hidden;isolation:isolate;transition:color .5s var(--e) .1s}
+.door .ic{grid-area:1/1;width:20px;height:20px;transition:transform .65s var(--e)}
+.door--x .door-b{transform:translateX(-170%)}
+.door--y .door-b{transform:translateY(170%)}
+.door-sun{position:absolute;left:50%;bottom:0;width:160%;aspect-ratio:1;border-radius:50%;transform:translate(-50%,100%);transition:transform .7s var(--w);z-index:-1}
+@media(hover:hover){
+  .ab:hover .ab-fill{top:0;border-radius:0}
+  .ab:hover .door-sun{transform:translate(-50%,22%)}
+  .ab:hover .door--x .door-a{transform:translateX(170%)}
+  .ab:hover .door--y .door-a{transform:translateY(-170%)}
+  .ab:hover .door-b{transform:none}
+}
+.ab:focus-visible .ab-fill{top:0;border-radius:0}
+.ab:disabled{cursor:progress;opacity:.7}
+/* ink: sun rises over it; the sun door turns ink */
+.ab--ink{background:var(--ink);color:var(--bg)}
+.ab--ink .ab-fill{background:var(--sun)}
+.ab--ink .door{background:var(--sun);color:#1f1a17}
+.ab--ink .door-sun{background:#1f1a17}
+@media(hover:hover){.ab--ink:hover{color:#1f1a17}.ab--ink:hover .door{color:#fff}}
+.ab--ink:focus-visible{color:#1f1a17}
+/* sun: ink rises over it */
+.ab--sun{background:var(--sun);color:#1f1a17}
+.ab--sun .ab-fill{background:#1f1a17}
+.ab--sun .door{background:#1f1a17;color:#fff}
+.ab--sun .door-sun{background:var(--sun)}
+@media(hover:hover){.ab--sun:hover{color:#fff}.ab--sun:hover .door{color:#1f1a17}}
+/* line: a hairline frame that fills with ink */
+.ab--line{background:none;color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.ab--line .ab-fill{background:var(--ink)}
+.ab--line .door{background:var(--ink);color:var(--bg)}
+.ab--line .door-sun{background:var(--sun)}
+@media(hover:hover){.ab--line:hover{color:var(--bg)}.ab--line:hover .door{color:#1f1a17}}
+.ab--sm{min-height:48px;padding-left:20px;gap:18px;font-size:15px}
+.ab--sm .door{width:30px;height:36px;border-radius:15px 15px 0 0}
+.ab--sm .door .ic{width:17px;height:17px}
+.send button.ab{padding:0 10px 0 28px;background:var(--ink);color:var(--bg)}
+.send button.ab:hover{background:var(--ink)}
+@media(hover:hover){.send button.ab:hover{color:#1f1a17}}
+@media(prefers-reduced-motion:reduce){.ab-fill,.door .ic,.door-sun{transition-duration:.01s}}
+
+/* icons in place */
+.bvp-dot{display:grid;place-items:center;width:32px;height:38px;border-radius:16px 16px 0 0;color:#1f1a17}
+.bvp-dot .ic{width:18px;height:18px}
+.bvp-dot::after{border-radius:21px 21px 0 0}
+.mbar a .ic{width:19px;height:19px}
+.big2 .bi{display:block;width:46px;height:46px;margin-bottom:22px;--icw:1.2px}
+.steps li .si{display:block;width:34px;height:34px;margin-bottom:20px}
+.abr-n{display:flex;align-items:center;gap:14px}
+.abr-n .ic{width:30px;height:30px;color:var(--ink)}
+.rz-facts dt{display:inline-flex;align-items:center;gap:10px}
+.rz-facts dt .ic{width:18px;height:18px;color:var(--ink)}
+.rc-meta span .ic{width:16px;height:16px;margin-right:7px}
+.amen-list li::before{display:none}
+.amen-list li .ic{width:26px;height:26px;transition:color var(--dur-m) var(--out)}
+.amen-list li.on .ic,.amen-list li:hover .ic{color:var(--sun)}
+.cm-key .cap{display:flex;align-items:center;gap:10px}
+.cm-key .cap .ic{width:18px;height:18px;color:var(--ink)}
+.chip-line button .ic{width:14px;height:14px}
+.fcols a.ic-l{display:flex;align-items:center;gap:10px}

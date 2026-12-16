@@ -16,6 +16,17 @@ import {
   priceText,
   type Home,
 } from '@/lib/content'
+import { Door, Icon, type IconName } from '@/components/icons'
+
+const FACT_ICON: Record<string, IconName> = {
+  Bedrooms: 'bed',
+  Bathrooms: 'bath',
+  Interior: 'area',
+  Balconies: 'balcony',
+  Floor: 'floor',
+  Layout: 'home',
+  Price: 'payment',
+}
 
 export const dynamicParams = false
 export const generateStaticParams = () => homes.map((h) => ({ id: h.id }))
@@ -126,7 +137,10 @@ export default async function ResidencePage({ params }: Props) {
                 data-st={k === 'Status' ? h.status : undefined}
                 data-home={k === 'Status' ? `${h.project}:${h.code}` : undefined}
               >
-                <dt>{k}</dt>
+                <dt>
+                  {FACT_ICON[k] ? <Icon name={FACT_ICON[k]} /> : null}
+                  {k}
+                </dt>
                 <dd>
                   {k === 'Status' ? <i aria-hidden="true" /> : null}
                   <span data-st-text={k === 'Status' ? '' : undefined}>{v}</span>
@@ -135,8 +149,10 @@ export default async function ResidencePage({ params }: Props) {
             ))}
           </dl>
           <div className="rz-acts">
-            <Prefill className="rz-cta" project={p.name} residence={h.code} msg={msg}>
-              <span className="lt">Request a viewing</span> <i>→</i>
+            <Prefill className="ab ab--ink rz-cta" project={p.name} residence={h.code} msg={msg}>
+              <span className="ab-fill" aria-hidden="true" />
+              <span className="ab-t">Request a viewing</span>
+              <Door name="calendar" />
             </Prefill>
             <SaveButton id={h.id} label={`residence ${h.code}`} big />
           </div>

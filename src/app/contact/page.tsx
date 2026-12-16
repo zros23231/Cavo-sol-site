@@ -5,6 +5,7 @@ import { Prefill } from '@/components/Client'
 import { Mark } from '@/components/marks'
 import { pages, settings } from '@/lib/content'
 import { Italic } from '@/lib/text'
+import { Ar } from '@/components/icons'
 
 const C = pages.contact
 export const metadata: Metadata = { title: 'Contact', description: `Talk to Cavo Sol in ${settings.city}.` }
@@ -20,11 +21,11 @@ export default function Contact() {
             <p className="cbig">{s.phone ? <a href={`tel:${s.phone}`}>{s.phone}</a> : 'Phone to come'}</p>
             {s.whatsapp ? (
               <a className="lnk" href={`https://wa.me/${s.whatsapp.replace(/\D/g, '')}`} target="_blank" rel="noopener">
-                WhatsApp us <i>→</i>
+                WhatsApp us <Ar />
               </a>
             ) : (
               <Prefill msg="" className="lnk">
-                Ask for a call back <i>→</i>
+                Ask for a call back <Ar />
               </Prefill>
             )}
           </div>
@@ -36,7 +37,7 @@ export default function Contact() {
               </a>
             </p>
             <Prefill className="lnk">
-              Or use the form <i>→</i>
+              Or use the form <Ar />
             </Prefill>
           </div>
           <div data-dim-item="">

@@ -3,6 +3,7 @@ import { notFound } from 'next/navigation'
 
 import { Crumb, Note, Ph } from '@/components/bits'
 import { CATEGORY, getPost, longDate, posts } from '@/lib/content'
+import { Ar } from '@/components/icons'
 
 export const dynamicParams = false
 export const generateStaticParams = () => posts.map((p) => ({ slug: p.slug }))
@@ -45,14 +46,14 @@ export default async function Post({ params }: { params: Promise<{ slug: string 
               <span className="cap">Next entry</span>
               <h3>{next.title}</h3>
               <span className="lnk">
-                Read <i>→</i>
+                Read <Ar />
               </span>
             </a>
             <a href="/journal/">
               <span className="cap">Journal</span>
               <h3>All entries</h3>
               <span className="lnk">
-                Browse <i>→</i>
+                Browse <Ar />
               </span>
             </a>
           </div>

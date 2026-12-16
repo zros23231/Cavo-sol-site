@@ -3,6 +3,7 @@ import type { Metadata } from 'next'
 import { Note, PageHead } from '@/components/bits'
 import { JournalFilter } from '@/components/Client'
 import { CATEGORY, monthYear, posts } from '@/lib/content'
+import { Icon } from '@/components/icons'
 
 export const metadata: Metadata = { title: 'Journal', description: 'Building news, guides to Limassol and notes on buying in Cyprus.' }
 
@@ -20,7 +21,7 @@ export default function Journal() {
               <span className="cap d">{monthYear(j.date)}</span>
               <span className="t">{j.title}</span>
               <span className="cap k">{CATEGORY[j.category]}</span>
-              <span aria-hidden="true">→</span>
+              <span aria-hidden="true" className="jarr"><Icon name="arrow" /></span>
             </a>
           ))}
         </div>

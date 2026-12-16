@@ -1,6 +1,7 @@
 import { STATUS, floorWord, priceText, type Home } from '@/lib/content'
 
 import { SaveButton } from './Residences'
+import { Ar, Icon } from './icons'
 
 /** A residence card for server pages (home strip, similar options). Matches the cards on /residences/. */
 export function ResidenceCard({ h, i = 0, save = false, project = false }: { h: Home; i?: number; save?: boolean; project?: boolean }) {
@@ -30,7 +31,10 @@ export function ResidenceCard({ h, i = 0, save = false, project = false }: { h: 
           <b>
             {h.l.beds} bed / {h.l.area} m²
           </b>
-          <span>{floorWord(h.floor)} floor</span>
+          <span>
+            <Icon name="floor" />
+            {floorWord(h.floor)} floor
+          </span>
         </span>
         <span className="rc-foot">
           <span>
@@ -40,7 +44,7 @@ export function ResidenceCard({ h, i = 0, save = false, project = false }: { h: 
           <span>{priceText(h)}</span>
         </span>
         <span className="rc-go" aria-hidden="true">
-          View <i>→</i>
+          View <Ar />
         </span>
       </a>
       {save ? <SaveButton id={h.id} label={`residence ${h.code}`} /> : null}

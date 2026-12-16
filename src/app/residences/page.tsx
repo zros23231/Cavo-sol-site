@@ -4,6 +4,7 @@ import { Prefill } from '@/components/Client'
 import { Crumb } from '@/components/bits'
 import { ResidenceGrid, type Card, type Story } from '@/components/Residences'
 import { featuredProject, floorWord, homes, inWords, priceText } from '@/lib/content'
+import { Ar } from '@/components/icons'
 
 export const metadata: Metadata = {
   title: 'Choose a residence',
@@ -86,7 +87,7 @@ export default function Residences() {
           stories={stories}
           contact={
             <Prefill msg="I'm looking for a residence. Here is what I need:">
-              <span className="lt">Tell us what you need</span> <i>→</i>
+              <span className="lt">Tell us what you need</span> <Ar />
             </Prefill>
           }
         />

@@ -6,6 +6,7 @@ import { CostCalc } from '@/components/CostCalc'
 import { LocalTime } from '@/components/LocalTime'
 import { pages, settings } from '@/lib/content'
 import { Italic } from '@/lib/text'
+import { Ar, Icon, type IconName } from '@/components/icons'
 
 const B = pages.buying
 export const metadata: Metadata = { title: 'Buying in Cyprus', description: B.lede }
@@ -23,6 +24,7 @@ export default function Buying() {
           <ol>
             {B.steps.map((x) => (
               <li key={x.title}>
+                <Icon name={x.icon as IconName} className="si" />
                 <b>{x.mark}</b>
                 <h3>{x.title}</h3>
                 <p className="soft">{x.text}</p>
@@ -56,7 +58,10 @@ export default function Buying() {
         <ol className="abr-list">
           {B.abroad.points.map((x, i) => (
             <li key={x.title}>
-              <span className="abr-n">{String(i + 1).padStart(2, '0')}</span>
+              <span className="abr-n">
+                <Icon name={x.icon as IconName} />
+                {String(i + 1).padStart(2, '0')}
+              </span>
               <h3>{x.title}</h3>
               <p className="soft">{x.text}</p>
             </li>
@@ -64,7 +69,7 @@ export default function Buying() {
         </ol>
         <p className="abr-cta">
           <Prefill msg="I'd like a video viewing.">
-            Book a video viewing <i>→</i>
+            Book a video viewing <Ar />
           </Prefill>
         </p>
       </section>
@@ -83,7 +88,7 @@ export default function Buying() {
                 {B.residency.text}
               </p>
               <Prefill project="Residency through property" msg="I'd like a residency consultation.">
-                Book a residency consultation <i>→</i>
+                Book a residency consultation <Ar />
               </Prefill>
             </div>
           </div>

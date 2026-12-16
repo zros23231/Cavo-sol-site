@@ -7,6 +7,7 @@
 import { useEffect, useRef, useState } from 'react'
 
 import { CY_PATH, CY_VIEW, cyXY as toXY } from '@/lib/cyprus'
+import { Icon, iconFor } from './icons'
 
 export type MapStop = { place: string; time: string; lon: number; lat: number; inland?: boolean; side?: 'l' | 'r' | 't' | 'b' }
 export type MapHome = { label: string; sub?: string; lon: number; lat: number }
@@ -130,7 +131,10 @@ export function CoastMap({ home, stops, title, note }: { home: MapHome; stops: M
               <span className="cm-n" aria-hidden="true">
                 {i + 1}
               </span>
-              <span className="cap">{p.place}</span>
+              <span className="cap">
+                <Icon name={iconFor(p.place)} />
+                {p.place}
+              </span>
               <b>{p.time}</b>
             </li>
           ))}

@@ -4,6 +4,7 @@ import gsap from 'gsap'
 import { useEffect, useRef, useState, type FormEvent, type ReactNode } from 'react'
 
 import { announcedProjects } from '@/lib/content'
+import { Ar, Door, Icon } from './icons'
 
 type Errs = Partial<Record<'name' | 'email' | 'consent' | 'send', string>>
 type Prefill = { project?: string; residence?: string; msg?: string; via?: string }
@@ -158,7 +159,7 @@ export function Enquire({ email, replyTime, modal = false, onSent }: { email: st
         <p className="chip-line">
           Residence <b>{residence}</b>{' '}
           <button type="button" onClick={() => setResidence('')} aria-label={`Remove residence ${residence}`}>
-            ×
+            <Icon name="close" />
           </button>
         </p>
       ) : null}
@@ -188,9 +189,10 @@ export function Enquire({ email, replyTime, modal = false, onSent }: { email: st
         </span>
       </label>
       <div className="send">
-        <button type="submit" disabled={state === 'sending'} className="fillbtn">
-          <span className="fb-bg" aria-hidden="true" />
-          <span className="fb-t">{state === 'sending' ? 'Sending…' : 'Send enquiry'}</span>
+        <button type="submit" disabled={state === 'sending'} className="ab ab--ink">
+          <span className="ab-fill" aria-hidden="true" />
+          <span className="ab-t">{state === 'sending' ? 'Sending…' : 'Send enquiry'}</span>
+          <Door />
         </button>
         <span className="err" role="alert">
           {errs.consent || errs.send}
@@ -219,7 +221,7 @@ export function Enquire({ email, replyTime, modal = false, onSent }: { email: st
               <li>We arrange a viewing on site, at our office or by video call.</li>
             </ol>
             <button type="button" className="lnk" onClick={() => setState('idle')}>
-              <span className="lt">Send another</span> <i>→</i>
+              <span className="lt">Send another</span> <Ar />
             </button>
           </>
         )}

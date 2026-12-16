@@ -3,6 +3,7 @@ import { Bodoni_Moda, Italiana, Jost } from 'next/font/google'
 import type { ReactNode } from 'react'
 
 import { Footer, Header, Rail, Tips } from '@/components/Chrome'
+import { Icon } from '@/components/icons'
 import { EnquireModal, EnquireSection } from '@/components/Enquire'
 import { LiveHomes } from '@/components/LiveHomes'
 import { Motion } from '@/components/Motion'
@@ -119,7 +120,9 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         <Tips />
         {/* once the first screen is passed, booking stays one click away (desktop); hides by the form and footer */}
         <a className="bvp" id="bvp" href="#enquire" data-ask="I would like to book a viewing." tabIndex={-1}>
-          <span className="bvp-dot" aria-hidden="true" />
+          <span className="bvp-dot" aria-hidden="true">
+            <Icon name="calendar" />
+          </span>
           <span className="bvp-t">
             <b>Book a viewing</b>
             <small>No obligation. {settings.replyTime}</small>
@@ -127,15 +130,17 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         </a>
         <div className="mbar">
           <a href="#enquire" data-ask="I would like to book a viewing.">
-            <span className="bvp-dot" aria-hidden="true" />
+            <Icon name="calendar" />
             Book a viewing
           </a>
           {settings.whatsapp ? (
             <a href="#enquire" data-wa="">
+              <Icon name="chat" />
               WhatsApp
             </a>
           ) : (
             <a href="#enquire" data-ask="Please call me back." data-via="Phone">
+              <Icon name="phone" />
               Call back
             </a>
           )}

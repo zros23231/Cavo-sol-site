@@ -195,7 +195,7 @@
     "distances": [
       {
         "place": "Larnaca airport",
-        "time": "about 50′",
+        "time": "about 50 min",
         "inland": false,
         "lon": 33.63,
         "lat": 34.875,
@@ -203,7 +203,7 @@
       },
       {
         "place": "Paphos airport",
-        "time": "about 50′",
+        "time": "about 50 min",
         "inland": false,
         "lon": 32.486,
         "lat": 34.718,
@@ -211,7 +211,7 @@
       },
       {
         "place": "Nicosia",
-        "time": "about 60′",
+        "time": "about 60 min",
         "inland": true,
         "lon": 33.365,
         "lat": 35.17,
@@ -219,7 +219,7 @@
       },
       {
         "place": "Troodos mountains",
-        "time": "about 60′",
+        "time": "about 60 min",
         "inland": true,
         "lon": 32.864,
         "lat": 34.936,
@@ -251,27 +251,32 @@
       {
         "mark": "10%",
         "title": "Reserve",
-        "text": "Choose your residence and pay 10% to take it off the market."
+        "text": "Choose your residence and pay 10% to take it off the market.",
+        "icon": "payment"
       },
       {
         "mark": "Contract",
         "title": "Sign with your lawyer",
-        "text": "Your lawyer checks the title and contract before you sign."
+        "text": "Your lawyer checks the title and contract before you sign.",
+        "icon": "legal"
       },
       {
         "mark": "18",
         "title": "Pay over 18 months",
-        "text": "The balance in instalments over eighteen months."
+        "text": "The balance in instalments over eighteen months.",
+        "icon": "calendar"
       },
       {
         "mark": "Keys",
         "title": "Handover",
-        "text": "A walk-through, a snag list, and your keys."
+        "text": "A walk-through, a snag list, and your keys.",
+        "icon": "key"
       },
       {
         "mark": "After",
         "title": "Settle in",
-        "text": "Residency, furnishing and property care, if you want them."
+        "text": "Residency, furnishing and property care, if you want them.",
+        "icon": "home"
       }
     ],
     "residency": {
@@ -332,15 +337,18 @@
       "points": [
         {
           "title": "See it on a video call",
-          "text": "A live walk-through of the plans, the site and the neighbourhood, at a time that suits you."
+          "text": "A live walk-through of the plans, the site and the neighbourhood, at a time that suits you.",
+          "icon": "video"
         },
         {
           "title": "Sign through your lawyer",
-          "text": "With a power of attorney, your independent lawyer in Cyprus checks the title and signs for you."
+          "text": "With a power of attorney, your independent lawyer in Cyprus checks the title and signs for you.",
+          "icon": "legal"
         },
         {
           "title": "Pay from your own bank",
-          "text": "The reservation and each instalment by bank transfer, in euros."
+          "text": "The reservation and each instalment by bank transfer, in euros.",
+          "icon": "payment"
         }
       ]
     }

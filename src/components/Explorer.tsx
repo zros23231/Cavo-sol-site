@@ -12,6 +12,7 @@ import type { SampleUnit as Residence, Status, Twin } from '@/lib/content'
 
 import { D } from './era'
 import type { Scene, Unit } from './twin/scene'
+import { Ar } from './icons'
 
 type XU = Unit & { baths: number; terr: number; slot: number; plan: string | null; interior: string[]; tour: string | null }
 type Sort = 'price' | 'floor' | 'area'
@@ -561,7 +562,7 @@ export default function Explorer({ slug, name, twin, residences, payment }: Prop
                   <p className="soft">{MEDIA[mediaTab][2]}</p>
                   {mediaTab === 'tour' && selU.tour && (
                     <a className="lnk" href={selU.tour} target="_blank" rel="noopener">
-                      <span className="lt">Open the tour</span> <i>→</i>
+                      <span className="lt">Open the tour</span> <Ar />
                     </a>
                   )}
                 </div>

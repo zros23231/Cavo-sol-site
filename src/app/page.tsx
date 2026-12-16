@@ -5,6 +5,7 @@ import { Giant, Lockup, Mark } from '@/components/marks'
 import { ResidenceCard } from '@/components/ResidenceCard'
 import { CATEGORY, STAGE, featuredProject as p, homes, homesOf, inWords, monthYear, pages, posts } from '@/lib/content'
 import { Italic, WithSun } from '@/lib/text'
+import { Ar, Icon } from '@/components/icons'
 
 /** How fast each collage picture travels past the pinned title (1 = a third of the screen either way). */
 const SPEEDS = [0.9, -0.35, 1.3, 0.5]
@@ -23,7 +24,7 @@ export default function Home() {
         <div className="meta cap">
           <span>{h.kicker}</span>
           <a href={`/projects/${p.slug}/`}>
-            N°{p.number} {p.name}, {STAGE[p.stage].toLowerCase()} →
+            N°{p.number} {p.name}, {STAGE[p.stage].toLowerCase()} <Icon name="arrow" />
           </a>
         </div>
         <Giant />
@@ -153,7 +154,7 @@ export default function Home() {
                 <Arrow href={href}>See the homes</Arrow>
               ) : (
                 <Prefill project={p.name} msg={`I'd like to know more about ${name} at ${p.name}.`}>
-                  <span className="lt">Ask about {name}</span> <i>→</i>
+                  <span className="lt">Ask about {name}</span> <Ar />
                 </Prefill>
               )
             }
@@ -225,7 +226,7 @@ export default function Home() {
               <span className="cap d">{monthYear(j.date)}</span>
               <span className="t">{j.title}</span>
               <span className="cap k">{CATEGORY[j.category]}</span>
-              <span aria-hidden="true">→</span>
+              <span aria-hidden="true" className="jarr"><Icon name="arrow" /></span>
             </a>
           ))}
         </div>

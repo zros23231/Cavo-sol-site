@@ -4,6 +4,7 @@ import { Note, PageHead } from '@/components/bits'
 import { Lockup, Mark } from '@/components/marks'
 import { STAGE, pages, projects } from '@/lib/content'
 import { Italic } from '@/lib/text'
+import { Icon } from '@/components/icons'
 
 export const metadata: Metadata = { title: 'Projects', description: pages.projects.lede }
 
@@ -20,9 +21,7 @@ export default function Projects() {
                 <span className="cap">N°{x.number}</span>
                 <Lockup emblem={x.emblem} name={x.name} sub={`${x.location} · ${x.byline}`} size="sm" />
                 <span className="cap">{STAGE[x.stage]}</span>
-                <span className="arr" aria-hidden="true">
-                  →
-                </span>
+                <span className="arr" aria-hidden="true"><Icon name="arrow" /></span>
               </a>
             ) : (
               <div className="prow off" key={x.slug} data-dim-item="">

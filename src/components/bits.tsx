@@ -3,6 +3,7 @@ import type { CSSProperties, ReactNode } from 'react'
 import { STATUS } from '@/lib/content'
 
 import { Cutout, type CutArt } from './Cutout'
+import { Ar, Icon } from './icons'
 
 /** Photo window. Shows the picture when there is one, otherwise a soft placeholder with its caption. */
 export function Ph({
@@ -39,7 +40,7 @@ export function Ph({
 export function Arrow({ href, children, wa, className = 'lnk' }: { href: string; children: ReactNode; wa?: boolean; className?: string }) {
   return (
     <a className={className} href={href} data-wa={wa ? '' : undefined}>
-      <span className="lt">{children}</span> <i>→</i>
+      <span className="lt">{children}</span> <Ar />
     </a>
   )
 }
@@ -133,17 +134,13 @@ export function TypeSlider({
       <div className="sl-head">
         <p className="cap">{label}</p>
         <div className="sl-pag">
-          <button type="button" data-s-prev="" aria-label="Previous residence type">
-            ←
-          </button>
+          <button type="button" data-s-prev="" aria-label="Previous residence type"><Icon name="arrow" className="flip" /></button>
           <span data-s-cur="">01</span>
           <span className="sl-bar" aria-hidden="true">
             <i data-s-bar="" />
           </span>
           <span data-s-next="">{String(Math.min(2, n)).padStart(2, '0')}</span>
-          <button type="button" data-s-nextb="" aria-label="Next residence type">
-            →
-          </button>
+          <button type="button" data-s-nextb="" aria-label="Next residence type"><Icon name="arrow" /></button>
         </div>
       </div>
       <div className="sl-stage">

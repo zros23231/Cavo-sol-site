@@ -3,6 +3,7 @@ import { announcedProjects, homes, playable, settings } from '@/lib/content'
 import { ArchMark, Badge, Giant } from './marks'
 import { Sound } from './Sound'
 import { StegaMark } from './StegaMark'
+import { Icon } from './icons'
 
 const nav = () => {
   const main = announcedProjects[0]
@@ -159,7 +160,7 @@ export function Header() {
         <div className="bot cap">
           <span>{settings.city}</span>
           <a href={`mailto:${settings.email}`}>{settings.email}</a>
-          <a href="#enquire">Enquire →</a>
+          <a href="#enquire">Enquire <Icon name="arrow" /></a>
         </div>
       </div>
     </>
@@ -212,7 +213,7 @@ export function Tips() {
           <h4 />
           <p />
           <button type="button" className="lnk" data-close-sheet="">
-            <span className="lt">Close</span> <i>×</i>
+            <span className="lt">Close</span> <i><Icon name="close" /></i>
           </button>
         </div>
       </div>
@@ -232,11 +233,17 @@ export function Footer() {
               <br />
               {settings.city}
               <br />
-              <a href={`mailto:${settings.email}`}>{settings.email}</a>
+              <a href={`mailto:${settings.email}`} className="ic-l">
+                <Icon name="mail" />
+                {settings.email}
+              </a>
               {settings.phone ? (
                 <>
                   <br />
-                  <a href={`tel:${settings.phone}`}>{settings.phone}</a>
+                  <a href={`tel:${settings.phone}`} className="ic-l">
+                    <Icon name="phone" />
+                    {settings.phone}
+                  </a>
                 </>
               ) : null}
             </p>

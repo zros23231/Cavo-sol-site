@@ -8,6 +8,7 @@ import { Cutout } from '@/components/Cutout'
 import { Lockup } from '@/components/marks'
 import { Italic } from '@/lib/text'
 import { STATUS, announcedProjects, eur, floorWord, getProject, homesOf, inWords, pages, priceText } from '@/lib/content'
+import { Ar, Icon, iconFor } from '@/components/icons'
 
 export const dynamicParams = false
 export const generateStaticParams = () => announcedProjects.map((p) => ({ slug: p.slug }))
@@ -81,7 +82,7 @@ export default async function ProjectPage({ params }: Props) {
             ))}
             <div className="links">
               <Prefill project={p.name}>
-                <span className="lt">Enquire</span> <i>→</i>
+                <span className="lt">Enquire</span> <Ar />
               </Prefill>
               <Arrow href="#viewing">Book a viewing</Arrow>
               <Arrow href="#enquire" wa>
@@ -123,7 +124,7 @@ export default async function ProjectPage({ params }: Props) {
                 <Arrow href={href}>See the homes</Arrow>
               ) : (
                 <Prefill project={p.name} msg={`I'd like to know more about ${name} at ${p.name}.`}>
-                  <span className="lt">Ask about {name}</span> <i>→</i>
+                  <span className="lt">Ask about {name}</span> <Ar />
                 </Prefill>
               )
             }
@@ -159,9 +160,7 @@ export default async function ProjectPage({ params }: Props) {
                   <span data-st-text="">{STATUS[h.status]}</span>
                 </span>
                 <span role="cell" className="x">{priceText(h)}</span>
-                <span role="cell" className="hl-go" aria-hidden="true">
-                  →
-                </span>
+                <span role="cell" className="hl-go" aria-hidden="true"><Icon name="arrow" /></span>
               </a>
             ))}
           </div>
@@ -211,7 +210,10 @@ export default async function ProjectPage({ params }: Props) {
             </span>
             <ul className="amen-list">
               {p.amenities.map((a) => (
-                <li key={a}>{a}</li>
+                <li key={a}>
+                  <Icon name={iconFor(a, 'home')} />
+                  {a}
+                </li>
               ))}
             </ul>
             <Note>{p.amenitiesNote}</Note>
@@ -250,11 +252,17 @@ export default async function ProjectPage({ params }: Props) {
         <Cutout art="almond" at="viewing" tilt={6} sway={8} delay={2} depth={0.8} />
         <div className="big2" data-dim="">
           <Prefill className="dimi" project={p.name} msg={`Please send me the ${p.name} brochure.`}>
-            <h3>Get the brochure →</h3>
+            <Icon name="brochure" className="bi" />
+            <h3>
+              Get the brochure <Ar />
+            </h3>
             <p className="soft">Plans, specification and the payment schedule in one PDF.</p>
           </Prefill>
           <Prefill className="dimi" project={p.name} msg={`I'd like to book a viewing at ${p.name}.`}>
-            <h3>Book a viewing →</h3>
+            <Icon name="calendar" className="bi" />
+            <h3>
+              Book a viewing <Ar />
+            </h3>
             <p className="soft">On site, at our office, or by video call.</p>
           </Prefill>
         </div>
