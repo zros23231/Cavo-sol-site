@@ -5,6 +5,9 @@
   "compatibility_date": "2026-12-01",
   "compatibility_flags": ["nodejs_compat"],
   "observability": { "enabled": true },
+  // Build the static site before every deploy, so a deploy never ships a
+  // missing or stale out/ whatever the dashboard's build command is.
+  "build": { "command": "pnpm run build", "watch_dir": ["src", "content"] },
   // The site itself: static pages built by `next build` into out/.
   // Served straight from Cloudflare's edge without running any code.
   "assets": {
