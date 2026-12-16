@@ -106,8 +106,8 @@ export function TypeSlider({
   action,
 }: {
   label: string
-  items: { name: string; beds: string; size: string; status: string; image?: string | null }[]
-  action?: (name: string) => ReactNode
+  items: { name: string; beds: string; size: string; status: string; image?: string | null; text?: string; href?: string }[]
+  action?: (name: string, href?: string) => ReactNode
 }) {
   const n = items.length
   return (
@@ -142,13 +142,13 @@ export function TypeSlider({
                 </dt>
                 <dd data-sc="">{t.size}</dd>
               </dl>
-              <Ph className="sl-ph" src={t.image} caption="Plan to come" />
+              <Ph className={`sl-ph${t.image?.includes('/plans/') ? ' plan' : ''}`} src={t.image} alt={t.image?.includes('/plans/') ? `Floor plan of ${t.name}` : ''} caption="Plan to come" />
               <div className="sl-r">
                 <p className="cap" data-sc="">
                   {STATUS[t.status] ?? t.status}
                 </p>
-                <p data-sp="">Plan, orientation, terrace and price appear here once confirmed.</p>
-                <div data-sc="">{action?.(t.name)}</div>
+                <p data-sp="">{t.text ?? 'Plan, orientation, terrace and price appear here once confirmed.'}</p>
+                <div data-sc="">{action?.(t.name, t.href)}</div>
               </div>
             </div>
             <h3 className="sl-name">{t.name}</h3>

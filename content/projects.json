@@ -4,20 +4,21 @@
     "number": 1,
     "name": "Sol Marina",
     "byline": "By Cavo Sol",
-    "location": "Limassol",
+    "location": "Agios Ioannis, Limassol",
     "stage": "reserving",
     "featured": true,
     "announced": true,
     "emblem": "sm",
-    "summary": "Residences by the marina, open to the sea and the afternoon light.",
-    "statement": "Residences facing the sea and the afternoon light.",
+    "summary": "Eight two-bedroom residences in Agios Ioannis, Limassol, about 1.2 km from the sea.",
+    "statement": "Eight residences, two to a floor, each with a wide balcony along the living room.",
     "description": [
-      "A short description of the building, the architecture and the setting goes here once you send it."
+      "Sol Marina is a small building of eight two-bedroom residences in Agios Ioannis, Limassol, about 1.2 km from the sea.",
+      "Each floor holds two mirrored homes of about 89 m², with two bathrooms, an open kitchen, dining and living room, and a 15 m² balcony along the living room. Cars park under the building."
     ],
     "heroImage": null,
     "cardImage": "/media/mood/07-sol-marina-table.webp",
     "heroCaption": "Render goes here once cleared. Until then, a site photograph.",
-    "residencesCount": null,
+    "residencesCount": 8,
     "fromPrice": null,
     "delivery": null,
     "payment": {
@@ -28,67 +29,53 @@
     "types": [
       {
         "name": "Residence A",
-        "beds": "1 bedroom",
-        "size": "about 60 m²",
+        "beds": "2 bedrooms, 2 bathrooms",
+        "size": "about 89 m² + 17 m² balconies",
         "status": "available",
-        "image": "/media/mood/08-residence-a.webp"
+        "image": "/media/plans/sol-marina/flat-a.webp",
+        "text": "Four homes, one on each floor, numbers 101 to 401.",
+        "href": "/residences/?layout=A"
       },
       {
         "name": "Residence B",
-        "beds": "2 bedrooms",
-        "size": "about 95 m²",
+        "beds": "2 bedrooms, 2 bathrooms",
+        "size": "about 89 m² + 17 m² balconies",
         "status": "available",
-        "image": "/media/mood/09-residence-b.webp"
-      },
-      {
-        "name": "Residence C",
-        "beds": "3 bedrooms",
-        "size": "about 140 m²",
-        "status": "reserved",
-        "image": "/media/mood/10-residence-c.webp"
-      },
-      {
-        "name": "Penthouse",
-        "beds": "3 bedrooms, roof terrace",
-        "size": "about 180 m²",
-        "status": "available",
-        "image": "/media/mood/11-penthouse.webp"
+        "image": "/media/plans/sol-marina/flat-b.webp",
+        "text": "The mirror of Residence A, numbers 102 to 402.",
+        "href": "/residences/?layout=B"
       }
     ],
-    "typesNote": "Sample rows to show the layout. Real types, sizes and availability to come.",
+    "typesNote": "Plans from the architect's proposal. Areas are approximate; prices on request.",
     "amenities": [
-      "Pool and sun deck",
-      "Gym",
-      "Covered parking",
-      "Storage rooms",
-      "Gardens",
-      "Lifts and video entry",
-      "Solar water heating",
-      "EV charging"
+      "Covered parking under the building",
+      "Two bathrooms in every home",
+      "A 15 m² balcony along each living room",
+      "Two homes per floor"
     ],
-    "amenitiesNote": "Typical items to show the layout, not confirmed.",
+    "amenitiesNote": "From the architect's proposal. Finishes and extras to be confirmed.",
     "mapImage": null,
-    "mapCaption": "Map of the site, marina, beaches and airports",
+    "mapCaption": "Map of the site, the sea, beaches and airports",
     "gallery": [
       {
         "image": null,
-        "caption": "Site view, photo or cleared render"
+        "caption": "The building, photo or cleared render"
       },
       {
         "image": null,
-        "caption": "Residence interior, photo or cleared render"
+        "caption": "Living room, photo or cleared render"
       },
       {
         "image": null,
-        "caption": "Terrace, photo or cleared render"
+        "caption": "Balcony, photo or cleared render"
       },
       {
         "image": null,
-        "caption": "Pool deck, photo or cleared render"
+        "caption": "The street, photo to come"
       },
       {
         "image": null,
-        "caption": "The marina, photo or cleared render"
+        "caption": "The sea, 1.2 km away, photo to come"
       }
     ],
     "brochure": null,
@@ -168,33 +155,132 @@
       "sampleNote": "Stand-in model and sample data. The real Sol Marina model replaces it once cleared."
     },
     "seo": {
-      "title": "Sol Marina, Limassol",
-      "description": "Residences by the Limassol marina, open to the sea and the afternoon light. Reserve with 10% and pay the balance over 18 months."
+      "title": "Sol Marina, Agios Ioannis, Limassol",
+      "description": "Eight two-bedroom residences in Agios Ioannis, Limassol, about 1.2 km from the sea. Reserve with 10% and pay the balance over 18 months."
     },
-    "pins": [
-      {
-        "x": 30,
-        "y": 70,
-        "title": "Pool and sun deck",
-        "text": "Photograph or cleared render to come."
-      },
-      {
-        "x": 62,
-        "y": 46,
-        "title": "Terraces facing the sun",
-        "text": "Orientation and terrace sizes to be confirmed per residence."
-      },
-      {
-        "x": 78,
-        "y": 76,
-        "title": "Gardens",
-        "text": "Planting plan and photographs to come."
-      }
-    ],
+    "pins": [],
     "architecture": {
       "title": "The *architecture*",
       "text": "Clean lines, deep terraces and shade where the afternoon sun is strongest. Architecture drawings and renders appear here once they are cleared.",
       "caption": "Cleared architecture render to come"
+    },
+    "layouts": [
+      {
+        "key": "A",
+        "name": "Residence A",
+        "beds": 2,
+        "baths": 2,
+        "area": 89,
+        "balcony": 17,
+        "rooms": [
+          [
+            "Living room",
+            23
+          ],
+          [
+            "Kitchen",
+            12
+          ],
+          [
+            "Dining",
+            7
+          ],
+          [
+            "Main bedroom",
+            15
+          ],
+          [
+            "Second bedroom",
+            11
+          ],
+          [
+            "Bathroom",
+            4
+          ],
+          [
+            "Shower room",
+            4
+          ],
+          [
+            "Hall",
+            3
+          ],
+          [
+            "Front balcony",
+            15
+          ],
+          [
+            "Side balcony",
+            2
+          ]
+        ],
+        "plan": "/media/plans/sol-marina/flat-a.webp",
+        "floorPlan": "/media/plans/sol-marina/floor-a.webp",
+        "side": "left",
+        "mood": "/media/mood/08-residence-a.webp"
+      },
+      {
+        "key": "B",
+        "name": "Residence B",
+        "beds": 2,
+        "baths": 2,
+        "area": 89,
+        "balcony": 17,
+        "rooms": [
+          [
+            "Living room",
+            23
+          ],
+          [
+            "Kitchen",
+            12
+          ],
+          [
+            "Dining",
+            7
+          ],
+          [
+            "Main bedroom",
+            15
+          ],
+          [
+            "Second bedroom",
+            11
+          ],
+          [
+            "Bathroom",
+            4
+          ],
+          [
+            "Shower room",
+            4
+          ],
+          [
+            "Hall",
+            3
+          ],
+          [
+            "Front balcony",
+            15
+          ],
+          [
+            "Side balcony",
+            2
+          ]
+        ],
+        "plan": "/media/plans/sol-marina/flat-b.webp",
+        "floorPlan": "/media/plans/sol-marina/floor-b.webp",
+        "side": "right",
+        "note": "Mirror of Residence A",
+        "mood": "/media/mood/06-collage-linen.webp"
+      }
+    ],
+    "building": {
+      "floors": 4,
+      "perFloor": 2,
+      "ground": "Covered parking",
+      "roof": "Roof",
+      "plansNote": "Plans from the architect's proposal. Areas are approximate and may change in the final design."
     }
   },
   {

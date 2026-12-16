@@ -595,11 +595,16 @@ export function once(lenis: Lenis | null) {
   const rail = document.getElementById('rail')
   if (rail && lenis) {
     const lab = rail.querySelector('.rail-n')!
+    let liveT: ReturnType<typeof setTimeout> | undefined
     const upd = () => {
       const max = document.documentElement.scrollHeight - innerHeight
       const p = max > 0 ? Math.min(1, Math.max(0, scrollY / max)) : 0
       rail.style.setProperty('--p', String(p))
       lab.textContent = String(Math.round(p * 100)).padStart(2, '0')
+      // the number shows while the page moves, then fades so it never sits over a headline
+      rail.classList.add('live')
+      clearTimeout(liveT)
+      liveT = setTimeout(() => rail.classList.remove('live'), 900)
     }
     lenis.on('scroll', upd)
     addEventListener('resize', upd)

@@ -8,7 +8,7 @@
 import gsap from 'gsap'
 import { useEffect, useLayoutEffect, useMemo, useRef, useState, type KeyboardEvent as RKE } from 'react'
 
-import type { Residence, Status, Twin } from '@/lib/content'
+import type { SampleUnit as Residence, Status, Twin } from '@/lib/content'
 
 import { D } from './era'
 import type { Scene, Unit } from './twin/scene'

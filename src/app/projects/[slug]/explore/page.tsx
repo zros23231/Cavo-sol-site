@@ -2,7 +2,7 @@ import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 
 import Explorer from '@/components/Explorer'
-import { announcedProjects, getProject, residencesOf } from '@/lib/content'
+import { announcedProjects, getProject, twinSampleOf } from '@/lib/content'
 
 export const dynamicParams = false
 export const generateStaticParams = () => announcedProjects.filter((p) => p.twin?.enabled).map((p) => ({ slug: p.slug }))
@@ -22,7 +22,7 @@ export default async function ExplorePage({ params }: Props) {
       slug={p.slug}
       name={p.name}
       twin={p.twin}
-      residences={residencesOf(p.slug)}
+      residences={twinSampleOf(p.slug)}
       payment={{ deposit: p.payment?.deposit ?? 10, months: p.payment?.months ?? 18 }}
     />
   )

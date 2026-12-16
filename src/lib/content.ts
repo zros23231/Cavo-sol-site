@@ -5,10 +5,12 @@ import postsJson from '@content/posts.json'
 import projectsJson from '@content/projects.json'
 import residencesJson from '@content/residences.json'
 import settingsJson from '@content/settings.json'
+import twinSampleJson from '@content/twin-sample.json'
 
 export type Status = 'available' | 'reserved' | 'sold'
 
-export type Residence = {
+/** A unit in the stand-in 3D explorer. Sample data only (content/twin-sample.json) until the real twin is cleared. */
+export type SampleUnit = {
   code: string
   project: string
   floor: number
@@ -26,6 +28,41 @@ export type Residence = {
   interior: string[]
   views: string[]
   tour: string | null
+}
+
+/** A floor layout shared by several residences: rooms, sizes and the plan drawings. */
+export type Layout = {
+  key: string
+  name: string
+  beds: number
+  baths: number
+  /** Interior, m² (approximate). */
+  area: number
+  /** Balconies and terraces together, m². */
+  balcony: number
+  rooms: [string, number][]
+  /** This residence alone. */
+  plan: string | null
+  /** The whole floor with this residence in full ink and its neighbour faded. */
+  floorPlan: string | null
+  /** Where it sits on the floor plan, left to right. */
+  side?: 'left' | 'right'
+  /** Mood picture for the residence page until real interiors are cleared. */
+  mood?: string | null
+  note?: string
+}
+
+/** A real residence for sale. Size and rooms come from its layout. */
+export type Residence = {
+  code: string
+  project: string
+  floor: number
+  layout: string
+  status: Status
+  price: number | null
+  showPrice: boolean
+  pictures?: string[]
+  stegaUnitId?: string
 }
 
 export type Poi = { title: string; text: string; opens: string; pos: [number, number, number] }
@@ -62,7 +99,7 @@ export type Project = {
   fromPrice?: number | null
   delivery?: string | null
   payment?: { deposit: number; months: number; note?: string }
-  types?: { name: string; beds: string; size: string; status: string; image?: string | null }[]
+  types?: { name: string; beds: string; size: string; status: string; image?: string | null; text?: string; href?: string }[]
   typesNote?: string
   amenities?: string[]
   amenitiesNote?: string
@@ -71,6 +108,8 @@ export type Project = {
   gallery?: { image: string | null; caption: string }[]
   brochure?: string | null
   twin?: Twin
+  layouts?: Layout[]
+  building?: { floors: number; perFloor: number; ground: string; roof: string; plansNote?: string }
   pins?: { x: number; y: number; title: string; text: string }[]
   architecture?: { title: string; text: string; caption: string; image?: string | null }
   seo?: { title?: string; description?: string }
@@ -107,12 +146,25 @@ export const settings = settingsJson as Settings
 export const pages = pagesJson
 export const projects = (projectsJson as Project[]).slice().sort((a, b) => a.number - b.number)
 export const residences = residencesJson as Residence[]
+export const twinSample = twinSampleJson as SampleUnit[]
 export const posts = (postsJson as Post[]).slice().sort((a, b) => b.date.localeCompare(a.date))
 
 export const announcedProjects = projects.filter((p) => p.announced)
 export const featuredProject = projects.find((p) => p.featured && p.announced) ?? announcedProjects[0]
 export const getProject = (slug: string) => announcedProjects.find((p) => p.slug === slug)
-export const residencesOf = (slug: string) => residences.filter((r) => r.project === slug)
+export const twinSampleOf = (slug: string) => twinSample.filter((r) => r.project === slug)
+
+/** A residence joined with its project and layout, ready for cards and pages. */
+export type Home = Residence & { id: string; p: Project; l: Layout }
+export const homes: Home[] = residences.flatMap((r) => {
+  const p = announcedProjects.find((x) => x.slug === r.project)
+  const l = p?.layouts?.find((x) => x.key === r.layout)
+  return p && l ? [{ ...r, id: `${r.project}-${r.code}`, p, l }] : []
+})
+export const homesOf = (slug: string) => homes.filter((h) => h.project === slug)
+export const getHome = (id: string) => homes.find((h) => h.id === id)
+export const floorWord = (f: number) => ['Ground', 'First', 'Second', 'Third', 'Fourth', 'Fifth', 'Sixth', 'Seventh', 'Eighth', 'Ninth', 'Tenth'][f] ?? `Floor ${f}`
+export const priceText = (h: Residence) => (h.status === 'sold' ? 'Sold' : h.showPrice && h.price ? eur(h.price) : 'Price on request')
 export const getPost = (slug: string) => posts.find((p) => p.slug === slug)
 
 export const STAGE: Record<Project['stage'], string> = {
