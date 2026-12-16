@@ -4,6 +4,7 @@ import { notFound } from 'next/navigation'
 import { Prefill } from '@/components/Client'
 import { FloorKey } from '@/components/FloorKey'
 import { Crumb, Ph } from '@/components/bits'
+import { ResidenceCard } from '@/components/ResidenceCard'
 import { PlanViewer, SaveButton, type Shot } from '@/components/Residences'
 import {
   STATUS,
@@ -188,41 +189,8 @@ export default async function ResidencePage({ params }: Props) {
               Similar <em>options</em>
             </h2>
             <ul className="rgrid rgrid-s">
-              {sim.map((x) => (
-                <li className="rc" key={x.id} data-st={x.status}>
-                  <a href={`/residences/${x.id}/`} className="rc-a">
-                    <span className="rc-top">
-                      <span className="rc-no">
-                        <small>No.</small>
-                        {x.code}
-                      </span>
-                      <span className="rc-st">
-                        <i />
-                        {STATUS[x.status]}
-                      </span>
-                    </span>
-                    <span className="rc-plan" aria-hidden="true">
-                      <span className="rc-sun" />
-                      {/* eslint-disable-next-line @next/next/no-img-element */}
-                      {x.l.plan ? (
-                        <img src={x.l.plan} alt="" loading="lazy" decoding="async" />
-                      ) : null}
-                    </span>
-                    <span className="rc-meta">
-                      <b>
-                        {x.l.beds} bed / {x.l.area} m²
-                      </b>
-                      <span>{floorWord(x.floor)} floor</span>
-                    </span>
-                    <span className="rc-foot">
-                      <span>{x.l.name}</span>
-                      <span>{priceText(x)}</span>
-                    </span>
-                    <span className="rc-go" aria-hidden="true">
-                      View <i>→</i>
-                    </span>
-                  </a>
-                </li>
+              {sim.map((x, i) => (
+                <ResidenceCard h={x} i={i} key={x.id} save />
               ))}
             </ul>
           </div>

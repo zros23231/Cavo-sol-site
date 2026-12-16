@@ -737,3 +737,10 @@ header[data-on=sand],.rail[data-on=sand]{--bg:#efe5d8;--ink:#1b140f;--soft:#6e5f
 .snd-f{margin:10px 0 0;font-size:12.5px;color:var(--soft)}
 @media(max-width:991px){.snd-panel{top:calc(100% + 8px)}}
 @media(prefers-reduced-motion:reduce){.snd-bars i{animation:none!important}.snd-panel{animation:none}}
+/* home: choose a residence */
+.hres-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(260px,420px);align-items:end;gap:clamp(24px,4vw,64px);margin-bottom:clamp(28px,4vw,56px)}
+.hres-side{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:24px}
+.hres-side p{margin:0}
+@media(max-width:900px){.hres-head{grid-template-columns:minmax(0,1fr)}}
+.hres-row{padding-bottom:0}
+.rgrid:not(.g){padding-inline:0}

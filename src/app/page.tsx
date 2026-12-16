@@ -1,7 +1,8 @@
 import { DayDusk, Prefill, Strip } from '@/components/Client'
 import { Arrow, CircleLink, Note, Ph, Ticks, TypeSlider } from '@/components/bits'
 import { Giant, Lockup, Mark } from '@/components/marks'
-import { CATEGORY, STAGE, featuredProject as p, inWords, monthYear, pages, posts } from '@/lib/content'
+import { ResidenceCard } from '@/components/ResidenceCard'
+import { CATEGORY, STAGE, featuredProject as p, homes, homesOf, inWords, monthYear, pages, posts } from '@/lib/content'
 import { Italic, WithSun } from '@/lib/text'
 
 /** How fast each collage picture travels past the pinned title (1 = a third of the screen either way). */
@@ -11,6 +12,10 @@ export default function Home() {
   const h = pages.home
   const pay = p.payment
   const c = h.collage
+  const hs = homesOf(p.slug)
+    .filter((x) => x.status !== 'sold')
+    .sort((a, b) => b.floor - a.floor || a.code.localeCompare(b.code))
+    .slice(0, 3)
   return (
     <>
       <section className="hero g" data-hzoom="" data-bg="light">
@@ -140,12 +145,37 @@ export default function Home() {
           <TypeSlider
             label={`Residences at ${p.name}`}
             items={p.types}
-            action={(name) => (
-              <Prefill project={p.name} msg={`I'd like to know more about ${name} at ${p.name}.`}>
-                <span className="lt">Ask about {name}</span> <i>→</i>
-              </Prefill>
-            )}
+            action={(name, href) =>
+              href ? (
+                <Arrow href={href}>See the homes</Arrow>
+              ) : (
+                <Prefill project={p.name} msg={`I'd like to know more about ${name} at ${p.name}.`}>
+                  <span className="lt">Ask about {name}</span> <i>→</i>
+                </Prefill>
+              )
+            }
           />
+        </section>
+      ) : null}
+
+      {hs.length ? (
+        <section className="sec g hres" data-bg="light" aria-labelledby="hres-t">
+          <div className="hres-head">
+            <h2 className="bigt bigt-s" id="hres-t">
+              Choose a <em>residence</em>
+            </h2>
+            <div className="hres-side">
+              <p className="soft" data-r="p">
+                {inWords(homes.length).replace(/^./, (c) => c.toUpperCase())} homes at {p.name}, each with its plan, floor and rooms. Save the ones you like and book a viewing.
+              </p>
+              <CircleLink href="/residences/">View all residences</CircleLink>
+            </div>
+          </div>
+          <ul className="rgrid hres-row">
+            {hs.map((x, i) => (
+              <ResidenceCard h={x} i={i} key={x.id} save />
+            ))}
+          </ul>
         </section>
       ) : null}
 
@@ -197,18 +227,18 @@ export default function Home() {
         <Note>{h.journalNote}</Note>
       </section>
 
-      {p.twin?.enabled && (
+      {homes.length ? (
         <section className="ctab sunb" data-bg="sun">
           <div className="g ctab-in">
-            <p className="cap">{p.name} in 3D</p>
+            <p className="cap">{p.name}</p>
             <h2>
-              Choose your residence <em>on the building.</em>
+              Two homes to a floor. <em>Choose yours.</em>
             </h2>
-            <p data-r="p">Turn the building, see which homes are free, check the light at any hour, and book a viewing from the residence you like.</p>
-            <CircleLink href={`/projects/${p.slug}/explore/`}>Open the 3D view</CircleLink>
+            <p data-r="p">See every plan, save the ones you like, and book a viewing from the residence page.</p>
+            <CircleLink href="/residences/">View residences</CircleLink>
           </div>
         </section>
-      )}
+      ) : null}
     </>
   )
 }
