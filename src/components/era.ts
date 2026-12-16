@@ -63,6 +63,19 @@ export function chars(els: Element[] | NodeListOf<Element>, mode: Mode, delay = 
   })
 }
 
+/** The arch mark draws itself: the two outlines, the cape, the sea line by line, then the sun rises. */
+export function drawMark(svg: Element, vars: gsap.TimelineVars = {}) {
+  const tl = gsap.timeline(vars)
+  svg.querySelectorAll<SVGPathElement>('path[stroke]').forEach((p, i) => {
+    const len = p.getTotalLength()
+    tl.fromTo(p, { strokeDasharray: len, strokeDashoffset: len }, { strokeDashoffset: 0, duration: i < 2 ? 1.5 : 1.1, ease: 'power2.inOut' }, i < 2 ? i * 0.12 : 0.55)
+  })
+  tl.fromTo(svg.querySelectorAll('line'), { scaleX: 0, transformOrigin: '0% 50%' }, { scaleX: 1, duration: 0.9, ease: 'power4.out', stagger: 0.035 }, 0.5)
+  tl.fromTo(svg.querySelector('circle'), { y: 28 }, { y: 0, duration: 1.5, ease: 'csOut' }, 0.65)
+  tl.fromTo(svg.querySelectorAll('path:not([stroke])'), { opacity: 0 }, { opacity: 1, duration: 0.8, stagger: 0.04, ease: 'csOut' }, 1)
+  return tl
+}
+
 /** Paragraphs: each line rises out of its own mask. */
 export function lines(els: Element[] | NodeListOf<Element>, mode: Mode, delay = DELAY) {
   ;[...els].forEach((e: El, i) => {
@@ -193,7 +206,7 @@ export function page(root: HTMLElement, lenis: Lenis | null) {
   // 5. home hero: the arch picture zooms and the wordmark drifts as you scroll away
   const hz = root.querySelector<HTMLElement>('[data-hzoom]')
   if (hz) {
-    const pic = hz.querySelector('.heroimg')
+    const pic = hz.querySelector('.heroframe') ?? hz.querySelector('.heroimg')
     const inner = hz.querySelectorAll('.heroimg .img, .heroimg .sky')
     const chs = hz.querySelectorAll('.giant .ch')
     const tl = gsap.timeline({ scrollTrigger: { trigger: hz, start: 'top top', end: 'bottom top', scrub: true } })
@@ -558,8 +571,8 @@ export function once(lenis: Lenis | null) {
   const offs: (() => void)[] = []
 
   // badge turns slowly; scrolling speeds it up and sets its direction
-  const ring = document.querySelector<HTMLElement>('.badge-ring')
-  if (ring) {
+  const ring = document.querySelectorAll<HTMLElement>('.badge-ring')
+  if (ring.length) {
     const sp = { v: 24 }
     let dir = 1,
       rot = 0,

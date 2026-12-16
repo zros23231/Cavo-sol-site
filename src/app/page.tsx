@@ -21,7 +21,9 @@ export default function Home() {
           </a>
         </div>
         <Giant />
-        <DayDusk caption={h.heroCaption} day={h.heroDay} dusk={h.heroDusk} />
+        <div className="heroframe">
+          <DayDusk caption={h.heroCaption} day={h.heroDay} dusk={h.heroDusk} />
+        </div>
         <div className="heroline">
           <h1>
             <Italic text={h.heading} />
@@ -184,7 +186,7 @@ export default function Home() {
         </div>
         <div className="idx" data-dim="">
           {posts.slice(0, 3).map((j) => (
-            <a href={`/journal/${j.slug}/`} key={j.slug} data-dim-item="">
+            <a href={`/journal/${j.slug}/`} key={j.slug} data-hov={j.cover ?? ''} data-dim-item="">
               <span className="cap d">{monthYear(j.date)}</span>
               <span className="t">{j.title}</span>
               <span className="cap k">{CATEGORY[j.category]}</span>

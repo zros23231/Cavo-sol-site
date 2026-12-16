@@ -182,11 +182,6 @@ footer{border-top:1px solid var(--ink);padding-top:48px;overflow:hidden}
 
 .curtain{position:fixed;inset:0;z-index:40;background:var(--bg);pointer-events:none;opacity:0;transition:opacity .45s var(--w)}
 .curtain.on{opacity:1}
-.loader{position:fixed;inset:0;z-index:50;background:#fff;color:#111;display:grid;place-items:center;transition:clip-path 1s var(--w);clip-path:inset(0)}
-.loader.go{clip-path:inset(0 0 100% 0)}
-.loader .wm{font-size:clamp(44px,8vw,96px)}
-.loader .ln{position:absolute;left:max(4vw,16px);right:max(4vw,16px);bottom:40px;height:1px;background:#e4e0da}
-.loader .ln i{display:block;height:1px;width:0;background:#111;transition:width .2s linear}
 .view[hidden]{display:none}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}.cur{display:none}}
 
@@ -202,8 +197,6 @@ html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!
 @media(pointer:coarse){.cur{display:none}}
 .wipe{position:fixed;inset:0;z-index:45;pointer-events:none;background:var(--ink);clip-path:inset(100% 0 0 0 round 50vw 50vw 0 0)}
 .wipe .wm{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);color:var(--bg);font-size:clamp(40px,7vw,90px)}
-.loader .num{position:absolute;right:max(4vw,16px);bottom:56px;font:400 clamp(40px,6vw,80px)/1 var(--f-serif),serif}
-.loader .wm>span{display:inline-flex;overflow:hidden}
 .heroimg .sunh{will-change:transform}
 .statement .word{opacity:.14}
 
@@ -222,10 +215,6 @@ html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!
 .lockup .t5s{font-size:clamp(12px,1vw,15px);display:block;margin-top:14px}
 .feat .lockup svg{height:clamp(90px,9vw,150px);width:calc(clamp(90px,9vw,150px)*.677)}
 .feat .lockup .t5{font-size:clamp(28px,3.4vw,56px)}
-.loader .lk{display:grid;justify-items:center;gap:22px}
-.loader .lk svg{height:clamp(140px,22vh,220px);width:calc(clamp(140px,22vh,220px)*.677);overflow:visible}
-.loader .lk .t5{font-size:clamp(28px,4vw,48px);margin-right:-.24em}
-.loader .lk .t5s{font-size:13px;margin-right:-.32em}
 .wipe .brand{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);color:var(--bg);--bg:var(--ink)}
 .wipe .brand svg{height:90px;width:61px}.wipe .brand .t5{font-size:clamp(22px,3vw,36px)}
 /* inner pages */

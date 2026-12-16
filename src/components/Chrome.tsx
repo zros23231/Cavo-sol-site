@@ -1,18 +1,19 @@
 import { announcedProjects, settings } from '@/lib/content'
 
-import { Badge, Brand, Giant } from './marks'
+import { ArchMark, Badge, Giant } from './marks'
 
 const nav = () => {
   const main = announcedProjects[0]
+  const pic = (k: string) => settings.menuPictures?.[k] ?? null
   return [
-    ...(main ? [{ href: `/projects/${main.slug}/`, label: main.name, k: `N°${main.number}` }] : []),
-    ...(main?.twin?.enabled ? [{ href: `/projects/${main.slug}/explore/`, label: `Explore ${main.name}`, k: '3D' }] : []),
-    { href: '/projects/', label: 'Projects', k: '' },
-    { href: '/about/', label: 'About', k: '' },
-    { href: '/living-in-limassol/', label: 'Living in Limassol', k: '' },
-    { href: '/buying-in-cyprus/', label: 'Buying in Cyprus', k: '' },
-    { href: '/journal/', label: 'Journal', k: '' },
-    { href: '/contact/', label: 'Contact', k: '' },
+    ...(main ? [{ href: `/projects/${main.slug}/`, label: main.name, k: `N°${main.number}`, pic: main.cardImage ?? main.heroImage ?? null }] : []),
+    ...(main?.twin?.enabled ? [{ href: `/projects/${main.slug}/explore/`, label: `Explore ${main.name}`, k: '3D', pic: pic('explore') }] : []),
+    { href: '/projects/', label: 'Projects', k: '', pic: pic('projects') },
+    { href: '/about/', label: 'About', k: '', pic: pic('about') },
+    { href: '/living-in-limassol/', label: 'Living in Limassol', k: '', pic: pic('limassol') },
+    { href: '/buying-in-cyprus/', label: 'Buying in Cyprus', k: '', pic: pic('buying') },
+    { href: '/journal/', label: 'Journal', k: '', pic: pic('journal') },
+    { href: '/contact/', label: 'Contact', k: '', pic: pic('contact') },
   ]
 }
 
@@ -23,8 +24,11 @@ export function Header() {
     <>
       <header id="hdr" data-theme="">
         <a className="brand hbrand" href="/" aria-label="Cavo Sol home">
-          <Badge />
-          <span className="t5">Cavo Sol</span>
+          <ArchMark uid="qHdr" className="hb-mark" />
+          <span className="hb-name">
+            <span className="t5">Cavo Sol</span>
+            <span className="hb-sub">Limassol · Cyprus</span>
+          </span>
         </a>
         <div className="hr">
           {main && (
@@ -58,7 +62,13 @@ export function Header() {
       </header>
       <div className="menu" id="menu" role="dialog" aria-modal="true" aria-label="Menu">
         <div className="top">
-          <Brand href={null} />
+          <span className="brand hbrand">
+            <ArchMark uid="qMenu" className="hb-mark" />
+            <span className="hb-name">
+              <span className="t5">Cavo Sol</span>
+              <span className="hb-sub">Limassol · Cyprus</span>
+            </span>
+          </span>
           <button type="button" id="mclose" className="mclose" data-roll="">
             <span className="lt">Close</span>
             <span className="mi x" aria-hidden="true">
@@ -67,14 +77,29 @@ export function Header() {
             </span>
           </button>
         </div>
-        <nav aria-label="Main" data-dim="">
-          {nav().map((n) => (
-            <a href={n.href} key={n.href} data-dim-item="">
-              <small>{n.k}</small>
-              <span className="ml">{n.label}</span>
-            </a>
-          ))}
-        </nav>
+        <div className="m-mid">
+          <nav aria-label="Main" data-dim="">
+            {nav().map((n) => (
+              <a href={n.href} key={n.href} data-dim-item="">
+                <small>{n.k}</small>
+                <span className="ml">{n.label}</span>
+              </a>
+            ))}
+          </nav>
+          <div className="m-pic" aria-hidden="true">
+            <div className="m-frame">
+              <div className="m-win">
+                {nav().map((n, i) =>
+                  n.pic ? (
+                    // eslint-disable-next-line @next/next/no-img-element
+                    <img key={n.href} className="m-img" data-i={i} data-src={n.pic} alt="" decoding="async" />
+                  ) : null,
+                )}
+              </div>
+            </div>
+            <span className="m-cap" id="mcap" />
+          </div>
+        </div>
         <div className="bot cap">
           <span>{settings.city}</span>
           <a href={`mailto:${settings.email}`}>{settings.email}</a>
@@ -186,14 +211,25 @@ export function Footer() {
             </a>
           </div>
         </div>
-        <Giant className="fwm" />
+        <div className="fbrand">
+          <ArchMark uid="qFtr" className="fb-mark" />
+          <div className="fb-word">
+            <Giant className="fwm" />
+            <p className="fb-sub">
+              <span>Residences facing the sun</span>
+              <span>Limassol, Cyprus</span>
+            </p>
+          </div>
+        </div>
         <div className="legal-line cap">
           <span>
             © {new Date().getFullYear()} {settings.legalName}
           </span>
           <span className="moodnote">Pictures are mood images, not photographs of our developments.</span>
-          <a href="#top" className="totop" data-roll="">
-            <span className="lt">To top</span> ↑
+          <a href="#top" className="totop seal" aria-label="Back to top">
+            <Badge uid="fcirc">
+              <span className="seal-up">↑</span>
+            </Badge>
           </a>
         </div>
       </div>

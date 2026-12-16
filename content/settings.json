@@ -12,5 +12,15 @@
     "en"
   ],
   "replyTime": "We reply within one working day.",
-  "_note": "Phone, WhatsApp, address and hours are still to come from the owner."
+  "_note": "Phone, WhatsApp, address and hours are still to come from the owner.",
+  "menuPictures": {
+    "explore": "/media/mood/08-residence-a.webp",
+    "projects": "/media/mood/12-gallery-marina.webp",
+    "about": "/media/mood/06-collage-linen.webp",
+    "limassol": "/media/mood/18-limassol-marina.webp",
+    "buying": "/media/mood/15-gallery-terrace.webp",
+    "journal": "/media/mood/19-limassol-old-town.webp",
+    "contact": "/media/mood/02-hero-dusk.webp"
+  },
+  "_menuNote": "menuPictures: the picture shown in the menu's arch when a link is hovered. The featured project uses its own card image."
 }

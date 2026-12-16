@@ -11,6 +11,8 @@ import Lenis from 'lenis'
 import { usePathname, useRouter } from 'next/navigation'
 import { useEffect, useRef } from 'react'
 
+import { duskNow } from '@/lib/dusk'
+
 import * as era from './era'
 
 const EO = 'power4.out'
@@ -101,7 +103,20 @@ export function Motion() {
         else st.lenis.start()
       }
       if (o) {
+        // the menu's arch: load its pictures once, mark this page's link and show its picture
+        const links = [...menu.querySelectorAll<HTMLAnchorElement>('nav a')]
+        for (const im of menu.querySelectorAll<HTMLImageElement>('.m-img[data-src]')) {
+          im.src = im.dataset.src!
+          im.removeAttribute('data-src')
+        }
+        let here = links.findIndex((a) => norm(a.getAttribute('href')!) === norm(location.pathname))
+        links.forEach((a, i) => (i === here ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current')))
+        if (here < 0) here = 0
+        mcur = -1
+        showPic(here, true)
         if (G) {
+          G.fromTo('#menu .m-win', { clipPath: 'inset(34% 22% 0% 22% round 50vw 50vw 0 0)' }, { clipPath: 'inset(0% 0% 0% 0% round 50vw 50vw 0 0)', duration: 1.2, ease: 'csInOut', delay: 0.15 })
+          G.fromTo('#menu .m-frame', { '--fo': 0 }, { '--fo': 1, duration: 1, ease: 'csOut', delay: 0.7 })
           G.fromTo('#menu nav a', { yPercent: 60, opacity: 0 }, { yPercent: 0, opacity: 1, duration: 0.8, ease: 'csOut', stagger: 0.05, delay: 0.2 })
           era.chars(menu.querySelectorAll('nav .ml'), 'reveal', 0.25)
           era.blocks(menu.querySelectorAll('.bot > *'), 'reveal', 0.5)
@@ -109,6 +124,26 @@ export function Motion() {
         setTimeout(() => mclose.focus(), 50)
       } else if (refocus) mopen.focus()
     }
+    // menu picture: each link brings its own picture up into the arch, over the last one
+    const mwin = menu.querySelector<HTMLElement>('.m-win')
+    const mcap = $('mcap')
+    let mz = 1,
+      mcur = -1
+    function showPic(i: number, instant = false) {
+      if (!mwin || i === mcur) return
+      mcur = i
+      const a = menu.querySelectorAll<HTMLElement>('nav a')[i]
+      if (mcap && a) mcap.textContent = [a.querySelector('small')?.textContent, a.querySelector('.ml')?.textContent].filter(Boolean).join('  ·  ')
+      const im = mwin.querySelector<HTMLImageElement>(`.m-img[data-i="${i}"]`)
+      if (!im) return
+      im.style.zIndex = String(++mz)
+      if (!G || instant) gsap.set(im, { clipPath: 'inset(0% 0% 0% 0%)', scale: 1 })
+      else G.fromTo(im, { clipPath: 'inset(100% 0% 0% 0%)', scale: 1.25 }, { clipPath: 'inset(0% 0% 0% 0%)', scale: 1, duration: 0.8, ease: 'csInOut', overwrite: true })
+    }
+    menu.querySelectorAll<HTMLElement>('nav a').forEach((a, i) => {
+      a.addEventListener('pointerenter', () => showPic(i))
+      a.addEventListener('focus', () => showPic(i))
+    })
     ;(window as unknown as { __closeMenu: () => void }).__closeMenu = () => openM(false, false)
     mopen.addEventListener('click', () => openM(true))
     mclose.addEventListener('click', () => openM(false))
@@ -142,6 +177,26 @@ export function Motion() {
         hx(e.clientX)
         hy(e.clientY)
       }) as EventListener)
+      // the picture that follows the pointer over index rows: each row's picture wipes up over the last
+      let hovSrc = ''
+      const setHov = (src: string) => {
+        if (src === hovSrc) return
+        hovSrc = src
+        const im = document.createElement('img')
+        im.className = 'img'
+        im.alt = ''
+        im.src = src
+        hov.append(im)
+        gsap.fromTo(im, { clipPath: 'inset(100% 0% 0% 0%)', scale: 1.2 }, {
+          clipPath: 'inset(0% 0% 0% 0%)',
+          scale: 1,
+          duration: 0.6,
+          ease: 'csInOut',
+          onComplete: () => {
+            while (hov.children.length > 1 && hov.firstElementChild !== im) hov.firstElementChild!.remove()
+          },
+        })
+      }
       const sel = '[data-cur],.feat .ph,.heroimg'
       on(document, 'pointerover', ((e: PointerEvent) => {
         const t = (e.target as Element).closest<HTMLElement>(sel)
@@ -149,13 +204,16 @@ export function Motion() {
           cur.textContent = t.dataset.cur || (t.closest('.feat') ? 'View' : 'Scroll')
           gsap.to(cur, { scale: 1, opacity: 1, duration: 0.4, ease: EO })
         }
-        const r = (e.target as Element).closest('a.prow')
-        if (r) gsap.to(hov, { opacity: 1, scale: 1, duration: 0.5, ease: EO })
+        const r = (e.target as Element).closest<HTMLElement>('a[data-hov]')
+        if (r?.dataset.hov) {
+          setHov(r.dataset.hov)
+          gsap.to(hov, { opacity: 1, scale: 1, duration: 0.5, ease: EO })
+        }
       }) as EventListener)
       on(document, 'pointerout', ((e: PointerEvent) => {
         const t = (e.target as Element).closest(sel)
         if (t && !t.contains(e.relatedTarget as Node)) gsap.to(cur, { scale: 0, opacity: 0, duration: 0.3 })
-        const r = (e.target as Element).closest('a.prow')
+        const r = (e.target as Element).closest('a[data-hov]')
         if (r && !r.contains(e.relatedTarget as Node)) gsap.to(hov, { opacity: 0, scale: 0.8, duration: 0.3 })
       }) as EventListener)
     }
@@ -215,8 +273,9 @@ export function Motion() {
       }
     }) as EventListener)
 
-    // intro: the name and a count on ink, then an arch opens from below and dives through to the page.
-    // First visit in a session gets the whole sequence; later full loads get the arch only.
+    // intro: the arch mark draws itself and the sun rises, Limassol plays inside the arch,
+    // then the arch window flies into place and becomes the home hero (inner pages: the stage lifts away).
+    // First visit in a session gets the whole sequence; later full loads get a short version.
     const L = $('loader')
     const html = document.documentElement
     if (L) {
@@ -225,58 +284,115 @@ export function Motion() {
       } else {
         const short = html.classList.contains('seen')
         st.lenis?.stop()
-        const big = innerWidth >= 992
-        const w0 = big ? '24vw' : '44vw',
-          w1 = big ? '36vw' : '62vw'
-        const hero = document.querySelector('#main .heroimg, #main .phero .ph')
-        if (hero) gsap.set(hero, { scale: big ? 0.8 : 1.1, transformOrigin: 'center top' })
-        const tl = gsap.timeline({
-          onComplete: () => {
-            L.remove()
-            st.lenis?.start()
-          },
-        })
-        tl.set(L, { '--aw': w0, '--ay': '104vh' })
+        const hold = (e: Event) => e.preventDefault()
+        addEventListener('touchmove', hold, { passive: false })
+        addEventListener('wheel', hold, { passive: false })
+        const lem = $('lem')!
+        const win = $('lwin')!
+        const phs = [...win.querySelectorAll<HTMLImageElement>('.l-ph')]
+        const hero = document.querySelector<HTMLElement>('#main #heroimg')
+        const frame = hero?.closest<HTMLElement>('.heroframe') ?? null
+        const side = [$('lk1')!, $('lk2')!]
+        // the last picture in the arch is the hero's own, so the window lands on exactly what the page shows
+        const heroPic = () => hero?.querySelector<HTMLImageElement>(hero.classList.contains('dusk') || duskNow() ? '.hi-dusk' : '.hi-day') ?? null
+        const last = document.createElement('img')
+        last.className = 'l-ph'
+        last.alt = ''
+        if (!short) for (const im of phs) im.src = im.dataset.src!
+        const tl = gsap.timeline()
+        let t = 0.2 // when the fly starts
+
         if (!short) {
-          const lem = $('lem')!
+          // stage it empty, then let it draw
+          const draw = era.drawMark(lem, { paused: true })
+          L.classList.add('on')
           const o = { v: 0 }
+          const P0 = 1.45,
+            GAP = 0.2
+          const shots = [...phs, last]
+          t = P0 + (shots.length - 1) * GAP + 0.75
           tl.add(() => {
-            for (const p of lem.querySelectorAll<SVGPathElement>('path[fill="none"]')) {
-              const len = p.getTotalLength()
-              gsap.fromTo(p, { strokeDasharray: len, strokeDashoffset: len }, { strokeDashoffset: 0, duration: 1.1, ease: 'power2.inOut' })
-            }
-            gsap.from(lem.querySelectorAll('line'), { scaleX: 0, transformOrigin: '0 50%', duration: 0.7, ease: EO, stagger: 0.025, delay: 0.2 })
-            gsap.from(lem.querySelector('circle'), { y: 30, opacity: 0, duration: 1, ease: EO, delay: 0.45 })
+            draw.play()
             era.chars([$('lt')!], 'reveal', 0.3)
-            era.chars([$('lk1')!, $('lk2')!], 'reveal', 0.5)
-            era.blocks([$('lsub')!], 'reveal', 0.7)
-            gsap.fromTo(L.querySelector('.l-decor'), { opacity: 0, scale: 1.1 }, { opacity: 1, scale: 1, duration: 2.4, ease: 'csOut' })
+            era.chars(side, 'reveal', 0.6)
+            era.blocks([$('lsub')!], 'reveal', 0.8)
+            era.blocks([$('lnum')!], 'reveal', 0.2)
           })
-            .to(o, {
-              v: 100,
-              duration: 2.4,
-              ease: 'csLoad',
-              onUpdate: () => {
-                $('lnum')!.textContent = String(Math.round(o.v))
-                $('prog')!.style.width = o.v + '%'
-              },
-            }, 0.2)
+            .to(o, { v: 100, duration: t - 0.4, ease: 'csLoad', onUpdate: () => ($('lnum')!.textContent = String(Math.round(o.v))) }, 0.2)
             .add(() => {
-              era.chars([$('lt')!, $('lk1')!, $('lk2')!], 'hide', 0)
-              era.blocks([$('lsub')!, L.querySelector('.ln')!, $('lnum')!], 'hide', 0)
-              gsap.to(lem, { opacity: 0, y: -20, duration: 0.4, ease: 'csIn' })
-            })
-            .to({}, { duration: 0.35 })
+              const pic = heroPic()
+              if (pic) last.src = pic.currentSrc || pic.src
+              if (pic) win.append(last)
+            }, P0 + (shots.length - 2) * GAP)
+          shots.forEach((im, i) =>
+            tl.fromTo(im, { clipPath: 'inset(100% 0% 0% 0%)', scale: 1.3 }, { clipPath: 'inset(0% 0% 0% 0%)', scale: 1, duration: 0.75, ease: 'csInOut', immediateRender: false }, P0 + i * GAP),
+          )
+          tl.add(() => {
+            era.chars([$('lt')!, ...side], 'hide', 0)
+            era.blocks([$('lsub')!, $('lnum')!], 'hide', 0)
+          }, t - 0.3)
         } else {
-          tl.set(L.querySelectorAll('.lk,.ln,.num'), { display: 'none' })
+          // a later full load in the same visit: the mark is already there, its picture opens and it lands
+          L.classList.add('on')
+          const pic = heroPic()
+          if (pic) {
+            last.src = pic.currentSrc || pic.src
+            win.append(last)
+            tl.fromTo(last, { clipPath: 'inset(100% 0% 0% 0%)', scale: 1.3 }, { clipPath: 'inset(0% 0% 0% 0%)', scale: 1, duration: 0.75, ease: 'csInOut' }, 0.1)
+            t = 0.75
+          } else t = 0.35
+          tl.add(() => era.blocks([$('lt')!, $('lsub')!], 'hide', 0), t - 0.25)
         }
-        tl.to(L, { '--aw': w1, '--ay': '15vh', duration: 1.5, ease: 'csInOut' })
-          .to(L, { '--aw': '320vw', '--ay': '-120vh', duration: 2.2, ease: 'csDive' }, '>-0.15')
-          .add(() => {
-            if (hero) gsap.to(hero, { scale: 1, duration: 1.5, ease: 'csInOut', clearProps: 'transform' })
-          }, '<')
-          .add(() => build(), '<0.25')
-          .add(() => L.classList.add('gone'), '-=1.2')
+
+        const done = () => {
+          removeEventListener('touchmove', hold)
+          removeEventListener('wheel', hold)
+          L.remove()
+          st.lenis?.start()
+        }
+
+        if (hero) {
+          // the window flies to the hero and takes its shape
+          tl.add(() => {
+            const a = win.getBoundingClientRect(),
+              b = hero.getBoundingClientRect()
+            const rx = innerWidth / 2,
+              r1 = rx * Math.min(1, b.width / (2 * rx), b.height / rx)
+            win.classList.add('l-fly')
+            gsap.set(win, { left: a.left, top: a.top, width: a.width, height: a.height })
+            win.style.borderRadius = `${a.width / 2}px ${a.width / 2}px 0 0`
+            document.body.append(win)
+            gsap.set(hero, { visibility: 'hidden' })
+            const dn = hero.querySelector('.dn')
+            gsap.to(lem, { opacity: 0, scale: 1.08, transformOrigin: '50% 60%', duration: 0.7, ease: 'csIn' })
+            gsap.to(L, { backgroundColor: 'rgba(255,255,255,0)', duration: 0.9, delay: 0.35, ease: 'csOut' })
+            gsap.to(win, {
+              left: b.left,
+              top: b.top,
+              width: b.width,
+              height: b.height,
+              borderTopLeftRadius: r1,
+              borderTopRightRadius: r1,
+              duration: 1.35,
+              ease: 'csInOut',
+              onComplete: () => {
+                gsap.set(hero, { clearProps: 'visibility' })
+                win.remove()
+                frame?.classList.add('lit')
+                if (dn) gsap.from(dn, { opacity: 0, y: 12, duration: 0.8, ease: 'csOut' })
+                done()
+              },
+            })
+            gsap.delayedCall(0.45, build)
+          }, t)
+        } else {
+          // inner pages: the stage lifts away like a curtain
+          tl.to(lem, { opacity: 0, y: -30, duration: 0.6, ease: 'csIn' }, t)
+            .to(win, { opacity: 0, y: -30, duration: 0.6, ease: 'csIn' }, t)
+            .to(L, { clipPath: 'inset(0% 0% 100% 0%)', duration: 1.1, ease: 'csInOut' }, t + 0.2)
+            .add(() => build(), t + 0.45)
+            .add(done)
+        }
         try {
           sessionStorage.setItem('cs-intro', '1')
         } catch {}
@@ -367,10 +483,16 @@ export function Motion() {
       return
     }
     const w = document.getElementById('wipe')!
+    // the pointer's picture and bubble don't follow you onto the next page
+    st.G.to(['#hov', '#cur'], { opacity: 0, scale: 0.8, duration: 0.25, overwrite: true })
     era.hideVisible(document.getElementById('main')!)
     st.G.timeline({ delay: 0.15 })
       .to(w, { clipPath: 'inset(0% 0 0 0 round 0vw 0vw 0 0)', duration: 0.8, ease: WIPE })
-      .fromTo(w.querySelector('.wm'), { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.4 }, '-=.3')
+      .fromTo(w.querySelector('.wm'), { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.4 }, '-=.4')
+      .add(() => {
+        const wm = w.querySelector('.w-mark')
+        if (wm) era.drawMark(wm).timeScale(3)
+      }, '<')
       .add(nav)
   }
 
@@ -407,8 +529,8 @@ export function Motion() {
         const sp = SplitText.create(stmt, { type: 'words', wordsClass: 'word' })
         G.to(sp.words, { opacity: 1, stagger: 0.1, ease: 'none', scrollTrigger: { trigger: stmt, start: 'top 80%', end: 'bottom 45%', scrub: true } })
       }
-      // arch windows open from a narrow arch as they scroll in, picture drifts inside
-      for (const a of root.querySelectorAll('.ph.arch,.ph.archs')) {
+      // arch windows open from a narrow arch as they scroll in, picture drifts inside (the hero is already open: the intro lands on it)
+      for (const a of root.querySelectorAll('.ph.arch:not(.heroimg),.ph.archs')) {
         G.fromTo(a, { clipPath: 'inset(26% 24% 0% 24% round 50vw 50vw 0 0)' }, {
           clipPath: 'inset(0% 0% 0% 0% round 50vw 50vw 0 0)',
           ease: 'none',
@@ -470,6 +592,9 @@ export function Motion() {
       if (stp) G.fromTo(stp, { '--sp': 0 }, { '--sp': 1, ease: 'none', scrollTrigger: { trigger: stp, start: 'top 75%', end: 'bottom 45%', scrub: 0.6 } })
       for (const g of root.querySelectorAll('.chap>div')) G.from(g.children, { y: 50, opacity: 0, duration: 1, ease: EO, stagger: 0.12, scrollTrigger: { trigger: g, start: 'top 85%' } })
       for (const g of root.querySelectorAll('.team,.fam,.princ,.plist,.faq,.cgrid,.jgrid')) G.from(g.children, { y: 30, opacity: 0, duration: 0.8, ease: EO, stagger: 0.07, scrollTrigger: { trigger: g, start: 'top 88%' } })
+      // footer signature: the arch draws itself and the sun rises as the footer arrives
+      const fm = document.querySelector('.fb-mark')
+      if (fm) era.drawMark(fm, { scrollTrigger: { trigger: fm, start: 'top 95%' } })
       // footer wordmark
       const fw = document.querySelector('.fwm')
       if (fw) G.from(fw.querySelectorAll('.ch'), { yPercent: 105, duration: 1.2, ease: EO, stagger: 0.06, scrollTrigger: { trigger: fw, start: 'top 95%' } })

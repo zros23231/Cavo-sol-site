@@ -3,6 +3,14 @@
     "kicker": "Residences on the Limassol coast",
     "heading": "Homes that face *the sun.*",
     "intro": "Cavo Sol designs and builds a small number of residences on the Limassol coast, each planned around where the light falls.",
+    "introImages": [
+      "/media/mood/intro/ladder.webp",
+      "/media/mood/intro/olive.webp",
+      "/media/mood/intro/masts.webp",
+      "/media/mood/intro/lemons.webp",
+      "/media/mood/intro/marina.webp",
+      "/media/mood/intro/table.webp"
+    ],
     "heroCaption": "Film goes here: the same view by day and at dusk, muted and looping",
     "statementLabel": "Our approach",
     "statement": "We start every plan with the path of the {sun} sun, then shape rooms, terraces and shade around it.",
@@ -104,6 +112,7 @@
   },
   "about": {
     "title": "Built around *the light.*",
+    "heroImage": "/media/mood/14-gallery-promenade.webp",
     "heroCaption": "Photograph to come: the team on site, or the coast at first light",
     "statement": "Cavo Sol is a Limassol developer making a few homes at a time, each designed around sun, sea and shade.",
     "story": [

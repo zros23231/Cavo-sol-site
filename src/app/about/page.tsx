@@ -12,7 +12,7 @@ export default function About() {
     <>
       <PageHead crumb="About" title={<Italic text={a.title} />}>
         <div data-px-w="" className="about-hero">
-          <Ph className="arch" caption={a.heroCaption} style={{ height: 'clamp(300px,64vh,760px)', marginTop: 'clamp(24px,3vw,40px)' }} />
+          <Ph className="arch" src={a.heroImage} caption={a.heroCaption} style={{ height: 'clamp(300px,64vh,760px)', marginTop: 'clamp(24px,3vw,40px)' }} />
         </div>
       </PageHead>
       <section className="sec g" data-bg="light">

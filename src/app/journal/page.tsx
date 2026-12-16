@@ -16,7 +16,7 @@ export default function Journal() {
       <section className="g sec" style={{ paddingTop: 'clamp(24px,3vw,40px)' }} data-bg="light">
         <div className="idx" id="jfull" data-dim="">
           {posts.map((j) => (
-            <a href={`/journal/${j.slug}/`} data-k={j.category} key={j.slug} data-dim-item="">
+            <a href={`/journal/${j.slug}/`} data-k={j.category} key={j.slug} data-hov={j.cover ?? ''} data-dim-item="">
               <span className="cap d">{monthYear(j.date)}</span>
               <span className="t">{j.title}</span>
               <span className="cap k">{CATEGORY[j.category]}</span>

@@ -1,4 +1,6 @@
-import { SPRITE } from './sprite'
+import type React from 'react'
+
+import { LOADER_MARK, SPRITE } from './sprite'
 
 export const markId = (emblem: string) => (emblem === 'cs' || emblem === 'sm' ? `emb-${emblem}` : `fam-${emblem}`)
 
@@ -22,23 +24,37 @@ export function Mark({ emblem = 'cs', className }: { emblem?: string; className?
   )
 }
 
-/** Header badge: the arch inside a slowly turning ring of words. */
-export function Badge() {
+/** The arch mark drawn inline, so its lines can draw in and its sun can set and rise. */
+export function ArchMark({ uid, className = '' }: { uid: string; className?: string }) {
+  return (
+    <svg
+      className={`amark ${className}`}
+      viewBox="-2 -2 104 154"
+      aria-hidden="true"
+      dangerouslySetInnerHTML={{ __html: LOADER_MARK.replaceAll('qT5L', uid) }}
+    />
+  )
+}
+
+/** The seal: a slowly turning ring of words around a centre (the arch, or an arrow). */
+export function Badge({ uid = 'bcirc', children }: { uid?: string; children?: React.ReactNode }) {
   return (
     <span className="badge" aria-hidden="true">
       <svg viewBox="0 0 100 100" className="badge-ring">
         <defs>
-          <path id="bcirc" d="M50 50 m-40 0 a40 40 0 1 1 80 0 a40 40 0 1 1 -80 0" />
+          <path id={uid} d="M50 50 m-40 0 a40 40 0 1 1 80 0 a40 40 0 1 1 -80 0" />
         </defs>
         <text>
-          <textPath href="#bcirc" textLength="248" lengthAdjust="spacing">
+          <textPath href={`#${uid}`} textLength="248" lengthAdjust="spacing">
             CAVO SOL · LIMASSOL · CYPRUS ·
           </textPath>
         </text>
       </svg>
-      <svg viewBox="-2 -2 104 154" className="badge-mark">
-        <use href="#emb-cs" />
-      </svg>
+      {children ?? (
+        <svg viewBox="-2 -2 104 154" className="badge-mark">
+          <use href="#emb-cs" />
+        </svg>
+      )}
     </span>
   )
 }

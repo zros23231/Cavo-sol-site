@@ -5,9 +5,9 @@ import type { ReactNode } from 'react'
 import { Footer, Header, Rail, Tips } from '@/components/Chrome'
 import { EnquireModal, EnquireSection } from '@/components/Enquire'
 import { Motion } from '@/components/Motion'
-import { Sprite } from '@/components/marks'
+import { ArchMark, Sprite } from '@/components/marks'
 import { LOADER_MARK } from '@/components/sprite'
-import { settings } from '@/lib/content'
+import { pages, settings } from '@/lib/content'
 
 import './site.css'
 import './more.css'
@@ -49,46 +49,36 @@ export default function RootLayout({ children }: { children: ReactNode }) {
       <body>
         <Sprite />
         <div className="loader" id="loader" aria-hidden="true">
-          <svg className="l-decor" viewBox="0 0 100 150" preserveAspectRatio="xMidYMid slice">
-            <path d="M2 150V50a48 48 0 0 1 96 0v100" />
-          </svg>
-          <div className="l-arch">
-            <svg viewBox="0 0 100 460" preserveAspectRatio="none" className="a1">
-              <path d="M1 460V50A49 49 0 0 1 99 50V460" />
-            </svg>
-            <svg viewBox="0 0 100 460" preserveAspectRatio="none" className="a2">
-              <path d="M1 460V50A49 49 0 0 1 99 50V460" />
-            </svg>
-          </div>
-          <div className="lk">
-            <span className="l-side" id="lk1">
-              Limassol
-            </span>
-            <div className="l-mid">
+          <div className="l-c">
+            <div className="l-mk">
               <svg viewBox="-2 -2 104 154" id="lem" dangerouslySetInnerHTML={{ __html: LOADER_MARK }} />
-              <span className="t5" id="lt">
-                Cavo Sol
-              </span>
-              <span className="t5s" id="lsub">
-                Residences facing the sun
-              </span>
+              <div className="l-win" id="lwin">
+                {(pages.home.introImages ?? []).map((src) => (
+                  // eslint-disable-next-line @next/next/no-img-element
+                  <img key={src} className="l-ph" data-src={src} alt="" decoding="async" />
+                ))}
+              </div>
             </div>
-            <span className="l-side" id="lk2">
-              Cyprus
+            <span className="t5 l-t" id="lt">
+              Cavo Sol
+            </span>
+            <span className="t5s l-s" id="lsub">
+              Residences facing the sun
             </span>
           </div>
-          <div className="ln">
-            <i id="prog" />
-          </div>
+          <span className="l-side l-l" id="lk1">
+            Limassol
+          </span>
+          <span className="l-side l-r" id="lk2">
+            Cyprus
+          </span>
           <span className="num" id="lnum">
             0
           </span>
         </div>
         <div className="wipe" id="wipe" aria-hidden="true">
           <span className="brand wm">
-            <svg viewBox="-2 -2 104 154">
-              <use href="#emb-cs" />
-            </svg>
+            <ArchMark uid="qWipe" className="w-mark" />
             <span className="t5">Cavo Sol</span>
           </span>
         </div>

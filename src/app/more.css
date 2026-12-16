@@ -43,12 +43,10 @@ body.menu-on header{--ink:#111;--bg:#fff;color:#111}
 
 /* ---------- header: turning badge, roll labels, menu icon ---------- */
 header{color:var(--ink)}
-.hbrand{gap:14px}
 .badge{position:relative;width:58px;height:58px;display:grid;place-items:center;flex:none}
 .badge-ring{position:absolute;inset:0;width:100%!important;height:100%!important;overflow:visible}
 .badge-ring text{font:500 8.2px var(--f-sans),sans-serif;letter-spacing:.12em;fill:currentColor}
 .badge .badge-mark{height:26px!important;width:18px!important}
-@media(max-width:700px){.hbrand .t5{display:none}.badge{width:50px;height:50px}}
 .hlink{font-size:15px;font-weight:400;min-height:44px;display:inline-flex;align-items:center;position:relative}
 .hlink::after{content:"";position:absolute;left:0;right:0;bottom:10px;height:1px;background:currentColor;transform-origin:right;transition:transform var(--dur-m) var(--out)}
 .hlink:hover::after{transform:scaleX(0)}
@@ -104,32 +102,6 @@ header{color:var(--ink)}
 @media(max-width:991px),(pointer:coarse){.rail,.sdown{display:none}}
 .rm .sd-l i{animation:none}
 
-/* ---------- intro: ink, the name, then an arch window opens and dives through ---------- */
-.loader{background:#111;color:#f3efe9;--aw:24vw;--ay:104vh;--ah:calc(var(--aw)*4.6);clip-path:none;transition:none;overflow:hidden;
-  -webkit-mask-image:linear-gradient(#000,#000),linear-gradient(#000,#000),linear-gradient(#000,#000),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 460' preserveAspectRatio='none'%3E%3Cpath d='M0 0H100V50A50 50 0 0 0 0 50Z'/%3E%3C/svg%3E");
-  mask-image:linear-gradient(#000,#000),linear-gradient(#000,#000),linear-gradient(#000,#000),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 460' preserveAspectRatio='none'%3E%3Cpath d='M0 0H100V50A50 50 0 0 0 0 50Z'/%3E%3C/svg%3E");
-  -webkit-mask-size:calc(50% - var(--aw)/2 + 1px) 100%,calc(var(--aw) + 2px) calc(var(--ay) + 1px),calc(50% - var(--aw)/2 + 1px) 100%,var(--aw) var(--ah);
-  mask-size:calc(50% - var(--aw)/2 + 1px) 100%,calc(var(--aw) + 2px) calc(var(--ay) + 1px),calc(50% - var(--aw)/2 + 1px) 100%,var(--aw) var(--ah);
-  -webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;
-  -webkit-mask-position:left top,center top,right top,center var(--ay);mask-position:left top,center top,right top,center var(--ay);
-  -webkit-mask-composite:source-over;mask-composite:add}
-.loader.gone{pointer-events:none}
-.rm .loader{display:none}
-.loader .l-decor{position:absolute;left:50%;top:50%;width:min(130vw,170vh);height:auto;transform:translate(-50%,-38%);fill:none;stroke:rgba(243,239,233,.07);stroke-width:.25;opacity:0}
-.loader .l-arch{position:absolute;left:50%;top:var(--ay);width:var(--aw);height:var(--ah);transform:translateX(-50%);pointer-events:none}
-.loader .l-arch svg{position:absolute;left:50%;top:0;height:100%;overflow:visible;fill:none;stroke:rgba(243,239,233,.5);stroke-width:1;vector-effect:non-scaling-stroke}
-.loader .l-arch path{vector-effect:non-scaling-stroke}
-.loader .l-arch .a1{width:calc(100% + 2.4vw);transform:translate(-50%,-1.2vw)}
-.loader .l-arch .a2{width:calc(100% + 4.8vw);transform:translate(-50%,-2.4vw);stroke:rgba(243,239,233,.25)}
-.loader .lk{display:flex;align-items:center;gap:clamp(20px,6vw,120px);justify-content:center}
-.loader .l-mid{display:grid;justify-items:center;gap:20px}
-.loader .l-side{font:400 12px var(--f-sans),sans-serif;letter-spacing:.5em;text-transform:uppercase;color:rgba(243,239,233,.7)}
-@media(max-width:700px){.loader .l-side{display:none}}
-.loader .lk svg{color:#f3efe9}
-.loader .lk .t5{color:#f3efe9}
-.loader .ln{background:rgba(243,239,233,.15);left:50%;right:auto;width:1px;height:12vh;bottom:6vh;transform:translateX(-50%)}
-.loader .ln i{width:1px!important;height:0;background:#f3efe9;transition:none}
-.loader .num{color:#f3efe9;font-size:clamp(28px,3vw,44px);bottom:6vh}
 
 /* ---------- picture pins ---------- */
 .ph.pinned{overflow:hidden}
@@ -420,3 +392,90 @@ header[data-on=peach]{--bg:#f6d8c2;--ink:#1b120b;--soft:#6b4733;--hair:#e8bc9b}
 .sech{margin-bottom:clamp(28px,4vw,56px)}
 html{overflow-x:clip}
 .legal-line{flex-wrap:wrap}.moodnote{font-size:13px}@media(min-width:900px){.moodnote{flex:1;text-align:center}}
+
+/* ---------- intro: the arch mark draws, Limassol plays inside it, then it lands as the hero ---------- */
+.loader{position:fixed;inset:0;z-index:50;background:#fff;color:#111;display:grid;place-items:center;overflow:hidden}
+.loader.gone{pointer-events:none}
+.rm .loader{display:none}
+.loader .l-c{display:grid;justify-items:center;gap:clamp(14px,2.2vh,24px);position:relative}
+.loader .l-mk{position:relative;height:min(46vh,440px);aspect-ratio:104/154}
+.loader #lem{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.loader .l-win,.l-fly{position:absolute;left:5.96%;top:4.03%;width:88.08%;height:91.95%;border-radius:50% 50% 0 0/32.34% 32.34% 0 0;overflow:hidden;background:var(--sand)}
+.loader .l-win{background:transparent}
+.l-ph{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;clip-path:inset(100% 0 0 0);will-change:clip-path,transform}
+.l-fly{position:fixed;z-index:51;pointer-events:none;will-change:left,top,width,height}
+.loader .l-t{font-size:clamp(26px,3.6vw,46px);margin-right:-.24em}
+.loader .l-s{font-size:12px;margin-right:-.32em;color:#6f6a64}
+.loader .l-side{position:absolute;top:50%;font:400 12px var(--f-sans),sans-serif;letter-spacing:.5em;text-transform:uppercase;color:#6f6a64}
+.loader .l-l{left:max(4vw,16px)}
+.loader .l-r{right:max(4vw,16px);margin-right:-.5em}
+.loader .num{position:absolute;right:max(4vw,16px);bottom:5vh;font:400 clamp(40px,6vw,88px)/1 var(--f-serif),serif;font-variant-numeric:tabular-nums;color:#111}
+.loader .num::after{content:"%";font-size:.32em;vertical-align:top;margin-left:.15em;color:var(--sun)}
+@media(max-width:700px){.loader .l-side{display:none}.loader .num{left:50%;right:auto;transform:translateX(-50%);bottom:4vh;font-size:30px}}
+/* before the script takes over, keep the stage empty so nothing flashes */
+.js .loader .l-c,.js .loader .l-side,.js .loader .num{opacity:0}
+.js .loader.on .l-c,.js .loader.on .l-side,.js .loader.on .num{opacity:1}
+.seen .loader .num,.seen .loader .l-side{display:none}
+
+/* the hero wears the mark's double hairline once the intro lands */
+.heroframe{position:relative;margin:clamp(16px,2vw,32px) 0 0}
+.heroframe .heroimg{margin:0}
+.heroframe::before{content:"";position:absolute;inset:calc(-1 * clamp(6px,.7vw,11px)) calc(-1 * clamp(6px,.7vw,11px)) 0;border:1px solid var(--sun);border-bottom:0;border-radius:50vw 50vw 0 0;pointer-events:none;z-index:1}
+.heroframe::before{transition:opacity 1.2s var(--out)}
+.js:has(#loader) .heroframe:not(.lit)::before{opacity:0}
+
+/* ---------- the arch mark as the logo: header lockup, footer signature, turning seal ---------- */
+.amark{overflow:visible;flex:none;--mk:var(--sun)}
+.amark [stroke="#EF7F3E"]{stroke:var(--mk)}
+.amark [fill="#EF7F3E"]{fill:var(--mk)}
+.amark [fill="#fff"]{fill:var(--bg)}
+.amark circle{transform-box:fill-box;transform-origin:50% 50%}
+header[data-on=sun] .amark{--mk:var(--ink)}
+.hbrand{gap:13px;align-items:center}
+.hb-mark{height:50px;width:34px}
+.hb-mark path[stroke],.hb-mark line{vector-effect:non-scaling-stroke}
+.hb-mark path[stroke-width="1.5"]{stroke-width:1.3px}
+.hb-mark path[stroke]:not([stroke-width="1.5"]){stroke-width:.9px}
+.hb-mark line{stroke-width:.8px}
+.hb-mark line:nth-of-type(even){display:none}
+.hb-name{display:grid;gap:7px}
+.hbrand .t5{font-size:18px}
+.hb-sub{font:400 9px/1 var(--f-sans),sans-serif;letter-spacing:.42em;text-transform:uppercase;color:var(--soft);margin-right:-.42em}
+@keyframes cs-set{0%{transform:none}42%{transform:translateY(17px)}58%{transform:translateY(17px)}100%{transform:none}}
+.hbrand:hover .hb-mark circle,.hbrand:focus-visible .hb-mark circle{animation:cs-set 1.6s var(--io)}
+@media(max-width:700px){.hb-mark{height:42px;width:29px}.hbrand .t5{display:block;font-size:14px}.hb-sub{display:none}}
+@media(prefers-reduced-motion:reduce){.hbrand:hover .hb-mark circle{animation:none}}
+
+footer .fbrand{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(18px,3.4vw,56px);align-items:end;margin-top:clamp(56px,8vw,120px)}
+footer .fb-mark{height:clamp(110px,17vw,300px);width:auto;aspect-ratio:104/154}
+footer .fb-word .fwm{margin:0;padding:0;font-size:clamp(44px,11.4vw,200px);line-height:.8}
+footer .fb-sub{max-width:none;display:flex;justify-content:space-between;gap:16px;margin:clamp(14px,1.6vw,24px) 0 0;padding-top:clamp(12px,1.2vw,18px);border-top:1px solid var(--hair);font:400 12px var(--f-sans),sans-serif;letter-spacing:.42em;text-transform:uppercase;color:var(--soft)}
+@media(max-width:700px){footer .fbrand{grid-template-columns:1fr;justify-items:start}footer .fb-mark{height:120px}footer .fb-word{width:100%}footer .fb-sub{letter-spacing:.24em;font-size:10px}}
+footer .legal-line{align-items:center}
+.totop.seal{min-height:0}
+.seal .badge{width:92px;height:92px;color:var(--ink)}
+.seal .badge-ring text{font-size:8.6px}
+.seal-up{display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:var(--sun);color:#1b120b;font:400 18px/1 var(--f-sans),sans-serif;transition:transform var(--dur-m) var(--out)}
+.seal:hover .seal-up{transform:translateY(-6px)}
+@media(max-width:700px){.seal .badge{width:76px;height:76px}.seal-up{width:32px;height:32px;font-size:15px}}
+footer .fb-sub span{white-space:nowrap}
+
+/* ---------- menu: links on the left, an arch on the right that shows each link's picture ---------- */
+.m-mid{align-self:center;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:4vw}
+.menu .m-mid nav{align-self:auto}
+.m-pic{display:grid;justify-items:center;gap:18px;margin-right:clamp(16px,4vw,80px)}
+.m-frame{position:relative;padding:11px 11px 0;--fo:1}
+.m-frame::before{content:"";position:absolute;inset:0;border:1px solid var(--sun);border-bottom:0;border-radius:50vw 50vw 0 0;opacity:var(--fo)}
+.m-win{position:relative;height:min(58vh,600px);aspect-ratio:4/5;border-radius:50vw 50vw 0 0;overflow:hidden;background:var(--sand)}
+.m-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;clip-path:inset(100% 0 0 0)}
+.m-cap{font:400 12px/1 var(--f-sans),sans-serif;letter-spacing:.32em;text-transform:uppercase;color:var(--soft);white-space:pre;min-height:12px}
+.menu nav a[aria-current=page] .ml::after{content:"";display:inline-block;width:.14em;height:.14em;border-radius:50%;background:var(--sun);margin-left:.2em;vertical-align:.55em}
+@media(max-width:900px){.m-pic{display:none}.m-mid{grid-template-columns:1fr}}
+.menu nav{--mf:clamp(36px,min(5.4vw,8.4vh),84px)}
+.menu nav a{font-size:var(--mf);white-space:nowrap}
+.menu nav a:hover{font-size:calc(var(--mf) * .91)}
+@media(max-width:900px){.menu nav{--mf:clamp(34px,min(9vw,7.4vh),72px)}.menu nav a{white-space:normal}}
+/* page wipe: warm carob, the arch mark draws itself while the next page loads */
+.wipe{background:var(--carob)}
+.wipe .brand{color:#f4ede4;--bg:var(--carob);flex-direction:column;gap:18px}
+.wipe .brand svg.w-mark{height:120px;width:81px}

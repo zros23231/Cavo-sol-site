@@ -4,14 +4,13 @@ import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { useEffect, useRef, useState, type ReactNode } from 'react'
 
+import { duskNow } from '@/lib/dusk'
+
 /** Hero arch with the day / dusk switch. Opens at dusk after 17:00 Limassol time. */
 export function DayDusk({ caption, children, day, dusk: duskImg }: { caption?: string; children?: ReactNode; day?: string | null; dusk?: string | null }) {
   const [dusk, setDusk] = useState(false)
   useEffect(() => {
-    try {
-      const h = Number(new Intl.DateTimeFormat('en-GB', { hour: 'numeric', hourCycle: 'h23', timeZone: 'Asia/Nicosia' }).format(new Date()))
-      if (h >= 17 || h < 6) setDusk(true)
-    } catch {}
+    if (duskNow()) setDusk(true)
   }, [])
   return (
     <figure className={`ph arch heroimg${dusk ? ' dusk' : ''}${day && duskImg ? ' has-img' : ''}`} id="heroimg">

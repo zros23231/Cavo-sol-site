@@ -99,6 +99,8 @@ export type Settings = {
   hours: string | null
   languages: string[]
   replyTime: string
+  /** Picture shown in the menu's arch per link (keys: explore, projects, about, limassol, buying, journal, contact). */
+  menuPictures?: Record<string, string | null>
 }
 
 export const settings = settingsJson as Settings
