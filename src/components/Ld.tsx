@@ -21,7 +21,7 @@ export const siteLd = () => ({
       name: settings.company,
       legalName: settings.legalName,
       url: `${SITE}/`,
-      logo: `${SITE}/icon.svg`,
+      logo: `${SITE}/icon-512.png`,
       email: settings.email,
       address: { '@type': 'PostalAddress', addressLocality: 'Limassol', addressCountry: 'CY' },
     },

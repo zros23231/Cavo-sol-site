@@ -1137,3 +1137,18 @@ i.ar{display:inline-flex;font-style:normal;vertical-align:-.22em}
 .sunb .cap,.ctab .ctab-pk .cap{color:#1f1a17;opacity:1}
 /* keyboard focus on the orange bands: an ink ring, since the sun ring would vanish there */
 .sunb :focus-visible{outline-color:#1f1a17}
+
+/* ---------- print (a buyer saving a residence or project page as PDF): content only, no motion ---------- */
+@media print{
+  @page{margin:14mm}
+  html,body{background:#fff!important;height:auto!important;overflow:visible!important}
+  #hdr,.menu,.rail,.ftip,.bvp,.mbar,.loader,.wipe,.cut,#enquire,.emod,.totop,.snd,.skip,video,.pv-tabs .pv-dl,.rz-sim,.rz-pn,.rz-cta,.savebig{display:none!important}
+  main [style*="opacity"],main .sl,main .sc,main .sw,main .line,main .word,main [data-dim-item]{opacity:1!important;transform:none!important;clip-path:none!important}
+  main *{animation:none!important;transition:none!important}
+  .sec,.phero,.g{padding-top:8mm!important;padding-bottom:8mm!important}
+  footer{background:#fff!important;color:#1f1a17!important;padding:6mm 0!important}
+  footer .fcols,footer .fbig,footer svg{display:none!important}
+  a[href^="http"]::after{content:" (" attr(href) ")";font-size:9pt;color:#6f6259}
+  img{break-inside:avoid}
+  .rz-facts,.pv,.rz-pay{break-inside:avoid}
+}
