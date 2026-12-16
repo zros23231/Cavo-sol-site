@@ -2,7 +2,9 @@ import type { Metadata } from 'next'
 
 import { PageHead } from '@/components/bits'
 import { Prefill } from '@/components/Client'
-import { pages } from '@/lib/content'
+import { CostCalc } from '@/components/CostCalc'
+import { LocalTime } from '@/components/LocalTime'
+import { pages, settings } from '@/lib/content'
 import { Italic } from '@/lib/text'
 
 const B = pages.buying
@@ -29,13 +31,55 @@ export default function Buying() {
           </ol>
         </div>
       </section>
+      <section className="sec g sandb" data-bg="sand" id="costs">
+        <div className="cc-head">
+          <h2 className="bigt bigt-s">
+            <Italic text={B.costs.title} />
+          </h2>
+          <p className="lede">{B.costs.lede}</p>
+        </div>
+        <CostCalc rules={B.costs.rules} price0={B.costs.price} m20={B.costs.area} note={B.costs.note} />
+      </section>
+      <section className="sec g abr" data-bg="light">
+        <div className="abr-head">
+          <h2 className="bigt bigt-s">
+            <Italic text={B.abroad.title} />
+          </h2>
+          <p className="abr-clock">
+            <span className="cap">In Limassol now</span>
+            <b>
+              <LocalTime />
+            </b>
+            <span className="soft">{settings.replyTime}</span>
+          </p>
+        </div>
+        <ol className="abr-list">
+          {B.abroad.points.map((x, i) => (
+            <li key={x.title}>
+              <span className="abr-n">{String(i + 1).padStart(2, '0')}</span>
+              <h3>{x.title}</h3>
+              <p className="soft">{x.text}</p>
+            </li>
+          ))}
+        </ol>
+        <p className="abr-cta">
+          <Prefill msg="I'd like a video viewing.">
+            Book a video viewing <i>→</i>
+          </Prefill>
+        </p>
+      </section>
       {B.residency.show && (
         <section className="sec g sunb" data-bg="sun">
           <div className="statement-wrap">
             <p className="cap">Residency through property</p>
             <div>
               <p className="statement">{B.residency.statement}</p>
-              <p style={{ marginTop: 28 }} data-r="p">
+              <ul className="res-pts">
+                {B.residency.points.map((x) => (
+                  <li key={x}>{x}</li>
+                ))}
+              </ul>
+              <p className="res-src" data-r="p">
                 {B.residency.text}
               </p>
               <Prefill project="Residency through property" msg="I'd like a residency consultation.">

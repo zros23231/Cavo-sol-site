@@ -276,8 +276,15 @@
     ],
     "residency": {
       "show": true,
-      "statement": "Buying new property in Cyprus can open a route to permanent residency for you and your family.",
-      "text": "Thresholds and conditions change, so the current rules will be confirmed by your lawyer before this section goes live."
+      "statement": "A new home in Cyprus can bring permanent residency for your family.",
+      "points": [
+        "€300,000 or more, plus VAT, in new residential property bought from the developer",
+        "Paid with money from abroad",
+        "A secure income from abroad of €50,000 a year, plus €15,000 for a spouse and €10,000 for each dependent child",
+        "Covers your spouse and unmarried dependent children under 25",
+        "Kept by visiting Cyprus at least once every two years"
+      ],
+      "text": "Category 6(2) of the Aliens and Immigration Regulations, as at December 2026. Rules change, so your lawyer confirms them for you before you apply."
     },
     "faq": [
       {
@@ -294,13 +301,49 @@
       },
       {
         "q": "Is VAT charged on new homes?",
-        "a": "New residential property carries VAT, and a reduced rate can apply to a main residence. Your lawyer will confirm what applies to you."
+        "a": "Yes. New homes carry 19% VAT. For your main, permanent home in Cyprus, 5% applies to the first 130 m² and the first €350,000, if the home is 190 m² or less and €475,000 or less in all. Your lawyer confirms what applies to you."
+      },
+      {
+        "q": "Are there transfer fees or stamp duty?",
+        "a": "Not on a new home bought with VAT: the Land Registry charges no transfer fees when VAT applies, and stamp duty was repealed from 1 January 2026."
       },
       {
         "q": "Can you help after I move in?",
         "a": "Yes: furnishing, rental management and property care are planned as optional services."
       }
-    ]
+    ],
+    "costs": {
+      "title": "What you pay *on top*",
+      "lede": "For a new home, the price and VAT are most of it. Move the sliders to see yours.",
+      "rules": {
+        "vat": 0.19,
+        "reduced": 0.05,
+        "reducedM2": 130,
+        "maxM2": 190,
+        "reducedCap": 350000,
+        "totalCap": 475000
+      },
+      "price": 300000,
+      "area": 89,
+      "note": "An estimate under the rules as at December 2026: VAT Law 42(I)/2023 for the 5% rate on a main home, stamp duty repealed by Law 239(I)/2025, and no Land Registry transfer fees when VAT applies. Legal fees are agreed with your lawyer and are not included. Your lawyer confirms what applies to you."
+    },
+    "abroad": {
+      "title": "Buying *from abroad*",
+      "points": [
+        {
+          "title": "See it on a video call",
+          "text": "A live walk-through of the plans, the site and the neighbourhood, at a time that suits you."
+        },
+        {
+          "title": "Sign through your lawyer",
+          "text": "With a power of attorney, your independent lawyer in Cyprus checks the title and signs for you."
+        },
+        {
+          "title": "Pay from your own bank",
+          "text": "The reservation and each instalment by bank transfer, in euros."
+        }
+      ]
+    }
   },
   "contact": {
     "title": "Come and *see the light.*",

@@ -83,7 +83,8 @@ export function Motion() {
     const onScroll = () => {
       const y = scrollY
       hdr.classList.toggle('solid', y > 40)
-      hdr.classList.toggle('hide', y > last && y > 300 && !document.body.classList.contains('menu-on') && !document.documentElement.classList.contains('locked'))
+      // the seal and Menu never leave; going down, the links beside Menu step aside, going up they return
+      if (Math.abs(y - last) > 4) hdr.classList.toggle('down', y > last && y > 300 && !document.body.classList.contains('menu-on') && !document.documentElement.classList.contains('locked'))
       last = y
     }
     on(window, 'scroll', onScroll, { passive: true })

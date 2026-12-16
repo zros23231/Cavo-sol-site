@@ -68,6 +68,9 @@ export function Sound({ label, note, tracks, children }: { label: string; note?:
   const sp = useRef<SpCtrl | null>(null)
   const spBox = useRef<HTMLDivElement>(null)
   const want = useRef<string | null>(null) // Spotify URI we asked to play and have not heard start yet
+  const pos = useRef({ p: 0, d: 0 }) // last Spotify position and length, to tell an ending from a pause
+  const curRef = useRef<number | null>(null)
+  const next = useRef<() => void>(() => {})
   const wait = useRef<ReturnType<typeof setTimeout>>(undefined)
   const last = useRef<number | null>(null) // the song chosen on an earlier visit
   const wrap = useRef<HTMLDivElement>(null)
@@ -88,8 +91,8 @@ export function Sound({ label, note, tracks, children }: { label: string; note?:
       if (i >= 0) last.current = i
     } catch {}
     const a = new Audio()
-    a.loop = true
     a.preload = 'none'
+    a.addEventListener('ended', () => next.current())
     audio.current = a
     return () => {
       a.pause()
@@ -161,8 +164,21 @@ export function Sound({ label, note, tracks, children }: { label: string; note?:
             if (!data.isPaused) {
               want.current = null
               clearTimeout(wait.current)
+              pos.current = { p: data.position, d: data.duration }
               setSt('playing')
-            } else if (!want.current) setSt('paused')
+              return
+            }
+            if (want.current) return
+            // A song (or Spotify's preview of it) that ran to its end: go on to the next one,
+            // so the music keeps playing until the visitor pauses it.
+            const end = (d: number, p: number) => d > 0 && p >= d - 1500
+            if (end(data.duration, data.position) || (data.position === 0 && end(pos.current.d, pos.current.p))) {
+              pos.current = { p: 0, d: 0 }
+              next.current()
+              return
+            }
+            pos.current = { p: data.position, d: data.duration }
+            setSt('paused')
           })
         })
       })
@@ -171,6 +187,38 @@ export function Sound({ label, note, tracks, children }: { label: string; note?:
         setSt('error')
       })
   }
+
+  useEffect(() => {
+    curRef.current = cur
+  })
+  useEffect(() => {
+    next.current = () => {
+      const c = curRef.current
+      if (c === null || tracks.length === 0) return
+      const n = (c + 1) % tracks.length
+      const tr = tracks[n]
+      setCur(n)
+      save(n, true)
+      if (tr.src) {
+        sp.current?.pause()
+        const a = audio.current!
+        a.src = tr.src
+        a.volume = 0.7
+        a.play().catch(() => setSt('blocked'))
+        setSt('playing')
+        return
+      }
+      const uri = spotifyUri(tr.spotify)
+      const c2 = sp.current
+      if (!uri || !c2) return
+      audio.current?.pause()
+      want.current = uri
+      setSt('loading')
+      watch()
+      c2.loadUri(uri)
+      c2.play()
+    }
+  })
 
   const play = (i: number) => {
     const tr = tracks[i]
@@ -234,8 +282,8 @@ export function Sound({ label, note, tracks, children }: { label: string; note?:
       : st === 'error'
         ? 'Spotify could not be reached just now. Please try again in a moment.'
         : anySp
-          ? 'Songs play through Spotify only when you choose one: in full if you are signed in to Spotify, otherwise as a preview. Spotify may set its own cookies.'
-          : 'Music plays only when you choose it. Choose it again to pause.'
+          ? 'Plays through Spotify once you choose a song, then carries on through the list until you pause it. Full songs if you are signed in to Spotify, previews otherwise. Spotify may set its own cookies.'
+          : 'Plays once you choose a song, then carries on through the list until you pause it.'
 
   return (
     <div className={`snd${open ? ' open' : ''}${playing ? ' on' : ''}`} ref={wrap} onPointerEnter={hoverOpen} onPointerLeave={hoverClose}>
@@ -263,7 +311,7 @@ export function Sound({ label, note, tracks, children }: { label: string; note?:
           <i />
         </span>
       </button>
-      <div className="snd-panel" id="snd-list" role="group" aria-label={label} hidden={!open}>
+      <div className={`snd-panel${open ? ' is-open' : ''}`} id="snd-list" role="group" aria-label={label} aria-hidden={!open} inert={!open}>
         <p className="snd-h">
           <span>{label}</span>
           {status ? (
