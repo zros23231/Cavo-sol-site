@@ -2,8 +2,9 @@ import type { Metadata } from 'next'
 
 import { PageHead, Ph } from '@/components/bits'
 import { Prefill } from '@/components/Client'
+import { CoastMap, type MapStop } from '@/components/CoastMap'
 import { Mark } from '@/components/marks'
-import { pages, settings } from '@/lib/content'
+import { featuredProject as fp, pages, settings } from '@/lib/content'
 import { Italic } from '@/lib/text'
 import { Ar } from '@/components/icons'
 
@@ -31,7 +32,7 @@ export default function Contact() {
           </div>
           <div data-dim-item="">
             <p className="cap">Email</p>
-            <p className="cbig">
+            <p className="cbig cmail">
               <a href={`mailto:${s.email}`} style={{ overflowWrap: 'anywhere' }}>
                 {s.email}
               </a>
@@ -46,18 +47,29 @@ export default function Contact() {
             <p className="soft">{s.hours ?? 'Street address and opening hours to come.'}</p>
           </div>
         </div>
-        <div className="cmap" data-px-w="">
-          <Ph caption={C.mapCaption} style={{ aspectRatio: '16/7', marginTop: 'clamp(32px,4vw,56px)' }} className="flat" />
-          <div className="mpin" style={{ left: '52%', top: '48%' }} aria-hidden="true">
-            <span className="mpin-c">
-              <Mark emblem="cs" />
-              <span>
-                <b>Cavo Sol</b>
-                <span>Office, address to come</span>
-              </span>
-            </span>
+        {fp?.geo ? (
+          <div className="cmap cmap--island">
+            <CoastMap
+              home={{ label: fp.name, sub: fp.location, ...fp.geo }}
+              stops={pages.limassol.distances as MapStop[]}
+              title={`By car from ${fp.name}`}
+              note={`${pages.limassol.distancesNote} Our office address follows soon.`}
+            />
           </div>
-        </div>
+        ) : (
+          <div className="cmap" data-px-w="">
+            <Ph caption={C.mapCaption} style={{ aspectRatio: '16/7', marginTop: 'clamp(32px,4vw,56px)' }} className="flat" />
+            <div className="mpin" style={{ left: '52%', top: '48%' }} aria-hidden="true">
+              <span className="mpin-c">
+                <Mark emblem="cs" />
+                <span>
+                  <b>Cavo Sol</b>
+                  <span>Office, address to come</span>
+                </span>
+              </span>
+            </div>
+          </div>
+        )}
       </PageHead>
     </>
   )

@@ -199,7 +199,7 @@ header{color:var(--ink)}
 .hs-track{display:flex;align-items:center;gap:clamp(40px,6vw,120px);padding:0 max(4vw,16px);height:100vh;width:max-content}
 .hs-intro{width:min(56vw,900px);flex:none}
 .hs-title{font:400 clamp(64px,11vw,190px)/.92 var(--f-serif),serif;margin:18px 0 0;display:grid}
-.hs-line{display:block;white-space:nowrap}
+.hs-line{display:block;white-space:nowrap;justify-self:start}
 .hs-line em{font-style:italic}
 .hs-card{width:clamp(300px,30vw,520px);flex:none;display:grid;gap:22px}
 .hs-card .ph{aspect-ratio:4/5}
@@ -1110,3 +1110,17 @@ i.ar{display:inline-flex;font-style:normal;vertical-align:-.22em}
 .bpk-cols::after{content:"";position:absolute;left:-30px;right:-12px;bottom:-1px;height:1px;background:currentColor}
 .bpk-cols i{width:1px;background:currentColor;opacity:.7}
 @media(prefers-reduced-motion:reduce){.bpk-fill,.bpk-c{transition-duration:.01s}}
+/* team portraits to come: a warm arch window with the role's arch icon */
+.team .ph.tport{background:#fffaf4;display:grid;place-items:center}
+.team .ph.tport::before{opacity:.25}
+.tport-ic{color:var(--ink);display:grid;place-items:center}
+.tport-ic .ic{width:clamp(56px,6vw,92px);height:auto;aspect-ratio:1;--icw:1.2px}
+.tport-n{position:absolute;left:0;right:0;bottom:16px;text-align:center;font:500 10.5px var(--f-sans),sans-serif;letter-spacing:.22em;text-transform:uppercase;color:var(--soft)}
+.princ .pn{display:flex;align-items:center;gap:14px}
+.princ .pn .ic{width:30px;height:30px;color:#f3e6d8}
+.cmap--island{margin-top:clamp(40px,5vw,72px)}
+.res-pts li{display:flex;gap:14px;align-items:flex-start;padding-left:0}
+.res-pts li::before{display:none}
+.res-pts li .ic{width:18px;height:18px;margin-top:3px}
+.cbig.cmail{font-size:clamp(20px,2.1vw,32px);white-space:nowrap}
+@media(max-width:420px){.cbig.cmail{font-size:clamp(18px,5.6vw,24px)}}

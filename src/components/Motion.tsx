@@ -638,8 +638,8 @@ export function Motion({ places = {} }: { places?: Record<string, string> }) {
         G.to(sh, { yPercent: 160, ease: 'none', scrollTrigger: { trigger: '.heroimg', start: 'top top', end: 'bottom top', scrub: true } })
       }
       // rows, facts, lists
-      for (const g of root.querySelectorAll('.rows,.facts,.nums,.idx,.am,.dist')) G.from(g.children, { y: 24, opacity: 0, duration: 0.8, ease: EO, stagger: 0.06, scrollTrigger: { trigger: g, start: 'top 88%' } })
-      for (const g of document.querySelectorAll('footer .fcols')) G.from(g.children, { y: 24, opacity: 0, duration: 0.8, ease: EO, stagger: 0.06, scrollTrigger: { trigger: g, start: 'top 92%' } })
+      for (const g of root.querySelectorAll('.rows,.facts,.nums,.idx,.am,.dist')) G.fromTo(g.children, { y: 24, opacity: 0 }, { y: 0, opacity: 1, duration: 0.8, ease: EO, stagger: 0.06, clearProps: 'opacity,transform', scrollTrigger: { trigger: g, start: 'top 88%' } })
+      for (const g of document.querySelectorAll('footer .fcols')) G.fromTo(g.children, { y: 24, opacity: 0 }, { y: 0, opacity: 1, duration: 0.8, ease: EO, stagger: 0.06, clearProps: 'opacity,transform', scrollTrigger: { trigger: g, start: 'top 92%' } })
       // payment ticks and the reservation percentage
       for (const t of root.querySelectorAll('.ticks')) G.from(t.children, { scaleY: 0, duration: 0.8, ease: EO, stagger: 0.035, scrollTrigger: { trigger: t, start: 'top 90%' } })
       for (const b of root.querySelectorAll<HTMLElement>('.pay b[data-pct]')) {
@@ -682,7 +682,8 @@ export function Motion({ places = {} }: { places?: Record<string, string> }) {
       const stp = root.querySelector('#steps')
       if (stp) G.fromTo(stp, { '--sp': 0 }, { '--sp': 1, ease: 'none', scrollTrigger: { trigger: stp, start: 'top 75%', end: 'bottom 45%', scrub: 0.6 } })
       for (const g of root.querySelectorAll('.chap>div')) G.from(g.children, { y: 50, opacity: 0, duration: 1, ease: EO, stagger: 0.12, scrollTrigger: { trigger: g, start: 'top 85%' } })
-      for (const g of root.querySelectorAll('.team,.fam,.princ,.plist,.faq,.cgrid,.jgrid')) G.from(g.children, { y: 30, opacity: 0, duration: 0.8, ease: EO, stagger: 0.07, scrollTrigger: { trigger: g, start: 'top 88%' } })
+      // fromTo + clearProps: these rows also dim on hover (CSS opacity), so the tween must end at 1 and hand back to CSS
+      for (const g of root.querySelectorAll('.team,.fam,.princ,.plist,.faq,.cgrid,.jgrid')) G.fromTo(g.children, { y: 30, opacity: 0 }, { y: 0, opacity: 1, duration: 0.8, ease: EO, stagger: 0.07, clearProps: 'opacity,transform', scrollTrigger: { trigger: g, start: 'top 88%' } })
       // footer signature: the arch draws itself and the sun rises as the footer arrives
       const fm = document.querySelector('.fb-mark')
       if (fm) era.drawMark(fm, { scrollTrigger: { trigger: fm, start: 'top 95%' } })

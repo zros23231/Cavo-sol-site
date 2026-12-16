@@ -121,37 +121,44 @@
     "principles": [
       {
         "title": "Light first",
-        "text": "Plans start from where the sun rises and sets, so rooms stay bright in winter and cool in summer."
+        "text": "Plans start from where the sun rises and sets, so rooms stay bright in winter and cool in summer.",
+        "icon": "sun"
       },
       {
         "title": "Clear terms",
-        "text": "Prices, payment plans and timelines shown up front, and kept in writing."
+        "text": "Prices, payment plans and timelines shown up front, and kept in writing.",
+        "icon": "payment"
       },
       {
         "title": "Here after the keys",
-        "text": "Help with residency, furnishing and property care once you have moved in."
+        "text": "Help with residency, furnishing and property care once you have moved in.",
+        "icon": "key"
       }
     ],
     "team": [
       {
         "name": null,
         "role": "Founder",
-        "photo": null
+        "photo": null,
+        "icon": "home"
       },
       {
         "name": null,
         "role": "Director of sales",
-        "photo": null
+        "photo": null,
+        "icon": "key"
       },
       {
         "name": null,
         "role": "Head of construction",
-        "photo": null
+        "photo": null,
+        "icon": "balcony"
       },
       {
         "name": null,
         "role": "Client care",
-        "photo": null
+        "photo": null,
+        "icon": "chat"
       }
     ],
     "teamNote": "Names, roles and portraits to come.",

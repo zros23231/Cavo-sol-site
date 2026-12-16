@@ -232,7 +232,7 @@ export function page(root: HTMLElement, lenis: Lenis | null) {
     })
     hs._tw = tw
     const tl = hs.querySelectorAll('.hs-line')
-    gsap.fromTo(tl, { xPercent: gsap.utils.wrap([-5, 25, -15]) }, { xPercent: gsap.utils.wrap([5, -25, 25]), ease: 'none', scrollTrigger: { trigger: hs, start: 'top top', end: () => '+=' + dist(), scrub: 0.25 } })
+    gsap.fromTo(tl, { xPercent: gsap.utils.wrap([0, 24, 6]) }, { xPercent: gsap.utils.wrap([10, -4, 34]), ease: 'none', scrollTrigger: { trigger: hs, start: 'top top', end: () => '+=' + dist(), scrub: 0.25 } })
     for (const c of hs.querySelectorAll('.hs-card')) {
       const h = c.querySelectorAll('h2')
       const ph = c.querySelectorAll('.ph')

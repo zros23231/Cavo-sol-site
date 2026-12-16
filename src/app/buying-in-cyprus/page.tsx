@@ -83,7 +83,10 @@ export default function Buying() {
               <p className="statement">{B.residency.statement}</p>
               <ul className="res-pts">
                 {B.residency.points.map((x) => (
-                  <li key={x}>{x}</li>
+                  <li key={x}>
+                    <Icon name="check" />
+                    {x}
+                  </li>
                 ))}
               </ul>
               <p className="res-src" data-r="p">

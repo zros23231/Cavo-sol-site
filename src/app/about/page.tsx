@@ -1,6 +1,7 @@
 import type { Metadata } from 'next'
 
 import { Note, PageHead, Ph } from '@/components/bits'
+import { Icon, type IconName } from '@/components/icons'
 import { pages } from '@/lib/content'
 import { Italic, plain } from '@/lib/text'
 
@@ -35,7 +36,10 @@ export default function About() {
         <div className="princ" data-dim="">
           {a.principles.map((p, i) => (
             <div key={p.title} data-dim-item="">
-              <span className="pn">{String(i + 1).padStart(2, '0')}</span>
+              <span className="pn">
+                {p.icon ? <Icon name={p.icon as IconName} /> : null}
+                {String(i + 1).padStart(2, '0')}
+              </span>
               <h3>{p.title}</h3>
               <p className="soft">{p.text}</p>
             </div>
@@ -49,7 +53,16 @@ export default function About() {
         <div className="team">
           {a.team.map((r, i) => (
             <figure key={i} data-px={i % 2 ? 'up' : 'down'}>
-              <Ph src={r.photo} />
+              {r.photo ? (
+                <Ph src={r.photo} />
+              ) : (
+                <Ph className="archs tport">
+                  <span className="tport-ic" aria-hidden="true">
+                    <Icon name={(r.icon ?? 'arch') as IconName} />
+                  </span>
+                  <span className="tport-n">Portrait to come</span>
+                </Ph>
+              )}
               <figcaption>
                 {r.name || 'Name to come'}
                 <span>{r.role}</span>
