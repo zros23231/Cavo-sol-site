@@ -1,7 +1,16 @@
-// The only server code on the site: POST /api/enquire.
+// The only server code on the site: POST /api/enquire and GET /api/homes.
 // Every enquiry is saved to D1 first (so none is lost), then emailed to the
-// team when the email binding is switched on. Everything else is static and
-// served from ./out by the assets binding.
+// team when the email binding is switched on, and sent on to Cavo Sol's CRM in
+// Stega when the Stega secrets are set. Everything else is static and served
+// from ./out by the assets binding.
+//
+// Stega (Cavo Sol's own platform, its technology partner) is OFF until both are set:
+//   wrangler secret put STEGA_API_KEY      (a Stega CRM API key, scopes leads:write + units:read)
+//   STEGA_API_BASE var                     (Stega's site origin, e.g. https://<stega host>)
+// With either missing, enquiries stay in D1 + email only and /api/homes answers 404.
+
+import { CONSENT_TEXT } from '../src/lib/consent'
+import { stegaProject, stegaProjectId, stegaUnitId } from '../src/lib/stega'
 
 type Email = { send(m: Record<string, unknown>): Promise<{ messageId: string }> }
 type Env = {
@@ -11,6 +20,8 @@ type Env = {
   SITE_URL: string
   MAIL_FROM: string
   MAIL_TO: string
+  STEGA_API_BASE?: string
+  STEGA_API_KEY?: string
 }
 
 const FIELDS = ['name', 'email', 'phone', 'via', 'interest', 'residence', 'message', 'page', 'utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term'] as const
@@ -45,7 +56,9 @@ async function enquire(req: Request, env: Env, ctx: ExecutionContext) {
   for (const k of FIELDS) d[k] = String(raw[k] ?? '').trim().slice(0, MAX[k] ?? 200)
   if (!d.name) return json({ ok: false, field: 'name', error: 'Add your name so we know who to reply to.' }, 422)
   if (!/^\S+@\S+\.\S+$/.test(d.email)) return json({ ok: false, field: 'email', error: 'Add an email like name@example.com.' }, 422)
-  if (raw.consent !== 'on' && raw.consent !== 'true' && raw.consent !== '1') return json({ ok: false, field: 'consent', error: 'Tick the box so we can contact you.' }, 422)
+  // the form's checkbox sends value="yes"; JSON clients may send true
+  const consent = String(raw.consent ?? '').toLowerCase()
+  if (!['yes', 'on', 'true', '1'].includes(consent)) return json({ ok: false, field: 'consent', error: 'Tick the box so we can contact you.' }, 422)
 
   const id = crypto.randomUUID()
   const at = new Date().toISOString()
@@ -81,7 +94,110 @@ async function enquire(req: Request, env: Env, ctx: ExecutionContext) {
         .catch((e) => console.error('enquiry email failed', id, e)),
     )
   }
+  const stega = stegaEnv(env)
+  if (stega) ctx.waitUntil(toStega(stega, env, id, at, d, String(raw.language ?? '')).catch((e) => console.error('stega lead failed', id, e)))
   return json({ ok: true, id })
+}
+
+// ---------------------------------------------------------------- Stega
+
+type StegaEnv = { base: string; key: string }
+
+function stegaEnv(env: Env): StegaEnv | null {
+  const base = (env.STEGA_API_BASE ?? '').trim().replace(/\/+$/, '')
+  const key = (env.STEGA_API_KEY ?? '').trim()
+  if (!/^https:\/\/[a-z0-9.-]+(:\d{1,5})?$/.test(base) || !/^stega_[A-Za-z0-9]+_[A-Za-z0-9_-]+$/.test(key)) return null
+  return { base, key }
+}
+
+/** The site project slug for the enquiry's project name or residence (residence values look like "sol-marina:101" or a plain code). */
+function projectFor(d: Record<Field, string>): { slug: string | null; code: string | null } {
+  const [a, b] = d.residence.includes(':') ? d.residence.split(':', 2) : [null, d.residence || null]
+  if (a && stegaProject(a)) return { slug: a, code: b ?? null }
+  const byName = d.interest.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')
+  if (stegaProject(byName)) return { slug: byName, code: b ?? null }
+  return { slug: null, code: b ?? null }
+}
+
+async function toStega(stega: StegaEnv, env: Env, id: string, at: string, d: Record<Field, string>, language: string) {
+  await env.D1.prepare(`CREATE TABLE IF NOT EXISTS stega_leads (enquiry_id TEXT PRIMARY KEY, sent_at TEXT NOT NULL, status INTEGER, lead_id TEXT, error TEXT)`).run()
+  const { slug, code } = projectFor(d)
+  const projectId = slug ? stegaProjectId(slug) : null
+  const unitId = slug && code && projectId ? stegaUnitId(slug, code) : null
+  const extra = [
+    d.via && `Reply by: ${d.via}`,
+    d.interest && `Interested in: ${d.interest}`,
+    d.residence && `Residence: ${d.residence}`,
+    d.page && `Sent from: ${d.page}`,
+  ].filter(Boolean)
+  const utm = Object.fromEntries((['source', 'medium', 'campaign', 'content', 'term'] as const).filter((k) => d[`utm_${k}`]).map((k) => [k, d[`utm_${k}`]]))
+  const body: Record<string, unknown> = {
+    name: d.name,
+    email: d.email,
+    message: [d.message, extra.length ? '\n---\n' + extra.join('\n') : ''].join('').trim() || null,
+    language: /^[a-z]{2}$/i.test(language) ? language.toLowerCase().slice(0, 2) : 'en',
+    consent: { text: CONSENT_TEXT, given_at: at },
+    ...(projectId ? { project_id: projectId } : {}),
+    ...(unitId ? { unit_ids: [unitId] } : {}),
+    ...(Object.keys(utm).length ? { utm } : {}),
+  }
+  if (d.phone) body.phone = d.phone
+  // the enquiry id is the Idempotency-Key, so a retried send never makes a second lead in Stega
+  const post = (b: Record<string, unknown>, idem: string) =>
+    fetch(`${stega.base}/api/crm/v1/leads`, {
+      method: 'POST',
+      headers: { authorization: `Bearer ${stega.key}`, 'content-type': 'application/json', 'idempotency-key': idem },
+      body: JSON.stringify(b),
+    })
+  let res = await post(body, id)
+  let reply = (await res.json().catch(() => ({}))) as { data?: { id?: string }; id?: string; error?: { code?: string; fields?: Record<string, string> } }
+  // Stega refuses a phone number it cannot read; keep the lead and put the number in the message instead
+  if (res.status === 422 && reply.error?.fields?.phone && body.phone) {
+    const { phone, ...rest } = body
+    rest.message = `${rest.message ?? ''}\nPhone (as typed): ${phone}`.trim()
+    res = await post(rest, `${id}-np`) // a different body needs its own key
+    reply = (await res.json().catch(() => ({}))) as typeof reply
+  }
+  const leadId = reply.data?.id ?? reply.id ?? null
+  await env.D1.prepare(`INSERT OR REPLACE INTO stega_leads (enquiry_id, sent_at, status, lead_id, error) VALUES (?,?,?,?,?)`)
+    .bind(id, new Date().toISOString(), res.status, leadId, res.ok ? null : (reply.error?.code ?? 'http_' + res.status))
+    .run()
+  if (!res.ok) console.error('stega lead refused', id, res.status, reply.error?.code)
+}
+
+/** GET /api/homes?project=<slug>: live status of each residence from Stega, by residence code. Ids and status only; cached 60 s. */
+async function homes(req: Request, env: Env, ctx: ExecutionContext) {
+  const stega = stegaEnv(env)
+  const slug = new URL(req.url).searchParams.get('project') ?? ''
+  const p = stegaProject(slug)
+  const projectId = stegaProjectId(slug)
+  if (!stega || !p || !projectId) return json({ ok: false, error: 'not found' }, 404)
+  const cache = (caches as unknown as { default: Cache }).default
+  const key = new Request(`${new URL(req.url).origin}/api/homes?project=${encodeURIComponent(slug)}`)
+  const hit = await cache.match(key)
+  if (hit) return hit
+  const byId = new Map(Object.entries(p.units).filter((e): e is [string, string] => !!e[1]).map(([code, uid]) => [uid.toLowerCase(), code]))
+  const out: Record<string, { status: string; changedAt: string | null }> = {}
+  let cursor: string | null = null
+  for (let page = 0; page < 10; page++) {
+    const u = new URL(`${stega.base}/api/crm/v1/units`)
+    u.searchParams.set('project_id', projectId)
+    u.searchParams.set('limit', '100')
+    if (cursor) u.searchParams.set('cursor', cursor)
+    const res = await fetch(u, { headers: { authorization: `Bearer ${stega.key}` } })
+    if (!res.ok) return json({ ok: false, error: 'stega ' + res.status }, 502)
+    const r = (await res.json()) as { data?: Array<{ id: string; unit_code: string; status: string; published: boolean; status_changed_at: string | null }>; next_cursor?: string | null }
+    for (const unit of r.data ?? []) {
+      if (!unit.published) continue
+      const code = byId.get(unit.id.toLowerCase()) ?? null
+      if (code) out[code] = { status: unit.status, changedAt: unit.status_changed_at }
+    }
+    cursor = r.next_cursor ?? null
+    if (!cursor) break
+  }
+  const res = Response.json({ ok: true, project: slug, homes: out, at: new Date().toISOString() }, { headers: { 'cache-control': 'public, max-age=60' } })
+  ctx.waitUntil(cache.put(key, res.clone()))
+  return res
 }
 
 export default {
@@ -94,6 +210,15 @@ export default {
       } catch (e) {
         console.error('enquiry failed', e)
         return json({ ok: false, error: 'Something went wrong on our side. Email us instead and we will reply within one working day.' }, 500)
+      }
+    }
+    if (pathname === '/api/homes' || pathname === '/api/homes/') {
+      if (req.method !== 'GET') return json({ ok: false, error: 'GET only' }, 405)
+      try {
+        return await homes(req, env, ctx)
+      } catch (e) {
+        console.error('homes failed', e)
+        return json({ ok: false, error: 'unavailable' }, 502)
       }
     }
     if (pathname.startsWith('/api/')) return json({ ok: false, error: 'not found' }, 404)
