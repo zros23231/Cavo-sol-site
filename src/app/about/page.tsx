@@ -10,7 +10,7 @@ export const metadata: Metadata = { title: 'About', description: plain(a.stateme
 export default function About() {
   return (
     <>
-      <PageHead crumb="About" title={<Italic text={a.title} />}>
+      <PageHead crumb="About" title={<Italic text={a.title} />} art="almond">
         <div data-px-w="" className="about-hero">
           <Ph className="arch" src={a.heroImage} caption={a.heroCaption} style={{ height: 'clamp(300px,64vh,760px)', marginTop: 'clamp(24px,3vw,40px)' }} />
         </div>

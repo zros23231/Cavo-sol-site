@@ -274,9 +274,9 @@ export function Motion() {
       }
     }) as EventListener)
 
-    // intro: the arch mark draws itself and the sun rises, Limassol plays inside the arch,
-    // then the arch window flies into place and becomes the home hero (inner pages: the stage lifts away).
-    // First visit in a session gets the whole sequence; later full loads get a short version.
+    // intro: night on the Limassol coast. A horizon draws, the arch stands on it, the sun rises inside it
+    // while the count runs, the arch fills with the sea, and we dive through it: on the home page it lands
+    // as the hero, elsewhere it lifts away. First visit in a session gets it all; later full loads a short one.
     const L = $('loader')
     const html = document.documentElement
     if (L) {
@@ -288,113 +288,167 @@ export function Motion() {
         const hold = (e: Event) => e.preventDefault()
         addEventListener('touchmove', hold, { passive: false })
         addEventListener('wheel', hold, { passive: false })
-        const lem = $('lem')!
+        const q = <T extends Element = HTMLElement>(sel: string) => L.querySelector<T>(sel)!
+        const mk = $('lmk')!
         const win = $('lwin')!
-        const phs = [...win.querySelectorAll<HTMLImageElement>('.l-ph')]
+        const ol = q<SVGSVGElement>('.l-ol')
         const hero = document.querySelector<HTMLElement>('#main #heroimg')
         const frame = hero?.closest<HTMLElement>('.heroframe') ?? null
-        const side = [$('lk1')!, $('lk2')!]
-        // the last picture in the arch is the hero's own, so the window lands on exactly what the page shows
-        const heroPic = () => hero?.querySelector<HTMLImageElement>(hero.classList.contains('dusk') || duskNow() ? '.hi-dusk' : '.hi-day') ?? null
-        const last = document.createElement('img')
-        last.className = 'l-ph'
-        last.alt = ''
-        if (!short) for (const im of phs) im.src = im.dataset.src!
-        const tl = gsap.timeline()
-        let t = 0.2 // when the fly starts
-
-        if (!short) {
-          // stage it empty, then let it draw
-          const draw = era.drawMark(lem, { paused: true })
-          L.classList.add('on')
-          const o = { v: 0 }
-          const P0 = 1.45,
-            GAP = 0.2
-          const shots = [...phs, last]
-          t = P0 + (shots.length - 1) * GAP + 0.75
-          tl.add(() => {
-            draw.play()
-            era.chars([$('lt')!], 'reveal', 0.3)
-            era.chars(side, 'reveal', 0.6)
-            era.blocks([$('lsub')!], 'reveal', 0.8)
-            era.blocks([$('lnum')!], 'reveal', 0.2)
-          })
-            .to(o, { v: 100, duration: t - 0.4, ease: 'csLoad', onUpdate: () => ($('lnum')!.textContent = String(Math.round(o.v))) }, 0.2)
-            .add(() => {
-              const pic = heroPic()
-              if (pic) last.src = pic.currentSrc || pic.src
-              if (pic) win.append(last)
-            }, P0 + (shots.length - 2) * GAP)
-          shots.forEach((im, i) =>
-            tl.fromTo(im, { clipPath: 'inset(100% 0% 0% 0%)', scale: 1.3 }, { clipPath: 'inset(0% 0% 0% 0%)', scale: 1, duration: 0.75, ease: 'csInOut', immediateRender: false }, P0 + i * GAP),
-          )
-          tl.add(() => {
-            era.chars([$('lt')!, ...side], 'hide', 0)
-            era.blocks([$('lsub')!, $('lnum')!], 'hide', 0)
-          }, t - 0.3)
-        } else {
-          // a later full load in the same visit: the mark is already there, its picture opens and it lands
-          L.classList.add('on')
-          const pic = heroPic()
-          if (pic) {
-            last.src = pic.currentSrc || pic.src
-            win.append(last)
-            tl.fromTo(last, { clipPath: 'inset(100% 0% 0% 0%)', scale: 1.3 }, { clipPath: 'inset(0% 0% 0% 0%)', scale: 1, duration: 0.75, ease: 'csInOut' }, 0.1)
-            t = 0.75
-          } else t = 0.35
-          tl.add(() => era.blocks([$('lt')!, $('lsub')!], 'hide', 0), t - 0.25)
-        }
-
-        const done = () => {
-          removeEventListener('touchmove', hold)
-          removeEventListener('wheel', hold)
-          L.remove()
-          st.lenis?.start()
-        }
-        // the mark leaves the stage and settles into the turning seal at the top-left, as the header writes itself in
-        const seal = document.querySelector<SVGElement>('#hdr .hs-mark')
+        const dusk = hero ? hero.classList.contains('dusk') || duskNow() : duskNow()
+        const heroImg = hero?.querySelector<HTMLImageElement>(dusk ? '.hi-dusk' : '.hi-day')
+        const photo = document.createElement('img')
+        photo.className = 'l-ph'
+        photo.alt = ''
+        photo.src = heroImg?.currentSrc || heroImg?.src || (dusk ? L.dataset.dusk : L.dataset.day) || ''
+        win.append(photo)
+        // strokes stay a hairline at any size: one viewBox unit in pixels
+        const unit = () => mk.style.setProperty('--u', String(100 / mk.offsetWidth))
+        unit()
+        on(window, 'resize', unit)
+        const words = [$('lw1')!, $('lw2')!]
+        const sub = $('lsub')!,
+          geo = $('lgeo')!,
+          num = $('lnum')!,
+          pr = $('lpr')!
+        const sun = q('#lsun'),
+          halo = q('#lhalo'),
+          sky = q('#lsky'),
+          ref = q('#lref'),
+          cape = q<SVGPathElement>('#lcape')
+        // the header waits for the landing
+        const seal = document.querySelector<SVGSVGElement>('#hdr .hs-mark')
         const ring = document.querySelector('#hdr .hseal .badge-ring')
         const hdrItems = document.querySelectorAll('#hdr .hr > *, #hdr .snd-btn')
         if (seal) gsap.set(seal, { opacity: 0 })
         if (ring) gsap.set(ring, { opacity: 0, scale: 0.7 })
         gsap.set(hdrItems, { opacity: 0 })
-        const toSeal = (dur: number) => {
-          const a = lem.getBoundingClientRect()
-          document.body.append(lem)
-          gsap.set(lem, { position: 'fixed', left: a.left, top: a.top, width: a.width, height: a.height, zIndex: 52, margin: 0, pointerEvents: 'none' })
-          if (ring) gsap.to(ring, { opacity: 1, scale: 1, duration: 1.1, ease: 'csOut', delay: dur * 0.65 })
-          gsap.fromTo(hdrItems, { opacity: 0, y: -14 }, { opacity: 1, y: 0, duration: 0.8, ease: 'csOut', stagger: 0.08, delay: dur * 0.6 })
-          if (!seal) return void gsap.to(lem, { opacity: 0, duration: 0.6, onComplete: () => lem.remove() })
-          const b = seal.getBoundingClientRect()
-          gsap.to(lem, {
-            x: b.left + b.width / 2 - (a.left + a.width / 2),
-            y: b.top + b.height / 2 - (a.top + a.height / 2),
-            scale: b.height / a.height,
-            transformOrigin: '50% 50%',
-            duration: dur,
-            ease: 'csInOut',
-            onComplete: () => {
-              gsap.to(seal, { opacity: 1, duration: 0.3, ease: 'csOut' })
-              gsap.to(lem, { opacity: 0, duration: 0.3, ease: 'csOut', onComplete: () => lem.remove() })
-            },
+
+        const tl = gsap.timeline()
+        // a click, a key or the wheel hurries it along rather than making anyone wait
+        const hurry = () => tl.timeScale(3.2)
+        const hurryOn = ['pointerdown', 'keydown', 'wheel', 'touchstart']
+        hurryOn.forEach((ev) => addEventListener(ev, hurry, { once: true, passive: true }))
+        L.classList.add('on')
+        let t: number // when the dive starts
+
+        if (!short) {
+          gsap.set(photo, { clipPath: 'inset(69.4% 0% 30.6% 0%)', scale: 1.2 })
+          gsap.set([sky, halo, ref, '#lwsea'], { opacity: 0 })
+          gsap.set(sun, { attr: { cy: 122 } })
+          gsap.set(ref, { attr: { ry: 0 } })
+          const cl = cape.getTotalLength()
+          gsap.set(cape, { strokeDasharray: cl, strokeDashoffset: cl, fillOpacity: 0 })
+          era.chars(words, 'initial')
+          gsap.set(words, { opacity: 1 })
+          era.blocks([sub, geo, num], 'initial')
+          const o = { v: 0 }
+          const COUNT = 3.4
+          t = 4.3
+          // a few stars over the night coast; they fade as the light comes
+          const stars: HTMLElement[] = []
+          for (let i = 0; i < 14; i++) {
+            const s = document.createElement('i')
+            s.className = 'l-star'
+            s.style.left = ((i * 37 + 11) % 97) + 1.5 + '%'
+            s.style.top = ((i * 23 + 7) % 34) + 6 + '%'
+            L.prepend(s)
+            stars.push(s)
+          }
+          tl.fromTo(stars, { opacity: 0 }, { opacity: () => 0.25 + Math.random() * 0.5, duration: 0.9, stagger: { each: 0.06, from: 'random' }, ease: 'csEase' }, 0)
+            .to(stars, { opacity: 0, duration: 1.4, stagger: { each: 0.05, from: 'random' }, ease: 'csEase' }, 2.0)
+          tl.fromTo('#lhz', { scaleX: 0 }, { scaleX: 1, duration: 1.5, ease: 'csInOut' }, 0.05)
+          ol.querySelectorAll('path').forEach((p, i) => {
+            const len = p.getTotalLength()
+            tl.fromTo(p, { strokeDasharray: len, strokeDashoffset: len }, { strokeDashoffset: 0, duration: 1.45, ease: 'power2.inOut' }, 0.2 + (i > 1 ? 0.12 : 0))
           })
+          tl.add(() => {
+            era.chars(words, 'reveal', 0)
+            era.blocks([sub, geo], 'reveal', 0.35)
+            era.blocks([num], 'reveal', 0)
+          }, 0.55)
+            .to(o, { v: 100, duration: COUNT, ease: 'csLoad', onUpdate: () => { num.textContent = String(Math.round(o.v)) } }, 0.3)
+            .fromTo('#lprog', { scaleY: 0 }, { scaleY: 1, duration: COUNT, ease: 'csLoad' }, 0.3)
+            // dawn: the sky inside the arch warms, the cape shows against it, the sun comes up out of the sea
+            .to([sky, '#lwsea'], { opacity: 1, duration: 2.1, ease: 'csEase' }, 1.25)
+            .to(cape, { strokeDashoffset: 0, duration: 1.3, ease: 'power2.inOut' }, 1.2)
+            .to(cape, { fillOpacity: 1, duration: 1.1, ease: 'csEase' }, 1.6)
+            .to(sun, { attr: { cy: 95 }, duration: 2.5, ease: 'csOut' }, 1.3)
+            .to(halo, { opacity: 1, duration: 2.1, ease: 'csEase' }, 1.7)
+            .to('#lglow', { opacity: 1, duration: 2.3, ease: 'csEase' }, 1.5)
+            .to(ref, { opacity: 1, attr: { ry: 34 }, duration: 2.1, ease: 'csOut' }, 1.8)
+            .to(ref, { attr: { rx: 7.5 }, duration: 0.8, ease: 'sine.inOut', yoyo: true, repeat: 3 }, 2.1)
+            // the drawing turns into the sea itself, opening out from the horizon
+            .to(photo, { clipPath: 'inset(0% 0% 0% 0%)', scale: 1, duration: 1.15, ease: 'csInOut' }, 3.25)
+            .add(() => {
+              era.chars(words, 'hide', 0)
+              era.blocks([sub, geo, num], 'hide', 0)
+              gsap.to(pr, { opacity: 0, duration: 0.4 })
+            }, t - 0.35)
+        } else {
+          // a later full load in the same visit: the arch is already there, the sea opens in it and we go
+          ol.querySelectorAll('path').forEach((p) => gsap.set(p, { strokeDasharray: 'none' }))
+          gsap.set('#lhz', { scaleX: 1 })
+          gsap.set('#lglow', { opacity: 1 })
+          gsap.set(photo, { clipPath: 'inset(69.4% 0% 30.6% 0%)', scale: 1.2 })
+          tl.to(photo, { clipPath: 'inset(0% 0% 0% 0%)', scale: 1, duration: 0.9, ease: 'csInOut' }, 0.1)
+          t = 0.95
         }
 
-        if (hero) {
-          // the window flies to the hero and takes its shape
-          tl.add(() => {
-            const a = win.getBoundingClientRect(),
-              b = hero.getBoundingClientRect()
+        const done = () => {
+          removeEventListener('touchmove', hold)
+          removeEventListener('wheel', hold)
+          hurryOn.forEach((ev) => removeEventListener(ev, hurry))
+          st.lenis?.start()
+        }
+        // the header writes itself in as the page arrives; the seal draws its arch and the ring turns up
+        const header = () => {
+          if (seal) {
+            gsap.set(seal, { opacity: 1 })
+            era.drawMark(seal).timeScale(1.4)
+          }
+          if (ring) gsap.to(ring, { opacity: 1, scale: 1, duration: 1.1, ease: 'csOut', delay: 0.2 })
+          gsap.fromTo(hdrItems, { opacity: 0, y: -14 }, { opacity: 1, y: 0, duration: 0.8, ease: 'csOut', stagger: 0.08, delay: 0.3 })
+        }
+
+        // the dive: the window opens to the whole screen while its outline flies past the edges
+        tl.add(() => {
+          const a = win.getBoundingClientRect()
+          const m = mk.getBoundingClientRect()
+          win.classList.add('l-fly')
+          document.body.append(win)
+          gsap.set(win, { left: a.left, top: a.top, width: a.width, height: a.height, borderTopLeftRadius: a.width / 2, borderTopRightRadius: a.width / 2 })
+          const k = Math.max(innerWidth / m.width, innerHeight / m.height) * 1.35
+          const k0 = { v: 1 }
+          gsap.to(k0, { v: k, duration: 1.3, ease: 'csInOut', onUpdate: () => { ol.style.setProperty('--k', String(k0.v)); gsap.set(ol, { scale: k0.v }) } })
+          gsap.to(ol, { opacity: 0, duration: 0.7, delay: 0.55, ease: 'csIn' })
+          gsap.to(['#lhz', '#lglow', '#lsea'], { opacity: 0, duration: 0.8, ease: 'csIn' })
+          gsap.to(photo, { scale: 1.08, duration: 1.3, ease: 'csInOut' })
+          gsap.to(win, {
+            left: 0,
+            top: 0,
+            width: innerWidth,
+            height: innerHeight,
+            borderTopLeftRadius: 0,
+            borderTopRightRadius: 0,
+            duration: 1.3,
+            ease: 'csInOut',
+            onComplete: () => {
+              L.remove()
+              land()
+            },
+          })
+        }, t)
+
+        const land = () => {
+          header()
+          if (hero) {
+            // home: the full-screen sea settles into the hero's arch as the wordmark rises above it
+            hero.style.visibility = 'hidden'
+            const b = hero.getBoundingClientRect()
             const rx = innerWidth / 2,
               r1 = rx * Math.min(1, b.width / (2 * rx), b.height / rx)
-            win.classList.add('l-fly')
-            gsap.set(win, { left: a.left, top: a.top, width: a.width, height: a.height })
-            win.style.borderRadius = `${a.width / 2}px ${a.width / 2}px 0 0`
-            document.body.append(win)
-            gsap.set(hero, { visibility: 'hidden' })
             const dn = hero.querySelector('.dn')
-            toSeal(1.3)
-            gsap.to(L, { backgroundColor: 'rgba(255,255,255,0)', duration: 0.9, delay: 0.35, ease: 'csOut' })
+            gsap.to(photo, { scale: 1, duration: 1.2, ease: 'csInOut' })
             gsap.to(win, {
               left: b.left,
               top: b.top,
@@ -402,25 +456,24 @@ export function Motion() {
               height: b.height,
               borderTopLeftRadius: r1,
               borderTopRightRadius: r1,
-              duration: 1.35,
+              duration: 1.2,
               ease: 'csInOut',
+              delay: 0.12,
               onComplete: () => {
-                gsap.set(hero, { clearProps: 'visibility' })
+                hero.style.visibility = ''
                 win.remove()
                 frame?.classList.add('lit')
                 if (dn) gsap.from(dn, { opacity: 0, y: 12, duration: 0.8, ease: 'csOut' })
                 done()
               },
             })
-            gsap.delayedCall(0.45, build)
-          }, t)
-        } else {
-          // inner pages: the stage lifts away like a curtain
-          tl.add(() => toSeal(1.15), t)
-            .to(win, { opacity: 0, y: -30, duration: 0.6, ease: 'csIn' }, t)
-            .to(L, { clipPath: 'inset(0% 0% 100% 0%)', duration: 1.1, ease: 'csInOut' }, t + 0.2)
-            .add(() => build(), t + 0.45)
-            .add(done)
+            gsap.delayedCall(0.3, build)
+          } else {
+            // other pages: the picture lifts away like a curtain and the page is underneath
+            build()
+            gsap.to(photo, { yPercent: -14, duration: 1.15, ease: 'csInOut', delay: 0.1 })
+            gsap.to(win, { clipPath: 'inset(0% 0% 100% 0%)', duration: 1.15, ease: 'csInOut', delay: 0.1, onComplete: () => { win.remove(); done() } })
+          }
         }
         try {
           sessionStorage.setItem('cs-intro', '1')

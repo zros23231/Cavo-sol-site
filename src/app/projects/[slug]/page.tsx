@@ -4,6 +4,7 @@ import { notFound } from 'next/navigation'
 import { Pins, Prefill, Strip } from '@/components/Client'
 import { Arrow, CircleLink, Crumb, Note, Ph, Ticks, TypeSlider } from '@/components/bits'
 import { CoastMap, type MapStop } from '@/components/CoastMap'
+import { Cutout } from '@/components/Cutout'
 import { Lockup } from '@/components/marks'
 import { Italic } from '@/lib/text'
 import { STATUS, announcedProjects, eur, floorWord, getProject, homesOf, inWords, pages, priceText } from '@/lib/content'
@@ -29,6 +30,7 @@ export default async function ProjectPage({ params }: Props) {
   return (
     <>
       <section className="phero g" data-bg="light">
+        <Cutout art="blossom" at="pjhero" tilt={-4} sway={7} depth={0.5} eager />
         <Crumb items={[['Cavo Sol', '/'], ['Projects', '/projects/'], [`N°${p.number}`]]} />
         <h1 className="pmark" style={{ margin: '28px 0 0' }}>
           <Lockup emblem={p.emblem} name={p.name} sub={p.byline} />
@@ -245,6 +247,7 @@ export default async function ProjectPage({ params }: Props) {
       ) : null}
 
       <section className="g" id="viewing" style={{ paddingBottom: 'clamp(72px,12vw,180px)' }} data-bg="light">
+        <Cutout art="almond" at="viewing" tilt={6} sway={8} delay={2} depth={0.8} />
         <div className="big2" data-dim="">
           <Prefill className="dimi" project={p.name} msg={`Please send me the ${p.name} brochure.`}>
             <h3>Get the brochure →</h3>

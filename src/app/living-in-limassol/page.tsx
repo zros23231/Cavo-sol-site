@@ -11,7 +11,7 @@ export const metadata: Metadata = { title: 'Living in Limassol', description: L.
 export default function Limassol() {
   return (
     <>
-      <PageHead crumb="Living in Limassol" title={<Italic text={L.title} />} lede={L.lede} />
+      <PageHead art="blossom" crumb="Living in Limassol" title={<Italic text={L.title} />} lede={L.lede} />
 
       <div className="marq" aria-hidden="true">
         {[0, 1].map((row) => (

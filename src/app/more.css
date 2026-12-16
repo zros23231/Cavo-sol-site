@@ -393,29 +393,37 @@ header[data-on=peach]{--bg:#f6d8c2;--ink:#1b120b;--soft:#6b4733;--hair:#e8bc9b}
 html{overflow-x:clip}
 .legal-line{flex-wrap:wrap}.moodnote{font-size:13px}@media(min-width:900px){.moodnote{flex:1;text-align:center}}
 
-/* ---------- intro: the arch mark draws, Limassol plays inside it, then it lands as the hero ---------- */
-.loader{position:fixed;inset:0;z-index:50;background:#fff;color:#111;display:grid;place-items:center;overflow:hidden}
+/* ---------- intro: night on the coast; a horizon draws, the arch stands on it, the sun rises inside it,
+   the arch fills with the sea and we dive through it onto the page ---------- */
+.loader{--mkw:clamp(132px,min(17vw,30vh),300px);--mkh:calc(var(--mkw)*1.48);--mkt:calc(47% - var(--mkh)/2);--hz:calc(var(--mkt) + var(--mkh)*.7027);--cream:#f3ebe1;position:fixed;inset:0;z-index:50;background:#120d0b;color:var(--cream);overflow:hidden}
 .loader.gone{pointer-events:none}
 .rm .loader{display:none}
-.loader .l-c{display:grid;justify-items:center;gap:clamp(14px,2.2vh,24px);position:relative}
-.loader .l-mk{position:relative;height:min(46vh,440px);aspect-ratio:104/154}
-.loader #lem{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
-.loader .l-win,.l-fly{position:absolute;left:5.96%;top:4.03%;width:88.08%;height:91.95%;border-radius:50% 50% 0 0/32.34% 32.34% 0 0;overflow:hidden;background:var(--sand)}
-.loader .l-win{background:transparent}
-.l-ph{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;clip-path:inset(100% 0 0 0);will-change:clip-path,transform}
+.l-glow{position:absolute;left:50%;top:var(--hz);width:max(170vw,170vh);aspect-ratio:1;translate:-50% -50%;background:radial-gradient(closest-side,rgba(239,127,62,.34),rgba(239,127,62,.11) 38%,rgba(239,127,62,0) 72%);opacity:0;pointer-events:none}
+.l-star{position:absolute;width:2px;height:2px;border-radius:50%;background:#f3ebe1;opacity:0;box-shadow:0 0 6px rgba(243,235,225,.6)}
+.l-sea{position:absolute;left:0;right:0;top:var(--hz);bottom:0;background:linear-gradient(#1b1310,#0b0807)}
+.l-hz{position:absolute;left:0;right:0;top:var(--hz);height:1px;background:linear-gradient(90deg,rgba(239,127,62,0),rgba(239,127,62,.85) 30%,rgba(239,127,62,.85) 70%,rgba(239,127,62,0));transform:scaleX(0)}
+.l-mk{position:absolute;left:0;right:0;margin:0 auto;top:var(--mkt);width:var(--mkw);height:var(--mkh)}
+.l-win,.l-fly{position:absolute;left:4.2%;top:2.838%;width:91.6%;height:97.162%;border-radius:50% 50% 0 0/31.85% 31.85% 0 0;overflow:hidden;background:transparent}
 .l-fly{position:fixed;z-index:51;pointer-events:none;will-change:left,top,width,height}
-.loader .l-t{font-size:clamp(26px,3.6vw,46px);margin-right:-.24em}
-.loader .l-s{font-size:12px;margin-right:-.32em;color:#6f6a64}
-.loader .l-side{position:absolute;top:50%;font:400 12px var(--f-sans),sans-serif;letter-spacing:.5em;text-transform:uppercase;color:#6f6a64}
-.loader .l-l{left:max(4vw,16px)}
-.loader .l-r{right:max(4vw,16px);margin-right:-.5em}
-.loader .num{position:absolute;right:max(4vw,16px);bottom:5vh;font:400 clamp(40px,6vw,88px)/1 var(--f-serif),serif;font-variant-numeric:tabular-nums;color:#111}
-.loader .num::after{content:"%";font-size:.32em;vertical-align:top;margin-left:.15em;color:var(--sun)}
-@media(max-width:700px){.loader .l-side{display:none}.loader .num{left:50%;right:auto;transform:translateX(-50%);bottom:4vh;font-size:30px}}
-/* before the script takes over, keep the stage empty so nothing flashes */
-.js .loader .l-c,.js .loader .l-side,.js .loader .num{opacity:0}
-.js .loader.on .l-c,.js .loader.on .l-side,.js .loader.on .num{opacity:1}
-.seen .loader .num,.seen .loader .l-side{display:none}
+.l-scene{position:absolute;inset:0;width:100%;height:100%;display:block}
+.l-scene .cape{stroke:#ef7f3e;stroke-width:calc(1 * var(--u,1));stroke-linejoin:round}
+.l-ph{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;will-change:clip-path,transform}
+.l-ol{position:absolute;inset:0;width:100%;height:100%;overflow:visible;fill:none;stroke:#ef7f3e;stroke-width:calc(1.4 * var(--u,1) / var(--k,1));pointer-events:none}
+.l-ol .in{stroke-width:calc(.9 * var(--u,1) / var(--k,1));stroke-opacity:.75}
+.l-w{position:absolute;bottom:calc(29.73% - .03em);font:400 clamp(28px,6.4vw,118px)/.78 var(--f-serif),serif;letter-spacing:.2em;text-transform:uppercase;white-space:nowrap;color:var(--cream)}
+.l-w1{right:calc(100% + clamp(10px,3vw,56px) - .2em)}
+.l-w2{left:calc(100% + clamp(10px,3vw,56px))}
+.l-sub{position:absolute;left:-40vw;right:-40vw;top:calc(100% + clamp(18px,3.2vh,34px));text-align:center;font:400 11px var(--f-sans),sans-serif;letter-spacing:.42em;text-indent:.42em;text-transform:uppercase;color:rgba(243,235,225,.62);white-space:nowrap}
+.l-geo{position:absolute;left:max(4vw,18px);bottom:max(4.4vh,22px);display:grid;gap:6px;font:400 11px var(--f-sans),sans-serif;letter-spacing:.3em;text-transform:uppercase;color:rgba(243,235,225,.55)}
+.l-pr{position:absolute;left:50%;bottom:0;width:1px;height:max(9vh,52px);background:rgba(243,235,225,.14);overflow:hidden}
+.l-pr i{position:absolute;inset:0;background:var(--sun);transform:scaleY(0);transform-origin:50% 0}
+.loader .num{position:absolute;right:max(4vw,18px);bottom:max(4vh,20px);font:400 clamp(44px,6vw,92px)/.8 var(--f-serif),serif;font-variant-numeric:tabular-nums;color:var(--cream)}
+.loader .num::after{content:"%";font-size:.3em;vertical-align:top;margin-left:.12em;color:var(--sun)}
+@media(max-width:700px){.l-geo{font-size:9.5px;letter-spacing:.24em}.loader .num{font-size:40px}.l-sub{font-size:9.5px;letter-spacing:.36em;text-indent:.36em}.l-pr{height:6vh}}
+/* before the script takes over, the stage is ink and nothing on it shows */
+.js .loader .l-w,.js .loader .l-sub,.js .loader .l-geo,.js .loader .num,.js .loader .l-pr,.js .loader .l-ol,.js .loader .l-scene{opacity:0}
+.js .loader.on .l-ol,.js .loader.on .l-scene,.js .loader.on .l-pr{opacity:1}
+.seen .loader .num,.seen .loader .l-geo,.seen .loader .l-pr,.seen .loader .l-w,.seen .loader .l-sub{display:none}
 
 /* the hero wears the mark's double hairline once the intro lands */
 .heroframe{position:relative;margin:clamp(16px,2vw,32px) 0 0}
@@ -861,3 +869,45 @@ header[data-on=sand],.rail[data-on=sand]{--bg:#efe5d8;--ink:#1b140f;--soft:#6e5f
 .res-pts li{padding:14px 0 14px 28px;border-bottom:1px solid var(--hair);position:relative;font-size:16px}
 .res-pts li::before{content:"";position:absolute;left:2px;top:22px;width:12px;height:1px;background:var(--ink)}
 .res-src{margin:18px 0 22px;font-size:13px;max-width:60ch}
+
+/* ---------- branches hanging into the page (blossom, almond, bougainvillea) ---------- */
+section:has(> .cut),.heroframe{position:relative}
+.cut{position:absolute;z-index:2;pointer-events:none;width:var(--cw,min(26vw,440px));will-change:transform}
+.cut-t,.cut-r,.cut-f{display:block}
+.cut-t{transform-origin:var(--origin-seen)}
+.cut-r{transform:rotate(var(--tilt));transform-origin:var(--origin-seen)}
+.cut-f{transform:scale(var(--fx),var(--fy))}
+.cut-img{display:block;width:100%;height:auto;transform-origin:var(--origin);user-select:none;
+  animation:cut-sway var(--sway) cubic-bezier(.76,0,.24,1) var(--delay) infinite alternate,cut-float calc(var(--sway)*1.7) cubic-bezier(.76,0,.24,1) var(--delay) infinite alternate;animation-play-state:paused}
+.cut.near .cut-img{animation-play-state:running}
+@keyframes cut-sway{from{rotate:-2.4deg}to{rotate:2.4deg}}
+@keyframes cut-float{from{translate:0 -8px}to{translate:6px 8px}}
+/* a bush on a wall edge only leans in the breeze, so its cut edge stays on the edge */
+.cut[data-art=bougainvillea] .cut-img{animation-name:cut-breeze;animation-duration:var(--sway)}
+@keyframes cut-breeze{from{transform:skewX(-2.2deg)}to{transform:skewX(1.6deg)}}
+.rm .cut-img{animation:none}
+@media(prefers-reduced-motion:reduce){.cut-img{animation:none}}
+/* soft shadow on the light sections, as if the sun were behind the viewer */
+.cut-r{filter:drop-shadow(0 18px 22px rgba(70,40,20,.14))}
+/* placements */
+.cut--hero{--cw:min(27vw,500px);top:-4%;right:-6vw}
+.cut--statement{--cw:min(18vw,320px);top:-4.5vw;left:-4vw}
+
+.cut--hres{--cw:min(20vw,340px);top:-9vw;right:-5vw}
+/* bougainvillea spills over the dark band like over a garden wall: its cut edge sits on the band's edge */
+.cut--nums{--cw:min(21vw,360px);top:0;right:-1vw}
+.cut--ctab{--cw:min(15vw,260px);top:-3vw;right:-3vw}
+/* page openings: the branch enters from the right edge below the header, never behind its links */
+.cut--phead{--cw:min(20vw,340px);top:max(118px,9vw);right:-5vw}
+.cut--pjhero{--cw:min(22vw,380px);top:max(118px,9vw);right:-5vw}
+.cut--viewing{--cw:min(13vw,220px);top:-3vw;right:-3vw}
+@media(max-width:700px){
+  .cut{--cw:44vw}
+  .cut--hero{--cw:42vw;top:6%;right:-14vw}
+  .cut--statement{--cw:34vw;top:-8vw;left:-12vw}
+  .cut--hres{--cw:34vw;top:-14vw;right:-12vw}
+  .cut--nums{--cw:42vw;top:0;right:-2vw}
+  .cut--ctab{--cw:30vw;top:-8vw;right:-10vw}
+  .cut--phead,.cut--pjhero{--cw:34vw;top:84px;right:-12vw}
+  .cut--viewing{--cw:26vw;top:-8vw;right:-8vw}
+}

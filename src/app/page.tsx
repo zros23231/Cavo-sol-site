@@ -1,5 +1,6 @@
 import { DayDusk, Prefill, Strip } from '@/components/Client'
 import { Arrow, CircleLink, Note, Ph, Ticks, TypeSlider } from '@/components/bits'
+import { Cutout } from '@/components/Cutout'
 import { Giant, Lockup, Mark } from '@/components/marks'
 import { ResidenceCard } from '@/components/ResidenceCard'
 import { CATEGORY, STAGE, featuredProject as p, homes, homesOf, inWords, monthYear, pages, posts } from '@/lib/content'
@@ -28,6 +29,7 @@ export default function Home() {
         <Giant />
         <div className="heroframe">
           <DayDusk caption={h.heroCaption} day={h.heroDay} dusk={h.heroDusk} />
+          <Cutout art="blossom" at="hero" tilt={-4} sway={7} depth={1.2} eager />
         </div>
         <div className="heroline">
           <h1>
@@ -42,6 +44,7 @@ export default function Home() {
 
       <section className="archsec" data-bg="sand">
         <div className="archsec-bg" aria-hidden="true" />
+        <Cutout art="almond" at="statement" flip="x" tilt={4} sway={8.5} delay={2} depth={0.8} />
         <div className="archsec-in g">
           <svg className="ctext" viewBox="0 0 1000 500" aria-hidden="true">
             <defs>
@@ -160,6 +163,7 @@ export default function Home() {
 
       {hs.length ? (
         <section className="sec g hres" data-bg="light" aria-labelledby="hres-t">
+          <Cutout art="blossom" at="hres" tilt={-12} sway={6.5} delay={3.5} depth={1.3} />
           <div className="hres-head">
             <h2 className="bigt bigt-s" id="hres-t">
               Choose a <em>residence</em>
@@ -190,6 +194,7 @@ export default function Home() {
       </section>
 
       <section className="sec g sandb" data-bg="sand">
+        <Cutout art="bougainvillea" at="nums" flip="xy" sway={7.5} delay={4.5} depth={0} />
         <h2 className="bigt bigt-s">
           <Italic text={h.numbersLabel} />
         </h2>
@@ -229,6 +234,7 @@ export default function Home() {
 
       {homes.length ? (
         <section className="ctab sunb" data-bg="sun">
+          <Cutout art="almond" at="ctab" tilt={4} sway={8} delay={5} depth={0.9} />
           <div className="g ctab-in">
             <p className="cap">{p.name}</p>
             <h2>

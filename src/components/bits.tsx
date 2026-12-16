@@ -2,6 +2,8 @@ import type { CSSProperties, ReactNode } from 'react'
 
 import { STATUS } from '@/lib/content'
 
+import { Cutout, type CutArt } from './Cutout'
+
 /** Photo window. Shows the picture when there is one, otherwise a soft placeholder with its caption. */
 export function Ph({
   src,
@@ -71,9 +73,25 @@ export function Ticks({ months = 18 }: { months?: number }) {
 }
 
 /** Inner page opening: breadcrumb, large title (with *italic* words) and an optional lede. */
-export function PageHead({ crumb, title, lede, children, className = '' }: { crumb: string; title: ReactNode; lede?: string; children?: ReactNode; className?: string }) {
+/** A page's opening: crumb, big title, lede, and a branch hanging in from the top right. */
+export function PageHead({
+  crumb,
+  title,
+  lede,
+  children,
+  className = '',
+  art = 'blossom',
+}: {
+  crumb: string
+  title: ReactNode
+  lede?: string
+  children?: ReactNode
+  className?: string
+  art?: CutArt | null
+}) {
   return (
     <section className={`phero g ${className}`} data-bg="light">
+      {art ? <Cutout art={art} at="phead" flip={art === 'bougainvillea' ? 'xy' : ''} tilt={art === 'almond' ? -6 : -3} sway={7.5} delay={1.5} depth={0.5} eager /> : null}
       <Crumb items={[['Cavo Sol', '/'], [crumb]]} />
       <h1 className="ptitle">{title}</h1>
       {lede ? (

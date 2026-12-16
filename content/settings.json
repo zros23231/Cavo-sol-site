@@ -25,33 +25,38 @@
   "_menuNote": "menuPictures: the picture shown in the menu's arch when a link is hovered. The featured project uses its own card image.",
   "music": {
     "_note": "Hover the seal to pick a song. Each song plays through Spotify: paste a Spotify song link (in Spotify: Share > Copy song link) into spotify. A licensed file of our own can go in src instead. Songs with neither are hidden.",
-    "label": "Sounds of Cyprus",
-    "note": "Traditional Cypriot dances",
+    "label": "Sounds of summer",
+    "note": "Greek summer songs",
     "tracks": [
       {
-        "title": "Syrtos",
-        "note": "Traditional Cypriot dance",
-        "spotify": null
+        "title": "Atardecer",
+        "artist": "Konstantinos Argiros, Yotuel, Lorena Santos",
+        "spotify": "https://open.spotify.com/track/6eTGCN1pELUCwcUJXafhOJ",
+        "src": null
       },
       {
-        "title": "Sousta",
-        "note": "Traditional Cypriot dance",
-        "spotify": null
+        "title": "Ax Kardia Mou",
+        "artist": "Konstantinos Argiros",
+        "spotify": "https://open.spotify.com/track/0PFoC7hLMPv5NJ2l8xpofj",
+        "src": null
       },
       {
-        "title": "Ballos",
-        "note": "Traditional Cypriot dance",
-        "spotify": null
+        "title": "S' Agapao Giati",
+        "artist": "Konstantinos Argiros",
+        "spotify": "https://open.spotify.com/track/1s92umti7U6AjCTPWPEV4x",
+        "src": null
       },
       {
-        "title": "Tatsia",
-        "note": "Traditional Cypriot dance",
-        "spotify": null
+        "title": "An Eisai Ena Asteri",
+        "artist": "Nikos Vertis",
+        "spotify": "https://open.spotify.com/track/1EMGjVka3DvvJRuj4OCpMd",
+        "src": null
       },
       {
-        "title": "Antikristos",
-        "note": "Traditional Cypriot dance",
-        "spotify": null
+        "title": "Erota Theli I Zoi",
+        "artist": "Despina Vandi",
+        "spotify": "https://open.spotify.com/track/3bE7NVfmyq1bGtOmyFHIj5",
+        "src": null
       }
     ]
   }

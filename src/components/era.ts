@@ -341,6 +341,44 @@ export function page(root: HTMLElement, lenis: Lenis | null) {
   pins(root)
   accordions(root)
   linkHovers(root)
+
+  // 14. branches hanging into the page
+  cutouts(root)
+}
+
+/* ---------- branches: grow in from where they hang, travel a little faster than the page,
+   lean away from the pointer and sway on their own clock while near the screen ---------- */
+let offCut: (() => void) | null = null
+function cutouts(root: HTMLElement) {
+  offCut?.()
+  offCut = null
+  const cuts = [...root.querySelectorAll<HTMLElement>('.cut')]
+  if (!cuts.length) return
+  const fine = matchMedia('(hover:hover) and (pointer:fine)').matches
+  const movers: { x: gsap.QuickToFunc; y: gsap.QuickToFunc; d: number }[] = []
+  for (const c of cuts) {
+    const d = parseFloat(c.dataset.cut || '1')
+    const t = c.querySelector<HTMLElement>('.cut-t')
+    if (!t) continue
+    const travel = 110 * d * (desk() ? 1 : 0.5)
+    ScrollTrigger.create({ trigger: c, start: 'top bottom', end: 'bottom top', toggleClass: { targets: c, className: 'near' } })
+    gsap.fromTo(c, { y: travel * 0.6 }, { y: -travel, ease: 'none', scrollTrigger: { trigger: c, start: 'top bottom', end: 'bottom top', scrub: 0.6 } })
+    const top = !!c.closest('.heroframe, .phero')
+    gsap.fromTo(t, { opacity: 0, scale: 0.84 }, { opacity: 1, scale: 1, duration: 1.8, ease: 'csOut', delay: top ? 0.7 : 0.1, scrollTrigger: { trigger: c, start: 'top 92%', once: true } })
+    if (fine) movers.push({ x: gsap.quickTo(t, 'x', { duration: 1.8, ease: 'power3' }), y: gsap.quickTo(t, 'y', { duration: 1.8, ease: 'power3' }), d })
+  }
+  if (movers.length) {
+    const mv = (e: PointerEvent) => {
+      const nx = e.clientX / innerWidth - 0.5,
+        ny = e.clientY / innerHeight - 0.5
+      for (const m of movers) {
+        m.x(-nx * 24 * m.d)
+        m.y(-ny * 14 * m.d)
+      }
+    }
+    addEventListener('pointermove', mv, { passive: true })
+    offCut = () => removeEventListener('pointermove', mv)
+  }
 }
 
 /* ---------- header, rail and scroll cue follow the section colour ---------- */

@@ -10,7 +10,7 @@ export default function Journal() {
   const cats = [...new Set(posts.map((p) => p.category))].map((c) => [c, CATEGORY[c]] as [string, string])
   return (
     <>
-      <PageHead crumb="Journal" title="Journal">
+      <PageHead crumb="Journal" title="Journal" art="almond">
         <JournalFilter cats={cats} />
       </PageHead>
       <section className="g sec" style={{ paddingTop: 'clamp(24px,3vw,40px)' }} data-bg="light">
