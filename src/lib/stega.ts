@@ -5,8 +5,19 @@
 import stega from '../../content/stega.json'
 
 export type TwinProvider = 'standin' | 'stega'
-export type StegaProject = { projectId: string | null; embedId: string | null; twin: TwinProvider; units: Record<string, string | null> }
-type StegaFile = { origin: string | null; projects: Record<string, StegaProject> }
+export type StegaProject = {
+  projectId: string | null
+  embedId: string | null
+  twin: TwinProvider
+  units: Record<string, string | null>
+  /** Stega's internal id of the project's plot record (never a Land Registry number). */
+  parcelId?: string | null
+  /** The project's page and live map on Stega (paths on Stega's origin). */
+  pagePath?: string | null
+  mapPath?: string | null
+}
+export type StegaLink = { key: string; label: string; path: string }
+type StegaFile = { origin: string | null; projects: Record<string, StegaProject>; buyerLinks?: StegaLink[] }
 
 const file = stega as unknown as StegaFile
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i
@@ -50,4 +61,23 @@ export function stegaTwin(slug: string): { origin: string; embedId: string } | n
   const origin = stegaOrigin()
   if (!p || p.twin !== 'stega' || !origin || !p.embedId || !EMBED.test(p.embedId)) return null
   return { origin, embedId: p.embedId }
+}
+
+const PATH = /^\/[A-Za-z0-9/_?&=.-]*$/
+
+/** A full https link to a Stega page, or null while the origin or path is not set. */
+export function stegaUrl(path: string | null | undefined): string | null {
+  const origin = stegaOrigin()
+  return origin && path && PATH.test(path) ? origin + path : null
+}
+
+/** The buyer-service pages on Stega (lawyers, professionals, buying safely, residency, money). The worker's /api/stega/links says which are live. */
+export function stegaBuyerLinks(): StegaLink[] {
+  return (file.buyerLinks ?? []).filter((l) => /^[a-z0-9-]{1,40}$/.test(l.key) && PATH.test(l.path))
+}
+
+/** Stega's plot record id for a project, or null. */
+export function stegaParcelId(slug: string): string | null {
+  const id = stegaProject(slug)?.parcelId
+  return id && UUID.test(id) ? id.toLowerCase() : null
 }
