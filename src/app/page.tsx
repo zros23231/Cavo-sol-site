@@ -5,7 +5,8 @@ import { Giant, Lockup, Mark } from '@/components/marks'
 import { ResidenceCard } from '@/components/ResidenceCard'
 import { CATEGORY, STAGE, featuredProject as p, homes, homesOf, inWords, monthYear, pages, posts } from '@/lib/content'
 import { Italic, WithSun } from '@/lib/text'
-import { Ar, Icon } from '@/components/icons'
+import { HousePick } from '@/components/HousePick'
+import { Ar, Door, Icon } from '@/components/icons'
 
 /** How fast each collage picture travels past the pinned title (1 = a third of the screen either way). */
 const SPEEDS = [0.9, -0.35, 1.3, 0.5]
@@ -242,7 +243,17 @@ export default function Home() {
               Two homes to a floor. <em>Choose yours.</em>
             </h2>
             <p data-r="p">See every plan, save the ones you like, and book a viewing from the residence page.</p>
-            <CircleLink href="/residences/">View residences</CircleLink>
+            <a className="ab ab--line" href="/residences/">
+              <span className="ab-fill" aria-hidden="true" />
+              <span className="ab-t">View all residences</span>
+              <Door />
+            </a>
+            {p.building ? (
+              <div className="ctab-pk">
+                <HousePick homes={homesOf(p.slug)} floors={p.building.floors} perFloor={p.building.perFloor} label={`Choose a residence at ${p.name}`} />
+                <p className="cap">Pick a window to open that home.</p>
+              </div>
+            ) : null}
           </div>
         </section>
       ) : null}

@@ -297,6 +297,12 @@ export function page(root: HTMLElement, lenis: Lenis | null) {
     }
   }
 
+  // 9b. the building picker rises floor by floor, from the parking up
+  for (const hp of root.querySelectorAll<HTMLElement>('.bpk')) {
+    const ws = [...hp.querySelectorAll<HTMLElement>('.bpk-w')].reverse()
+    gsap.fromTo(ws, { clipPath: 'inset(100% 0% 0% 0%)' }, { clipPath: 'inset(0% 0% 0% 0%)', duration: 0.9, ease: 'csOut', stagger: 0.07, scrollTrigger: { trigger: hp, start: 'top 85%', once: true } })
+  }
+
   // 10. footer: the last section recedes into a window while the footer rises
   const foot = document.querySelector<HTMLElement>('footer')
   const clipT = document.querySelector<HTMLElement>('#enquire .enq-in')

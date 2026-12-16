@@ -1,0 +1,48 @@
+import { STATUS, type Home } from '@/lib/content'
+
+/**
+ * The building as a picker: floors stacked over the covered parking, one arch window per
+ * residence. A window fills with warm light on hover and opens that residence. A diagram,
+ * not a render of the building.
+ */
+export function HousePick({ homes, floors, perFloor, label }: { homes: Home[]; floors: number; perFloor: number; label: string }) {
+  const byCode = new Map(homes.map((h) => [h.code, h]))
+  const rows = Array.from({ length: floors }, (_, i) => floors - i)
+  return (
+    <nav className="bpk" aria-label={label}>
+      <span className="bpk-roof" aria-hidden="true" />
+      {rows.map((f) => (
+        <div className="bpk-row" key={f}>
+          <span className="bpk-f" aria-hidden="true">
+            {f}
+          </span>
+          {Array.from({ length: perFloor }, (_, j) => {
+            const code = `${f}${String(j + 1).padStart(2, '0')}`
+            const h = byCode.get(code)
+            return h ? (
+              <a key={code} className="bpk-w" href={`/residences/${h.id}/`} data-st={h.status}>
+                <span className="bpk-fill" aria-hidden="true" />
+                <span className="bpk-c" aria-hidden="true">
+                  {code}
+                </span>
+                <span className="sr">
+                  Residence {code}, {STATUS[h.status].toLowerCase()}
+                </span>
+              </a>
+            ) : (
+              <span key={code} className="bpk-w off" aria-hidden="true" />
+            )
+          })}
+        </div>
+      ))}
+      <div className="bpk-g" aria-hidden="true">
+        <span className="bpk-f">G</span>
+        <span className="bpk-cols">
+          {Array.from({ length: perFloor * 2 + 1 }, (_, k) => (
+            <i key={k} />
+          ))}
+        </span>
+      </div>
+    </nav>
+  )
+}
