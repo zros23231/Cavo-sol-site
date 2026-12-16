@@ -362,3 +362,60 @@ input[type=range]#x-hour,input[type=range]#xf-bud{border:0;padding:0;border-radi
 /* fields keep the underline language when focused: a sun line, no box */
 .fl>input:focus-visible,.fl>textarea:focus-visible,.fl>select:focus-visible{outline:0;border-bottom-color:var(--sun);box-shadow:0 1px 0 0 var(--sun)}
 .fl>input:focus~.fl-t,.fl>textarea:focus~.fl-t{color:#b8541c}
+
+/* ================= picture-led layer: colour rhythm, statement titles, collage ================= */
+
+/* ---------- section colours: sand, peach, carob ink, sun, white ---------- */
+:root{--sand:#efe5d8;--peach:#f6d8c2;--carob:#1a1411}
+.sandb{--bg:#efe5d8;--ink:#1b140f;--soft:#6e5f52;--hair:#dacbb8;--stone:#e2d3c0;background:var(--bg);color:var(--ink)}
+.peachb{--bg:#f6d8c2;--ink:#1b120b;--soft:#6b4733;--hair:#e8bc9b;--stone:#efc6a8;background:var(--bg);color:var(--ink)}
+.dark,footer[data-bg=dark]{--bg:#1a1411;--ink:#f4ede4;--soft:#a8998b;--hair:#33281f;--stone:#2a211b}
+.pin.dark .ph{background:#2a211b}
+header[data-on=dark],.rail[data-on=dark],.sdown[data-on=dark]{--bg:#1a1411;--ink:#f4ede4;--soft:#a8998b;--hair:#33281f}
+header[data-on=sand]{--bg:#efe5d8;--ink:#1b140f;--soft:#6e5f52;--hair:#dacbb8}
+header[data-on=peach]{--bg:#f6d8c2;--ink:#1b120b;--soft:#6b4733;--hair:#e8bc9b}
+.peachb .sl-head{border-top-color:var(--ink)}
+.archsec-bg{background:var(--sand)}
+
+/* ---------- statement titles at Era scale ---------- */
+.bigt{font:400 clamp(60px,11vw,210px)/.88 var(--f-display),serif;letter-spacing:-.015em;margin:0;text-wrap:balance}
+.bigt em{font-family:var(--f-serif),serif;font-style:italic;letter-spacing:-.03em}
+.bigt-s{font-size:clamp(52px,8.4vw,150px)}
+.bighead{align-items:flex-end;margin-bottom:clamp(28px,4vw,56px)}
+.sandb .bigt-s{margin-bottom:clamp(28px,4vw,56px)}
+
+/* ---------- collage: a pinned centred title, pictures travelling past at their own speeds ---------- */
+.collage{position:relative;z-index:1;height:230vh}
+.col-t{position:sticky;top:0;height:100vh;display:grid;align-content:center;justify-items:center;text-align:center;z-index:2;pointer-events:none}
+.col-t>*{pointer-events:auto}
+.col-t .cap{margin-bottom:clamp(14px,2vw,28px)}
+.col-t .bigt{max-width:12ch}
+.col-p{max-width:40ch;margin:clamp(18px,2.4vw,34px) auto 6px}
+.col-imgs{position:absolute;inset:0;pointer-events:none}
+.col-i{position:absolute;will-change:transform}
+.col-i .ph{width:100%;height:100%}
+.col-i figcaption{font-size:13px}
+.col-i1{left:5vw;top:14vh;width:clamp(180px,21vw,380px);aspect-ratio:4/5;z-index:1}
+.col-i2{right:6vw;top:40vh;width:clamp(150px,16vw,300px);aspect-ratio:3/4;z-index:3}
+.col-i3{left:24vw;top:118vh;width:clamp(150px,15vw,280px);aspect-ratio:4/5;z-index:3}
+.col-i4{right:16vw;top:150vh;width:clamp(200px,24vw,440px);aspect-ratio:2/3;z-index:1}
+.col-i1 .ph,.col-i4 .ph{border-radius:50vw 50vw 0 0}
+@media(max-width:991px){
+  .collage{height:auto;padding-block:clamp(88px,16vw,140px) clamp(64px,12vw,120px)}
+  .col-t{position:relative;height:auto;padding-bottom:clamp(40px,8vw,72px)}
+  .col-imgs{position:relative;inset:auto;display:grid;grid-template-columns:1fr 1fr;gap:14px;padding-inline:max(4vw,16px)}
+  .col-i{position:relative;left:auto;right:auto;top:auto;width:auto}
+  .col-i:nth-child(2n){margin-top:28%}
+  .col-i:nth-child(3){margin-top:-18%}
+}
+
+/* ---------- hero picture: day and dusk photographs crossfade on the toggle ---------- */
+.heroimg.has-img{background:#d9cfc3}
+.heroimg.has-img::after{display:none}
+.hero{overflow-x:clip}
+.ph img.img,.ph video.img{width:100%;height:124%;top:-12%;object-fit:cover;display:block}
+.heroimg img.img{inset:0;width:100%;height:100%;object-fit:cover}
+.heroimg .hi-dusk{opacity:0;transition:opacity var(--dur-l) var(--out)}
+.heroimg.dusk .hi-dusk{opacity:1}
+.sech{margin-bottom:clamp(28px,4vw,56px)}
+html{overflow-x:clip}

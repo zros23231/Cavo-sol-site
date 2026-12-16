@@ -38,7 +38,7 @@ export default function Projects() {
         </div>
         <Note>{p.listNote}</Note>
       </section>
-      <section className="g sec warmb" data-bg="warm">
+      <section className="g sec sandb" data-bg="sand">
         <div className="statement-wrap">
           <p className="cap">{p.familyLabel}</p>
           <div>

@@ -31,7 +31,7 @@ const eslintConfig = [
     },
   },
   {
-    ignores: ['.next/', 'out/', 'cms/', 'next-env.d.ts'],
+    ignores: ['.wrangler/', '.next/', 'out/', 'cms/', 'next-env.d.ts'],
   },
 ]
 

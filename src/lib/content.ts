@@ -60,7 +60,7 @@ export type Project = {
   fromPrice?: number | null
   delivery?: string | null
   payment?: { deposit: number; months: number; note?: string }
-  types?: { name: string; beds: string; size: string; status: string }[]
+  types?: { name: string; beds: string; size: string; status: string; image?: string | null }[]
   typesNote?: string
   amenities?: string[]
   amenitiesNote?: string

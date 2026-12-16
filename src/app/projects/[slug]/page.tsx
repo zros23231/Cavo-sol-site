@@ -89,10 +89,10 @@ export default async function ProjectPage({ params }: Props) {
       </section>
 
       {pay && (
-        <section className="sec g" style={{ paddingTop: 0 }} data-bg="light">
-          <p className="cap" style={{ marginBottom: 20 }}>
-            Payment plan
-          </p>
+        <section className="sec g sandb" data-bg="sand">
+          <h2 className="bigt bigt-s sech">
+            The payment <em>plan</em>
+          </h2>
           <div className="pay" style={{ borderTop: '1px solid var(--ink)', paddingTop: 28 }}>
             <b data-pct={pay.deposit}>{pay.deposit}%</b>
             <div>
@@ -110,7 +110,7 @@ export default async function ProjectPage({ params }: Props) {
       )}
 
       {p.types?.length ? (
-        <section className="sec g sldr" data-bg="warm">
+        <section className="sec g sldr peachb" data-bg="peach">
           <TypeSlider
             label="Residence types"
             items={p.types}
@@ -125,9 +125,9 @@ export default async function ProjectPage({ params }: Props) {
 
       {p.types?.length ? (
         <section className="sec g" data-bg="light">
-          <p className="cap" style={{ marginBottom: 20 }}>
-            Compare residences
-          </p>
+          <h2 className="bigt bigt-s sech">
+            Compare <em>residences</em>
+          </h2>
           <div className="idx res">
             <div className="head">
               <span>Residence</span>
@@ -167,9 +167,9 @@ export default async function ProjectPage({ params }: Props) {
       ) : null}
 
       <section className="sec g" style={{ paddingTop: 0 }} data-bg="light">
-        <p className="cap" style={{ marginBottom: 20 }}>
-          Location
-        </p>
+        <h2 className="bigt bigt-s sech">
+          The <em>location</em>
+        </h2>
         <div data-px-w="">
           <Ph className="flat" src={p.mapImage} caption={p.mapCaption} style={{ aspectRatio: '16/7' }} />
         </div>
@@ -223,10 +223,10 @@ export default async function ProjectPage({ params }: Props) {
       ) : null}
 
       {p.gallery?.length ? (
-        <section className="g" style={{ paddingBlock: 'clamp(72px,12vw,180px)' }} data-bg="light">
-          <p className="cap" style={{ marginBottom: 20 }}>
-            Gallery
-          </p>
+        <section className="g sandb" style={{ paddingBlock: 'clamp(72px,12vw,180px)' }} data-bg="sand">
+          <h2 className="bigt bigt-s sech">
+            In <em>pictures</em>
+          </h2>
           <Strip items={p.gallery} label="Gallery" />
         </section>
       ) : null}

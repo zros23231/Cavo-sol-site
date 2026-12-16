@@ -5,7 +5,7 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { useEffect, useRef, useState, type ReactNode } from 'react'
 
 /** Hero arch with the day / dusk switch. Opens at dusk after 17:00 Limassol time. */
-export function DayDusk({ caption, children }: { caption?: string; children?: ReactNode }) {
+export function DayDusk({ caption, children, day, dusk: duskImg }: { caption?: string; children?: ReactNode; day?: string | null; dusk?: string | null }) {
   const [dusk, setDusk] = useState(false)
   useEffect(() => {
     try {
@@ -14,10 +14,21 @@ export function DayDusk({ caption, children }: { caption?: string; children?: Re
     } catch {}
   }, [])
   return (
-    <figure className={`ph arch heroimg${dusk ? ' dusk' : ''}`} id="heroimg">
+    <figure className={`ph arch heroimg${dusk ? ' dusk' : ''}${day && duskImg ? ' has-img' : ''}`} id="heroimg">
       {children}
-      <span className="sunh" />
-      {caption ? <figcaption>{caption}</figcaption> : null}
+      {day && duskImg ? (
+        <>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img className="img hi-day" src={day} alt="" fetchPriority="high" />
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img className="img hi-dusk" src={duskImg} alt="" />
+        </>
+      ) : (
+        <>
+          <span className="sunh" />
+          {caption ? <figcaption>{caption}</figcaption> : null}
+        </>
+      )}
       <div className="dn" role="group" aria-label="Time of day">
         <button type="button" aria-pressed={!dusk} onClick={() => setDusk(false)}>
           By day

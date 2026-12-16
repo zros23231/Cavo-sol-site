@@ -116,7 +116,7 @@ export function slides(els: Element[] | NodeListOf<Element>, mode: Mode, delay =
 const KIND: Record<string, (e: Element[], m: Mode, d?: number) => void> = { h: chars, p: lines, c: blocks, l: rules, s: slides }
 
 /** Headings that always get the letter reveal, plus anything marked data-r. */
-const HEADINGS = '.ptitle,.heroline h1,.chap h2,.hs-card h2,.hs-title,.big2 h3,.enq h2,.sl-name,.amen-t,.arw-t,.ctab h2,.lost h1,.post-t'
+const HEADINGS = '.bigt,.ptitle,.heroline h1,.chap h2,.hs-card h2,.hs-title,.big2 h3,.enq h2,.sl-name,.amen-t,.arw-t,.ctab h2,.lost h1,.post-t'
 
 /** Everything in view animates on page leave. */
 export function hideVisible(root: Element) {
@@ -175,6 +175,13 @@ export function page(root: HTMLElement, lenis: Lenis | null) {
     }
   }
 
+  // 2b. collage: each picture travels at its own speed past the pinned title (lighter on phones)
+  for (const e of root.querySelectorAll<HTMLElement>('[data-speed]')) {
+    const sp = parseFloat(e.dataset.speed!) * (isDesk ? 1 : 0.4)
+    const host = e.closest('section') ?? e
+    gsap.fromTo(e, { y: () => sp * innerHeight * 0.3 }, { y: () => -sp * innerHeight * 0.3, ease: 'none', scrollTrigger: { trigger: host, start: 'top bottom', end: 'bottom top', scrub: 0.6, invalidateOnRefresh: true } })
+  }
+
   // 3. fixed chrome changes colour with the section underneath it
   theme(root)
 
@@ -187,11 +194,11 @@ export function page(root: HTMLElement, lenis: Lenis | null) {
   const hz = root.querySelector<HTMLElement>('[data-hzoom]')
   if (hz) {
     const pic = hz.querySelector('.heroimg')
-    const inner = hz.querySelector('.heroimg .img, .heroimg .sky')
+    const inner = hz.querySelectorAll('.heroimg .img, .heroimg .sky')
     const chs = hz.querySelectorAll('.giant .ch')
     const tl = gsap.timeline({ scrollTrigger: { trigger: hz, start: 'top top', end: 'bottom top', scrub: true } })
     if (pic) tl.fromTo(pic, { scale: 1 }, { scale: 1.12, transformOrigin: '50% 75%', ease: 'csIn' }, 0)
-    if (inner) tl.fromTo(inner, { scale: 1 }, { scale: 1.35, transformOrigin: '50% 75%', ease: 'csIn' }, 0)
+    if (inner.length) tl.fromTo(inner, { scale: 1 }, { scale: 1.35, transformOrigin: '50% 75%', ease: 'csIn' }, 0)
     if (isDesk) chs.forEach((c, i) => tl.to(c, { yPercent: -40 - (i % 3) * 25, ease: 'none' }, 0))
   }
 

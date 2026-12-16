@@ -4,9 +4,13 @@ import { Giant, Lockup, Mark } from '@/components/marks'
 import { CATEGORY, STAGE, featuredProject as p, inWords, monthYear, pages, posts } from '@/lib/content'
 import { Italic, WithSun } from '@/lib/text'
 
+/** How fast each collage picture travels past the pinned title (1 = a third of the screen either way). */
+const SPEEDS = [0.9, -0.35, 1.3, 0.5]
+
 export default function Home() {
   const h = pages.home
   const pay = p.payment
+  const c = h.collage
   return (
     <>
       <section className="hero g" data-hzoom="" data-bg="light">
@@ -17,7 +21,7 @@ export default function Home() {
           </a>
         </div>
         <Giant />
-        <DayDusk caption={h.heroCaption} />
+        <DayDusk caption={h.heroCaption} day={h.heroDay} dusk={h.heroDusk} />
         <div className="heroline">
           <h1>
             <Italic text={h.heading} />
@@ -29,7 +33,7 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="archsec" data-bg="warm">
+      <section className="archsec" data-bg="sand">
         <div className="archsec-bg" aria-hidden="true" />
         <div className="archsec-in g">
           <svg className="ctext" viewBox="0 0 1000 500" aria-hidden="true">
@@ -54,6 +58,26 @@ export default function Home() {
               <WithSun text={h.statement} />
             </p>
           </div>
+        </div>
+      </section>
+
+      <section className="collage sandb" data-bg="sand" aria-labelledby="col-h">
+        <div className="col-t g">
+          <p className="cap">{c.label}</p>
+          <h2 className="bigt" id="col-h">
+            <Italic text={c.title} />
+          </h2>
+          <p className="col-p" data-r="p">
+            {c.text}
+          </p>
+          <Arrow href="/living-in-limassol/">{c.link}</Arrow>
+        </div>
+        <div className="col-imgs">
+          {c.items.map((it, i) => (
+            <div className={`col-i col-i${i + 1}`} data-speed={SPEEDS[i % SPEEDS.length]} key={i}>
+              <Ph className="flat" src={it.image} caption={it.caption} />
+            </div>
+          ))}
         </div>
       </section>
 
@@ -110,7 +134,7 @@ export default function Home() {
       </section>
 
       {p.types?.length ? (
-        <section className="sec g sldr" data-bg="warm">
+        <section className="sec g sldr peachb" data-bg="peach">
           <TypeSlider
             label={`Residences at ${p.name}`}
             items={p.types}
@@ -133,10 +157,10 @@ export default function Home() {
         <Strip items={h.gallery} label="Photographs" />
       </section>
 
-      <section className="sec g" data-bg="light">
-        <p className="cap" style={{ marginBottom: 20 }}>
-          {h.numbersLabel}
-        </p>
+      <section className="sec g sandb" data-bg="sand">
+        <h2 className="bigt bigt-s">
+          <Italic text={h.numbersLabel} />
+        </h2>
         <div className="nums">
           {h.numbers.map((n) => (
             <div key={n.text}>
@@ -151,11 +175,11 @@ export default function Home() {
         <Note>{h.numbersNote}</Note>
       </section>
 
-      <section className="sec g" style={{ paddingTop: 0 }} data-bg="light">
-        <div className="sechead">
-          <p className="cap" style={{ margin: 0 }}>
-            Journal
-          </p>
+      <section className="sec g" data-bg="light">
+        <div className="sechead bighead">
+          <h2 className="bigt bigt-s">
+            The <em>journal</em>
+          </h2>
           <Arrow href="/journal/">All entries</Arrow>
         </div>
         <div className="idx" data-dim="">

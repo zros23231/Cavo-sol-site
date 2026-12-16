@@ -42,10 +42,10 @@ export default function About() {
           ))}
         </div>
       </section>
-      <section className="sec g" data-bg="light">
-        <p className="cap" style={{ marginBottom: 20 }}>
-          The people
-        </p>
+      <section className="sec g sandb" data-bg="sand">
+        <h2 className="bigt bigt-s sech">
+          The <em>people</em>
+        </h2>
         <div className="team">
           {a.team.map((r, i) => (
             <figure key={i} data-px={i % 2 ? 'up' : 'down'}>

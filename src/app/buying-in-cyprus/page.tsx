@@ -46,9 +46,9 @@ export default function Buying() {
         </section>
       )}
       <section className="sec g" data-bg="light">
-        <p className="cap" style={{ marginBottom: 20 }}>
-          Questions
-        </p>
+        <h2 className="bigt bigt-s sech">
+          Your <em>questions</em>
+        </h2>
         <div className="faq">
           {B.faq.map((q) => (
             <details key={q.q}>

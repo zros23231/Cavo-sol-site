@@ -62,10 +62,10 @@ export default function Limassol() {
         </div>
       </section>
 
-      <section className="sec g" data-bg="light">
-        <p className="cap" style={{ marginBottom: 20 }}>
-          Getting here
-        </p>
+      <section className="sec g sandb" data-bg="sand">
+        <h2 className="bigt bigt-s sech">
+          Getting <em>here</em>
+        </h2>
         <div className="route" aria-hidden="true">
           <svg viewBox="0 0 1000 220" preserveAspectRatio="none" className="route-svg">
             <path className="coast" d="M0 150 C 70 140 110 175 170 168 S 300 120 360 150 S 450 200 500 178 S 620 120 690 150 S 820 196 880 160 S 960 130 1000 140" />

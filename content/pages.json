@@ -6,6 +6,30 @@
     "heroCaption": "Film goes here: the same view by day and at dusk, muted and looping",
     "statementLabel": "Our approach",
     "statement": "We start every plan with the path of the {sun} sun, then shape rooms, terraces and shade around it.",
+    "collage": {
+      "label": "Living in Limassol",
+      "title": "Limassol, *by the sea.*",
+      "text": "A working port, a marina, a long seafront and an old town, with the Troodos mountains an hour inland.",
+      "link": "Living in Limassol",
+      "items": [
+        {
+          "image": null,
+          "caption": "Olive shadow on limestone"
+        },
+        {
+          "image": null,
+          "caption": "Masts at golden hour"
+        },
+        {
+          "image": null,
+          "caption": "A ladder into the sea"
+        },
+        {
+          "image": null,
+          "caption": "Linen in the sea breeze"
+        }
+      ]
+    },
     "galleryLabel": "Limassol, in pictures",
     "gallery": [
       {
@@ -29,7 +53,7 @@
         "caption": "The old harbour"
       }
     ],
-    "numbersLabel": "Why Limassol",
+    "numbersLabel": "Why *Limassol*",
     "numbers": [
       {
         "value": 330,
@@ -48,7 +72,9 @@
       }
     ],
     "numbersNote": "Rounded public figures, to be checked before launch.",
-    "journalNote": "Sample entries to show the layout."
+    "journalNote": "Sample entries to show the layout.",
+    "heroDay": null,
+    "heroDusk": null
   },
   "projects": {
     "title": "Projects",
