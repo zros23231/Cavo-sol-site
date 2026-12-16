@@ -7,6 +7,7 @@ import { EnquireModal, EnquireSection } from '@/components/Enquire'
 import { LiveHomes } from '@/components/LiveHomes'
 import { Motion } from '@/components/Motion'
 import { ArchMark, Sprite } from '@/components/marks'
+import { LOADER_MARK } from '@/components/sprite'
 import { announcedProjects, homes, pages, posts, settings } from '@/lib/content'
 
 import './site.css'
@@ -63,76 +64,32 @@ export default function RootLayout({ children }: { children: ReactNode }) {
       </head>
       <body>
         <Sprite />
-        <div className="loader" id="loader" aria-hidden="true" data-day={pages.home.heroDay ?? ''} data-dusk={pages.home.heroDusk ?? ''}>
-          <div className="l-glow" id="lglow" />
-          <div className="l-sea" id="lsea" />
-          <i className="l-hz" id="lhz" />
-          <div className="l-mk" id="lmk">
-            <div className="l-win" id="lwin">
-              <svg className="l-scene" viewBox="4.2 4.2 91.6 143.8" preserveAspectRatio="none">
-                <defs>
-                  <linearGradient id="lgSky" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="0" stopColor="#120d0b" />
-                    <stop offset=".34" stopColor="#3a1f14" />
-                    <stop offset=".68" stopColor="#a9532a" />
-                    <stop offset=".9" stopColor="#ea8a4c" />
-                    <stop offset="1" stopColor="#f7bd86" />
-                  </linearGradient>
-                  <linearGradient id="lgSea" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="0" stopColor="#3b2117" />
-                    <stop offset="1" stopColor="#110c0a" />
-                  </linearGradient>
-                  <radialGradient id="lgHalo">
-                    <stop offset="0" stopColor="#ffc48f" stopOpacity=".85" />
-                    <stop offset=".45" stopColor="#ef7f3e" stopOpacity=".35" />
-                    <stop offset="1" stopColor="#ef7f3e" stopOpacity="0" />
-                  </radialGradient>
-                  <radialGradient id="lgRef" cx=".5" cy="0" r="1">
-                    <stop offset="0" stopColor="#ffb878" stopOpacity=".95" />
-                    <stop offset=".6" stopColor="#ef7f3e" stopOpacity=".25" />
-                    <stop offset="1" stopColor="#ef7f3e" stopOpacity="0" />
-                  </radialGradient>
-                  <clipPath id="lcSky">
-                    <rect x="0" y="0" width="100" height="104" />
-                  </clipPath>
-                  <clipPath id="lcSea">
-                    <rect x="0" y="104" width="100" height="50" />
-                  </clipPath>
-                </defs>
-                <rect id="lsky" x="0" y="0" width="100" height="104.2" fill="url(#lgSky)" />
-                <g clipPath="url(#lcSky)">
-                  <circle id="lhalo" cx="70" cy="96" r="30" fill="url(#lgHalo)" />
-                  <circle id="lsun" cx="70" cy="96" r="11" fill="#ef7f3e" />
-                </g>
-                <path id="lcape" className="cape" d="M-2,104 L-2,74 C14,72 26,78 36,88 C42,94 47,100 56,104 Z" fill="#120d0b" />
-                <rect id="lwsea" x="0" y="104" width="100" height="50" fill="url(#lgSea)" />
-                <g clipPath="url(#lcSea)">
-                  <ellipse id="lref" cx="70" cy="104" rx="10" ry="30" fill="url(#lgRef)" />
-                </g>
-              </svg>
+        {/* intro: the arch mark draws, Limassol plays inside it, then the window lands as the hero,
+            the name flies into the giant letters and the mark settles into the seal */}
+        <div className="loader" id="loader" aria-hidden="true">
+          <div className="l-c">
+            <div className="l-mk">
+              <svg viewBox="-2 -2 104 154" id="lem" dangerouslySetInnerHTML={{ __html: LOADER_MARK }} />
+              <div className="l-win" id="lwin">
+                {(pages.home.introImages ?? []).map((src) => (
+                  // eslint-disable-next-line @next/next/no-img-element
+                  <img key={src} className="l-ph" data-src={src} alt="" decoding="async" />
+                ))}
+              </div>
             </div>
-            <svg className="l-ol" id="lol" viewBox="0 0 100 148" preserveAspectRatio="none">
-              <path d="M0,148 V50 A50,50 0 0 1 50,0" />
-              <path d="M100,148 V50 A50,50 0 0 0 50,0" />
-              <path className="in" d="M4.2,148 V50 A45.8,45.8 0 0 1 50,4.2" />
-              <path className="in" d="M95.8,148 V50 A45.8,45.8 0 0 0 50,4.2" />
-            </svg>
-            <span className="l-w l-w1" id="lw1">
-              Cavo
+            <span className="l-t" id="lt">
+              Cavo Sol
             </span>
-            <span className="l-w l-w2" id="lw2">
-              Sol
-            </span>
-            <span className="l-sub" id="lsub">
+            <i className="l-rule" id="lrule" />
+            <span className="t5s l-s" id="lsub">
               Residences facing the sun
             </span>
           </div>
-          <span className="l-geo" id="lgeo">
-            <span>Limassol, Cyprus</span>
-            <span>34°41′ N &nbsp;33°02′ E</span>
+          <span className="l-side l-l" id="lk1">
+            Limassol
           </span>
-          <span className="l-pr" id="lpr">
-            <i id="lprog" />
+          <span className="l-side l-r" id="lk2">
+            Cyprus
           </span>
           <span className="num" id="lnum">
             0

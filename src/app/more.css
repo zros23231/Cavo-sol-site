@@ -392,37 +392,38 @@ header[data-on=peach]{--bg:#f6d8c2;--ink:#1b120b;--soft:#6b4733;--hair:#e8bc9b}
 html{overflow-x:clip}
 .legal-line{flex-wrap:wrap}.moodnote{font-size:13px}@media(min-width:900px){.moodnote{flex:1;text-align:center}}
 
-/* ---------- intro: night on the coast; a horizon draws, the arch stands on it, the sun rises inside it,
-   the arch fills with the sea and we dive through it onto the page ---------- */
-.loader{--mkw:clamp(132px,min(17vw,30vh),300px);--mkh:calc(var(--mkw)*1.48);--mkt:calc(47% - var(--mkh)/2);--hz:calc(var(--mkt) + var(--mkh)*.7027);--cream:#f3ebe1;position:fixed;inset:0;z-index:50;background:#120d0b;color:var(--cream);overflow:hidden}
+/* ---------- intro: the arch mark draws, Limassol plays inside it, then it lands as the hero ---------- */
+.loader{position:fixed;inset:0;z-index:50;background:#fff;color:#111;display:grid;place-items:center;overflow:hidden}
 .loader.gone{pointer-events:none}
 .rm .loader{display:none}
-.l-glow{position:absolute;left:50%;top:var(--hz);width:max(170vw,170vh);aspect-ratio:1;translate:-50% -50%;background:radial-gradient(closest-side,rgba(239,127,62,.34),rgba(239,127,62,.11) 38%,rgba(239,127,62,0) 72%);opacity:0;pointer-events:none}
-.l-star{position:absolute;width:2px;height:2px;border-radius:50%;background:#f3ebe1;opacity:0;box-shadow:0 0 6px rgba(243,235,225,.6)}
-.l-sea{position:absolute;left:0;right:0;top:var(--hz);bottom:0;background:linear-gradient(#1b1310,#0b0807)}
-.l-hz{position:absolute;left:0;right:0;top:var(--hz);height:1px;background:linear-gradient(90deg,rgba(239,127,62,0),rgba(239,127,62,.85) 30%,rgba(239,127,62,.85) 70%,rgba(239,127,62,0));transform:scaleX(0)}
-.l-mk{position:absolute;left:0;right:0;margin:0 auto;top:var(--mkt);width:var(--mkw);height:var(--mkh)}
-.l-win,.l-fly{position:absolute;left:4.2%;top:2.838%;width:91.6%;height:97.162%;border-radius:50% 50% 0 0/31.85% 31.85% 0 0;overflow:hidden;background:transparent}
+.loader .l-c{display:grid;justify-items:center;position:relative}
+.loader .l-mk{position:relative;height:min(44vh,420px);aspect-ratio:104/154}
+.loader #lem{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+/* drawn this large, the mark's lines are thinned back to hairlines so they match the letters' hairlines */
+.loader #lem path[stroke-width="1.5"]{stroke-width:.8}
+.loader #lem path[stroke-width^="0.97"]{stroke-width:.52}
+.loader #lem path[stroke-width="0.9"]{stroke-width:.52}
+.loader #lem line{stroke-width:.42}
+.loader .l-win,.l-fly{position:absolute;left:5.96%;top:4.03%;width:88.08%;height:91.95%;border-radius:50% 50% 0 0/32.34% 32.34% 0 0;overflow:hidden;background:var(--sand)}
+.loader .l-win{background:transparent}
+.l-ph{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;clip-path:inset(100% 0 0 0);will-change:clip-path,transform}
 .l-fly{position:fixed;z-index:51;pointer-events:none;will-change:left,top,width,height}
-.l-scene{position:absolute;inset:0;width:100%;height:100%;display:block}
-.l-scene .cape{stroke:#ef7f3e;stroke-width:calc(1 * var(--u,1));stroke-linejoin:round}
-.l-ph{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;will-change:clip-path,transform}
-.l-ol{position:absolute;inset:0;width:100%;height:100%;overflow:visible;fill:none;stroke:#ef7f3e;stroke-width:calc(1.4 * var(--u,1) / var(--k,1));pointer-events:none}
-.l-ol .in{stroke-width:calc(.9 * var(--u,1) / var(--k,1));stroke-opacity:.75}
-.l-w{position:absolute;bottom:calc(29.73% - .03em);font:400 clamp(28px,6.4vw,118px)/.78 var(--f-serif),serif;letter-spacing:.2em;text-transform:uppercase;white-space:nowrap;color:var(--cream)}
-.l-w1{right:calc(100% + clamp(10px,3vw,56px) - .2em)}
-.l-w2{left:calc(100% + clamp(10px,3vw,56px))}
-.l-sub{position:absolute;left:-40vw;right:-40vw;top:calc(100% + clamp(18px,3.2vh,34px));text-align:center;font:400 11px var(--f-sans),sans-serif;letter-spacing:.42em;text-indent:.42em;text-transform:uppercase;color:rgba(243,235,225,.62);white-space:nowrap}
-.l-geo{position:absolute;left:max(4vw,18px);bottom:max(4.4vh,22px);display:grid;gap:6px;font:400 11px var(--f-sans),sans-serif;letter-spacing:.3em;text-transform:uppercase;color:rgba(243,235,225,.55)}
-.l-pr{position:absolute;left:50%;bottom:0;width:1px;height:max(9vh,52px);background:rgba(243,235,225,.14);overflow:hidden}
-.l-pr i{position:absolute;inset:0;background:var(--sun);transform:scaleY(0);transform-origin:50% 0}
-.loader .num{position:absolute;right:max(4vw,18px);bottom:max(4vh,20px);font:400 clamp(44px,6vw,92px)/.8 var(--f-serif),serif;font-variant-numeric:tabular-nums;color:var(--cream)}
-.loader .num::after{content:"%";font-size:.3em;vertical-align:top;margin-left:.12em;color:var(--sun)}
-@media(max-width:700px){.l-geo{font-size:9.5px;letter-spacing:.24em}.loader .num{font-size:40px}.l-sub{font-size:9.5px;letter-spacing:.36em;text-indent:.36em}.l-pr{height:6vh}}
-/* before the script takes over, the stage is ink and nothing on it shows */
-.js .loader .l-w,.js .loader .l-sub,.js .loader .l-geo,.js .loader .num,.js .loader .l-pr,.js .loader .l-ol,.js .loader .l-scene{opacity:0}
-.js .loader.on .l-ol,.js .loader.on .l-scene,.js .loader.on .l-pr{opacity:1}
-.seen .loader .num,.seen .loader .l-geo,.seen .loader .l-pr,.seen .loader .l-w,.seen .loader .l-sub{display:none}
+/* the name is set like the giant letters it becomes: same face, same weight */
+.loader .l-t{font:400 clamp(30px,4vw,54px)/.9 var(--f-serif),serif;letter-spacing:.26em;margin:clamp(18px,2.8vh,30px) -.26em 0 0;text-transform:uppercase;white-space:nowrap}
+.loader .l-t .sc{display:inline-block}
+.loader .l-rule{display:block;width:clamp(36px,4vw,56px);height:1px;background:var(--sun);margin:clamp(12px,1.8vh,18px) 0;transform-origin:50% 50%}
+.loader .l-s{font-size:11.5px;margin-right:-.32em;color:#6f6a64}
+.loader .l-side{position:absolute;top:50%;font:400 12px var(--f-sans),sans-serif;letter-spacing:.5em;text-transform:uppercase;color:#6f6a64}
+.loader .l-l{left:max(4vw,16px)}
+.loader .l-r{right:max(4vw,16px);margin-right:-.5em}
+.loader .num{position:absolute;right:max(4vw,16px);bottom:5vh;font:400 clamp(40px,6vw,88px)/1 var(--f-serif),serif;font-variant-numeric:tabular-nums;color:#111}
+.loader .num::after{content:"%";font-size:.32em;vertical-align:top;margin-left:.15em;color:var(--sun)}
+.l-fch{position:fixed;z-index:52;margin:0;pointer-events:none;font-family:var(--f-serif),serif;font-weight:400;line-height:.9;color:#111;transform-origin:0 0;white-space:nowrap}
+@media(max-width:700px){.loader .l-side{display:none}.loader .num{left:50%;right:auto;transform:translateX(-50%);bottom:4vh;font-size:30px}.loader .l-mk{height:min(40vh,360px)}}
+/* before the script takes over, keep the stage empty so nothing flashes */
+.js .loader .l-c,.js .loader .l-side,.js .loader .num{opacity:0}
+.js .loader.on .l-c,.js .loader.on .l-side,.js .loader.on .num{opacity:1}
+.seen .loader .num,.seen .loader .l-side{display:none}
 
 /* the hero wears the mark's double hairline once the intro lands */
 .heroframe{position:relative;margin:clamp(16px,2vw,32px) 0 0}
