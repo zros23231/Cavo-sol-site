@@ -218,6 +218,10 @@ export function page(root: HTMLElement, lenis: Lenis | null) {
     if (pic) tl.fromTo(pic, { scale: 1 }, { scale: 1.12, transformOrigin: '50% 75%', ease: 'csIn' }, 0)
     if (inner.length) tl.fromTo(inner, { scale: 1 }, { scale: 1.35, transformOrigin: '50% 75%', ease: 'csIn' }, 0)
     if (isDesk) chs.forEach((c, i) => tl.to(c, { yPercent: -40 - (i % 3) * 25, ease: 'none' }, 0))
+    // the statement's sand arch rises over the hero while it holds still (Era's panel over the pinned hero)
+    if (isDesk && hz.nextElementSibling?.classList.contains('archsec')) {
+      ScrollTrigger.create({ trigger: hz, start: 'bottom bottom', end: () => '+=' + innerHeight * 0.85, pin: true, pinSpacing: false })
+    }
   }
 
   // 6. sideways chapters, pinned while you scroll down (desktop)
@@ -358,6 +362,113 @@ export function page(root: HTMLElement, lenis: Lenis | null) {
 
   // 14. branches hanging into the page
   cutouts(root)
+
+  // 15. layers from the studio's other property sites: light through leaves, the arch that opens, chapters
+  dapples(root)
+  archOpen(root)
+  chapters(root, lenis)
+}
+
+/* ---------- sun through leaves: the shadow drifts as the sun moves (scroll), the warm patch follows ---------- */
+function dapples(root: HTMLElement) {
+  for (const d of root.querySelectorAll<HTMLElement>('.dap')) {
+    const host = d.parentElement ?? d
+    const m = d.querySelector('.dap-m'),
+      sun = d.querySelector('.dap-sun')
+    const flip = d.classList.contains('dap--flip') ? -1 : 1
+    const tl = gsap.timeline({ scrollTrigger: { trigger: host, start: 'top bottom', end: 'bottom top', scrub: 0.8 } })
+    if (m) tl.fromTo(m, { xPercent: 6 * flip, yPercent: -8, rotate: -3 * flip }, { xPercent: -6 * flip, yPercent: 10, rotate: 3 * flip, ease: 'none' }, 0)
+    if (sun) tl.fromTo(sun, { xPercent: 4 * flip, opacity: 0.6 }, { xPercent: -8 * flip, opacity: 1, ease: 'none' }, 0)
+  }
+}
+
+/* ---------- the arch window opens onto the whole picture; the words part across it and turn to light ---------- */
+function archOpen(root: HTMLElement) {
+  for (const a of root.querySelectorAll<HTMLElement>('.aop')) {
+    const pic = a.querySelector('.aop-pic'),
+      img = a.querySelector('.aop-pic .img'),
+      arch = a.querySelector('.aop-arch'),
+      cap = a.querySelector('.aop-cap'),
+      h = a.querySelector<HTMLElement>('.aop-w'),
+      w = [...a.querySelectorAll<HTMLElement>('.aop-w>span')]
+    const d = desk()
+    // a narrow arch window in the sand, then a dome as wide as the screen, then the whole picture
+    const closed = d ? 'inset(24% 41% 14% 41% round 50vw 50vw 0vw 0vw)' : 'inset(26% 24% 22% 24% round 50vw 50vw 0vw 0vw)'
+    const tl = gsap.timeline({ scrollTrigger: { trigger: a, start: 'top top', end: 'bottom bottom', scrub: 0.6, invalidateOnRefresh: true } })
+    tl.fromTo(pic, { clipPath: closed }, { clipPath: 'inset(0% 0% 0% 0% round 50vw 50vw 0vw 0vw)', ease: 'csInOut', duration: 0.72 }, 0.08)
+      .to(pic, { clipPath: 'inset(0% 0% 0% 0% round 0vw 0vw 0vw 0vw)', ease: 'csOut', duration: 0.26 }, 0.8)
+    if (img) tl.fromTo(img, { scale: 1.32 }, { scale: 1, ease: 'csInOut', duration: 1 }, 0.08)
+    if (arch) tl.fromTo(arch, { opacity: 1, scale: 1 }, { opacity: 0, scale: 1.5, ease: 'csIn', duration: 0.45 }, 0.08)
+    // the words begin as one short line in ink, part to the edges and turn to light as the picture fills
+    if (h && w.length) {
+      const gap = () => parseFloat(getComputedStyle(h).fontSize) * 0.26
+      const startX = (i: number) => {
+        const ws = w.map((s) => s.offsetWidth)
+        const total = ws.reduce((x, y) => x + y, 0) + gap() * (w.length - 1)
+        let x = (h.clientWidth - total) / 2
+        for (let j = 0; j < i; j++) x += ws[j] + gap()
+        return x - w[i].offsetLeft
+      }
+      w.forEach((s, i) => {
+        const off = i - (w.length - 1) / 2
+        const from = d ? { x: () => startX(i), color: '#1b140f' } : { y: () => -off * innerHeight * 0.025, color: '#1b140f' }
+        tl.fromTo(s, from, { x: 0, y: 0, color: '#ffffff', ease: 'csInOut', duration: 0.82 }, 0.14)
+      })
+    }
+    if (cap) tl.fromTo(cap, { autoAlpha: 0, y: 30 }, { autoAlpha: 1, y: 0, ease: 'csOut', duration: 0.26 }, 0.84)
+    tl.to({}, { duration: 0.12 })
+  }
+}
+
+/* ---------- chapters: pinned; one chapter at a time, its line lights letter by letter, the bar fills ---------- */
+function chapters(root: HTMLElement, lenis: Lenis | null) {
+  for (const c of root.querySelectorAll<HTMLElement>('.chs')) {
+    const items = [...c.querySelectorAll<HTMLElement>('.chs-i')]
+    const pics = [...c.querySelectorAll<HTMLElement>('.chs-pic')]
+    const btns = [...c.querySelectorAll<HTMLElement>('.chs-b')]
+    const fills = btns.map((b) => b.querySelector('b'))
+    const num = c.querySelector('.chs-n')
+    const n = items.length
+    if (!n) continue
+    c.classList.add('chs--on')
+    const R = ['I', 'II', 'III', 'IV', 'V', 'VI']
+    const sets = items.map((it) => {
+      const t = it.querySelector('.chs-t')!
+      return SplitText.create(t, { type: 'words,chars', charsClass: 'chc', aria: ariaFor(t) }).chars as HTMLElement[]
+    })
+    let cur = -1
+    const show = (k: number) => {
+      if (k === cur) return
+      cur = k
+      items.forEach((it, j) => it.classList.toggle('on', j === k))
+      pics.forEach((p, j) => p.classList.toggle('on', j === k))
+      btns.forEach((b, j) => b.classList.toggle('on', j === k))
+      if (num) num.textContent = `${R[k]} / ${R[n - 1]}`
+    }
+    const st = ScrollTrigger.create({
+      trigger: c,
+      start: 'top top',
+      end: 'bottom bottom',
+      onUpdate: (s) => {
+        const p = s.progress * n
+        const k = Math.min(n - 1, Math.floor(p))
+        const local = Math.min(1, p - k)
+        show(k)
+        fills.forEach((f, j) => f && gsap.set(f, { scaleX: j < k ? 1 : j === k ? local : 0 }))
+        sets.forEach((chs, j) => {
+          const lit = j < k ? chs.length : j > k ? 0 : Math.round(Math.min(1, local * 1.8 + 0.08) * chs.length)
+          chs.forEach((ch, i) => ch.classList.toggle('lit', i < lit))
+        })
+      },
+    })
+    btns.forEach((b, j) =>
+      b.addEventListener('click', () => {
+        const y = st.start + ((j + 0.62) / n) * (st.end - st.start)
+        if (lenis) lenis.scrollTo(y, { duration: 1.2 })
+        else scrollTo({ top: y, behavior: 'smooth' })
+      }),
+    )
+  }
 }
 
 /* ---------- branches: grow in from where they hang, travel a little faster than the page,

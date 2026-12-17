@@ -64,25 +64,65 @@
     "numbersLabel": "Why *Limassol*",
     "numbers": [
       {
-        "value": 330,
-        "suffix": "",
-        "text": "About the number of sunny days a year in Cyprus."
+        "value": 300,
+        "suffix": "+",
+        "text": "Sunny days a year in Cyprus, on average."
       },
       {
         "value": 50,
         "suffix": "min",
-        "text": "About the drive to Larnaca or Paphos airport, in minutes."
+        "text": "About the drive to Larnaca airport. Paphos airport is about 40 minutes."
       },
       {
         "value": 2004,
         "suffix": "",
-        "text": "EU member since then, with the euro as currency."
+        "text": "EU member since then, with the euro since 2008."
       }
     ],
-    "numbersNote": "Rounded public figures, to be checked before launch.",
+    "numbersNote": "Rounded public figures: sunshine from the Cyprus government, drive times by road outside rush hour.",
     "journalNote": "Sample entries to show the layout.",
     "heroDay": "/media/mood/01-hero-day.webp",
-    "heroDusk": "/media/mood/02-hero-dusk.webp"
+    "heroDusk": "/media/mood/02-hero-dusk.webp",
+    "archOpen": {
+      "words": [
+        "Where",
+        "the light",
+        "falls"
+      ],
+      "image": "/media/mood/17-limassol-sea.webp",
+      "place": "Limassol, Cyprus",
+      "line": "On the south coast of the island, facing the sea and the afternoon sun."
+    },
+    "chaptersLabel": "Buying at Sol Marina",
+    "chapters": [
+      {
+        "name": "The light",
+        "title": "Planned around where the light falls.",
+        "text": "Two homes to a floor, each with two bedrooms, two bathrooms and a front balcony of about 15 m².",
+        "image": "/media/mood/15-gallery-terrace.webp"
+      },
+      {
+        "name": "The plans",
+        "title": "See every plan before you call.",
+        "text": "Each of the {count} homes has its own page with its floor plan, rooms and floor, so you can choose from anywhere.",
+        "image": "/media/plans/sol-marina/flat-a.webp",
+        "plan": true,
+        "link": {
+          "href": "/residences/",
+          "label": "View all residences"
+        }
+      },
+      {
+        "name": "The payment",
+        "title": "{Deposit} percent to reserve, the rest over {months} months.",
+        "text": "Reserve your home with {deposit}%, then pay the balance over {monthsN} months. Each step is explained on Buying in Cyprus.",
+        "image": "/media/mood/07-sol-marina-table.webp",
+        "link": {
+          "href": "/buying-in-cyprus/",
+          "label": "How buying works"
+        }
+      }
+    ]
   },
   "projects": {
     "title": "Projects",

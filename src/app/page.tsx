@@ -8,11 +8,16 @@ import { Italic, WithSun } from '@/lib/text'
 import { HousePick } from '@/components/HousePick'
 import { Ar, Door, Icon } from '@/components/icons'
 import { seo } from '@/lib/seo'
+import { ArchOpen, Chapters, Dapple, type Chapter } from '@/components/Layers'
 
 export const metadata = seo({ path: '/', description: pages.home.intro })
 
 /** How fast each collage picture travels past the pinned title (1 = a third of the screen either way). */
 const SPEEDS = [0.9, -0.35, 1.3, 0.5]
+
+/** Fill {deposit}, {Deposit} (in words, capitalised), {months} (in words), {monthsN} and {count} in chapter text. */
+const fill = (t: string, v: Record<string, string>) => t.replace(/\{(\w+)\}/g, (m, k: string) => v[k] ?? m)
+const cap1 = (t: string) => t.replace(/^./, (c) => c.toUpperCase())
 
 export default function Home() {
   const h = pages.home
@@ -22,6 +27,22 @@ export default function Home() {
     .filter((x) => x.status !== 'sold')
     .sort((a, b) => b.floor - a.floor || a.code.localeCompare(b.code))
     .slice(0, 3)
+  const ao = h.archOpen
+  const fv: Record<string, string> = {
+    deposit: String(pay?.deposit ?? ''),
+    Deposit: cap1(inWords(pay?.deposit ?? 0)),
+    months: inWords(pay?.months ?? 0),
+    monthsN: String(pay?.months ?? ''),
+    count: inWords(homesOf(p.slug).length),
+  }
+  const chs: Chapter[] = h.chapters.map((c) => ({
+    name: c.name,
+    title: fill(c.title, fv),
+    text: fill(c.text, fv),
+    image: c.image,
+    plan: 'plan' in c ? Boolean(c.plan) : false,
+    link: 'link' in c && c.link ? <Arrow href={c.link.href}>{c.link.label}</Arrow> : undefined,
+  }))
   return (
     <>
       <section className="hero g" data-hzoom="" data-bg="light">
@@ -49,6 +70,7 @@ export default function Home() {
 
       <section className="archsec" data-bg="sand">
         <div className="archsec-bg" aria-hidden="true" />
+        <Dapple at="statement" />
         <Cutout art="almond" at="statement" flip="x" tilt={4} sway={8.5} delay={2} depth={0.8} />
         <div className="archsec-in g">
           <svg className="ctext" viewBox="0 0 1000 500" aria-hidden="true">
@@ -95,6 +117,8 @@ export default function Home() {
           ))}
         </div>
       </section>
+
+      <ArchOpen words={ao.words} image={ao.image} place={ao.place} line={ao.line} />
 
       <section className="sec g featsec" data-bg="light" data-snap="">
         <div className="feat">
@@ -188,6 +212,8 @@ export default function Home() {
         </section>
       ) : null}
 
+      {pay ? <Chapters id="chs" label={h.chaptersLabel} items={chs} /> : null}
+
       <section className="g pin dark" id="pin" style={{ paddingBlock: 'clamp(40px,6vw,80px)' }} data-bg="dark">
         <p className="cap" style={{ marginBottom: 20 }}>
           {h.galleryLabel}
@@ -199,6 +225,7 @@ export default function Home() {
       </section>
 
       <section className="sec g sandb" data-bg="sand">
+        <Dapple at="nums" flip />
         <Cutout art="bougainvillea" at="nums" flip="xy" sway={7.5} delay={4.5} depth={0} />
         <h2 className="bigt bigt-s">
           <Italic text={h.numbersLabel} />
