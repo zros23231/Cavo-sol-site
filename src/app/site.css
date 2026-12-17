@@ -194,7 +194,7 @@ html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!
 .pin .count{position:absolute;right:max(4vw,16px);top:0;font-size:14px;color:var(--soft)}
 .cur{position:fixed;left:0;top:0;z-index:60;width:96px;height:96px;margin:-48px 0 0 -48px;border-radius:50%;background:var(--ink);color:var(--bg);display:grid;place-items:center;font-size:14px;font-weight:400;pointer-events:none;transform:scale(0);opacity:0}
 @media(pointer:coarse){.cur{display:none}}
-.wipe{position:fixed;inset:0;z-index:45;pointer-events:none;background:var(--ink);clip-path:inset(100% 0 0 0 round 50vw 50vw 0 0)}
+.wipe{position:fixed;inset:0;z-index:45;pointer-events:none;background:var(--ink);clip-path:inset(100% 0% 0% 0% round 50vw 50vw 0vw 0vw)}
 .wipe .wm{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);color:var(--bg);font-size:clamp(40px,7vw,90px)}
 .heroimg .sunh{will-change:transform}
 .statement .word{opacity:.4}

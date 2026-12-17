@@ -467,7 +467,7 @@ export function Motion({ places = {} }: { places?: Record<string, string> }) {
           // inner pages: the stage lifts away like a curtain
           tl.add(() => toSeal(1.15), t)
             .to(win, { opacity: 0, y: -30, duration: 0.6, ease: 'csIn' }, t)
-            .to(L, { clipPath: 'inset(0% 0% 100% 0%)', duration: 1.1, ease: 'csInOut' }, t + 0.2)
+            .fromTo(L, { clipPath: 'inset(0% 0% 0% 0%)' }, { clipPath: 'inset(0% 0% 100% 0%)', duration: 1.1, ease: 'csInOut', immediateRender: false }, t + 0.2)
             .add(() => build(), t + 0.45)
             .add(done)
         }
@@ -514,8 +514,10 @@ export function Motion({ places = {} }: { places?: Record<string, string> }) {
           },
         })
           .to(w.querySelector('.wm'), { opacity: 0, duration: 0.25 })
-          .to(w, { clipPath: 'inset(0 0 100% 0 round 0vw 0vw 50vw 50vw)', duration: 0.8, ease: WIPE })
-          .set(w, { clipPath: 'inset(100% 0 0 0 round 50vw 50vw 0 0)' })
+          // every clip shape is written out in full (4 insets, 4 radii, same units) at both ends: GSAP pairs the numbers in order,
+          // and a shape read back from the browser comes shortened, which bent the arch wipe into a rectangle
+          .fromTo(w, { clipPath: 'inset(0% 0% 0% 0% round 0vw 0vw 0vw 0vw)' }, { clipPath: 'inset(0% 0% 100% 0% round 0vw 0vw 50vw 50vw)', duration: 0.8, ease: WIPE, immediateRender: false })
+          .set(w, { clipPath: 'inset(100% 0% 0% 0% round 50vw 50vw 0vw 0vw)' })
       } else {
         st.navTo = null
         st.busy = false
@@ -569,7 +571,7 @@ export function Motion({ places = {} }: { places?: Record<string, string> }) {
     st.G.to(['#hov', '#cur'], { opacity: 0, scale: 0.8, duration: 0.25, overwrite: true })
     era.hideVisible(document.getElementById('main')!)
     const wt = st.G.timeline({ delay: 0.15 })
-      .to(w, { clipPath: 'inset(0% 0 0 0 round 0vw 0vw 0 0)', duration: 0.8, ease: WIPE })
+      .fromTo(w, { clipPath: 'inset(100% 0% 0% 0% round 50vw 50vw 0vw 0vw)' }, { clipPath: 'inset(0% 0% 0% 0% round 0vw 0vw 0vw 0vw)', duration: 0.8, ease: WIPE })
       .fromTo(w.querySelector('.wm'), { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.4 }, '-=.4')
     if (to?.textContent) wt.fromTo(to, { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.35, ease: 'csOut' }, '-=.25')
     wt

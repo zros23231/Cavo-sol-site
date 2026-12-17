@@ -398,7 +398,9 @@ function archOpen(root: HTMLElement) {
     const closed = d ? 'inset(24% 41% 14% 41% round 50vw 50vw 0vw 0vw)' : 'inset(26% 24% 22% 24% round 50vw 50vw 0vw 0vw)'
     const tl = gsap.timeline({ scrollTrigger: { trigger: a, start: 'top top', end: 'bottom bottom', scrub: 0.6, invalidateOnRefresh: true } })
     tl.fromTo(pic, { clipPath: closed }, { clipPath: 'inset(0% 0% 0% 0% round 50vw 50vw 0vw 0vw)', ease: 'csInOut', duration: 0.72 }, 0.08)
-      .to(pic, { clipPath: 'inset(0% 0% 0% 0% round 0vw 0vw 0vw 0vw)', ease: 'csOut', duration: 0.26 }, 0.8)
+      // explicit start: a plain .to() reads the shape back from the browser, which writes it shorter ("inset(0% round ...)"),
+      // so GSAP paired the numbers wrongly and the dome turned into a rectangle growing from the top-left corner
+      .fromTo(pic, { clipPath: 'inset(0% 0% 0% 0% round 50vw 50vw 0vw 0vw)' }, { clipPath: 'inset(0% 0% 0% 0% round 0vw 0vw 0vw 0vw)', ease: 'csOut', duration: 0.26, immediateRender: false }, 0.8)
     if (img) tl.fromTo(img, { scale: 1.32 }, { scale: 1, ease: 'csInOut', duration: 1 }, 0.08)
     if (arch) tl.fromTo(arch, { opacity: 1, scale: 1 }, { opacity: 0, scale: 1.5, ease: 'csIn', duration: 0.45 }, 0.08)
     // the words begin as one short line in ink, part to the edges and turn to light as the picture fills
