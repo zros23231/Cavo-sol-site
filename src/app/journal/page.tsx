@@ -6,7 +6,7 @@ import { CATEGORY, monthYear, posts } from '@/lib/content'
 import { Icon } from '@/components/icons'
 import { seo } from '@/lib/seo'
 
-export const metadata: Metadata = seo({ path: '/journal/', title: 'Journal', description: 'Building news, guides to Limassol and notes on buying in Cyprus.', card: 'journal' })
+export const metadata: Metadata = seo({ path: '/journal/', title: 'Journal', description: 'Building news, guides to Limassol and notes on buying in Cyprus.', card: 'journal', hide: posts.every((x) => x.sample) })
 
 export default function Journal() {
   const cats = [...new Set(posts.map((p) => p.category))].map((c) => [c, CATEGORY[c]] as [string, string])

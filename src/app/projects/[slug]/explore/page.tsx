@@ -13,7 +13,7 @@ type Props = { params: Promise<{ slug: string }> }
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const p = getProject((await params).slug)
   return p
-    ? seo({ path: `/projects/${p.slug}/explore/`, title: `Choose a residence at ${p.name}`, description: `Turn ${p.name} in 3D, see the light by hour and season, and choose a residence.`, card: `project-${p.slug}` })
+    ? seo({ path: `/projects/${p.slug}/explore/`, title: `Choose a residence at ${p.name}`, description: `Turn ${p.name} in 3D, see the light by hour and season, and choose a residence.`, card: `project-${p.slug}`, hide: true })
     : {}
 }
 

@@ -17,11 +17,14 @@ export function seo({
   title,
   description,
   card = 'home',
+  hide = false,
 }: {
   path: string
   title?: string
   description?: string
   card?: string
+  /** keep this page out of search results even when indexing is on (sample entries, stand-in pages) */
+  hide?: boolean
 }): Metadata {
   const image = { url: `/og/${card}.jpg`, width: 1200, height: 630, alt: title ? `${title}, Cavo Sol` : 'Cavo Sol, Limassol' }
   return {
@@ -38,5 +41,6 @@ export function seo({
       images: [image],
     },
     twitter: { card: 'summary_large_image', images: [image.url] },
+    ...(hide ? { robots: { index: false, follow: true } } : {}),
   }
 }
