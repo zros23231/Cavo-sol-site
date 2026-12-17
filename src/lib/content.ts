@@ -168,6 +168,8 @@ export type Settings = {
   telegram: string | null
   address: string | null
   hours: string | null
+  /** The company's own profiles elsewhere (Instagram, LinkedIn...), as in the CMS: search engines read the links as "same as". */
+  socials?: { label: string; url: string }[]
   languages: string[]
   replyTime: string
   /** Picture shown in the menu's arch per link (keys: explore, projects, about, limassol, buying, journal, contact). */

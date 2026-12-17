@@ -19,13 +19,24 @@ export const siteLd = () => ({
       '@type': 'Organization',
       '@id': ORG,
       name: settings.company,
+      alternateName: settings.legalName.replace(/\s+(LTD|Ltd|Limited)\.?$/, ''),
       legalName: settings.legalName,
       url: `${SITE}/`,
       logo: `${SITE}/icon-512.png`,
       email: settings.email,
       address: { '@type': 'PostalAddress', addressLocality: 'Limassol', addressCountry: 'CY' },
+      ...(settings.socials?.length ? { sameAs: settings.socials.map((x) => x.url) } : {}),
     },
-    { '@type': 'WebSite', '@id': `${SITE}/#site`, url: `${SITE}/`, name: settings.company, inLanguage: 'en', publisher: { '@id': ORG } },
+    // name and alternateName are what Google shows as the site's name in results
+    {
+      '@type': 'WebSite',
+      '@id': `${SITE}/#site`,
+      url: `${SITE}/`,
+      name: settings.company,
+      alternateName: [settings.legalName.replace(/\s+(LTD|Ltd|Limited)\.?$/, ''), SITE.replace(/^https?:\/\//, '')],
+      inLanguage: 'en',
+      publisher: { '@id': ORG },
+    },
   ],
 })
 
