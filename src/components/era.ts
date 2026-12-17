@@ -81,6 +81,103 @@ export function drawMark(svg: Element, vars: gsap.TimelineVars = {}) {
   return tl
 }
 
+/* ---------- the Cavo Sol logo in motion ----------
+   The emblem's lines keep one fine width at every size (vector-effect: non-scaling-stroke), and such a line is dashed
+   in screen pixels, so a line's length is measured in screen pixels too: its length in the drawing times the drawing's
+   laid-out scale (transforms left out, so a parent that is scaling in or out doesn't shorten it). The dashes are
+   cleared once a line is drawn, so a later resize or a flight to another size never leaves it half drawn. */
+const scaleOf = (svg: SVGSVGElement) => {
+  const vb = svg.viewBox?.baseVal
+  const w = parseFloat(getComputedStyle(svg).width)
+  return vb?.width && w ? w / vb.width : 0
+}
+const lengthOf = (p: SVGGeometryElement) => (p instanceof SVGCircleElement ? 2 * Math.PI * p.r.baseVal.value : p.getTotalLength())
+function strokeIn(tl: gsap.core.Timeline, ps: SVGGeometryElement[], k: number, vars: gsap.TweenVars, at: (i: number) => number) {
+  ps.forEach((p, i) => {
+    const len = lengthOf(p) * k * 1.04 + 2
+    // start a few px past the end, so the dash's round cap does not show as a dot before the line draws
+    tl.fromTo(p, { strokeDasharray: `${len} ${len + 4000}`, strokeDashoffset: len + 4 }, { strokeDashoffset: 0, ...vars }, at(i))
+  })
+}
+
+/** The emblem (or the seal around it) draws itself: the circle, the waves one by one, the sun rises out of the sea,
+ *  its rays fan out from the middle; on the seal the outer ring follows, then the lettering and the two stars. */
+export function drawEmblem(svg: Element, vars: gsap.TimelineVars = {}) {
+  const s = svg as SVGSVGElement
+  const tl = gsap.timeline(vars)
+  const k = scaleOf(s)
+  if (!k) return tl
+  const q = <T extends Element>(sel: string) => [...s.querySelectorAll<T>(sel)]
+  const ring = q<SVGGeometryElement>('.e-ring'),
+    outer = q<SVGGeometryElement>('.sl-ring'),
+    waves = q<SVGGeometryElement>('.e-wave'),
+    rays = q<SVGGeometryElement>('.e-ray'),
+    sun = q<SVGGeometryElement>('.e-sun'),
+    letters = q('.s-l'),
+    stars = q('.s-star')
+  strokeIn(tl, ring, k, { duration: 1.6, ease: 'csOut' }, () => 0)
+  strokeIn(tl, outer, k, { duration: 1.8, ease: 'csOut' }, () => 0.3)
+  strokeIn(tl, waves, k, { duration: 1.3, ease: 'csOut' }, (i) => 0.3 + i * 0.12)
+  // the sun comes up out of the sea (the waterline clips it), its outline drawing as it rises
+  strokeIn(tl, sun, k, { duration: 1.1, ease: 'csOut' }, () => 0.95)
+  tl.fromTo(sun, { y: 21 }, { y: 0, duration: 1.4, ease: 'csOut' }, 0.85)
+  // the rays are listed from the middle outwards in pairs: each pair leaves the sun together
+  strokeIn(tl, rays, k, { duration: 0.7, ease: 'csOut' }, (i) => 1.5 + Math.ceil(i / 2) * 0.07)
+  if (letters.length) tl.fromTo(letters, { opacity: 0, y: 26 }, { opacity: 1, y: 0, duration: 0.7, stagger: 0.035, ease: 'csOut' }, 1.55)
+  if (stars.length) tl.fromTo(stars, { scale: 0, rotation: -90, transformOrigin: '50% 50%' }, { scale: 1, rotation: 0, duration: 0.8, ease: 'back.out(2.2)', stagger: 0.12 }, 2.3)
+  tl.add(() => void gsap.set([...ring, ...outer, ...waves, ...rays, ...sun], { clearProps: 'strokeDasharray,strokeDashoffset' }))
+  return tl
+}
+
+/** CAVO and Sol: the thin capitals rise out of their baseline one by one while the script Sol writes itself in sun
+ *  orange, a pen's width at a time. CAVO's mask leaves room above it, so the hero's drift can lift the letters freely. */
+let penId = 0
+const SVGNS = 'http://www.w3.org/2000/svg'
+type Pen = SVGGraphicsElement & { _pen?: SVGRectElement }
+function clipRect(svg: SVGSVGElement, x: number, y: number, w: number, h: number) {
+  const cp = document.createElementNS(SVGNS, 'clipPath')
+  const id = `pen${++penId}`
+  cp.setAttribute('id', id)
+  cp.setAttribute('clipPathUnits', 'userSpaceOnUse')
+  const r = document.createElementNS(SVGNS, 'rect')
+  for (const [a, v] of [['x', x], ['y', y], ['width', w], ['height', h]] as const) r.setAttribute(a, v.toFixed(1))
+  cp.append(r)
+  svg.prepend(cp)
+  return { id, r }
+}
+export function writeWord(svg: Element, vars: gsap.TimelineVars = {}) {
+  const s = svg as SVGSVGElement & { _cg?: SVGGElement }
+  const tl = gsap.timeline(vars)
+  const cs = [...s.querySelectorAll<SVGGraphicsElement>('.w-c')]
+  const ss = [...s.querySelectorAll<Pen>('.w-s')]
+  if (cs.length) {
+    if (!s._cg) {
+      // CAVO's letters go into one masked group: the mask ends at the baseline and leaves room above
+      const g = document.createElementNS(SVGNS, 'g')
+      cs[0].before(g)
+      g.append(...cs)
+      const b = g.getBBox()
+      g.setAttribute('clip-path', `url(#${clipRect(s, b.x - 8, b.y - 90, b.width + 16, b.height + 91).id})`)
+      s._cg = g
+    }
+    tl.fromTo(cs, { yPercent: 112 }, { yPercent: 0, duration: 1.2, ease: 'csOut', stagger: 0.1 }, 0)
+  }
+  let at = 0.4
+  const durs = [0.8, 0.34, 0.46]
+  ss.forEach((p, i) => {
+    const b = p.getBBox()
+    if (!p._pen) {
+      const c = clipRect(s, b.x - 2, b.y - 2, b.width + 4, b.height + 4)
+      p.setAttribute('clip-path', `url(#${c.id})`)
+      p._pen = c.r
+    }
+    const d = durs[i] ?? 0.4
+    tl.fromTo(p._pen, { attr: { width: 0 } }, { attr: { width: b.width + 4 }, duration: d, ease: i ? 'none' : 'power1.inOut' }, at)
+    at += d * 0.9
+  })
+  return tl
+}
+
 /** Paragraphs: each line rises out of its own mask. */
 export function lines(els: Element[] | NodeListOf<Element>, mode: Mode, delay = DELAY) {
   ;[...els].forEach((e: El, i) => {
@@ -186,16 +283,15 @@ export function page(root: HTMLElement, lenis: Lenis | null) {
       gsap.fromTo(img, { yPercent: -10, scale: 1.2 }, { yPercent: 10, scale: 1.2, ease: 'none', scrollTrigger: { trigger: w, start: 'top bottom', end: 'bottom top', scrub: 0.5 } })
     }
   }
-  if (isDesk) {
-    for (const e of root.querySelectorAll<HTMLElement>('[data-px="down"],[data-px="up"]')) {
-      const s = e.dataset.px === 'down' ? 1 : -1
-      gsap.fromTo(e, { yPercent: -10 * s }, { yPercent: 10 * s, ease: 'none', scrollTrigger: { trigger: e, start: 'top 125%', end: 'bottom -25%', scrub: 0.5 } })
-    }
+  // (half as far on a phone, where the blocks sit in one column and must not run into each other)
+  for (const e of root.querySelectorAll<HTMLElement>('[data-px="down"],[data-px="up"]')) {
+    const s = (e.dataset.px === 'down' ? 1 : -1) * (isDesk ? 10 : 5)
+    gsap.fromTo(e, { yPercent: -s }, { yPercent: s, ease: 'none', scrollTrigger: { trigger: e, start: 'top 125%', end: 'bottom -25%', scrub: 0.5 } })
   }
 
-  // 2b. collage: each picture travels at its own speed past the pinned title (lighter on phones)
+  // 2b. collage: each picture travels at its own speed past the pinned title (a little lighter on phones)
   for (const e of root.querySelectorAll<HTMLElement>('[data-speed]')) {
-    const sp = parseFloat(e.dataset.speed!) * (isDesk ? 1 : 0.4)
+    const sp = parseFloat(e.dataset.speed!) * (isDesk ? 1 : 0.7)
     const host = e.closest('section') ?? e
     gsap.fromTo(e, { y: () => sp * innerHeight * 0.3 }, { y: () => -sp * innerHeight * 0.3, ease: 'none', scrollTrigger: { trigger: host, start: 'top bottom', end: 'bottom top', scrub: 0.6, invalidateOnRefresh: true } })
   }
@@ -213,31 +309,28 @@ export function page(root: HTMLElement, lenis: Lenis | null) {
   if (hz) {
     const pic = hz.querySelector('.heroframe') ?? hz.querySelector('.heroimg')
     const inner = hz.querySelectorAll('.heroimg .img, .heroimg .sky')
-    const chs = hz.querySelectorAll('.giant .ch')
+    // the wordmark's letters (CAVO's four, Sol's three) lift at their own pace; y is in the drawing's units, so the
+    // drift scales with the wordmark (the reveal moves them by yPercent, so the two never fight)
+    const chs = hz.querySelectorAll('.giant .w-c, .giant .w-s')
     const tl = gsap.timeline({ scrollTrigger: { trigger: hz, start: 'top top', end: 'bottom top', scrub: true } })
     if (pic) tl.fromTo(pic, { scale: 1 }, { scale: 1.12, transformOrigin: '50% 75%', ease: 'csIn' }, 0)
     if (inner.length) tl.fromTo(inner, { scale: 1 }, { scale: 1.35, transformOrigin: '50% 75%', ease: 'csIn' }, 0)
-    if (isDesk) chs.forEach((c, i) => tl.to(c, { yPercent: -40 - (i % 3) * 25, ease: 'none' }, 0))
+    chs.forEach((c, i) => tl.fromTo(c, { y: 0 }, { y: -(16 + (i % 3) * 11), ease: 'none', immediateRender: false }, 0))
     // the statement's sand arch rises over the hero while it holds still (Era's panel over the pinned hero)
-    if (isDesk && hz.nextElementSibling?.classList.contains('archsec')) {
-      ScrollTrigger.create({ trigger: hz, start: 'bottom bottom', end: () => '+=' + innerHeight * 0.85, pin: true, pinSpacing: false })
+    if (hz.nextElementSibling?.classList.contains('archsec')) {
+      ScrollTrigger.create({ trigger: hz, start: 'bottom bottom', end: () => '+=' + innerHeight * (isDesk ? 0.85 : 0.6), pin: true, pinSpacing: false, anticipatePin: 1 })
     }
   }
 
-  // 6. sideways chapters, pinned while you scroll down (desktop)
+  // 6. sideways chapters, pinned while you scroll down (on a phone too: one card to a screen)
   for (const hs of root.querySelectorAll<HTMLElement & { _tw?: gsap.core.Tween }>('[data-hscroll]')) {
     const track = hs.querySelector<HTMLElement>('.hs-track')!
-    if (!isDesk) {
-      for (const c of hs.querySelectorAll('.hs-card')) gsap.from(c, { opacity: 0, y: 60, duration: D.l, ease: 'csOut', scrollTrigger: { trigger: c, start: 'top 90%' } })
-      chars(hs.querySelectorAll('h2'), 'initial')
-      hs.querySelectorAll('h2').forEach((h) => ScrollTrigger.create({ trigger: h, start: 'top bottom', once: true, onEnter: () => chars([h], 'reveal') }))
-      continue
-    }
+    hs.classList.add('hs--on')
     const dist = () => track.scrollWidth - innerWidth
     const tw = gsap.to(track, {
       x: () => -dist(),
       ease: 'csHor',
-      scrollTrigger: { trigger: hs, start: 'top top', end: () => '+=' + dist(), pin: true, scrub: 0.25, invalidateOnRefresh: true },
+      scrollTrigger: { trigger: hs, start: 'top top', end: () => '+=' + dist(), pin: true, scrub: 0.25, invalidateOnRefresh: true, anticipatePin: 1 },
     })
     hs._tw = tw
     const tl = hs.querySelectorAll('.hs-line')
@@ -298,11 +391,29 @@ export function page(root: HTMLElement, lenis: Lenis | null) {
       if (cnt) cnt.textContent = String(k + 1).padStart(2, '0') + ' / ' + String(n).padStart(2, '0')
     }
     set(0)
-    if (isDesk) {
-      ScrollTrigger.create({ trigger: am, start: 'top top', end: () => '+=' + n * 0.6 * innerHeight, pin: true, scrub: true, onUpdate: (s) => set(Math.min(n - 1, Math.floor(s.progress * n))) })
-      for (const it of items) it.addEventListener('click', () => { const k = items.indexOf(it); const st = ScrollTrigger.getAll().find((x) => x.trigger === am && x.pin); if (st && lenis) lenis.scrollTo(st.start + ((k + 0.5) / n) * (st.end - st.start), { duration: 1.2 }) })
-    } else {
-      for (const it of items) it.addEventListener('click', () => set(items.indexOf(it)))
+    // pinned while the list lights up item by item (on a phone too: if the section is taller than the screen it
+    // holds once its foot reaches the bottom, so the list is in view and only the top of the picture is cut)
+    {
+      ScrollTrigger.create({
+        trigger: am,
+        start: () => (am.offsetHeight > innerHeight ? 'bottom bottom' : 'top top'),
+        end: () => '+=' + n * (isDesk ? 0.6 : 0.5) * innerHeight,
+        pin: true,
+        scrub: true,
+        anticipatePin: 1,
+        invalidateOnRefresh: true,
+        onUpdate: (s) => set(Math.min(n - 1, Math.floor(s.progress * n))),
+      })
+      // a tap or click on an item travels to its place in the pinned run
+      for (const it of items)
+        it.addEventListener('click', () => {
+          const k = items.indexOf(it)
+          const st = ScrollTrigger.getAll().find((x) => x.trigger === am && x.pin)
+          if (!st) return void set(k)
+          const y = st.start + ((k + 0.5) / n) * (st.end - st.start)
+          if (lenis) lenis.scrollTo(y, { duration: 1.2 })
+          else scrollTo({ top: y, behavior: 'smooth' })
+        })
     }
   }
 
@@ -573,8 +684,8 @@ function archWall(root: HTMLElement) {
       if (ph) tl.fromTo(ph, { clipPath: 'inset(100% 0% 0% 0%)' }, { clipPath: 'inset(0% 0% 0% 0%)', ease: 'csInOut', duration: 0.55 }, 0.38)
       if (img) tl.fromTo(img, { scale: 1.3 }, { scale: 1, ease: 'csOut', duration: 0.62 }, 0.38)
       if (cap) tl.fromTo(cap, { autoAlpha: 0, y: 12 }, { autoAlpha: 1, y: 0, ease: 'csOut', duration: 0.2 }, 0.8)
-      if (desk())
-        gsap.fromTo(it, { y: 40 + (i % 3) * 30 }, { y: -(20 + ((i + 1) % 3) * 30), ease: 'none', scrollTrigger: { trigger: w, start: 'top bottom', end: 'bottom top', scrub: true } })
+      const m = desk() ? 1 : 0.45
+      gsap.fromTo(it, { y: (40 + (i % 3) * 30) * m }, { y: -(20 + ((i + 1) % 3) * 30) * m, ease: 'none', scrollTrigger: { trigger: w, start: 'top bottom', end: 'bottom top', scrub: true } })
     })
   }
 }
@@ -892,8 +1003,11 @@ function linkHovers(root: ParentNode) {
 export function once(lenis: Lenis | null) {
   const offs: (() => void)[] = []
 
-  // badge turns slowly; scrolling speeds it up and sets its direction
+  // badge turns slowly; scrolling speeds it up and sets its direction. The footer seal's lettering turns with it,
+  // at half the pace (an inner group of the drawing, so it turns about the drawing's centre)
   const ring = document.querySelectorAll<HTMLElement>('.badge-ring')
+  const turns = document.querySelectorAll<SVGGElement>('footer .sl-turn')
+  if (turns.length) gsap.set(turns, { svgOrigin: '0 0' })
   if (ring.length) {
     const sp = { v: 24 }
     let dir = 1,
@@ -902,6 +1016,7 @@ export function once(lenis: Lenis | null) {
     const tick = (_: number, dt: number) => {
       rot += sp.v * (Math.min(dt, 100) / 1000)
       gsap.set(ring, { rotation: rot })
+      if (turns.length) gsap.set(turns, { rotation: rot * 0.5 })
     }
     gsap.ticker.add(tick)
     offs.push(() => gsap.ticker.remove(tick))

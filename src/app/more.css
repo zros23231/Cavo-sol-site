@@ -153,7 +153,7 @@ header{color:var(--ink)}
 .ctext{position:absolute;left:50%;top:0;width:120vw;height:auto;transform:translateX(-50%);overflow:visible;pointer-events:none}
 .ctext text{font:400 46px var(--f-display),serif;letter-spacing:.06em;fill:var(--ink);text-transform:uppercase}
 .archsec-mid{display:flex;align-items:center;justify-content:center;gap:24px;color:var(--ink)}
-.archsec-mid svg{height:54px;width:37px}
+.archsec-mid svg{height:auto;width:58px;--lw:1px}
 .vline{display:block;width:1px;height:clamp(80px,12vw,180px);background:var(--ink);margin:clamp(28px,4vw,56px) auto}
 @media(max-width:700px){.archsec-bg{border-radius:80vw 80vw 0 0/60vw 60vw 0 0}.ctext{width:150vw}.ctext text{font-size:52px}}
 
@@ -207,6 +207,8 @@ header{color:var(--ink)}
 .hs-card h2 em{font-style:italic}
 .hs-n{display:block}
 @media(max-width:991px){.hs-track{flex-direction:column;align-items:stretch;height:auto;width:auto;padding-block:clamp(40px,8vw,80px)}.hs-intro,.hs-card{width:auto}.hs-title{font-size:16vw}}
+/* phones get the sideways chapters too: one card to a screen, the picture sized to leave room for its words */
+@media(max-width:991px){.hs--on .hs-track{flex-direction:row;align-items:center;height:100vh;height:100svh;width:max-content;padding-block:0;gap:28px}.hs--on .hs-intro{width:84vw}.hs--on .hs-card{width:78vw;gap:16px}.hs--on .hs-card .ph{aspect-ratio:auto;height:min(46svh,104vw)}.hs--on .hs-card h2{font-size:clamp(28px,8vw,40px)}}
 
 /* ---------- marquee ---------- */
 .marq{overflow:hidden;padding:clamp(28px,4vw,56px) 0;border-block:1px solid var(--hair)}
@@ -246,7 +248,7 @@ header{color:var(--ink)}
 .amen-list li::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--sun);transform:scale(0);transition:transform var(--dur-m) var(--out)}
 .amen-list li.on,.amen-list li:hover{opacity:1}
 .amen-list li.on::before{transform:scale(1)}
-@media(max-width:991px){.amen{grid-template-columns:1fr;min-height:0}.amen-pic .ph{height:60vh}}
+@media(max-width:991px){.amen{grid-template-columns:1fr;min-height:0;gap:18px;padding-block:clamp(28px,5svh,48px)}.amen-pic .ph{height:min(34svh,300px)}.amen-t{font-size:clamp(30px,8.4vw,44px);margin:8px 0 14px}.amen-list li{padding:9px 0;font-size:18px}}
 
 /* ---------- architecture window ---------- */
 .arw{position:relative;height:220vh}
@@ -284,7 +286,7 @@ header{color:var(--ink)}
 .cmap{position:relative}
 .mpin{position:absolute;transform:translate(-50%,-100%);z-index:2}
 .mpin-c{display:flex;align-items:center;gap:12px;background:var(--ink);color:var(--bg);padding:12px 16px 20px;font-size:14px;clip-path:polygon(0 0,100% 0,100% calc(100% - 8px),calc(50% + 8px) calc(100% - 8px),50% 100%,calc(50% - 8px) calc(100% - 8px),0 calc(100% - 8px))}
-.mpin-c svg{height:30px;width:20px;color:var(--sun)}
+.mpin-c svg{height:auto;width:30px;color:var(--sun)}
 .mpin-c b{display:block;font-weight:500}
 .mpin-c span span{color:color-mix(in srgb,var(--bg) 70%,transparent)}
 
@@ -393,25 +395,22 @@ header[data-on=peach]{--bg:#f6d8c2;--ink:#1b120b;--soft:#6b4733;--hair:#e8bc9b}
 html{overflow-x:clip}
 .legal-line{flex-wrap:wrap}.moodnote{font-size:13px}@media(min-width:900px){.moodnote{flex:1;text-align:center}}
 
-/* ---------- intro: the arch mark draws, Limassol plays inside it, then it lands as the hero ---------- */
-.loader{position:fixed;inset:0;z-index:50;background:#fff;color:#111;display:grid;place-items:center;overflow:hidden}
+/* ---------- intro: the sun-on-sea seal draws itself, CAVO rises and Sol writes itself, Limassol plays inside the
+   emblem's circle, then the circle opens into the hero's arch (home) or the stage lifts away (other pages) ---------- */
+.loader{position:fixed;inset:0;z-index:50;background:#fff;color:#111;display:grid;place-items:center;overflow:hidden;cursor:pointer;-webkit-tap-highlight-color:transparent}
 .loader.gone{pointer-events:none}
 .rm .loader{display:none}
 .loader .l-c{display:grid;justify-items:center;position:relative}
-.loader .l-mk{position:relative;height:min(44vh,420px);aspect-ratio:104/154}
-.loader #lem{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
-/* drawn this large, the mark's lines are thinned back to hairlines so they match the letters' hairlines */
-.loader #lem path[stroke-width="1.5"]{stroke-width:.8}
-.loader #lem path[stroke-width^="0.97"]{stroke-width:.52}
-.loader #lem path[stroke-width="0.9"]{stroke-width:.52}
-.loader #lem line{stroke-width:.42}
-.loader .l-win,.l-fly{position:absolute;left:5.96%;top:4.03%;width:88.08%;height:91.95%;border-radius:50% 50% 0 0/32.34% 32.34% 0 0;overflow:hidden;background:var(--sand)}
-.loader .l-win{background:transparent}
-.l-ph{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;clip-path:inset(100% 0 0 0);will-change:clip-path,transform}
-.l-fly{position:fixed;z-index:51;pointer-events:none;will-change:left,top,width,height}
-/* the name is set like the giant letters it becomes: same face, same weight */
-.loader .l-t{font:400 clamp(30px,4vw,54px)/.9 var(--f-serif),serif;letter-spacing:.26em;margin:clamp(18px,2.8vh,30px) -.26em 0 0;text-transform:uppercase;white-space:nowrap}
-.loader .l-t .sc{display:inline-block}
+/* the seal's box: 160 units; the emblem's circle is r 50 in the middle, so the picture window is 62.5% of it */
+.loader .l-mk{position:relative;width:min(36vh,340px,62vw);aspect-ratio:1}
+.loader #lem{position:absolute;inset:0;width:100%;height:100%;--lw:1.25px;--sl-ink:#1b140f;z-index:1}
+/* over the pictures the emblem's sun, rays and waves turn to light; its circle stays sun orange around the window */
+.loader #lem .e-g>g{transition:color .9s var(--out)}
+.loader.lit #lem .e-g>g{color:#fff}
+.loader .l-win{position:absolute;left:18.75%;top:18.75%;width:62.5%;height:62.5%;border-radius:50%;overflow:hidden;background:transparent;transform:translateZ(0)}
+.l-ph{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;clip-path:inset(100% 0% 0% 0%);will-change:clip-path,transform}
+.l-fly{position:fixed;z-index:51;pointer-events:none;overflow:hidden;will-change:left,top,width,height;transform:translateZ(0)}
+.loader .l-word{width:min(50vh,440px,78vw);height:auto;margin-top:clamp(20px,3.4vh,38px);--wc:#1b140f;overflow:visible}
 .loader .l-rule{display:block;width:clamp(36px,4vw,56px);height:1px;background:var(--sun);margin:clamp(12px,1.8vh,18px) 0;transform-origin:50% 50%}
 .loader .l-s{font-size:11.5px;margin-right:-.32em;color:#6f6a64}
 .loader .l-side{position:absolute;top:50%;font:400 12px var(--f-sans),sans-serif;letter-spacing:.5em;text-transform:uppercase;color:#6f6a64}
@@ -419,12 +418,25 @@ html{overflow-x:clip}
 .loader .l-r{right:max(4vw,16px);margin-right:-.5em}
 .loader .num{position:absolute;right:max(4vw,16px);bottom:5vh;font:400 clamp(40px,6vw,88px)/1 var(--f-serif),serif;font-variant-numeric:tabular-nums;color:#111}
 .loader .num::after{content:"%";font-size:.32em;vertical-align:top;margin-left:.15em;color:var(--sun)}
-.l-fch{position:fixed;z-index:52;margin:0;pointer-events:none;font-family:var(--f-serif),serif;font-weight:400;line-height:.9;color:#111;transform-origin:0 0;white-space:nowrap}
-@media(max-width:700px){.loader .l-side{display:none}.loader .num{left:50%;right:auto;transform:translateX(-50%);bottom:4vh;font-size:30px}.loader .l-mk{height:min(40vh,360px)}}
+.loader .l-skip{position:absolute;left:max(4vw,16px);bottom:5vh;font:500 10.5px/1 var(--f-sans),sans-serif;letter-spacing:.3em;text-transform:uppercase;color:#8b847c;opacity:0;padding:14px 0}
+.l-wfly{position:fixed;z-index:52;margin:0;pointer-events:none;transform-origin:0 0;overflow:visible}
+@media(max-width:700px){.loader .l-side{display:none}.loader .num{left:50%;right:auto;transform:translateX(-50%);bottom:4vh;font-size:30px}.loader .l-skip{left:50%;transform:translateX(-50%);bottom:auto;top:4vh;margin-right:-.3em}.loader .l-mk{width:min(58vw,38vh)}.loader .l-word{width:min(74vw,44vh)}}
 /* before the script takes over, keep the stage empty so nothing flashes */
 .js .loader .l-c,.js .loader .l-side,.js .loader .num{opacity:0}
 .js .loader.on .l-c,.js .loader.on .l-side,.js .loader.on .num{opacity:1}
-.seen .loader .num,.seen .loader .l-side{display:none}
+.seen .loader .num,.seen .loader .l-side,.seen .loader .l-skip{display:none}
+
+/* ---------- the Cavo Sol logo (sun-on-sea emblem, seal, CAVO Sol): one fine line at every size ---------- */
+.emb,.seal-l{display:block;overflow:visible;flex:none;color:var(--sun)}
+.emb *,.seal-l .e-g *,.seal-l .sl-ring{fill:none;stroke:currentColor;stroke-linecap:round;vector-effect:non-scaling-stroke;stroke-width:var(--lw,1px)}
+.emb .e-ring,.seal-l .e-ring{transform:rotate(-90deg)}
+.seal-l .s-l{fill:var(--sl-ink,var(--ink))}
+.seal-l .s-star{fill:currentColor}
+.wmk{display:block;overflow:visible;width:100%;height:auto}
+.wmk .w-c{fill:var(--wc,var(--ink))}
+.wmk .w-s{fill:var(--sun)}
+header[data-on=sun] .emb{color:var(--ink)}
+.badge .badge-mark{width:44%!important;height:auto!important;aspect-ratio:1}
 
 /* the hero wears the mark's double hairline once the intro lands */
 .heroframe{position:relative;margin:clamp(16px,2vw,32px) 0 0}
@@ -456,10 +468,11 @@ header[data-on=sun] .amark{--mk:var(--ink)}
 @media(prefers-reduced-motion:reduce){.hbrand:hover .hb-mark circle{animation:none}}
 
 footer .fbrand{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(18px,3.4vw,56px);align-items:end;margin-top:clamp(56px,8vw,120px)}
-footer .fb-mark{height:clamp(110px,17vw,300px);width:auto;aspect-ratio:104/154}
-footer .fb-word .fwm{margin:0;padding:0;font-size:clamp(44px,11.4vw,200px);line-height:.8}
+footer .fb-mark{width:clamp(150px,19vw,330px);height:auto;aspect-ratio:1;--lw:1.1px;--sl-ink:var(--ink)}
+footer .fb-word .fwm{margin:0;padding:0;--wc:var(--ink)}
+footer .fb-word .fwm .wmk{width:min(100%,1040px)}
 footer .fb-sub{max-width:none;display:flex;justify-content:space-between;gap:16px;margin:clamp(14px,1.6vw,24px) 0 0;padding-top:clamp(12px,1.2vw,18px);border-top:1px solid var(--hair);font:400 12px var(--f-sans),sans-serif;letter-spacing:.42em;text-transform:uppercase;color:var(--soft)}
-@media(max-width:700px){footer .fbrand{grid-template-columns:1fr;justify-items:start}footer .fb-mark{height:120px}footer .fb-word{width:100%}footer .fb-sub{letter-spacing:.24em;font-size:10px}}
+@media(max-width:700px){footer .fbrand{grid-template-columns:1fr;justify-items:start}footer .fb-mark{width:150px}footer .fb-word{width:100%}footer .fb-sub{letter-spacing:.24em;font-size:10px}}
 footer .legal-line{align-items:center}
 .totop.seal{min-height:0}
 .seal .badge{width:92px;height:92px;color:var(--ink)}
@@ -487,7 +500,8 @@ footer .fb-sub span{white-space:nowrap}
 /* page wipe: warm carob, the arch mark draws itself while the next page loads */
 .wipe{background:var(--carob)}
 .wipe .brand{color:#f4ede4;--bg:var(--carob);flex-direction:column;gap:18px}
-.wipe .brand svg.w-mark{height:120px;width:81px}
+.wipe .brand svg.w-mark{width:clamp(84px,9vw,120px);height:auto;--lw:1.2px}
+.wipe .brand .w-word{width:clamp(190px,24vw,320px);height:auto;--wc:#f4ede4}
 
 /* ---------- header like Era: turning seal top-left, a big residence link and two small links top-right, no bar ---------- */
 header{align-items:flex-start;padding-top:clamp(14px,1.6vw,24px)}
@@ -504,15 +518,14 @@ header.down .hr-main{opacity:0!important;transform:translateY(-12px)!important;v
 header{transition:padding var(--dur-s) var(--out)}
 header.solid{padding-top:14px}
 header.solid .hseal .badge{width:76px;height:76px}
-header.solid .hseal .hs-mark{height:32px}
 }
 #mopen{transition:background-color var(--dur-s) var(--out),padding var(--dur-s) var(--out)}
 header.solid #mopen{background:var(--bg);border-radius:999px;padding:8px 14px;box-shadow:0 0 0 1px var(--hair)}
-.hseal .badge,.hseal .hs-mark{transition:width var(--dur-s) var(--out),height var(--dur-s) var(--out)}
+.hseal .badge{transition:width var(--dur-s) var(--out),height var(--dur-s) var(--out)}
 .hseal{display:block;flex:none;border-radius:50%}
 .hseal .badge{width:clamp(84px,7.4vw,110px);height:clamp(84px,7.4vw,110px);color:var(--ink)}
 .hseal .badge-ring text{font-size:8.4px}
-.hseal .hs-mark{height:clamp(36px,3.1vw,48px);width:auto;aspect-ratio:104/154}
+.hseal .hs-mark{width:46%;height:auto;aspect-ratio:1}
 .hr{align-items:flex-start}
 .hr-main{display:grid;justify-items:end;gap:12px;text-align:right}
 .hbig{font:400 clamp(19px,1.7vw,26px)/1.1 var(--f-serif),serif;padding-bottom:6px;border-bottom:1px solid currentColor;min-height:0}
@@ -520,7 +533,7 @@ header.solid #mopen{background:var(--bg);border-radius:999px;padding:8px 14px;bo
 .hr-sub a{display:inline-flex;align-items:center;min-height:24px;margin-right:-.3em}
 .hr #mopen{margin-top:-8px}
 @media(max-width:900px){.hr-main{display:none}}
-@media(max-width:991px){.hseal .badge{width:64px;height:64px}.hseal .hs-mark{height:30px}.hseal .badge-ring text{font-size:9px}header{padding-top:10px;padding-bottom:10px;align-items:center}.hr{align-items:center}.hr #mopen{margin-top:0}}
+@media(max-width:991px){.hseal .badge{width:64px;height:64px}.hseal .badge-ring text{font-size:9px}header{padding-top:10px;padding-bottom:10px;align-items:center}.hr{align-items:center}.hr #mopen{margin-top:0}}
 /* the scroll bar sits on the left edge, above the scroll cue, as on Era */
 .rail{right:auto;left:calc(max(2vw,14px) - 8px)}
 .rail-n{right:auto;left:50%;top:-12px;transform:translateX(-50%)}
@@ -1399,3 +1412,12 @@ i.ar{display:inline-flex;font-style:normal;vertical-align:-.22em}
   .pdr-facts{display:grid;grid-template-columns:1fr 1fr;gap:14px 0}
   .pdr-facts>div,.pdr-facts>div:last-child{margin:0;padding:0 0 0 14px;border:0;border-left:1px solid rgba(255,255,255,.35)}
 }
+
+/* home hero: the wordmark, large, its Sol crossing into the arch below it (the name meets the window) */
+.gj{display:block;overflow:visible;font-size:inherit;line-height:1}
+.hero .giant{position:relative;z-index:3;width:min(90%,1500px);margin:clamp(14px,2.2vw,34px) 0 -9%;pointer-events:none}
+@media(max-width:700px){.hero .giant{width:100%;margin:18px 0 -4%}}
+.gj .w-c,.gj .w-s{will-change:transform}
+.caddr{font-style:normal;display:grid;font-size:clamp(20px,1.9vw,28px);line-height:1.25;margin:6px 0 12px}
+.caddr span:last-child{color:var(--soft)}
+.csoc{margin:14px 0 0}

@@ -84,7 +84,7 @@ export default function Home() {
             </text>
           </svg>
           <div className="archsec-mid">
-            <span className="cap">Limassol</span>
+            <span className="cap">Developments</span>
             <Mark emblem="cs" />
             <span className="cap">Cyprus</span>
           </div>

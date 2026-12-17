@@ -13,6 +13,20 @@ export function Ld({ data }: { data: object }) {
 
 const ORG = `${SITE}/#org`
 
+/** The office address from settings ("street lines…", "<street>, <postcode> <town>", "Cyprus"), as schema.org wants it. */
+function office() {
+  const lines = (settings.address ?? '').split('\n').map((l) => l.trim()).filter(Boolean)
+  if (lines.length && /^cyprus$/i.test(lines[lines.length - 1])) lines.pop()
+  const last = lines.pop() ?? ''
+  const m = last.match(/^(.*?),?\s*(\d{4})\s+(.+)$/)
+  return {
+    '@type': 'PostalAddress',
+    streetAddress: [...lines, m ? m[1] : last].filter(Boolean).join(', '),
+    ...(m ? { postalCode: m[2], addressLocality: m[3] } : {}),
+    addressCountry: 'CY',
+  }
+}
+
 export const siteLd = () => ({
   '@graph': [
     {
@@ -22,9 +36,11 @@ export const siteLd = () => ({
       alternateName: settings.legalName.replace(/\s+(LTD|Ltd|Limited)\.?$/, ''),
       legalName: settings.legalName,
       url: `${SITE}/`,
-      logo: `${SITE}/icon-512.png`,
+      logo: `${SITE}/logo.png`,
       email: settings.email,
-      address: { '@type': 'PostalAddress', addressLocality: 'Limassol', addressCountry: 'CY' },
+      // the office; projects carry their own place
+      address: office(),
+      areaServed: { '@type': 'Country', name: 'Cyprus' },
       ...(settings.socials?.length ? { sameAs: settings.socials.map((x) => x.url) } : {}),
     },
     // name and alternateName are what Google shows as the site's name in results

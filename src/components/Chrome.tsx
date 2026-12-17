@@ -1,6 +1,6 @@
 import { announcedProjects, homes, livePosts, playable, settings } from '@/lib/content'
 
-import { ArchMark, Badge, Giant } from './marks'
+import { Badge, Emblem, Giant, Seal } from './marks'
 import { Sound } from './Sound'
 import { StegaMark } from './StegaMark'
 import { Icon } from './icons'
@@ -57,16 +57,16 @@ export function Header() {
       <header id="hdr" data-theme="">
         {settings.music?.tracks.some(playable) ? (
           <Sound label={settings.music.label} note={settings.music.note} tracks={settings.music.tracks.filter(playable)}>
-            <a className="hseal" href="/" aria-label="Cavo Sol · Limassol · Cyprus · home">
+            <a className="hseal" href="/" aria-label="Cavo Sol Developments · Cyprus · home">
               <Badge uid="hcirc">
-                <ArchMark uid="qHdr" className="hb-mark hs-mark" />
+                <Emblem uid="qHdr" className="hs-mark" />
               </Badge>
             </a>
           </Sound>
         ) : (
-          <a className="hseal" href="/" aria-label="Cavo Sol · Limassol · Cyprus · home">
+          <a className="hseal" href="/" aria-label="Cavo Sol Developments · Cyprus · home">
             <Badge uid="hcirc">
-              <ArchMark uid="qHdr" className="hb-mark hs-mark" />
+              <Emblem uid="qHdr" className="hs-mark" />
             </Badge>
           </a>
         )}
@@ -112,7 +112,7 @@ export function Header() {
         <div className="top">
           <span className="hseal">
             <Badge uid="mcirc">
-              <ArchMark uid="qMenu" className="hb-mark hs-mark" />
+              <Emblem uid="qMenu" className="hs-mark" />
             </Badge>
           </span>
           <button type="button" id="mclose" className="mclose" data-roll="">
@@ -222,6 +222,12 @@ export function Tips() {
   )
 }
 
+/** "@cavosol" for an Instagram link, the label for anything else. */
+export const handle = (url: string, label: string) => {
+  const m = url.match(/instagram\.com\/([^/?#]+)/)
+  return m ? '@' + m[1] : label
+}
+
 export function Footer() {
   const main = announcedProjects[0]
   return (
@@ -232,12 +238,31 @@ export function Footer() {
             <p className="cap">
               {settings.company}
               <br />
-              {settings.city}
+              {settings.address ? (
+                settings.mapLink ? (
+                  <a href={settings.mapLink} target="_blank" rel="noopener">
+                    {settings.address.split('\n').slice(0, 2).join(', ')}, {settings.address.split('\n')[2]?.replace(/^.*\d{4}\s*/, '')}
+                  </a>
+                ) : (
+                  settings.address.split('\n').slice(0, 2).join(', ')
+                )
+              ) : (
+                settings.city
+              )}
               <br />
               <a href={`mailto:${settings.email}`} className="ic-l">
                 <Icon name="mail" />
                 {settings.email}
               </a>
+              {(settings.socials ?? []).map((x) => (
+                <span key={x.url}>
+                  <br />
+                  <a href={x.url} className="ic-l" target="_blank" rel="noopener me">
+                    {/instagram\.com/.test(x.url) ? <Icon name="instagram" /> : null}
+                    {handle(x.url, x.label)}
+                  </a>
+                </span>
+              ))}
               {settings.phone ? (
                 <>
                   <br />
@@ -285,12 +310,12 @@ export function Footer() {
           </div>
         </div>
         <div className="fbrand">
-          <ArchMark uid="qFtr" className="fb-mark" />
+          <Seal uid="qFtr" className="fb-mark" />
           <div className="fb-word">
-            <Giant className="fwm" />
+            <Giant className="fwm" label={null} />
             <p className="fb-sub">
               <span>Residences facing the sun</span>
-              <span>Limassol, Cyprus</span>
+              <span>{settings.city}</span>
             </p>
           </div>
         </div>
@@ -305,7 +330,7 @@ export function Footer() {
             <span>Technology partner</span>
             <StegaMark label="" height={14} />
           </span>
-          <a href="#top" className="totop seal" aria-label="Cavo Sol · Limassol · Cyprus · back to top">
+          <a href="#top" className="totop seal" aria-label="Cavo Sol Developments · Cyprus · back to top">
             <Badge uid="fcirc">
               <span className="seal-up">↑</span>
             </Badge>

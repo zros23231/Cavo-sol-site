@@ -25,6 +25,8 @@ type S = {
   busy: boolean
   pending: string | null
   navTo: string | null
+  /** when the wipe began drawing the logo (ms), so the next page waits until it has finished */
+  drawn: number
   hash: string | null
   reduce: boolean
   fine: boolean
@@ -40,6 +42,7 @@ export function Motion({ places = {} }: { places?: Record<string, string> }) {
     busy: false,
     pending: null,
     navTo: null,
+    drawn: 0,
     hash: null,
     reduce: false,
     fine: false,
@@ -279,179 +282,228 @@ export function Motion({ places = {} }: { places?: Record<string, string> }) {
       }
     }) as EventListener)
 
-    // intro: the arch mark draws itself and the sun rises, Limassol plays inside the arch,
-    // then the arch window flies into place and becomes the home hero (inner pages: the stage lifts away).
-    // First visit in a session gets the whole sequence; later full loads get a short version.
+    // intro: the sun-on-sea seal draws itself (its circle, the waves, the sun rising out of the sea, the rays fanning
+    // out, the lettering) while CAVO rises and Sol writes itself; the island's light then plays inside the emblem's circle with
+    // the emblem's lines turned to light; the circle flies down and opens into the hero's arch, CAVO Sol lands as the
+    // hero's wordmark and the emblem settles into the header seal (inner pages: the stage lifts away like a curtain).
+    // The first visit in a session gets the whole sequence (about 7.5 s; a tap, a click or a key plays the rest five
+    // times faster); later full loads get a short version.
     const L = $('loader')
-    const html = document.documentElement
     if (L) {
-      if (!G) {
-        L.remove()
+      if (!G) L.remove()
+      else intro(L, document.documentElement.classList.contains('seen'))
+    }
+    function intro(L: HTMLElement, short: boolean) {
+      st.lenis?.stop()
+      const hold = (e: Event) => e.preventDefault()
+      addEventListener('touchmove', hold, { passive: false })
+      addEventListener('wheel', hold, { passive: false })
+      const lem = $('lem') as unknown as SVGSVGElement
+      const word = $('lword') as unknown as SVGSVGElement
+      const win = $('lwin')!
+      const skip = $('lskip')
+      const sub = $('lsub')!,
+        rule = $('lrule')!,
+        num = $('lnum')!
+      const side = [$('lk1')!, $('lk2')!]
+      const phs = [...win.querySelectorAll<HTMLImageElement>('.l-ph')]
+      const hero = document.querySelector<HTMLElement>('#main #heroimg')
+      const frame = hero?.closest<HTMLElement>('.heroframe') ?? null
+      const giant = document.querySelector<HTMLElement>('#main .giant')
+      // the emblem's sun, rays and waves (its clipped group) and the seal's turning lettering
+      const inner = lem.querySelector<SVGGElement>('.e-g > g')
+      const turn = lem.querySelector<SVGGElement>('.sl-turn')
+      const waves = lem.querySelectorAll('.e-wave')
+      const sunC = getComputedStyle(document.documentElement).getPropertyValue('--sun').trim() || '#ef7f3e'
+      // the last picture in the circle is the hero's own, so the window lands on exactly what the page shows
+      const heroPic = () => hero?.querySelector<HTMLImageElement>(hero.classList.contains('dusk') || duskNow() ? '.hi-dusk' : '.hi-day') ?? null
+      const last = document.createElement('img')
+      last.className = 'l-ph'
+      last.alt = ''
+      const tl = gsap.timeline()
+      let t = 0.35 // when the stage leaves
+      // the sea's drift and the lettering's turn run on their own (killing a tween inside the playing timeline from
+      // one of its own callbacks makes the timeline fire that callback twice)
+      let drift: gsap.core.Tween | null = null,
+        spin: gsap.core.Tween | null = null
+
+      // a tap, a click or a key plays the rest five times faster (every tween, so the whole sequence keeps its shape)
+      let fast = false
+      const hurry = () => {
+        if (fast) return
+        fast = true
+        gsap.globalTimeline.timeScale(5)
+      }
+      L.addEventListener('pointerdown', hurry)
+      addEventListener('keydown', hurry)
+      const slowAgain = setTimeout(() => gsap.globalTimeline.timeScale(1), 15000)
+
+      if (!short) {
+        for (const im of phs) im.src = im.dataset.src!
+        // everything starts hidden, then the stage shows
+        const draw = era.drawEmblem(lem)
+        const write = era.writeWord(word)
+        era.chars(side, 'initial')
+        era.blocks([sub, num], 'initial')
+        gsap.set(rule, { scaleX: 0 })
+        if (skip) gsap.set(skip, { opacity: 0 })
+        L.classList.add('on')
+        const P0 = 3.0,
+          GAP = 0.38,
+          SHOT = 0.85
+        const shots = hero ? [...phs, last] : phs
+        t = P0 + (shots.length - 1) * GAP + SHOT + 0.15
+        tl.add(draw, 0.15)
+          .add(write, 1.85)
+          .add(() => {
+            era.chars(side, 'reveal', 0)
+            era.blocks([sub, num], 'reveal', 0.2)
+          }, 2.35)
+          .fromTo(rule, { scaleX: 0 }, { scaleX: 1, duration: 1.1, ease: 'csOut' }, 2.5)
+        if (skip) tl.fromTo(skip, { opacity: 0 }, { opacity: 1, duration: 0.6, ease: 'csOut' }, 1.2)
+        // the sea keeps moving and the lettering turns slowly while the stage is up
+        tl.add(() => {
+          drift = gsap.to(waves, { x: (i: number) => (i % 2 ? 1.4 : -1.4), duration: 2.4, ease: 'sine.inOut', yoyo: true, repeat: -1, stagger: 0.22 })
+        }, 2.0)
+        if (turn) tl.add(() => void (spin = gsap.fromTo(turn, { rotation: 0, svgOrigin: '0 0' }, { rotation: -28, duration: t, ease: 'none' })), 1.5)
+        // the counter
+        const o = { v: 0 }
+        tl.to(o, { v: 100, duration: t - 0.5, ease: 'csLoad', onUpdate: () => void (num.textContent = String(Math.round(o.v))) }, 0.2)
+        // the pictures play inside the emblem's circle, each rising like water filling a window; the emblem's
+        // lines turn to light over them
+        if (hero)
+          tl.add(() => {
+            const pic = heroPic()
+            if (pic) {
+              last.src = pic.currentSrc || pic.src
+              win.append(last)
+            }
+          }, P0 + (shots.length - 2) * GAP)
+        shots.forEach((im, i) =>
+          tl.fromTo(im, { clipPath: 'inset(100% 0% 0% 0%)', scale: 1.3 }, { clipPath: 'inset(0% 0% 0% 0%)', scale: 1, duration: SHOT, ease: 'csInOut', immediateRender: false }, P0 + i * GAP),
+        )
+        tl.add(() => L.classList.add('lit'), P0 + 0.25)
+        tl.add(() => {
+          era.chars(side, 'hide', 0)
+          era.blocks([sub, num, rule], 'hide', 0)
+          if (skip) gsap.to(skip, { opacity: 0, duration: 0.3 })
+        }, t - 0.35)
       } else {
-        const short = html.classList.contains('seen')
-        st.lenis?.stop()
-        const hold = (e: Event) => e.preventDefault()
-        addEventListener('touchmove', hold, { passive: false })
-        addEventListener('wheel', hold, { passive: false })
-        const lem = $('lem')!
-        const win = $('lwin')!
-        const phs = [...win.querySelectorAll<HTMLImageElement>('.l-ph')]
-        const hero = document.querySelector<HTMLElement>('#main #heroimg')
-        const frame = hero?.closest<HTMLElement>('.heroframe') ?? null
-        const side = [$('lk1')!, $('lk2')!]
-        // the last picture in the arch is the hero's own, so the window lands on exactly what the page shows
-        const heroPic = () => hero?.querySelector<HTMLImageElement>(hero.classList.contains('dusk') || duskNow() ? '.hi-dusk' : '.hi-day') ?? null
-        const last = document.createElement('img')
-        last.className = 'l-ph'
-        last.alt = ''
-        if (!short) for (const im of phs) im.src = im.dataset.src!
-        const tl = gsap.timeline()
-        let t = 0.2 // when the fly starts
-
-        if (!short) {
-          // stage it empty, then let it draw
-          const draw = era.drawMark(lem, { paused: true })
-          L.classList.add('on')
-          const o = { v: 0 }
-          const P0 = 1.45,
-            GAP = 0.2
-          const shots = [...phs, last]
-          t = P0 + (shots.length - 1) * GAP + 0.75
-          tl.add(() => {
-            draw.play()
-            era.chars([$('lt')!], 'reveal', 0.3)
-            era.chars(side, 'reveal', 0.6)
-            era.blocks([$('lsub')!], 'reveal', 0.8)
-            gsap.fromTo($('lrule'), { scaleX: 0 }, { scaleX: 1, duration: 1.1, ease: 'csOut', delay: 0.7 })
-            era.blocks([$('lnum')!], 'reveal', 0.2)
-          })
-            .to(o, { v: 100, duration: t - 0.4, ease: 'csLoad', onUpdate: () => ($('lnum')!.textContent = String(Math.round(o.v))) }, 0.2)
-            .add(() => {
-              const pic = heroPic()
-              if (pic) last.src = pic.currentSrc || pic.src
-              if (pic) win.append(last)
-            }, P0 + (shots.length - 2) * GAP)
-          shots.forEach((im, i) =>
-            tl.fromTo(im, { clipPath: 'inset(100% 0% 0% 0%)', scale: 1.3 }, { clipPath: 'inset(0% 0% 0% 0%)', scale: 1, duration: 0.75, ease: 'csInOut', immediateRender: false }, P0 + i * GAP),
-          )
-          tl.add(() => {
-            era.chars(hero ? side : [$('lt')!, ...side], 'hide', 0)
-            era.blocks([$('lsub')!, $('lnum')!, $('lrule')!], 'hide', 0)
-          }, t - 0.3)
-        } else {
-          // a later full load in the same visit: the mark is already there, its picture opens and it lands
-          L.classList.add('on')
-          const pic = heroPic()
-          if (pic) {
-            last.src = pic.currentSrc || pic.src
-            win.append(last)
-            tl.fromTo(last, { clipPath: 'inset(100% 0% 0% 0%)', scale: 1.3 }, { clipPath: 'inset(0% 0% 0% 0%)', scale: 1, duration: 0.75, ease: 'csInOut' }, 0.1)
-            t = 0.75
-          } else t = 0.35
-          tl.add(() => era.blocks(hero ? [$('lsub')!, $('lrule')!] : [$('lt')!, $('lsub')!, $('lrule')!], 'hide', 0), t - 0.25)
+        // a later full load in the same visit: the seal and the name are already there, the page's own picture
+        // opens in the circle and it lands
+        L.classList.add('on')
+        const pic = heroPic()
+        if (pic) {
+          last.src = pic.currentSrc || pic.src
+          win.append(last)
+          L.classList.add('lit')
+          tl.fromTo(last, { clipPath: 'inset(100% 0% 0% 0%)', scale: 1.3 }, { clipPath: 'inset(0% 0% 0% 0%)', scale: 1, duration: 0.75, ease: 'csInOut' }, 0.1)
+          t = 0.8
         }
+        tl.add(() => era.blocks([sub, rule], 'hide', 0), t - 0.25)
+      }
 
-        const done = () => {
-          removeEventListener('touchmove', hold)
-          removeEventListener('wheel', hold)
-          L.remove()
-          st.lenis?.start()
-        }
-        // the mark leaves the stage and settles into the turning seal at the top-left, as the header writes itself in
-        const seal = document.querySelector<SVGElement>('#hdr .hs-mark')
-        const ring = document.querySelector('#hdr .hseal .badge-ring')
-        const hdrItems = document.querySelectorAll('#hdr .hr > *, #hdr .snd-btn')
-        if (seal) gsap.set(seal, { opacity: 0 })
-        if (ring) gsap.set(ring, { opacity: 0, scale: 0.7 })
-        gsap.set(hdrItems, { opacity: 0 })
-        const toSeal = (dur: number) => {
-          // only the double arch travels: its little scene steps back so it never sits on the photo
-          gsap.to(lem.querySelectorAll(':scope > g, :scope > path:not([fill="none"])'), { opacity: 0, duration: 0.3, ease: 'csOut' })
-          const a = lem.getBoundingClientRect()
-          document.body.append(lem)
-          gsap.set(lem, { position: 'fixed', left: a.left, top: a.top, width: a.width, height: a.height, zIndex: 52, margin: 0, pointerEvents: 'none' })
-          if (ring) gsap.to(ring, { opacity: 1, scale: 1, duration: 1.1, ease: 'csOut', delay: dur * 0.65 })
-          gsap.fromTo(hdrItems, { opacity: 0, y: -14 }, { opacity: 1, y: 0, duration: 0.8, ease: 'csOut', stagger: 0.08, delay: dur * 0.6 })
-          if (!seal) return void gsap.to(lem, { opacity: 0, duration: 0.6, onComplete: () => lem.remove() })
-          const b = seal.getBoundingClientRect()
-          gsap.to(lem, {
-            x: b.left + b.width / 2 - (a.left + a.width / 2),
-            y: b.top + b.height / 2 - (a.top + a.height / 2),
-            scale: b.height / a.height,
-            transformOrigin: '50% 50%',
-            duration: dur,
-            ease: 'csInOut',
-            onComplete: () => {
-              gsap.to(seal, { opacity: 1, duration: 0.3, ease: 'csOut' })
-              gsap.to(lem, { opacity: 0, duration: 0.3, ease: 'csOut', onComplete: () => lem.remove() })
-            },
-          })
-        }
+      const done = () => {
+        removeEventListener('touchmove', hold)
+        removeEventListener('wheel', hold)
+        removeEventListener('keydown', hurry)
+        clearTimeout(slowAgain)
+        gsap.globalTimeline.timeScale(1)
+        L.remove()
+        st.lenis?.start()
+      }
+      // the header waits for the seal
+      const seal = document.querySelector<SVGElement>('#hdr .hs-mark')
+      const ring = document.querySelector('#hdr .hseal .badge-ring')
+      const hdrItems = document.querySelectorAll('#hdr .hr > *, #hdr .snd-btn')
+      if (seal) gsap.set(seal, { opacity: 0 })
+      if (ring) gsap.set(ring, { opacity: 0, scale: 0.7 })
+      gsap.set(hdrItems, { opacity: 0 })
 
-        // the intro's CAVO SOL becomes the giant CAVO SOL: each letter flies to its place and grows to its size
-        const giant = document.querySelector<HTMLElement>('#main .giant')
-        const flyName = (dur: number) => {
-          const to = giant ? [...giant.querySelectorAll<HTMLElement>('.ch')] : []
-          const lt = $('lt')!
-          if (!lt.querySelector('.sc')) era.chars([lt], 'reveal', 0)
-          const from = [...lt.querySelectorAll<HTMLElement>('.sc')]
-          if (!giant || from.length !== to.length) {
-            era.chars([lt], 'hide', 0)
-            return
-          }
-          giant.setAttribute('data-landed', '')
-          const fsA = parseFloat(getComputedStyle(lt).fontSize)
-          const fsB = parseFloat(getComputedStyle(giant).fontSize)
-          gsap.set(to, { visibility: 'hidden' })
-          from.forEach((c, i) => {
-            const a = c.getBoundingClientRect(),
-              b = to[i].getBoundingClientRect()
-            const f = document.createElement('span')
-            f.className = 'l-fch'
-            f.textContent = (c.textContent ?? '').toUpperCase()
-            f.style.fontSize = fsA + 'px'
-            document.body.append(f)
-            gsap.set(f, { left: a.left, top: a.top })
-            c.style.visibility = 'hidden'
-            gsap.to(f, {
-              x: b.left - a.left,
-              y: b.top - a.top,
-              scale: fsB / fsA,
-              duration: dur,
-              delay: i * 0.035,
-              ease: 'csInOut',
-              onComplete: () => {
-                gsap.set(to[i], { visibility: 'visible' })
-                f.remove()
-              },
-            })
-          })
-        }
+      // the emblem leaves the stage and settles into the turning seal at the top-left: the lettering hands over to
+      // the header's own ring, the lines go back to sun orange, and the header writes itself in
+      const toSeal = (dur: number) => {
+        const a = lem.getBoundingClientRect()
+        const c0 = inner ? getComputedStyle(inner).color : ''
+        document.body.append(lem)
+        gsap.set(lem, { position: 'fixed', left: a.left, top: a.top, width: a.width, height: a.height, zIndex: 52, margin: 0, pointerEvents: 'none', '--lw': '1.25px', '--sl-ink': '#1b140f' })
+        if (inner) gsap.fromTo(inner, { color: c0 }, { color: sunC, duration: 0.45, ease: 'csOut' })
+        drift?.kill()
+        spin?.kill()
+        gsap.to(waves, { x: 0, duration: dur, ease: 'csInOut' })
+        if (turn) gsap.to(turn, { opacity: 0, scale: 1.12, svgOrigin: '0 0', duration: dur * 0.45, ease: 'csOut' })
+        if (ring) gsap.to(ring, { opacity: 1, scale: 1, duration: 1.1, ease: 'csOut', delay: dur * 0.6 })
+        gsap.fromTo(hdrItems, { opacity: 0, y: -14 }, { opacity: 1, y: 0, duration: 0.8, ease: 'csOut', stagger: 0.08, delay: dur * 0.55 })
+        if (!seal) return void gsap.to(lem, { opacity: 0, duration: 0.6, onComplete: () => lem.remove() })
+        const b = seal.getBoundingClientRect()
+        gsap.to(lem, {
+          x: b.left + b.width / 2 - (a.left + a.width / 2),
+          y: b.top + b.height / 2 - (a.top + a.height / 2),
+          // the seal's circle is 100 of its 160 units, the header emblem's 100 of 104
+          scale: (b.width * 160) / (104 * a.width),
+          '--lw': '1px',
+          transformOrigin: '50% 50%',
+          duration: dur,
+          ease: 'csInOut',
+          onComplete: () => {
+            gsap.set(seal, { opacity: 1 })
+            lem.remove()
+          },
+        })
+      }
+      // the intro's CAVO Sol becomes the hero's: it flies to its place and grows to its size
+      const flyWord = (dur: number) => {
+        const to = giant?.querySelector<SVGSVGElement>('.wmk')
+        if (!giant || !to) return void gsap.to(word, { opacity: 0, y: -24, duration: 0.6, ease: 'csIn' })
+        const a = word.getBoundingClientRect(),
+          b = to.getBoundingClientRect()
+        giant.setAttribute('data-landed', '')
+        document.body.append(word)
+        word.classList.add('l-wfly')
+        gsap.set(word, { left: a.left, top: a.top, width: a.width, height: a.height, '--wc': '#1b140f' })
+        gsap.set(to, { visibility: 'hidden' })
+        gsap.to(word, {
+          x: b.left - a.left,
+          y: b.top - a.top,
+          scale: b.width / a.width,
+          '--wc': '#111111',
+          duration: dur,
+          ease: 'csInOut',
+          onComplete: () => {
+            gsap.set(to, { clearProps: 'visibility' })
+            word.remove()
+          },
+        })
+      }
 
-        if (hero) {
-          // the window flies to the hero and takes its shape
-          tl.add(() => {
-            flyName(1.3)
-            const a = win.getBoundingClientRect(),
-              b = hero.getBoundingClientRect()
-            const rx = innerWidth / 2,
-              r1 = rx * Math.min(1, b.width / (2 * rx), b.height / rx)
-            win.classList.add('l-fly')
-            gsap.set(win, { left: a.left, top: a.top, width: a.width, height: a.height })
-            win.style.borderRadius = `${a.width / 2}px ${a.width / 2}px 0 0`
-            document.body.append(win)
-            gsap.set(hero, { visibility: 'hidden' })
-            const dn = hero.querySelector('.dn')
-            toSeal(1.3)
-            gsap.to(L, { backgroundColor: 'rgba(255,255,255,0)', duration: 0.9, delay: 0.35, ease: 'csOut' })
-            gsap.to(win, {
+      if (hero) {
+        // the circle flies down and opens into the hero's arch (every corner written out in pixels at both ends)
+        tl.add(() => {
+          const a = win.getBoundingClientRect(),
+            b = hero.getBoundingClientRect()
+          const rx = innerWidth / 2,
+            r0 = a.width / 2,
+            r1 = rx * Math.min(1, b.width / (2 * rx), b.height / rx)
+          toSeal(1.4)
+          flyWord(1.45)
+          win.classList.add('l-fly')
+          document.body.append(win)
+          gsap.set(hero, { visibility: 'hidden' })
+          const dn = hero.querySelector('.dn')
+          gsap.to(L, { backgroundColor: 'rgba(255,255,255,0)', duration: 0.9, delay: 0.35, ease: 'csOut' })
+          gsap.fromTo(
+            win,
+            { left: a.left, top: a.top, width: a.width, height: a.height, borderTopLeftRadius: r0, borderTopRightRadius: r0, borderBottomRightRadius: r0, borderBottomLeftRadius: r0 },
+            {
               left: b.left,
               top: b.top,
               width: b.width,
               height: b.height,
               borderTopLeftRadius: r1,
               borderTopRightRadius: r1,
-              duration: 1.35,
+              borderBottomRightRadius: 0,
+              borderBottomLeftRadius: 0,
+              duration: 1.5,
               ease: 'csInOut',
               onComplete: () => {
                 gsap.set(hero, { clearProps: 'visibility' })
@@ -460,23 +512,23 @@ export function Motion({ places = {} }: { places?: Record<string, string> }) {
                 if (dn) gsap.from(dn, { opacity: 0, y: 12, duration: 0.8, ease: 'csOut' })
                 done()
               },
-            })
-            gsap.delayedCall(0.45, build)
-          }, t)
-        } else {
-          // inner pages: the stage lifts away like a curtain
-          tl.add(() => toSeal(1.15), t)
-            .to(win, { opacity: 0, y: -30, duration: 0.6, ease: 'csIn' }, t)
-            .fromTo(L, { clipPath: 'inset(0% 0% 0% 0%)' }, { clipPath: 'inset(0% 0% 100% 0%)', duration: 1.1, ease: 'csInOut', immediateRender: false }, t + 0.2)
-            .add(() => build(), t + 0.45)
-            .add(done)
-        }
-        try {
-          sessionStorage.setItem('cs-intro', '1')
-        } catch {}
+            },
+          )
+          gsap.delayedCall(0.5, build)
+        }, t)
+      } else {
+        // inner pages: the emblem goes to the header, the name and the circle fade and the stage lifts like a curtain
+        tl.add(() => toSeal(1.2), t)
+          .to(win, { opacity: 0, scale: 0.92, duration: 0.6, ease: 'csIn' }, t)
+          .to(word, { opacity: 0, y: -30, duration: 0.6, ease: 'csIn' }, t)
+          .fromTo(L, { clipPath: 'inset(0% 0% 0% 0%)' }, { clipPath: 'inset(0% 0% 100% 0%)', duration: 1.1, ease: 'csInOut', immediateRender: false }, t + 0.2)
+          .add(() => build(), t + 0.45)
+          .add(done)
       }
+      try {
+        sessionStorage.setItem('cs-intro', '1')
+      } catch {}
     }
-
 
     on(window, 'load', () => ScrollTrigger.refresh())
     return () => offs.forEach((f) => f())
@@ -497,6 +549,13 @@ export function Motion({ places = {} }: { places?: Record<string, string> }) {
     // arrived through the wipe, or the browser's back and forward buttons
     scrollTop(true)
     requestAnimationFrame(() => {
+      // the logo in the wipe finishes drawing (about 0.9 s) before the wipe lifts and the page starts its entrance
+      const wait = st.navTo && st.G && st.drawn ? Math.max(0, 0.9 - (performance.now() - st.drawn) / 1000) : 0
+      st.drawn = 0
+      if (wait > 0.02) gsap.delayedCall(wait, arrive)
+      else arrive()
+    })
+    function arrive() {
       build()
       const hash = st.hash
       st.hash = null
@@ -523,7 +582,7 @@ export function Motion({ places = {} }: { places?: Record<string, string> }) {
         st.busy = false
       }
       if (hash) setTimeout(() => { const el = document.getElementById(hash); if (el) scrollToEl(el, true) }, 120)
-    })
+    }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [pathname])
 
@@ -576,8 +635,11 @@ export function Motion({ places = {} }: { places?: Record<string, string> }) {
     if (to?.textContent) wt.fromTo(to, { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.35, ease: 'csOut' }, '-=.25')
     wt
       .add(() => {
-        const wm = w.querySelector('.w-mark')
-        if (wm) era.drawMark(wm).timeScale(3)
+        const wm = w.querySelector('.w-mark'),
+          ww = w.querySelector('.w-word')
+        if (wm) era.drawEmblem(wm).timeScale(2.8)
+        if (ww) era.writeWord(ww).timeScale(2.6)
+        st.drawn = performance.now()
       }, '<')
       .add(nav)
   }
@@ -592,17 +654,17 @@ export function Motion({ places = {} }: { places?: Record<string, string> }) {
     st.ctx = null
     document.dispatchEvent(new CustomEvent('cs:page'))
     if (!G) return
-    const fine = st.fine
     st.ctx = gsap.context(() => {
       const split = (el: Element) => SplitText.create(el, { type: 'lines', mask: 'lines', linesClass: 'line', aria: era.ariaFor(el) })
-      // giant wordmark letters rise
-      // (not when the intro has just flown its own letters into them)
+      // the giant wordmark: CAVO rises, Sol writes itself
+      // (not when the intro has just flown its own wordmark into it)
       for (const w of root.querySelectorAll('.giant')) {
         if (w.hasAttribute('data-landed')) {
           w.removeAttribute('data-landed')
           continue
         }
-        G.from(w.querySelectorAll('.ch'), { yPercent: 105, duration: 1.2, ease: EO, stagger: 0.06, delay: 0.15 })
+        const svg = w.querySelector('.wmk')
+        if (svg) era.writeWord(svg, { delay: 0.2 })
       }
       // project lockups: arch draws open, name rises
       for (const l of root.querySelectorAll('.lockup')) {
@@ -621,6 +683,19 @@ export function Motion({ places = {} }: { places?: Record<string, string> }) {
       for (const stmt of root.querySelectorAll('.statement:not(.rv)')) {
         const sp = SplitText.create(stmt, { type: 'words', wordsClass: 'word', aria: era.ariaFor(stmt) })
         G.to(sp.words, { opacity: 1, stagger: 0.1, ease: 'none', scrollTrigger: { trigger: stmt, start: 'top 88%', end: 'top 42%', scrub: true } })
+        // our emblem stands in for the sun: it draws itself as the line reaches it, then its sea keeps moving gently
+        for (const m of stmt.querySelectorAll('.disc-m')) {
+          era.drawEmblem(m, { scrollTrigger: { trigger: m, start: 'top 80%' } })
+          G.to(m.querySelectorAll('.e-wave'), {
+            x: (i: number) => (i % 2 ? 1.4 : -1.4),
+            duration: 2.4,
+            ease: 'sine.inOut',
+            yoyo: true,
+            repeat: -1,
+            stagger: 0.22,
+            scrollTrigger: { trigger: m, start: 'top bottom', end: 'bottom top', toggleActions: 'play pause resume pause' },
+          })
+        }
       }
       // arch windows open from a narrow arch as they scroll in, picture drifts inside (the hero is already open: the intro lands on it)
       for (const a of root.querySelectorAll('.ph.arch:not(.heroimg),.ph.archs')) {
@@ -655,9 +730,10 @@ export function Motion({ places = {} }: { places?: Record<string, string> }) {
           end = Number(n.dataset.n)
         G.to(o, { v: end, duration: 1.6, ease: 'power2.out', scrollTrigger: { trigger: n, start: 'top 90%' }, onUpdate: () => { n.textContent = String(Math.round(o.v)) } })
       }
-      // pinned horizontal gallery on desktop
+      // pinned horizontal gallery (on a phone too: the page's scroll moves it sideways)
       const pin = root.querySelector<HTMLElement>('#pin')
-      if (pin && fine) {
+      if (pin) {
+        pin.classList.add('pin--on')
         const strip = pin.querySelector<HTMLElement>('.strip')!
         const count = pin.querySelector<HTMLElement>('.count')
         const n = strip.children.length
@@ -678,6 +754,18 @@ export function Motion({ places = {} }: { places?: Record<string, string> }) {
           },
         })
         for (const f of strip.querySelectorAll('figure')) G.from(f, { opacity: 0, y: 60, duration: 1, ease: EO, scrollTrigger: { trigger: pin, start: 'top 80%' } })
+        // the strip no longer scrolls on its own: Previous and Next move the page to the neighbouring picture
+        strip.dataset.cur = 'Scroll'
+        const slide = (d: number) => {
+          const tr = ScrollTrigger.getAll().find((x) => x.trigger === pin && x.pin)
+          if (!tr || n < 2) return
+          const k = Math.max(0, Math.min(n - 1, Math.round(tr.progress * (n - 1)) + d))
+          const y = tr.start + (k / (n - 1)) * (tr.end - tr.start)
+          if (st.lenis) st.lenis.scrollTo(y, { duration: 1.2 })
+          else scrollTo({ top: y, behavior: 'smooth' })
+        }
+        const bs = pin.querySelectorAll<HTMLButtonElement>('.snav button')
+        bs.forEach((b, j) => b.addEventListener('click', () => slide(j ? 1 : -1)))
       }
       for (const f of root.querySelectorAll('.strip:not(#pin .strip) figure')) G.from(f, { y: 40, opacity: 0, duration: 1, ease: EO, scrollTrigger: { trigger: f, start: 'top 92%' } })
       // buying steps: the sun travels along the track
@@ -686,12 +774,11 @@ export function Motion({ places = {} }: { places?: Record<string, string> }) {
       for (const g of root.querySelectorAll('.chap>div')) G.from(g.children, { y: 50, opacity: 0, duration: 1, ease: EO, stagger: 0.12, scrollTrigger: { trigger: g, start: 'top 85%' } })
       // fromTo + clearProps: these rows also dim on hover (CSS opacity), so the tween must end at 1 and hand back to CSS
       for (const g of root.querySelectorAll('.team,.fam,.princ,.plist,.faq,.cgrid,.jgrid')) G.fromTo(g.children, { y: 30, opacity: 0 }, { y: 0, opacity: 1, duration: 0.8, ease: EO, stagger: 0.07, clearProps: 'opacity,transform', scrollTrigger: { trigger: g, start: 'top 88%' } })
-      // footer signature: the arch draws itself and the sun rises as the footer arrives
+      // footer signature: the seal draws itself (the sun rises, the lettering arrives) and CAVO Sol writes itself
       const fm = document.querySelector('.fb-mark')
-      if (fm) era.drawMark(fm, { scrollTrigger: { trigger: fm, start: 'top 95%' } })
-      // footer wordmark
-      const fw = document.querySelector('.fwm')
-      if (fw) G.from(fw.querySelectorAll('.ch'), { yPercent: 105, duration: 1.2, ease: EO, stagger: 0.06, scrollTrigger: { trigger: fw, start: 'top 95%' } })
+      if (fm) era.drawEmblem(fm, { scrollTrigger: { trigger: fm, start: 'top 95%' } })
+      const fw = document.querySelector('.fwm .wmk')
+      if (fw) era.writeWord(fw, { delay: 0.3, scrollTrigger: { trigger: fw, start: 'top 95%' } })
       const eh = document.querySelectorAll('#enquire h2')
       era.chars(eh, 'initial')
       if (eh.length) ScrollTrigger.create({ trigger: eh[0], start: 'top bottom', once: true, onEnter: () => era.chars(eh, 'reveal') })

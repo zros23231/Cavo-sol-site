@@ -31,6 +31,7 @@ export const ICONS = {
   phone: '<path d="M8 3.5h8a1.5 1.5 0 0 1 1.5 1.5v14a1.5 1.5 0 0 1-1.5 1.5H8A1.5 1.5 0 0 1 6.5 19V5A1.5 1.5 0 0 1 8 3.5z"/><path d="M10 9V8a2 2 0 0 1 4 0v1"/><path d="M10.5 17.5h3"/>',
   chat: '<path d="M4.5 17V10a7.5 7.5 0 0 1 15 0v7H9l-4.5 3.5z"/><path d="M9 12.5h6"/>',
   mail: '<path d="M3.5 6.5h17v12h-17z"/><path d="M3.5 6.5L12 13l8.5-6.5"/>',
+  instagram: '<rect x="4" y="4" width="16" height="16" rx="5"/><circle cx="12" cy="12" r="3.8"/><circle class="s" cx="16.6" cy="7.4" r="1.1"/>',
   calendar: '<path d="M4 6.5h16v14H4z"/><path d="M4 10.5h16"/><path d="M8 4v4M16 4v4"/><path d="M10 18v-2a2 2 0 0 1 4 0v2"/>',
   video: '<path d="M3.5 7h12v10h-12z"/><path d="M15.5 10.5l5-3v9l-5-3"/><path d="M7 14v-1.5a2.5 2.5 0 0 1 5 0V14"/>',
   brochure: '<path d="M6 3.5h8.5l3.5 3.5v13.5H6z"/><path d="M9 16v-3.5a3 3 0 0 1 6 0V16"/><path d="M8.5 16h7"/>',

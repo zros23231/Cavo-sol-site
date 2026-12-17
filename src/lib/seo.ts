@@ -26,7 +26,7 @@ export function seo({
   /** keep this page out of search results even when indexing is on (sample entries, stand-in pages) */
   hide?: boolean
 }): Metadata {
-  const image = { url: `/og/${card}.jpg`, width: 1200, height: 630, alt: title ? `${title}, Cavo Sol` : 'Cavo Sol, Limassol' }
+  const image = { url: `/og/${card}.jpg`, width: 1200, height: 630, alt: title ? `${title}, Cavo Sol` : 'Cavo Sol, Cyprus' }
   return {
     ...(title ? { title } : {}),
     ...(description ? { description } : {}),
@@ -36,7 +36,7 @@ export function seo({
       type: 'website',
       locale: 'en_GB',
       url: path,
-      title: title ? `${title} · Cavo Sol` : 'Cavo Sol · Residences on the Limassol coast',
+      title: title ? `${title} · Cavo Sol` : 'Cavo Sol · Residential developer in Cyprus',
       ...(description ? { description } : {}),
       images: [image],
     },

@@ -1,19 +1,25 @@
 {
   "company": "Cavo Sol",
   "legalName": "Cavo Sol Developments LTD",
-  "city": "Limassol, Cyprus",
+  "city": "Cyprus",
   "email": "moshokir@cavo-sol.com",
   "phone": null,
   "whatsapp": null,
   "telegram": null,
-  "address": null,
+  "address": "Office 202, 2nd floor\nAkamantis Business Center\n10 Egypt Street, 1097 Nicosia\nCyprus",
+  "mapLink": "https://www.google.com/maps/search/?api=1&query=Akamantis+Business+Center+Nicosia",
   "hours": null,
-  "socials": [],
+  "socials": [
+    {
+      "label": "Instagram",
+      "url": "https://www.instagram.com/cavosol/"
+    }
+  ],
   "languages": [
     "en"
   ],
   "replyTime": "We reply within one working day.",
-  "_note": "Phone, WhatsApp, address and hours are still to come from the owner.",
+  "_note": "Office from the owner 2026-12-17 (Office 202, 2nd floor, Akamantis Business Center); street and postcode from a public listing of the building. Phone, WhatsApp and hours still to come.",
   "menuPictures": {
     "explore": "/media/mood/08-residence-a.webp",
     "projects": "/media/mood/12-gallery-marina.webp",

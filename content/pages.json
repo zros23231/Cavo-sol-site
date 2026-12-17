@@ -1,8 +1,8 @@
 {
   "home": {
-    "kicker": "Residences on the Limassol coast",
+    "kicker": "Residential developer in Cyprus",
     "heading": "Homes that face *the sun.*",
-    "intro": "Cavo Sol designs and builds a small number of residences on the Limassol coast, each planned around where the light falls.",
+    "intro": "Cavo Sol designs and builds a small number of residences in Cyprus, each planned around where the light falls. The first, Sol Marina, is in Limassol.",
     "introImages": [
       "/media/mood/intro/ladder.webp",
       "/media/mood/intro/olive.webp",
@@ -15,9 +15,9 @@
     "statementLabel": "Our approach",
     "statement": "We start every plan with the path of the {sun} sun, then shape rooms, terraces and shade around it.",
     "collage": {
-      "label": "Living in Limassol",
+      "label": "Where we begin",
       "title": "Limassol, *by the sea.*",
-      "text": "A working port, a marina, a long seafront and an old town, with the Troodos mountains an hour inland.",
+      "text": "Our first project, Sol Marina, is here: a working port, a marina, a long seafront and an old town, with the Troodos mountains an hour inland.",
       "link": "Living in Limassol",
       "items": [
         {
@@ -38,7 +38,7 @@
         }
       ]
     },
-    "galleryLabel": "Limassol, in pictures",
+    "galleryLabel": "Cyprus, in pictures",
     "gallery": [
       {
         "image": "/media/mood/12-gallery-marina.webp",
@@ -61,7 +61,7 @@
         "caption": "The old harbour"
       }
     ],
-    "numbersLabel": "Why *Limassol*",
+    "numbersLabel": "Why *Cyprus*",
     "numbers": [
       {
         "value": 300,
@@ -71,7 +71,7 @@
       {
         "value": 50,
         "suffix": "min",
-        "text": "About the drive to Larnaca airport. Paphos airport is about 40 minutes."
+        "text": "About the drive from Sol Marina to Larnaca airport. Paphos airport is about 40 minutes."
       },
       {
         "value": 2004,
@@ -90,8 +90,8 @@
         "falls"
       ],
       "image": "/media/mood/17-limassol-sea.webp",
-      "place": "Limassol, Cyprus",
-      "line": "On the south coast of the island, facing the sea and the afternoon sun."
+      "place": "Cyprus",
+      "line": "An island of long light, sea air and shade."
     },
     "chaptersLabel": "Buying at Sol Marina",
     "chapters": [
@@ -130,10 +130,6 @@
     "familyLabel": "One family",
     "familyStatement": "Every project gets its own scene inside the same *arch*, so each one is distinct and clearly ours.",
     "family": [
-      {
-        "emblem": "cs",
-        "name": "Cavo Sol"
-      },
       {
         "emblem": "sm",
         "name": "Sol Marina"
@@ -179,9 +175,9 @@
     "title": "Built around *the light.*",
     "heroImage": "/media/mood/06-collage-linen.webp",
     "heroCaption": "Linen in the sea breeze",
-    "statement": "Cavo Sol is a Limassol developer making a few homes at a time, each designed around sun, sea and shade.",
+    "statement": "Cavo Sol is a Cyprus developer making a few homes at a time, each designed around sun, sea and shade.",
     "story": [
-      "Cavo Sol Developments is a Limassol company that builds a small number of homes at a time, each planned around sun, sea and shade.",
+      "Cavo Sol Developments is a Cyprus company that builds a small number of homes at a time, each planned around sun, sea and shade. Our office is in Nicosia; our first project is in Limassol.",
       "Our first project is Sol Marina: eight two-bedroom residences in Agios Ioannis, Limassol, about 1.2 km from the sea, two homes to a floor. Every plan, floor and room is on this site, so you can choose a home from wherever you live.",
       "Our listings, enquiries and building data run on Stega, our technology partner, so what you see here is what we work from."
     ],
@@ -193,7 +189,7 @@
       },
       {
         "title": "Clear terms",
-        "text": "The payment plan is set out before you reserve: 10% to reserve, the balance over 18 months.",
+        "text": "Each payment plan is set out before you reserve. At Sol Marina: 10% to reserve, the balance over 18 months.",
         "icon": "payment"
       },
       {
@@ -238,7 +234,7 @@
         "shade"
       ],
       "image": "/media/mood/14-gallery-promenade.webp",
-      "place": "Limassol, Cyprus",
+      "place": "Cyprus",
       "line": "A few homes at a time, each one drawn around the light."
     }
   },
@@ -474,7 +470,7 @@
     "sections": [
       {
         "h": "Who we are",
-        "p": "Cavo Sol Developments LTD, Limassol, Cyprus, is responsible for the personal data collected on cavosol.com.cy. For any privacy question or request, write to moshokir@cavo-sol.com."
+        "p": "Cavo Sol Developments LTD, Office 202, Akamantis Business Center, Nicosia, Cyprus, is responsible for the personal data collected on cavosol.com.cy. For any privacy question or request, write to moshokir@cavo-sol.com."
       },
       {
         "h": "What we collect",

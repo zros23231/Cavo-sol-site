@@ -3,6 +3,7 @@ import type { Metadata } from 'next'
 import { PageHead, Ph } from '@/components/bits'
 import { Prefill } from '@/components/Client'
 import { CoastMap, type MapStop } from '@/components/CoastMap'
+import { handle } from '@/components/Chrome'
 import { Mark } from '@/components/marks'
 import { featuredProject as fp, pages, settings } from '@/lib/content'
 import { Italic } from '@/lib/text'
@@ -41,11 +42,31 @@ export default function Contact() {
             <Prefill className="lnk">
               Or use the form <Ar />
             </Prefill>
+            {(s.socials ?? []).map((x) => (
+              <p key={x.url} className="csoc">
+                <a className="lnk" href={x.url} target="_blank" rel="noopener me">
+                  {x.label} {handle(x.url, x.label)} <Ar />
+                </a>
+              </p>
+            ))}
           </div>
           <div data-dim-item="">
             <p className="cap">Office</p>
-            <p className="cbig">{s.address ?? 'Limassol'}</p>
-            <p className="soft">{s.hours ?? 'Street address and opening hours to come.'}</p>
+            {s.address ? (
+              <address className="cbig caddr">
+                {s.address.split('\n').map((l) => (
+                  <span key={l}>{l}</span>
+                ))}
+              </address>
+            ) : (
+              <p className="cbig">{s.city}</p>
+            )}
+            {s.mapLink ? (
+              <a className="lnk" href={s.mapLink} target="_blank" rel="noopener">
+                Open in Google Maps <Ar />
+              </a>
+            ) : null}
+            <p className="soft">{s.hours ?? 'Please book your visit, so we are there to welcome you.'}</p>
           </div>
         </div>
         {fp?.geo ? (
@@ -54,7 +75,7 @@ export default function Contact() {
               home={{ label: fp.name, sub: fp.location, ...fp.geo }}
               stops={pages.limassol.distances as MapStop[]}
               title={`By car from ${fp.name}`}
-              note={`${pages.limassol.distancesNote} Our office address follows soon.`}
+              note={pages.limassol.distancesNote}
             />
           </div>
         ) : (
@@ -65,7 +86,7 @@ export default function Contact() {
                 <Mark emblem="cs" />
                 <span>
                   <b>Cavo Sol</b>
-                  <span>Office, address to come</span>
+                  <span>{s.address?.split('\n')[1] ?? 'Office'}</span>
                 </span>
               </span>
             </div>
