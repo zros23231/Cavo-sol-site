@@ -8,9 +8,11 @@ import { Cutout } from '@/components/Cutout'
 import { Dapple, Glance } from '@/components/Layers'
 import { Lockup } from '@/components/marks'
 import { Italic } from '@/lib/text'
-import { STATUS, announcedProjects, eur, floorWord, getProject, homesOf, inWords, pages, priceText } from '@/lib/content'
+import { CGI, STATUS, announcedProjects, eur, floorWord, getProject, homesOf, inWords, pages, priceText } from '@/lib/content'
 import { Ar, Icon, iconFor } from '@/components/icons'
 import { StegaVerified } from '@/components/StegaServices'
+import { StegaLinks } from '@/components/StegaLinks'
+import { stegaPlaceLinks } from '@/lib/stegaPaths'
 import { seo } from '@/lib/seo'
 import { Ld, projectLd } from '@/components/Ld'
 
@@ -34,6 +36,12 @@ export default async function ProjectPage({ params }: Props) {
   if (!p) notFound()
   const hs = homesOf(p.slug).sort((a, b) => a.floor - b.floor || a.code.localeCompare(b.code))
   const pay = p.payment
+  // real photographs first, then renders (each marked CGI): exterior and aerial, then interiors
+  const order = { aerial: 0, exterior: 1, interior: 2 } as const
+  const pics = [
+    ...(p.gallery ?? []).filter((g): g is { image: string; caption: string } => !!g.image),
+    ...[...(p.renders ?? [])].sort((a, b) => order[a.kind] - order[b.kind]).map((r) => ({ image: r.image, caption: `${r.caption} (CGI)` })),
+  ]
   return (
     <>
       <Ld data={projectLd(p, homesOf(p.slug).length)} />
@@ -76,7 +84,10 @@ export default async function ProjectPage({ params }: Props) {
           style={{ height: 'clamp(320px,70vh,820px)', marginTop: 'clamp(24px,3vw,40px)' }}
         >
           {p.heroImage ? (
-            <Pins pins={p.pins} />
+            <>
+              <Pins pins={p.pins} />
+              {p.heroCaption ? <figcaption className="mood-cap">{p.heroCaption}</figcaption> : null}
+            </>
           ) : p.heroMood && p.heroMoodCaption ? (
             <figcaption className="mood-cap">{p.heroMoodCaption}</figcaption>
           ) : null}
@@ -207,6 +218,9 @@ export default async function ProjectPage({ params }: Props) {
             <Ph className="flat" src={p.mapImage} caption={p.mapCaption} style={{ aspectRatio: '16/7' }} />
           </div>
         )}
+        <div className="loc-stega">
+          <StegaLinks links={stegaPlaceLinks(p)} title="Location and nearby with our technology partner" />
+        </div>
       </section>
 
       {p.amenities?.length ? (
@@ -270,12 +284,13 @@ export default async function ProjectPage({ params }: Props) {
         </section>
       ) : null}
 
-      {p.gallery?.some((g) => g.image) ? (
+      {pics.length ? (
         <section className="g sandb" style={{ paddingBlock: 'clamp(72px,12vw,180px)' }} data-bg="sand">
           <h2 className="bigt bigt-s sech">
             In <em>pictures</em>
           </h2>
-          <Strip items={p.gallery.filter((g) => g.image)} label="Gallery" />
+          <Strip items={pics} label="Gallery" />
+          {p.renders?.length ? <p className="cgi">Pictures marked CGI: {CGI.toLowerCase()}. Finishes, furniture and views may differ.</p> : null}
         </section>
       ) : null}
 

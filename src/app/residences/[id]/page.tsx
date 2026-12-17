@@ -7,6 +7,7 @@ import { Crumb, Ph } from '@/components/bits'
 import { ResidenceCard } from '@/components/ResidenceCard'
 import { PlanViewer, SaveButton, type Shot } from '@/components/Residences'
 import {
+  CGI,
   STATUS,
   floorWord,
   getHome,
@@ -18,6 +19,9 @@ import {
 } from '@/lib/content'
 import { Door, Icon, type IconName } from '@/components/icons'
 import { StegaServices } from '@/components/StegaServices'
+import { StegaLinks } from '@/components/StegaLinks'
+import { stegaHomeLinks } from '@/lib/stegaPaths'
+import { Strip } from '@/components/Client'
 import { seo } from '@/lib/seo'
 import { Ld, homeLd } from '@/components/Ld'
 
@@ -103,6 +107,8 @@ export default async function ResidencePage({ params }: Props) {
     ['Price', priceText(h)],
   ]
   const sim = similar(h)
+  const inside = (p.renders ?? []).filter((r) => r.kind === 'interior' && (!r.layout || r.layout === l.key))
+  const lead = inside[0]
   const msg = `I'd like to view residence No. ${h.code} at ${p.name}.`
   return (
     <>
@@ -124,7 +130,14 @@ export default async function ResidencePage({ params }: Props) {
               {side} home of two.
             </p>
           </div>
-          {l.mood ? (
+          {lead ? (
+            <div className="rz-pic" data-px-w="">
+              <Ph className="arch" src={lead.image} alt={lead.caption} />
+              <p className="cap">
+                {lead.caption}. {CGI}.
+              </p>
+            </div>
+          ) : l.mood ? (
             <div className="rz-pic" data-px-w="">
               <Ph className="arch" src={l.mood} alt="" />
               <p className="cap">Mood picture. Interiors of {p.name} to come.</p>
@@ -167,6 +180,7 @@ export default async function ResidencePage({ params }: Props) {
               <b>{pay.deposit}%</b> on reservation, the balance over {inWords(pay.months)} months.
             </p>
           ) : null}
+          <StegaLinks links={stegaHomeLinks(p, h.code)} title="This home with our technology partner" home={`${h.project}:${h.code}`} status={h.status} compact />
           <StegaServices compact />
         </aside>
 
@@ -209,6 +223,16 @@ export default async function ResidencePage({ params }: Props) {
           {p.building?.plansNote ? <p className="cap note">{p.building.plansNote}</p> : null}
         </div>
       </section>
+
+      {inside.length > 1 ? (
+        <section className="g sandb rz-renders" data-bg="sand" aria-labelledby="in-t">
+          <h2 className="bigt bigt-s sech" id="in-t">
+            Inside <em>No. {h.code}</em>
+          </h2>
+          <Strip items={inside.map((r) => ({ image: r.image, caption: r.caption }))} label={`Inside residence ${h.code}`} />
+          <p className="cgi">{CGI}. Finishes, furniture and views may differ.</p>
+        </section>
+      ) : null}
 
       {sim.length ? (
         <section className="rz-sim sandb" data-bg="sand" aria-labelledby="sim-t">

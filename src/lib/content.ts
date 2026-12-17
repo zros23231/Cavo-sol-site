@@ -52,6 +52,25 @@ export type Layout = {
   note?: string
 }
 
+export type Render = { image: string; caption: string; kind: 'exterior' | 'aerial' | 'interior'; layout?: string; room?: string }
+/** The label every render carries (computer-generated, not a photograph). */
+export const CGI = 'Computer-generated image, indicative only'
+
+export type StegaShow = {
+  /** Stega's public page for each home (the unit page). */
+  homePages: boolean
+  /** Walk through a home in 3D on Stega. */
+  tours: boolean
+  /** Choose finishes on Stega. */
+  finishes: boolean
+  /** Reserve a home through Stega (identity check and reservation hold). Owner's word only: real money. */
+  reserve: boolean
+  /** The project on Stega's live map with the building in 3D, and its nearby places. */
+  map: boolean
+  /** The project's own page on Stega. */
+  page: boolean
+}
+
 /** A real residence for sale. Size and rooms come from its layout. */
 export type Residence = {
   code: string
@@ -118,6 +137,11 @@ export type Project = {
   pins?: { x: number; y: number; title: string; text: string }[]
   /** kind "plan": a cleared drawing on warm paper, set beside the title instead of full-bleed. */
   architecture?: { title: string; text: string; caption: string; image?: string | null; kind?: 'plan' | 'render' }
+  /** Renders once the owner clears them: exterior, aerial or interior (interior can name its layout and room).
+   *  Every render is labelled as a computer-generated image wherever it shows. */
+  renders?: Render[]
+  /** Which Stega pieces the site shows for this project. Each stays off until Stega really serves it. */
+  stegaShow?: StegaShow
   /** Key confirmed facts on a held picture; values count up. */
   glance?: { title: string; image: string; alt?: string; facts: { k: string; v: number; unit?: string; note?: string }[]; link?: { href: string; label: string } }
   seo?: { title?: string; description?: string }

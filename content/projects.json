@@ -17,7 +17,7 @@
     ],
     "heroImage": null,
     "cardImage": "/media/mood/07-sol-marina-table.webp",
-    "heroCaption": "Render goes here once cleared. Until then, a site photograph.",
+    "heroCaption": "Computer-generated image, indicative only.",
     "heroMood": "/media/mood/17-limassol-sea.webp",
     "heroMoodCaption": "Mood picture: the Limassol shore at sunset, about 1.2 km from the site.",
     "residencesCount": 8,
@@ -327,6 +327,15 @@
         "href": "#residences",
         "label": "See every residence"
       }
+    },
+    "renders": [],
+    "stegaShow": {
+      "page": false,
+      "map": false,
+      "homePages": false,
+      "tours": false,
+      "finishes": false,
+      "reserve": false
     }
   },
   {

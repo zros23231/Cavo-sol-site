@@ -1316,3 +1316,9 @@ i.ar{display:inline-flex;font-style:normal;vertical-align:-.22em}
 .sec:has(>.dap--astory){position:relative;overflow:hidden}
 .dap--astory~.statement-wrap{position:relative}
 .dap--astory .dap-m{top:-10%;right:-10%;width:min(56vw,860px)}
+
+/* Stega links for a home or a project: same look as the buyer services list; reserve hides unless the home is available */
+.ssl-res:not([data-st="available"]){display:none}
+.loc-stega{margin-top:clamp(24px,3vw,40px);max-width:640px}
+.rz-renders{padding-block:clamp(56px,8vw,120px)}
+.cgi{margin:10px 0 0;font-size:13px;color:var(--soft)}
