@@ -8,7 +8,7 @@ import { EnquireModal, EnquireSection } from '@/components/Enquire'
 import { LiveHomes } from '@/components/LiveHomes'
 import { Motion } from '@/components/Motion'
 import { ArchMark, Sprite } from '@/components/marks'
-import { LOADER_MARK } from '@/components/sprite'
+import { LOADER_MARK, MARK_VB } from '@/components/sprite'
 import { announcedProjects, homes, pages, posts, settings } from '@/lib/content'
 import { indexing } from '@/lib/seo'
 
@@ -103,7 +103,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
           <div className="l-c">
             <div className="l-mk">
               <svg
-                viewBox="-2 -2 104 154"
+                viewBox={MARK_VB}
                 id="lem"
                 dangerouslySetInnerHTML={{ __html: LOADER_MARK }}
               />

@@ -1,6 +1,6 @@
 import type React from 'react'
 
-import { LOADER_MARK, SPRITE } from './sprite'
+import { LOADER_MARK, MARK_VB, SPRITE } from './sprite'
 
 export const markId = (emblem: string) => (emblem === 'cs' || emblem === 'sm' ? `emb-${emblem}` : `fam-${emblem}`)
 
@@ -18,7 +18,7 @@ export function Sprite() {
 
 export function Mark({ emblem = 'cs', className }: { emblem?: string; className?: string }) {
   return (
-    <svg aria-hidden="true" className={className} viewBox="-2 -2 104 154">
+    <svg aria-hidden="true" className={className} viewBox={MARK_VB}>
       <use href={`#${markId(emblem)}`} />
     </svg>
   )
@@ -29,7 +29,7 @@ export function ArchMark({ uid, className = '' }: { uid: string; className?: str
   return (
     <svg
       className={`amark ${className}`}
-      viewBox="-2 -2 104 154"
+      viewBox={MARK_VB}
       aria-hidden="true"
       dangerouslySetInnerHTML={{ __html: LOADER_MARK.replaceAll('qT5L', uid) }}
     />
@@ -51,7 +51,7 @@ export function Badge({ uid = 'bcirc', children }: { uid?: string; children?: Re
         </text>
       </svg>
       {children ?? (
-        <svg viewBox="-2 -2 104 154" className="badge-mark">
+        <svg viewBox={MARK_VB} className="badge-mark">
           <use href="#emb-cs" />
         </svg>
       )}

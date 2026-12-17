@@ -369,6 +369,15 @@ export function page(root: HTMLElement, lenis: Lenis | null) {
   chapters(root, lenis)
   glance(root)
   archWall(root)
+  family(root)
+}
+
+/* ---------- the family of marks: each arch draws itself, its sun rises and its scene appears, one after another ---------- */
+function family(root: HTMLElement) {
+  const ms = [...root.querySelectorAll<SVGSVGElement>('.fam .fam-m')]
+  if (!ms.length) return
+  const tls = ms.map((m) => drawMark(m, { paused: true }))
+  ScrollTrigger.batch(ms, { start: 'top 88%', once: true, onEnter: (els) => els.forEach((e, i) => tls[ms.indexOf(e as SVGSVGElement)]?.delay(i * 0.12).play()) })
 }
 
 /* ---------- sun through leaves: the shadow drifts as the sun moves (scroll), the warm patch follows ---------- */

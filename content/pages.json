@@ -128,8 +128,16 @@
     "title": "Projects",
     "lede": "A small number of residences, each named for its place and drawn inside the same arch.",
     "familyLabel": "One family",
-    "familyStatement": "Every project gets its own scene inside the same arch, so each one is distinct and clearly ours.",
+    "familyStatement": "Every project gets its own scene inside the same *arch*, so each one is distinct and clearly ours.",
     "family": [
+      {
+        "emblem": "cs",
+        "name": "Cavo Sol"
+      },
+      {
+        "emblem": "sm",
+        "name": "Sol Marina"
+      },
       {
         "emblem": "larnaca",
         "name": "Larnaca"
@@ -145,11 +153,27 @@
       {
         "emblem": "protaras",
         "name": "Protaras"
+      },
+      {
+        "emblem": "troodos",
+        "name": "Troodos"
+      },
+      {
+        "emblem": "mountain-villages",
+        "name": "Mountain villages"
+      },
+      {
+        "emblem": "nicosia-city",
+        "name": "Nicosia"
+      },
+      {
+        "emblem": "nicosia-suburbs",
+        "name": "Nicosia suburbs"
       }
     ],
-    "familyNote": "Concept marks for future projects, for review only. Names and places are not announced.",
+    "familyNote": "Our arch with a scene drawn for each place across Cyprus. A place appears among our projects only once a project there is real.",
     "listNote": null,
-    "familyPublic": false
+    "familyPublic": true
   },
   "about": {
     "title": "Built around *the light.*",

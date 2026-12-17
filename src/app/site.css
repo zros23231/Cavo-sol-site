@@ -231,9 +231,9 @@ a.prow:hover{padding-left:16px}
 .arr{font-size:24px;justify-self:end}
 @media(max-width:700px){.prow{grid-template-columns:minmax(0,1fr) 24px}.prow>.cap{display:none}}
 .hov{position:fixed;left:0;top:0;z-index:14;width:clamp(200px,20vw,300px);aspect-ratio:3/4;pointer-events:none;opacity:0;transform:translate(-50%,-50%) scale(.8)}
-.fam{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(16px,3vw,40px);margin-top:clamp(28px,4vw,48px)}
+.fam{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(28px,4vw,56px) clamp(16px,3vw,40px);margin-top:clamp(28px,4vw,48px)}
 .fam figure{margin:0;text-align:center}
-.fam svg{width:100%;max-width:150px;aspect-ratio:104/154;display:block;margin:0 auto 14px}
+.fam svg{width:100%;max-width:140px;aspect-ratio:112/158;display:block;margin:0 auto 14px}
 .fam figcaption{font:400 12px var(--f-sans),sans-serif;letter-spacing:.28em;text-transform:uppercase;color:var(--sun)}
 @media(max-width:700px){.fam{grid-template-columns:1fr 1fr}}
 .princ{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--ink)}

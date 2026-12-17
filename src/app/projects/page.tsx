@@ -1,7 +1,9 @@
 import type { Metadata } from 'next'
 
 import { Note, PageHead } from '@/components/bits'
-import { Lockup, Mark } from '@/components/marks'
+import { Lockup } from '@/components/marks'
+import { MARK_VB } from '@/components/sprite'
+import { MARKS_INLINE } from '@/components/placeMarks'
 import { STAGE, announcedProjects, pages } from '@/lib/content'
 import { Italic } from '@/lib/text'
 import { Icon } from '@/components/icons'
@@ -39,18 +41,23 @@ export default function Projects() {
         <Note>{p.listNote}</Note>
       </section>
       {p.familyPublic !== false ? (
-      <section className="g sec sandb" data-bg="sand">
+        <section className="g sec sandb" data-bg="sand">
         <div className="statement-wrap">
           <p className="cap">{p.familyLabel}</p>
           <div>
-            <p className="statement">{p.familyStatement}</p>
+            <p className="statement">
+              <Italic text={p.familyStatement} />
+            </p>
             <div className="fam">
-              {p.family.map((f) => (
-                <figure key={f.emblem}>
-                  <Mark emblem={f.emblem} />
-                  <figcaption>{f.name}</figcaption>
-                </figure>
-              ))}
+              {p.family.map((f) =>
+                MARKS_INLINE[f.emblem] ? (
+                  <figure key={f.emblem}>
+                    {/* drawn inline so its lines can draw in as the row arrives */}
+                    <svg className="fam-m" viewBox={MARK_VB} aria-hidden="true" dangerouslySetInnerHTML={{ __html: MARKS_INLINE[f.emblem] }} />
+                    <figcaption>{f.name}</figcaption>
+                  </figure>
+                ) : null,
+              )}
             </div>
             <Note>{p.familyNote}</Note>
           </div>
