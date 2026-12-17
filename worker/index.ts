@@ -10,7 +10,7 @@
 // With either missing, enquiries stay in D1 + email only and /api/homes answers 404.
 
 import { CONSENT_TEXT } from '../src/lib/consent'
-import { stegaProject, stegaProjectId, stegaUnitId } from '../src/lib/stega'
+import { stegaBuyerLinks, stegaParcelId, stegaProject, stegaProjectId, stegaUnitId } from '../src/lib/stega'
 
 type Email = { send(m: Record<string, unknown>): Promise<{ messageId: string }> }
 type Env = {
@@ -22,6 +22,8 @@ type Env = {
   MAIL_TO: string
   STEGA_API_BASE?: string
   STEGA_API_KEY?: string
+  /** A Stega Trust API key (a separate key from the CRM one), for the "Verified by Stega" line. */
+  STEGA_TRUST_KEY?: string
 }
 
 const FIELDS = ['name', 'email', 'phone', 'via', 'interest', 'residence', 'message', 'page', 'utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term'] as const
@@ -200,6 +202,67 @@ async function homes(req: Request, env: Env, ctx: ExecutionContext) {
   return res
 }
 
+
+/** Reuse an answer for a while (Cloudflare's edge cache), keyed by our own address. */
+async function cached(req: Request, ctx: ExecutionContext, seconds: number, make: () => Promise<Response>): Promise<Response> {
+  const cache = (caches as unknown as { default: Cache }).default
+  const u = new URL(req.url)
+  const key = new Request(u.origin + u.pathname + u.search)
+  const hit = await cache.match(key)
+  if (hit) return hit
+  const res = await make()
+  if (res.ok) {
+    const copy = new Response(res.body, res)
+    copy.headers.set('cache-control', `public, max-age=${seconds}`)
+    ctx.waitUntil(cache.put(key, copy.clone()))
+    return copy
+  }
+  return res
+}
+
+/**
+ * GET /api/stega/links: which of Stega's buyer-service pages (content/stega.json buyerLinks) are live right now.
+ * Stega answers 404 for a page it has switched off, so the site only ever links to pages that work. Cached 1 hour.
+ */
+async function stegaLinks(req: Request, env: Env, ctx: ExecutionContext) {
+  const base = (env.STEGA_API_BASE ?? '').trim().replace(/\/+$/, '')
+  if (!/^https:\/\/[a-z0-9.-]+(:\d{1,5})?$/.test(base)) return json({ ok: false, error: 'not found' }, 404)
+  return cached(req, ctx, 3600, async () => {
+    const links = await Promise.all(
+      stegaBuyerLinks().map(async (l) => {
+        try {
+          const r = await fetch(base + l.path, { method: 'GET', redirect: 'manual', headers: { 'user-agent': 'cavo-sol-site link check' } })
+          return r.status === 200 ? { key: l.key, label: l.label, url: base + l.path } : null
+        } catch {
+          return null
+        }
+      }),
+    )
+    return Response.json({ ok: true, links: links.filter(Boolean) })
+  })
+}
+
+/**
+ * GET /api/stega/verification?project=<slug>: "Verified by Stega" for the project's plot, from Stega's Trust API.
+ * Answers verified:true ONLY for a staff-verified record (Stega's manual verification desk); a registry lookup alone is
+ * never shown as verified. Status, date and confidence only: never a parcel number, title, owner or document. Cached 1 hour.
+ */
+async function stegaVerification(req: Request, env: Env, ctx: ExecutionContext) {
+  const base = (env.STEGA_API_BASE ?? '').trim().replace(/\/+$/, '')
+  const key = (env.STEGA_TRUST_KEY ?? '').trim()
+  const slug = new URL(req.url).searchParams.get('project') ?? ''
+  const parcel = stegaParcelId(slug)
+  if (!/^https:\/\/[a-z0-9.-]+(:\d{1,5})?$/.test(base) || !key || !parcel) return json({ ok: false, error: 'not found' }, 404)
+  return cached(req, ctx, 3600, async () => {
+    const r = await fetch(`${base}/trust-api/v1/parcels/${parcel}/verification`, { headers: { authorization: `Bearer ${key}` } })
+    if (!r.ok) return json({ ok: false, error: 'stega ' + r.status }, 502)
+    const body = (await r.json().catch(() => ({}))) as { data?: { status?: string; as_of?: string; confidence?: string }; status?: string; as_of?: string; confidence?: string }
+    const d = body.data ?? body
+    const verified = d.status === 'verified' && (d.confidence === 'staff_verified' || d.confidence === 'reviewer_approved')
+    return Response.json({ ok: true, project: slug, verified, asOf: verified && typeof d.as_of === 'string' ? d.as_of.slice(0, 10) : null })
+  })
+}
+
 export default {
   async fetch(req: Request, env: Env, ctx: ExecutionContext) {
     const { pathname } = new URL(req.url)
@@ -218,6 +281,15 @@ export default {
         return await homes(req, env, ctx)
       } catch (e) {
         console.error('homes failed', e)
+        return json({ ok: false, error: 'unavailable' }, 502)
+      }
+    }
+    if (pathname === '/api/stega/links' || pathname === '/api/stega/verification') {
+      if (req.method !== 'GET') return json({ ok: false, error: 'GET only' }, 405)
+      try {
+        return pathname === '/api/stega/links' ? await stegaLinks(req, env, ctx) : await stegaVerification(req, env, ctx)
+      } catch (e) {
+        console.error('stega read failed', pathname, e)
         return json({ ok: false, error: 'unavailable' }, 502)
       }
     }

@@ -26,3 +26,12 @@ the CRM and the 3D digital twin. Everything below is OFF until the steps at the 
    and set `twin` to `"stega"`.
 
 Never put the API key in a file. Never show a price inside the Stega frame.
+
+## Buyer services, verification, map and nearby (added 2026-12-16)
+
+| Piece | How the site shows it | Needs in Stega |
+| --- | --- | --- |
+| Buyer services (lawyers, professionals, buying safely, residency, money) | `GET /api/stega/links` returns only the Stega pages that answer 200 right now (a switched-off page answers 404 and is hidden). Cached 1 h. List in `content/stega.json` `buyerLinks`. | Each page's own switch, e.g. `buying_safely_page_enabled` (only after counsel signs off its words), the professional directory switch for `/services` |
+| "Verified by Stega" | `GET /api/stega/verification?project=sol-marina` returns `{verified, asOf}`: true ONLY for a staff-verified plot record (Stega's manual desk), never for a registry lookup alone. Never shows a parcel number, title, owner or document. | Sol Marina's plot verified at Stega's verification desk; a Trust API client key (`STEGA_TRUST_KEY` secret here) with `trust_api_enabled` and `endpoint_parcel_verification_enabled` on; the plot record's id in `content/stega.json` `parcelId` |
+| Live map, real location, nearby places | Link out to Stega's project page and live map (`pagePath`, `mapPath`). Stega does not allow its map or nearby block to be framed, and has no public API for them yet. | Project page published; nearby places curated and published with `poi_distances_enabled` on |
+| Land Registry (DLS) data | Not shown on this site. Stega's rules allow live DLS data in public only through one gated feature that is not yet buildable; title and parcel data stay inside Stega. | n/a |

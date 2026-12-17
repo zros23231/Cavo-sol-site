@@ -15,7 +15,38 @@
         "302": "5cc0e5fc-a20d-4add-aff7-e9354876b4cc",
         "401": "096181c8-02da-4c36-9827-a03624d14a21",
         "402": "5232ddf0-28e3-48fa-a51c-aef6acf9c80b"
-      }
+      },
+      "parcelId": "5a0c1e86-0b1e-4d0e-9a52-000000000686",
+      "pagePath": "/listings/sol-marina",
+      "mapPath": "/listings?view=map&project=sol-marina"
     }
-  }
+  },
+  "_about_services": "Stega pages a Cavo Sol buyer can use, shown on the site only while Stega actually serves them (the worker checks each one; a page Stega has switched off answers 404 and is hidden). Paths are on Stega's origin. parcelId is Stega's internal id of the project's verified plot record (never a Land Registry number); the site shows only 'Verified by Stega' and the date, and only for a staff-verified record.",
+  "buyerLinks": [
+    {
+      "key": "lawyers",
+      "label": "Find an independent property lawyer",
+      "path": "/lawyers"
+    },
+    {
+      "key": "services",
+      "label": "Surveyors, notaries, translators and more",
+      "path": "/services"
+    },
+    {
+      "key": "buying-safely",
+      "label": "Buying off-plan safely, in plain words",
+      "path": "/buying-safely"
+    },
+    {
+      "key": "residency",
+      "label": "Residency through property",
+      "path": "/foreign-buyers/residency"
+    },
+    {
+      "key": "money",
+      "label": "Mortgages, currency and costs",
+      "path": "/money"
+    }
+  ]
 }
