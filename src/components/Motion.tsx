@@ -618,7 +618,7 @@ export function Motion({ places = {} }: { places?: Record<string, string> }) {
       // statements: words light up as you read down
       for (const stmt of root.querySelectorAll('.statement:not(.rv)')) {
         const sp = SplitText.create(stmt, { type: 'words', wordsClass: 'word', aria: era.ariaFor(stmt) })
-        G.to(sp.words, { opacity: 1, stagger: 0.1, ease: 'none', scrollTrigger: { trigger: stmt, start: 'top 80%', end: 'bottom 45%', scrub: true } })
+        G.to(sp.words, { opacity: 1, stagger: 0.1, ease: 'none', scrollTrigger: { trigger: stmt, start: 'top 88%', end: 'top 42%', scrub: true } })
       }
       // arch windows open from a narrow arch as they scroll in, picture drifts inside (the hero is already open: the intro lands on it)
       for (const a of root.querySelectorAll('.ph.arch:not(.heroimg),.ph.archs')) {
