@@ -1177,10 +1177,10 @@ i.ar{display:inline-flex;font-style:normal;vertical-align:-.22em}
 .aop-st{position:relative;height:100vh;min-height:560px;overflow:hidden}
 .js:not(.rm) .aop{height:260vh}
 .js:not(.rm) .aop-st{position:sticky;top:0}
-.aop-pic{position:absolute;inset:0;will-change:clip-path}
+.aop-pic{position:absolute;inset:0;will-change:clip-path;transform:translateZ(0)}
 .aop-pic .ph{position:absolute;inset:0;background:#c9b49c}
 .aop-pic .ph::before{display:none}
-.aop-pic .ph img.img{position:absolute;inset:0;top:0;width:100%;height:100%;object-fit:cover}
+.aop-pic .ph img.img{position:absolute;inset:0;top:0;width:100%;height:100%;object-fit:cover;will-change:transform}
 .aop-pic::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,12,6,.08) 40%,rgba(20,12,6,.5));pointer-events:none}
 .aop-arch{position:absolute;top:21%;bottom:14%;left:39.4%;right:39.4%;border:1px solid rgba(27,20,15,.45);border-bottom:0;border-radius:50vw 50vw 0 0;opacity:0;pointer-events:none}
 .aop-w{position:absolute;left:0;right:0;top:50%;translate:0 -50%;margin:0;display:flex;justify-content:space-between;align-items:baseline;padding-inline:max(4vw,16px);font:400 clamp(44px,8.4vw,150px)/.9 var(--f-display),serif;letter-spacing:-.01em;color:#fff;pointer-events:none;z-index:2}
@@ -1353,3 +1353,6 @@ i.ar{display:inline-flex;font-style:normal;vertical-align:-.22em}
 .stega-twin__n svg{flex:none;width:16px;height:16px}
 .stega-twin__credit .stega-mark{display:inline-flex;align-items:center;gap:.55em;color:inherit}
 .stega-twin__credit .stega-mark__label{font-size:13px}
+/* Big pictures that scale or drift inside an animated arch sit on their own layer, so each scroll frame
+   redraws only the arch outline, not the picture (sharp screens fell behind and showed a corner only) */
+.js:not(.rm) .heroframe,.js:not(.rm) .heroimg img.img,.js:not(.rm) .ph.arch .img,.js:not(.rm) .ph.archs .img,.js:not(.rm) .awl-a .img{will-change:transform}

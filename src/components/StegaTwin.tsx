@@ -111,7 +111,7 @@ export function StegaTwin({ project, unit, view, height = 640, onSelect, onViewi
           </button>
           <p className="stega-twin__n">
             <Icon name="info" />
-            Opens our partner Stega&apos;s viewer. Your device connects to Stega only when you press.
+            The 3D view opens right here on this page. Your device connects to our partner Stega only when you press.
           </p>
         </div>
       ) : (
