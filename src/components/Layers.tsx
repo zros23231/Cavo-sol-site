@@ -213,3 +213,65 @@ export function ArchWall({
     </section>
   )
 }
+
+/** A project shown through its own mark: the emblem draws itself in the middle of the sand, its scene
+ *  gives way to the project's picture, and the arch grows into a window as wide as the screen while
+ *  the name parts around it; the facts and the way in rise at the end. One per announced project. */
+export function ProjectDoor({
+  n,
+  name,
+  place,
+  stage,
+  mark,
+  markVb,
+  image,
+  caption,
+  facts,
+  children,
+}: {
+  n: number
+  name: string
+  place: string
+  stage: string
+  mark: string
+  markVb: string
+  image: string
+  caption: string
+  facts: { k: string; v: string }[]
+  children?: ReactNode
+}) {
+  const [first, ...rest] = name.split(' ')
+  return (
+    <section className="pdr" data-bg="sand" aria-label={`N°${n} ${name}`}>
+      <div className="pdr-st">
+        <div className="pdr-pic">
+          <Ph src={image} sizes="100vw" />
+        </div>
+        <svg className="pdr-mk" viewBox={markVb} aria-hidden="true" dangerouslySetInnerHTML={{ __html: mark }} />
+        <p className="pdr-n" aria-hidden="true">
+          <span>N°{n}</span>
+          <span>{place}</span>
+          <span>{stage}</span>
+        </p>
+        <h2 className="pdr-name">
+          <span className="pdr-a">{first}</span> <span className="pdr-b">{rest.join(' ')}</span>
+        </h2>
+        <div className="pdr-info">
+          <p className="pdr-where">
+            N°{n} · {place} · {stage}
+          </p>
+          <dl className="pdr-facts">
+            {facts.map((f) => (
+              <div key={f.k}>
+                <dt>{f.k}</dt>
+                <dd>{f.v}</dd>
+              </div>
+            ))}
+          </dl>
+          <div className="pdr-go">{children}</div>
+          <p className="pdr-cap">{caption}</p>
+        </div>
+      </div>
+    </section>
+  )
+}

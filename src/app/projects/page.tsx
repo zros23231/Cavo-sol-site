@@ -4,7 +4,9 @@ import { Note, PageHead } from '@/components/bits'
 import { Lockup } from '@/components/marks'
 import { MARK_VB } from '@/components/sprite'
 import { MARKS_INLINE } from '@/components/placeMarks'
-import { STAGE, announcedProjects, pages } from '@/lib/content'
+import { STAGE, announcedProjects, homesOf, pages } from '@/lib/content'
+import { ProjectDoor } from '@/components/Layers'
+import { Door } from '@/components/icons'
 import { Italic } from '@/lib/text'
 import { Icon } from '@/components/icons'
 import { seo } from '@/lib/seo'
@@ -16,6 +18,45 @@ export default function Projects() {
   return (
     <>
       <PageHead crumb="Projects" title={<Italic text={p.title} />} lede={p.lede} />
+      {announcedProjects
+        .filter((x) => x.announced && MARKS_INLINE[x.emblem])
+        .map((x) => {
+          const g = x.glance?.facts ?? []
+          const fact = (k: string) => g.find((f) => f.k === k)
+          const facts = [
+            { k: 'Residences', v: String(homesOf(x.slug).length || x.residencesCount) },
+            ...(['Home size', 'To the sea'] as const).flatMap((k) => {
+              const f = fact(k)
+              return f ? [{ k, v: `${f.v}${f.unit ? ` ${f.unit}` : ''}` }] : []
+            }),
+            ...(x.payment ? [{ k: 'On reservation', v: `${x.payment.deposit}%` }] : []),
+          ]
+          return (
+            <ProjectDoor
+              key={x.slug}
+              n={x.number}
+              name={x.name}
+              place={x.location}
+              stage={STAGE[x.stage]}
+              mark={MARKS_INLINE[x.emblem].replace(/(id="|url\(#)/g, '$1door-')} /* own clip ids: the family below draws the same mark */
+              markVb={MARK_VB}
+              image={x.heroImage ?? x.heroMood ?? x.cardImage ?? ''}
+              caption={(x.heroImage ? x.heroCaption : (x.heroMoodCaption ?? x.heroCaption)) ?? ''}
+              facts={facts}
+            >
+              <a className="ab ab--sun" href={`/projects/${x.slug}/`}>
+                <span className="ab-fill" aria-hidden="true" />
+                <span className="ab-t">Enter {x.name}</span>
+                <Door />
+              </a>
+              {homesOf(x.slug).length ? (
+                <a className="pdr-link" href="/residences/">
+                  Choose a residence
+                </a>
+              ) : null}
+            </ProjectDoor>
+          )
+        })}
       <section className="g sec" style={{ paddingTop: 'clamp(32px,4vw,56px)' }} data-bg="light">
         <div className="plist" data-dim="">
           {announcedProjects.map((x) =>

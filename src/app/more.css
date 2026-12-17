@@ -1356,3 +1356,45 @@ i.ar{display:inline-flex;font-style:normal;vertical-align:-.22em}
 /* Big pictures that scale or drift inside an animated arch sit on their own layer, so each scroll frame
    redraws only the arch outline, not the picture (sharp screens fell behind and showed a corner only) */
 .js:not(.rm) .heroframe,.js:not(.rm) .heroimg img.img,.js:not(.rm) .ph.arch .img,.js:not(.rm) .ph.archs .img,.js:not(.rm) .awl-a .img{will-change:transform}
+/* ---------- project door: the project's own mark becomes the window onto it (Projects page) ---------- */
+.pdr{--bg:#efe5d8;--ink:#1b140f;--soft:#6e5f52;position:relative;background:var(--bg);color:var(--ink);height:100vh;min-height:560px}
+.pdr-st{position:relative;height:100vh;min-height:560px;overflow:hidden}
+.js:not(.rm) .pdr{height:300vh}
+.js:not(.rm) .pdr-st{position:sticky;top:0}
+.pdr-pic{position:absolute;inset:0;will-change:clip-path;transform:translateZ(0)}
+.pdr-pic .ph{position:absolute;inset:0;background:#c9b49c}
+.pdr-pic .ph::before{display:none}
+.pdr-pic .ph img.img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;will-change:transform}
+.pdr-pic::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,12,6,.12) 30%,rgba(20,12,6,.62));pointer-events:none}
+.pdr-mk{position:absolute;left:50%;top:50%;height:min(56vh,520px);width:auto;aspect-ratio:112/158;translate:-50% -50%;will-change:transform,opacity;display:none}
+.pdr-n{position:absolute;left:max(4vw,16px);right:max(4vw,16px);top:clamp(96px,14vh,150px);display:flex;justify-content:space-between;gap:16px;margin:0;max-width:none;font-size:12px;letter-spacing:.26em;text-transform:uppercase;color:var(--soft);display:none}
+.pdr-name{position:absolute;left:0;right:0;top:50%;translate:0 -50%;margin:0;display:flex;justify-content:center;gap:.3em;padding-inline:max(4vw,16px);font:400 clamp(54px,9vw,168px)/.9 var(--f-display),serif;letter-spacing:-.01em;color:#fff;pointer-events:none;z-index:2}
+.pdr-name>span{display:block;white-space:nowrap;will-change:transform,opacity}
+.pdr-info{position:absolute;left:max(4vw,16px);right:max(4vw,16px);bottom:calc(clamp(28px,5vw,64px) + 64px);display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:20px 40px;color:#fff;z-index:3}
+.pdr-facts{display:flex;flex-wrap:wrap;gap:0;margin:0}
+.pdr-facts>div{padding:0 clamp(16px,2.4vw,36px) 0 0;margin-right:clamp(16px,2.4vw,36px);border-right:1px solid rgba(255,255,255,.35)}
+.pdr-facts>div:last-child{border:0;margin:0;padding:0}
+.pdr-facts dt{font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:rgba(255,255,255,.8);margin-bottom:6px}
+.pdr-facts dd{margin:0;font:400 clamp(28px,3vw,46px)/1 var(--f-display),serif}
+.pdr-go{display:flex;align-items:center;gap:24px;flex-wrap:wrap;justify-content:flex-end}
+.pdr-link{color:#fff;font-size:15px;min-height:44px;display:inline-flex;align-items:center;border-bottom:1px solid rgba(255,255,255,.6)}
+.pdr-link:hover{border-color:#fff}
+.pdr-cap{grid-column:1/-1;margin:0;font-size:12px;color:rgba(255,255,255,.7)}
+.pdr-where{grid-column:1/-1;margin:0 0 4px;font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:rgba(255,255,255,.86);max-width:none}
+/* with motion: the sand, the mark and the name come first; the picture and the facts arrive on scroll */
+.js:not(.rm) .pdr-mk,.js:not(.rm) .pdr-n{display:block}
+.js:not(.rm) .pdr-n{display:flex}
+.js:not(.rm) .pdr-pic{opacity:0}
+.js:not(.rm) .pdr-name{justify-content:space-between;color:var(--ink)}
+.js:not(.rm) .pdr-info{visibility:hidden;opacity:0}
+@media(max-width:700px){
+  .js:not(.rm) .pdr{height:240vh}
+  .pdr-mk{height:min(42vh,380px)}
+  .js:not(.rm) .pdr-name{flex-direction:column;justify-content:space-between;align-items:center;top:0;bottom:0;translate:none;padding-block:calc(var(--hh,84px) + 7vh) 9vh;font-size:clamp(48px,15vw,84px)}
+  .js:not(.rm) .pdr-n{display:none}
+  .js:not(.rm) .pdr-name{padding-block:calc(var(--hh,84px) + 6vh) calc(120px + env(safe-area-inset-bottom,0px))}
+  .pdr-info{grid-template-columns:1fr;gap:16px;bottom:calc(96px + env(safe-area-inset-bottom,0px))}
+  .pdr-go{justify-content:flex-start}
+  .pdr-facts{display:grid;grid-template-columns:1fr 1fr;gap:14px 0}
+  .pdr-facts>div,.pdr-facts>div:last-child{margin:0;padding:0 0 0 14px;border:0;border-left:1px solid rgba(255,255,255,.35)}
+}

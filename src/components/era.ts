@@ -370,6 +370,63 @@ export function page(root: HTMLElement, lenis: Lenis | null) {
   glance(root)
   archWall(root)
   family(root)
+  projectDoors(root)
+}
+
+/* ---------- project door: the mark draws itself, its scene gives way to the picture, its arch grows into the
+   window, the name parts around it and the facts rise. Clip shapes are written in full at both ends (px). ---------- */
+function projectDoors(root: HTMLElement) {
+  for (const d of root.querySelectorAll<HTMLElement>('.pdr')) {
+    const st = d.querySelector<HTMLElement>('.pdr-st'),
+      mk = d.querySelector<SVGSVGElement>('.pdr-mk'),
+      pic = d.querySelector<HTMLElement>('.pdr-pic'),
+      img = d.querySelector('.pdr-pic .img'),
+      scene = mk?.querySelector(':scope > g[clip-path]') ?? null,
+      n = d.querySelector('.pdr-n'),
+      a = d.querySelector<HTMLElement>('.pdr-a'),
+      b = d.querySelector<HTMLElement>('.pdr-b'),
+      info = d.querySelector('.pdr-info')
+    if (!st || !mk || !pic) continue
+    const deskNow = desk()
+    // the mark's inner arch, in the stage's pixels (from its laid-out size: transforms don't count)
+    const box = () => {
+      const W = st.offsetWidth,
+        H = st.offsetHeight,
+        h = parseFloat(getComputedStyle(mk).height),
+        u = h / 158,
+        w = h * (112 / 158)
+      const l = W / 2 - w / 2 + 14.5 * u,
+        t = H / 2 - h / 2 + 10.5 * u
+      return { W, H, l, t, r: W - l - 83 * u, bt: H - t - 133 * u, R: 41.5 * u }
+    }
+    const px = (v: number) => `${v.toFixed(1)}px`
+    const shut = () => {
+      const k = box()
+      return `inset(${px(k.t)} ${px(k.r)} ${px(k.bt)} ${px(k.l)} round ${px(k.R)} ${px(k.R)} 0px 0px)`
+    }
+    const dome = () => {
+      const k = box()
+      return `inset(0px 0px 0px 0px round ${px(k.W / 2)} ${px(k.W / 2)} 0px 0px)`
+    }
+    const open = 'inset(0px 0px 0px 0px round 0px 0px 0px 0px)'
+    // the arch draws itself once it comes into view
+    const draw = drawMark(mk, { paused: true })
+    ScrollTrigger.create({ trigger: d, start: 'top 75%', once: true, onEnter: () => draw.play() })
+    const tl = gsap.timeline({ scrollTrigger: { trigger: d, start: 'top top', end: 'bottom bottom', scrub: 0.6, invalidateOnRefresh: true } })
+    tl.fromTo(pic, { clipPath: shut, opacity: 0 }, { clipPath: shut, opacity: 1, ease: 'none', duration: 0.14 }, 0.04)
+    if (scene) tl.fromTo(scene, { opacity: 1 }, { opacity: 0, ease: 'none', duration: 0.14 }, 0.04)
+    tl.fromTo(pic, { clipPath: shut }, { clipPath: dome, ease: 'csInOut', duration: 0.44, immediateRender: false }, 0.2)
+      .fromTo(pic, { clipPath: dome }, { clipPath: open, ease: 'csOut', duration: 0.18, immediateRender: false }, 0.64)
+      .fromTo(mk, { scale: 1, opacity: 1 }, { scale: 1.6, opacity: 0, ease: 'csIn', duration: 0.22 }, 0.2)
+    if (img) tl.fromTo(img, { scale: 1.25 }, { scale: 1, ease: 'csInOut', duration: 0.62 }, 0.2)
+    if (n) tl.fromTo(n, { autoAlpha: 1 }, { autoAlpha: 0, ease: 'none', duration: 0.12 }, 0.2)
+    // the name parts to the edges and fades as the window opens
+    const part = deskNow ? { a: { xPercent: -60 }, b: { xPercent: 60 } } : { a: { yPercent: -80 }, b: { yPercent: 80 } }
+    if (a) tl.fromTo(a, { xPercent: 0, yPercent: 0, autoAlpha: 1 }, { ...part.a, autoAlpha: 0, ease: 'csIn', duration: 0.3 }, 0.22)
+    if (b) tl.fromTo(b, { xPercent: 0, yPercent: 0, autoAlpha: 1 }, { ...part.b, autoAlpha: 0, ease: 'csIn', duration: 0.3 }, 0.22)
+    if (info) tl.fromTo(info, { autoAlpha: 0, y: 40 }, { autoAlpha: 1, y: 0, ease: 'csOut', duration: 0.2 }, 0.72)
+    tl.to({}, { duration: 0.08 })
+  }
 }
 
 /* ---------- the family of marks: each arch draws itself, its sun rises and its scene appears, one after another ---------- */
