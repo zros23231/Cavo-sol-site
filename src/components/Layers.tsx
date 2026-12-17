@@ -117,3 +117,99 @@ export function Chapters({ id, label, items }: { id: string; label: string; item
     </section>
   )
 }
+
+export type Fact = { k: string; v: number; unit?: string; note?: string }
+
+/** A full picture held on screen while an arch-topped card rises from the ground into it with the key
+ *  facts; each figure counts up as its line draws. After Gifford Hill's card that rises into a picture. */
+export function Glance({
+  name,
+  title,
+  image,
+  alt = '',
+  facts,
+  children,
+}: {
+  name: string
+  title: ReactNode
+  image: string
+  alt?: string
+  facts: Fact[]
+  children?: ReactNode
+}) {
+  return (
+    <section className="gla" data-bg="dark" aria-labelledby="gla-h">
+      <div className="gla-st">
+        <div className="gla-pic">
+          <Ph src={image} alt={alt} sizes="100vw" />
+        </div>
+        <p className="gla-name" aria-hidden="true">
+          {name}
+        </p>
+        <div className="gla-card">
+          <h2 className="gla-t" id="gla-h">
+            {title}
+          </h2>
+          <dl className="gla-l">
+            {facts.map((f) => (
+              <div className="gla-r" key={f.k}>
+                <span className="gla-ln" aria-hidden="true" />
+                <dt>
+                  {f.k}
+                  {f.note ? <span>{f.note}</span> : null}
+                </dt>
+                <dd>
+                  <b data-gv={f.v} aria-hidden="true">
+                    {f.v}
+                  </b>
+                  {f.unit ? <i aria-hidden="true">{f.unit}</i> : null}
+                  <span className="sr">{`${f.v}${f.unit ? ' ' + f.unit : ''}`}</span>
+                </dd>
+              </div>
+            ))}
+          </dl>
+          {children ? <div className="gla-go">{children}</div> : null}
+        </div>
+      </div>
+    </section>
+  )
+}
+
+/** A wall of arches at different heights: each outline draws itself, then its picture fills it from the
+ *  ground up. After Nabil Issa's hairline capsules that draw and then fill with photographs. */
+export function ArchWall({
+  label,
+  title,
+  items,
+}: {
+  label: string
+  title: ReactNode
+  items: { image: string; caption: string }[]
+}) {
+  return (
+    <section className="awl" data-bg="light" aria-labelledby="awl-h">
+      <Dapple at="awl" flip />
+      <div className="g awl-in">
+        <div className="awl-head">
+          <p className="cap">{label}</p>
+          <h2 className="bigt bigt-s" id="awl-h">
+            {title}
+          </h2>
+        </div>
+        <ul className="awl-row">
+          {items.map((it, i) => (
+            <li className="awl-i" key={it.image} style={{ '--i': i } as CSSProperties}>
+              <div className="awl-a">
+                <Ph src={it.image} alt="" sizes="(max-width: 700px) 46vw, 18vw" />
+                <svg className="awl-s" viewBox="0 0 100 160" preserveAspectRatio="none" aria-hidden="true">
+                  <path d="M.5 160V50a49.5 49.5 0 0 1 99 0v110" pathLength={1} />
+                </svg>
+              </div>
+              <p className="cap">{it.caption}</p>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  )
+}

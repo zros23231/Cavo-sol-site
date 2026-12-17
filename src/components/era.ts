@@ -367,6 +367,8 @@ export function page(root: HTMLElement, lenis: Lenis | null) {
   dapples(root)
   archOpen(root)
   chapters(root, lenis)
+  glance(root)
+  archWall(root)
 }
 
 /* ---------- sun through leaves: the shadow drifts as the sun moves (scroll), the warm patch follows ---------- */
@@ -417,6 +419,59 @@ function archOpen(root: HTMLElement) {
     }
     if (cap) tl.fromTo(cap, { autoAlpha: 0, y: 30 }, { autoAlpha: 1, y: 0, ease: 'csOut', duration: 0.26 }, 0.84)
     tl.to({}, { duration: 0.12 })
+  }
+}
+
+/* ---------- at a glance: the picture holds, an arch card rises from the ground, lines draw and figures count ---------- */
+function glance(root: HTMLElement) {
+  for (const g of root.querySelectorAll<HTMLElement>('.gla')) {
+    const card = g.querySelector<HTMLElement>('.gla-card')
+    if (!card) continue
+    const img = g.querySelector('.gla-pic .img'),
+      name = g.querySelector('.gla-name'),
+      t = g.querySelector('.gla-t'),
+      go = g.querySelector('.gla-go'),
+      rows = [...g.querySelectorAll<HTMLElement>('.gla-r')]
+    const tl = gsap.timeline({ scrollTrigger: { trigger: g, start: 'top top', end: 'bottom bottom', scrub: 0.6, invalidateOnRefresh: true } })
+    if (img) tl.fromTo(img, { scale: 1.16 }, { scale: 1, ease: 'none', duration: 1 }, 0)
+    if (name) tl.fromTo(name, { yPercent: 30, autoAlpha: 0 }, { yPercent: 0, autoAlpha: 1, ease: 'csOut', duration: 0.2 }, 0.02)
+    tl.fromTo(card, { y: () => card.offsetHeight + 24 }, { y: 0, ease: 'csInOut', duration: 0.4 }, 0.1)
+    if (t) tl.fromTo(t, { autoAlpha: 0, y: 24 }, { autoAlpha: 1, y: 0, ease: 'csOut', duration: 0.14 }, 0.3)
+    rows.forEach((r, i) => {
+      const at = 0.37 + i * 0.07
+      const ln = r.querySelector('.gla-ln'),
+        b = r.querySelector<HTMLElement>('b[data-gv]'),
+        bits = r.querySelectorAll('dt,dd')
+      if (ln) tl.fromTo(ln, { scaleX: 0 }, { scaleX: 1, ease: 'csInOut', duration: 0.12 }, at)
+      tl.fromTo(bits, { autoAlpha: 0, y: 14 }, { autoAlpha: 1, y: 0, ease: 'csOut', duration: 0.1 }, at + 0.02)
+      if (b) {
+        const n = Number(b.dataset.gv),
+          dec = (b.dataset.gv!.split('.')[1] ?? '').length,
+          o = { v: 0 }
+        tl.fromTo(o, { v: 0 }, { v: n, ease: 'csOut', duration: 0.16, onUpdate: () => void (b.textContent = o.v.toFixed(dec)) }, at + 0.02)
+      }
+    })
+    if (go) tl.fromTo(go, { autoAlpha: 0, y: 14 }, { autoAlpha: 1, y: 0, ease: 'csOut', duration: 0.1 }, 0.39 + rows.length * 0.07)
+    tl.to({}, { duration: 0.12 })
+  }
+}
+
+/* ---------- arch wall: each outline draws, then its picture rises to fill it; the arches drift at their own pace ---------- */
+function archWall(root: HTMLElement) {
+  for (const w of root.querySelectorAll<HTMLElement>('.awl')) {
+    w.querySelectorAll<HTMLElement>('.awl-i').forEach((it, i) => {
+      const path = it.querySelector('.awl-s path'),
+        ph = it.querySelector('.awl-a .ph'),
+        img = it.querySelector('.awl-a .img'),
+        cap = it.querySelector('.cap')
+      const tl = gsap.timeline({ scrollTrigger: { trigger: it, start: 'top 92%', end: 'top 38%', scrub: 0.6 } })
+      if (path) tl.fromTo(path, { strokeDasharray: 1, strokeDashoffset: 1 }, { strokeDashoffset: 0, ease: 'csInOut', duration: 0.5 }, 0)
+      if (ph) tl.fromTo(ph, { clipPath: 'inset(100% 0% 0% 0%)' }, { clipPath: 'inset(0% 0% 0% 0%)', ease: 'csInOut', duration: 0.55 }, 0.38)
+      if (img) tl.fromTo(img, { scale: 1.3 }, { scale: 1, ease: 'csOut', duration: 0.62 }, 0.38)
+      if (cap) tl.fromTo(cap, { autoAlpha: 0, y: 12 }, { autoAlpha: 1, y: 0, ease: 'csOut', duration: 0.2 }, 0.8)
+      if (desk())
+        gsap.fromTo(it, { y: 40 + (i % 3) * 30 }, { y: -(20 + ((i + 1) % 3) * 30), ease: 'none', scrollTrigger: { trigger: w, start: 'top bottom', end: 'bottom top', scrub: true } })
+    })
   }
 }
 

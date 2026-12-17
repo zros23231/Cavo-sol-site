@@ -118,6 +118,8 @@ export type Project = {
   pins?: { x: number; y: number; title: string; text: string }[]
   /** kind "plan": a cleared drawing on warm paper, set beside the title instead of full-bleed. */
   architecture?: { title: string; text: string; caption: string; image?: string | null; kind?: 'plan' | 'render' }
+  /** Key confirmed facts on a held picture; values count up. */
+  glance?: { title: string; image: string; alt?: string; facts: { k: string; v: number; unit?: string; note?: string }[]; link?: { href: string; label: string } }
   seo?: { title?: string; description?: string }
 }
 

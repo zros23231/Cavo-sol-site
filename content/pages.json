@@ -153,8 +153,8 @@
   },
   "about": {
     "title": "Built around *the light.*",
-    "heroImage": "/media/mood/14-gallery-promenade.webp",
-    "heroCaption": "The Limassol promenade in the morning",
+    "heroImage": "/media/mood/06-collage-linen.webp",
+    "heroCaption": "Linen in the sea breeze",
     "statement": "Cavo Sol is a Limassol developer making a few homes at a time, each designed around sun, sea and shade.",
     "story": [
       "Cavo Sol Developments is a Limassol company that builds a small number of homes at a time, each planned around sun, sea and shade.",
@@ -206,7 +206,17 @@
     ],
     "teamNote": "Names, roles and portraits to come.",
     "partners": null,
-    "teamPublic": false
+    "teamPublic": false,
+    "archOpen": {
+      "words": [
+        "Sun",
+        "sea",
+        "shade"
+      ],
+      "image": "/media/mood/14-gallery-promenade.webp",
+      "place": "Limassol, Cyprus",
+      "line": "A few homes at a time, each one drawn around the light."
+    }
   },
   "limassol": {
     "title": "Living in *Limassol*",
@@ -293,6 +303,32 @@
       "sub": "Sol Marina, Agios Ioannis",
       "lon": 33.03,
       "lat": 34.69
+    },
+    "wall": {
+      "label": "Everyday Limassol",
+      "title": "Days *by the sea*",
+      "items": [
+        {
+          "image": "/media/mood/12-gallery-marina.webp",
+          "caption": "The marina at seven in the evening"
+        },
+        {
+          "image": "/media/mood/05-collage-ladder.webp",
+          "caption": "A ladder into the sea"
+        },
+        {
+          "image": "/media/mood/16-gallery-harbour.webp",
+          "caption": "The old harbour"
+        },
+        {
+          "image": "/media/mood/03-collage-olive.webp",
+          "caption": "Olive shade on limestone"
+        },
+        {
+          "image": "/media/mood/13-gallery-linen.webp",
+          "caption": "Limestone, linen and shade"
+        }
+      ]
     }
   },
   "buying": {

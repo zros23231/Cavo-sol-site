@@ -289,6 +289,44 @@
     "geo": {
       "lon": 33.035,
       "lat": 34.688
+    },
+    "glance": {
+      "title": "At a *glance*",
+      "image": "/media/mood/11-penthouse.webp",
+      "facts": [
+        {
+          "k": "Residences",
+          "v": 8,
+          "note": "Two-bedroom homes, two to a floor"
+        },
+        {
+          "k": "Home size",
+          "v": 89,
+          "unit": "m²",
+          "note": "About, with two bathrooms"
+        },
+        {
+          "k": "Front balcony",
+          "v": 15,
+          "unit": "m²",
+          "note": "About, along the living room"
+        },
+        {
+          "k": "Floors",
+          "v": 4,
+          "note": "Homes on floors 1 to 4, parking below"
+        },
+        {
+          "k": "To the sea",
+          "v": 1.2,
+          "unit": "km",
+          "note": "About, from Agios Ioannis"
+        }
+      ],
+      "link": {
+        "href": "#residences",
+        "label": "See every residence"
+      }
     }
   },
   {

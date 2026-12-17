@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 
 import { PageHead, Ph } from '@/components/bits'
 import { CoastMap, type MapStop } from '@/components/CoastMap'
+import { ArchWall } from '@/components/Layers'
 import { pages } from '@/lib/content'
 import { Italic } from '@/lib/text'
 import { seo } from '@/lib/seo'
@@ -61,6 +62,8 @@ export default function Limassol() {
           ))}
         </div>
       </section>
+
+      <ArchWall label={L.wall.label} title={<Italic text={L.wall.title} />} items={L.wall.items} />
 
       <section className="sec g sandb" data-bg="sand">
         <h2 className="bigt bigt-s sech">

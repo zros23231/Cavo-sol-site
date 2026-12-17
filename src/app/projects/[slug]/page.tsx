@@ -5,6 +5,7 @@ import { Pins, Prefill, Strip } from '@/components/Client'
 import { Arrow, CircleLink, Crumb, Note, Ph, Ticks, TypeSlider } from '@/components/bits'
 import { CoastMap, type MapStop } from '@/components/CoastMap'
 import { Cutout } from '@/components/Cutout'
+import { Dapple, Glance } from '@/components/Layers'
 import { Lockup } from '@/components/marks'
 import { Italic } from '@/lib/text'
 import { STATUS, announcedProjects, eur, floorWord, getProject, homesOf, inWords, pages, priceText } from '@/lib/content'
@@ -83,6 +84,7 @@ export default async function ProjectPage({ params }: Props) {
       </section>
 
       <section className="sec g" data-bg="light">
+        <Dapple at="pstate" />
         <div className="statement-wrap">
           <p className="cap">The project</p>
           <div>
@@ -104,6 +106,12 @@ export default async function ProjectPage({ params }: Props) {
           </div>
         </div>
       </section>
+
+      {p.glance ? (
+        <Glance name={p.name} title={<Italic text={p.glance.title} />} image={p.glance.image} alt={p.glance.alt} facts={p.glance.facts}>
+          {p.glance.link ? <Arrow href={p.glance.link.href}>{p.glance.link.label}</Arrow> : null}
+        </Glance>
+      ) : null}
 
       {pay && (
         <section className="sec g sandb" data-bg="sand" id="plan">
