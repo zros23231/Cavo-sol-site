@@ -3,7 +3,7 @@ import { notFound } from 'next/navigation'
 
 import { Prefill } from '@/components/Client'
 import { FloorKey } from '@/components/FloorKey'
-import { Crumb, Ph } from '@/components/bits'
+import { Arrow, Crumb, Ph } from '@/components/bits'
 import { ResidenceCard } from '@/components/ResidenceCard'
 import { PlanViewer, SaveButton, type Shot } from '@/components/Residences'
 import {
@@ -21,6 +21,7 @@ import { Door, Icon, type IconName } from '@/components/icons'
 import { StegaServices } from '@/components/StegaServices'
 import { StegaLinks } from '@/components/StegaLinks'
 import { stegaHomeLinks } from '@/lib/stegaPaths'
+import { stegaTwin } from '@/lib/stega'
 import { Strip } from '@/components/Client'
 import { seo } from '@/lib/seo'
 import { Ld, homeLd } from '@/components/Ld'
@@ -175,6 +176,11 @@ export default async function ResidencePage({ params }: Props) {
             </Prefill>
             <SaveButton id={h.id} label={`residence ${h.code}`} big />
           </div>
+          {p.twin?.enabled && stegaTwin(p.slug) ? (
+            <p className="rz-3d">
+              <Arrow href={`/projects/${p.slug}/explore/?r=${encodeURIComponent(h.code)}`}>See No. {h.code} in the 3D building</Arrow>
+            </p>
+          ) : null}
           {pay ? (
             <p className="rz-pay">
               <b>{pay.deposit}%</b> on reservation, the balance over {inWords(pay.months)} months.

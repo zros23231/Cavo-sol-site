@@ -37,7 +37,11 @@ Per project in `content/projects.json` `stegaShow` (all `false` today). Links op
 | `reserve` | "Reserve this home", only while the home is available (live status) | Stega taking real reservations: sign-in, details, finishes, identity check and the reservation hold with payments out of test mode, hold amount set, counsel's words. Owner's word only, it is real money |
 
 Already wired elsewhere:
-- 3D digital twin (Stega's viewer with its Building and Map tabs): `content/stega.json` `twin: "stega"` and `embedId`, steps in `STEGA.md`. Waits on the owner clearing the model.
+- 3D digital twin (Stega's viewer with its Building and Map tabs): `content/stega.json` `twin: "stega"` and `embedId`, steps in `STEGA.md`. Waits on the owner clearing the model. Once on, it shows in three places:
+  - the 3D page (`/projects/sol-marina/explore/`) replaces the stand-in: the twin beside the eight real homes with live status; picking a home in either one marks it in the other and in the address (`?r=101`), "book a viewing" inside the frame opens our own form for that home; the page joins the sitemap;
+  - "The building in 3D" section on the Sol Marina page, before the payment plan;
+  - "See No. 101 in the 3D building" on each residence page, opening the 3D page at that home.
+  The site draws its own cover with an "Open the 3D view" button; nothing is fetched from Stega (not even its loader) until a visitor presses it, so the box is never blank and no address goes to Stega unasked.
 - Enquiries into Stega's CRM and live home status: live since 16 Dec.
 - Buyer services (lawyers, professionals, buying safely, residency, money) and "Verified by Stega": PR 5, owner merges.
 - Land Registry data: never on this site.

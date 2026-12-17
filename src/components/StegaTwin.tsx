@@ -8,19 +8,21 @@
 // site's own stand-in when it returns null, so the twin stays hidden until the
 // owner clears the model and Stega switches its embed on.
 //
-// Privacy: nothing is fetched from Stega until the visitor presses the button
-// (data-consent="required"): loading the frame sends their address to Stega.
+// Privacy: nothing is fetched from Stega, not even its loader script, until the visitor
+// presses our own cover button: loading anything from Stega sends their address to it.
+// The cover is drawn here, so the box never sits empty if Stega is slow or down.
 // Prices never appear in the frame (Stega's rule); the frame only reports ids.
 //
 // Sync with the page: pass `unit` (a residence code) to open that home; the frame
 // tells us which home the visitor picked through onSelect(code). The loader
 // accepts ids only, so codes are mapped to Stega unit ids via content/stega.json.
 
-import { useEffect, useRef } from 'react'
+import { useEffect, useRef, useState } from 'react'
 
 import { codeForStegaUnit, stegaTwin, stegaUnitId } from '@/lib/stega'
 
 import { StegaMark } from './StegaMark'
+import { Door, Icon } from './icons'
 
 type StegaEvent = { type: string; payload: Record<string, unknown> }
 type StegaEmbedApi = { scan(): void; consent(granted: boolean): void; send(el: Element, type: string, payload: Record<string, unknown>): boolean }
@@ -48,9 +50,12 @@ export function StegaTwin({ project, unit, view, height = 640, onSelect, onViewi
     cb.current = { onSelect, onViewingRequested }
   }, [onSelect, onViewingRequested])
 
-  // load Stega's loader once per page; it scans for [data-embed] boxes itself
+  // the visitor pressed the cover: the frame's height then, so a phone gets a frame that fits its screen
+  const [frameH, setFrameH] = useState<number | null>(null)
+
+  // load Stega's loader only after the press; it scans for [data-embed] boxes itself
   useEffect(() => {
-    if (!twin) return
+    if (!twin || frameH === null) return
     const src = `${twin.origin}/v1/loader.js`
     if (window.StegaEmbed) {
       window.StegaEmbed.scan()
@@ -61,7 +66,7 @@ export function StegaTwin({ project, unit, view, height = 640, onSelect, onViewi
     s.src = src
     s.async = true
     document.head.appendChild(s)
-  }, [twin])
+  }, [twin, frameH])
 
   // the frame's events (ids only) back to residence codes
   useEffect(() => {
@@ -77,7 +82,7 @@ export function StegaTwin({ project, unit, view, height = 640, onSelect, onViewi
     }
     el.addEventListener('stega:event', on)
     return () => el.removeEventListener('stega:event', on)
-  }, [project, twin])
+  }, [project, twin, frameH])
 
   // the page chose a home: tell the frame (only works once the frame is loaded)
   useEffect(() => {
@@ -88,20 +93,41 @@ export function StegaTwin({ project, unit, view, height = 640, onSelect, onViewi
 
   if (!twin) return null
   const firstUnit = unit ? stegaUnitId(project, unit) : null
+  const open = () => setFrameH(Math.max(420, Math.min(height, Math.round(window.innerHeight * 0.78))))
   return (
-    <figure className="stega-twin">
-      <div
-        ref={box}
-        className="stega-twin__box"
-        data-embed={twin.embedId}
-        data-consent="required"
-        data-height={String(height)}
-        data-title="Interactive 3D view of the building"
-        data-load-label={loadLabel}
-        {...(firstUnit ? { 'data-unit': firstUnit } : {})}
-        {...(view ? { 'data-view': view } : {})}
-        style={{ minHeight: height }}
-      />
+    <figure className="stega-twin" style={{ ['--twh' as string]: `${height}px` }}>
+      {frameH === null ? (
+        <div className="stega-twin__box stega-twin__cover">
+          <svg className="stega-twin__arch" viewBox="0 0 100 160" aria-hidden="true">
+            <path d="M.5 160V50a49.5 49.5 0 0 1 99 0v110" />
+            <path d="M20 160V96l30-22 30 22v64M20 118h60M20 140h60M50 74v86" />
+          </svg>
+          <p className="stega-twin__t">{loadLabel}</p>
+          <p className="stega-twin__l">Turn the building, open any home and see where it sits on the map.</p>
+          <button type="button" className="ab ab--ink" onClick={open}>
+            <span className="ab-fill" aria-hidden="true" />
+            <span className="ab-t">Open the 3D view</span>
+            <Door name="cube" />
+          </button>
+          <p className="stega-twin__n">
+            <Icon name="info" />
+            Opens our partner Stega&apos;s viewer. Your device connects to Stega only when you press.
+          </p>
+        </div>
+      ) : (
+        <div
+          ref={box}
+          className="stega-twin__box"
+          data-embed={twin.embedId}
+          data-consent="granted"
+          data-height={String(frameH)}
+          data-title="Interactive 3D view of the building"
+          data-load-label={loadLabel}
+          {...(firstUnit ? { 'data-unit': firstUnit } : {})}
+          {...(view ? { 'data-view': view } : {})}
+          style={{ minHeight: frameH }}
+        />
+      )}
       <figcaption className="stega-twin__credit">
         <StegaMark label="3D digital twin powered by" />
       </figcaption>

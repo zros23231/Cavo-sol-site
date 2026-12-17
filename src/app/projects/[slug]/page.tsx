@@ -13,6 +13,8 @@ import { Ar, Icon, iconFor } from '@/components/icons'
 import { StegaVerified } from '@/components/StegaServices'
 import { StegaLinks } from '@/components/StegaLinks'
 import { stegaPlaceLinks } from '@/lib/stegaPaths'
+import { stegaTwin } from '@/lib/stega'
+import { StegaTwin } from '@/components/StegaTwin'
 import { seo } from '@/lib/seo'
 import { Ld, projectLd } from '@/components/Ld'
 
@@ -122,6 +124,18 @@ export default async function ProjectPage({ params }: Props) {
         <Glance name={p.name} title={<Italic text={p.glance.title} />} image={p.glance.image} alt={p.glance.alt} facts={p.glance.facts}>
           {p.glance.link ? <Arrow href={p.glance.link.href}>{p.glance.link.label}</Arrow> : null}
         </Glance>
+      ) : null}
+
+      {stegaTwin(p.slug) ? (
+        <section className="sec g" data-bg="light" id="in-3d" aria-labelledby="t3d">
+          <div className="sechead bighead">
+            <h2 className="bigt bigt-s" id="t3d">
+              The building <em>in 3D</em>
+            </h2>
+            <Arrow href={`/projects/${p.slug}/explore/`}>Choose a residence in 3D</Arrow>
+          </div>
+          <StegaTwin project={p.slug} height={620} loadLabel={`Explore ${p.name} in 3D`} />
+        </section>
       ) : null}
 
       {pay && (
