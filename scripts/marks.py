@@ -3,10 +3,10 @@
 
     python3 scripts/marks.py [logo folder]
 
-The logo folder (default: the project's logo/family-v2) holds one SVG per mark, as the logo
-work exports them: a white page with the arch emblem and the name under it. Only the emblem is
-taken (the arch, its scene, the small capitals between the two arch lines and the sill); its
-white becomes var(--bg) so a mark sits on any background, and clip ids are made unique.
+The logo folder (default: the project's logo/family-t5, the plain arch the owner chose on
+2026-12-17 over family-v2's lettered arch) holds one SVG per mark: a white page with the arch
+emblem. Only the emblem (the first group) is taken; its white becomes var(--bg) so a mark sits
+on any background, and clip ids are made unique.
 The intro mark (LOADER_MARK) keeps plain white, as the intro stage is white.
 """
 
@@ -16,10 +16,10 @@ import sys
 import xml.etree.ElementTree as ET
 from pathlib import Path
 
-SRC = Path(sys.argv[1] if len(sys.argv) > 1 else '/mnt/project-files/cavo-sol/logo/family-v2')
+SRC = Path(sys.argv[1] if len(sys.argv) > 1 else '/mnt/project-files/cavo-sol/logo/family-t5')
 OUT = Path(__file__).resolve().parent.parent / 'src/components/sprite.ts'
-# the emblem is drawn in 0..100 x 0..150; the sill runs from -5 to 105 at y 152.6
-VB = '-6 -2 112 158'
+# the emblem is drawn in 0..100 x 0..150 (outer arch line 1.5 wide)
+VB = '-2 -2 104 154'
 SVG = 'http://www.w3.org/2000/svg'
 ET.register_namespace('', SVG)
 

@@ -248,6 +248,7 @@ export function ProjectDoor({
           <Ph src={image} sizes="100vw" />
         </div>
         <svg className="pdr-mk" viewBox={markVb} aria-hidden="true" dangerouslySetInnerHTML={{ __html: mark }} />
+        <span className="pdr-rim" aria-hidden="true" />
         <p className="pdr-n" aria-hidden="true">
           <span>N°{n}</span>
           <span>{place}</span>

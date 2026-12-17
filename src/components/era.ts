@@ -373,13 +373,15 @@ export function page(root: HTMLElement, lenis: Lenis | null) {
   projectDoors(root)
 }
 
-/* ---------- project door: the mark draws itself, its scene gives way to the picture, its arch grows into the
-   window, the name parts around it and the facts rise. Clip shapes are written in full at both ends (px). ---------- */
+/* ---------- project door: the mark draws itself; its scene clears and the picture rises inside the arch like
+   water filling a window; then the arch grows into the screen with a sun-coloured rim on its edge while the
+   name is pushed out to the sides; the facts rise last. Clip shapes are written in full at both ends (px). ---------- */
 function projectDoors(root: HTMLElement) {
   for (const d of root.querySelectorAll<HTMLElement>('.pdr')) {
     const st = d.querySelector<HTMLElement>('.pdr-st'),
       mk = d.querySelector<SVGSVGElement>('.pdr-mk'),
       pic = d.querySelector<HTMLElement>('.pdr-pic'),
+      rim = d.querySelector<HTMLElement>('.pdr-rim'),
       img = d.querySelector('.pdr-pic .img'),
       scene = mk?.querySelector(':scope > g[clip-path]') ?? null,
       n = d.querySelector('.pdr-n'),
@@ -393,38 +395,72 @@ function projectDoors(root: HTMLElement) {
       const W = st.offsetWidth,
         H = st.offsetHeight,
         h = parseFloat(getComputedStyle(mk).height),
-        u = h / 158,
-        w = h * (112 / 158)
-      const l = W / 2 - w / 2 + 14.5 * u,
-        t = H / 2 - h / 2 + 10.5 * u
-      return { W, H, l, t, r: W - l - 83 * u, bt: H - t - 133 * u, R: 41.5 * u }
+        u = h / 154,
+        l = W / 2 - (h * (104 / 154)) / 2 + 6.2 * u,
+        t = H / 2 - h / 2 + 6.2 * u
+      return { W, H, l, t, w: 91.6 * u, h: 141.6 * u, R: 45.8 * u }
     }
-    const px = (v: number) => `${v.toFixed(1)}px`
-    const shut = () => {
-      const k = box()
-      return `inset(${px(k.t)} ${px(k.r)} ${px(k.bt)} ${px(k.l)} round ${px(k.R)} ${px(k.R)} 0px 0px)`
+    // one set of numbers drives both the picture's clip and the rim, so they can never drift apart. GSAP tweens the
+    // numbers, not the clip-path string: the browser writes a clip-path back shorter than it was given, and GSAP then
+    // pairs the numbers wrongly (the window held still and jumped).
+    type Win = { t: number; r: number; b: number; l: number; R: number }
+    const low = (): Win => { const k = box(); return { t: k.t + k.h, r: k.W - k.l - k.w, b: k.H - k.t - k.h, l: k.l, R: k.R } }
+    const shut = (): Win => { const k = box(); return { t: k.t, r: k.W - k.l - k.w, b: k.H - k.t - k.h, l: k.l, R: k.R } }
+    const dome = (): Win => { const k = box(); return { t: 0, r: 0, b: 0, l: 0, R: k.W / 2 } }
+    const open = (): Win => ({ t: 0, r: 0, b: 0, l: 0, R: 0 })
+    const v = (f: () => Win) => ({ t: () => f().t, r: () => f().r, b: () => f().b, l: () => f().l, R: () => f().R })
+    const s: Win = low()
+    let W = st.offsetWidth,
+      H = st.offsetHeight
+    const px = (n: number) => `${n.toFixed(1)}px`
+    const apply = () => {
+      pic.style.clipPath = `inset(${px(s.t)} ${px(s.r)} ${px(s.b)} ${px(s.l)} round ${px(s.R)} ${px(s.R)} 0px 0px)`
+      if (rim) {
+        rim.style.left = px(s.l)
+        rim.style.top = px(s.t)
+        rim.style.width = px(Math.max(0, W - s.l - s.r))
+        rim.style.height = px(Math.max(0, H - s.t - s.b))
+        rim.style.borderTopLeftRadius = rim.style.borderTopRightRadius = px(s.R)
+      }
     }
-    const dome = () => {
-      const k = box()
-      return `inset(0px 0px 0px 0px round ${px(k.W / 2)} ${px(k.W / 2)} 0px 0px)`
-    }
-    const open = 'inset(0px 0px 0px 0px round 0px 0px 0px 0px)'
     // the arch draws itself once it comes into view
     const draw = drawMark(mk, { paused: true })
     ScrollTrigger.create({ trigger: d, start: 'top 75%', once: true, onEnter: () => draw.play() })
-    const tl = gsap.timeline({ scrollTrigger: { trigger: d, start: 'top top', end: 'bottom bottom', scrub: 0.6, invalidateOnRefresh: true } })
-    tl.fromTo(pic, { clipPath: shut, opacity: 0 }, { clipPath: shut, opacity: 1, ease: 'none', duration: 0.14 }, 0.04)
-    if (scene) tl.fromTo(scene, { opacity: 1 }, { opacity: 0, ease: 'none', duration: 0.14 }, 0.04)
-    tl.fromTo(pic, { clipPath: shut }, { clipPath: dome, ease: 'csInOut', duration: 0.44, immediateRender: false }, 0.2)
-      .fromTo(pic, { clipPath: dome }, { clipPath: open, ease: 'csOut', duration: 0.18, immediateRender: false }, 0.64)
-      .fromTo(mk, { scale: 1, opacity: 1 }, { scale: 1.6, opacity: 0, ease: 'csIn', duration: 0.22 }, 0.2)
-    if (img) tl.fromTo(img, { scale: 1.25 }, { scale: 1, ease: 'csInOut', duration: 0.62 }, 0.2)
-    if (n) tl.fromTo(n, { autoAlpha: 1 }, { autoAlpha: 0, ease: 'none', duration: 0.12 }, 0.2)
-    // the name parts to the edges and fades as the window opens
-    const part = deskNow ? { a: { xPercent: -60 }, b: { xPercent: 60 } } : { a: { yPercent: -80 }, b: { yPercent: 80 } }
-    if (a) tl.fromTo(a, { xPercent: 0, yPercent: 0, autoAlpha: 1 }, { ...part.a, autoAlpha: 0, ease: 'csIn', duration: 0.3 }, 0.22)
-    if (b) tl.fromTo(b, { xPercent: 0, yPercent: 0, autoAlpha: 1 }, { ...part.b, autoAlpha: 0, ease: 'csIn', duration: 0.3 }, 0.22)
-    if (info) tl.fromTo(info, { autoAlpha: 0, y: 40 }, { autoAlpha: 1, y: 0, ease: 'csOut', duration: 0.2 }, 0.72)
+    const tl = gsap.timeline({
+      onUpdate: apply,
+      scrollTrigger: {
+        trigger: d,
+        start: 'top top',
+        end: 'bottom bottom',
+        scrub: 0.6,
+        invalidateOnRefresh: true,
+        onRefresh: () => {
+          W = st.offsetWidth
+          H = st.offsetHeight
+          apply()
+        },
+      },
+    })
+    gsap.set(pic, { opacity: 1 })
+    // 1. the drawn scene clears, the picture rises inside the arch from the waterline
+    if (scene) tl.fromTo(scene, { opacity: 1 }, { opacity: 0, ease: 'none', duration: 0.07 }, 0.05)
+    tl.fromTo(s, v(low), { ...v(shut), ease: 'csInOut', duration: 0.15 }, 0.08)
+    // 2. the window grows to a dome as wide as the screen; a rim rides its edge, the mark's other lines fall away
+    const E = 'csInOut',
+      T0 = 0.26,
+      DU = 0.38
+    tl.fromTo(s, v(shut), { ...v(dome), ease: E, duration: DU, immediateRender: false }, T0)
+    if (rim) tl.fromTo(rim, { opacity: 0 }, { opacity: 1, ease: 'none', duration: 0.02 }, T0 - 0.02).to(rim, { opacity: 0, ease: 'none', duration: 0.12 }, T0 + DU)
+    tl.fromTo(mk, { opacity: 1 }, { opacity: 0, ease: 'none', duration: 0.06 }, T0)
+    if (img) tl.fromTo(img, { scale: 1.25 }, { scale: 1, ease: E, duration: DU + 0.2 }, 0.08)
+    if (n) tl.fromTo(n, { autoAlpha: 1 }, { autoAlpha: 0, ease: 'none', duration: 0.08 }, T0)
+    // the name is pushed out to the sides (above and below on a phone) in step with the window's edges
+    if (a) tl.fromTo(a, { x: 0, y: 0 }, deskNow ? { x: () => -(box().W - box().w) / 2 - 40, ease: E, duration: DU } : { y: () => -box().t - 40, ease: E, duration: DU }, T0)
+    if (b) tl.fromTo(b, { x: 0, y: 0 }, deskNow ? { x: () => (box().W - box().w) / 2 + 40, ease: E, duration: DU } : { y: () => box().H - box().t - box().h + 40, ease: E, duration: DU }, T0)
+    // 3. the dome squares off to the whole picture; the facts rise
+    tl.fromTo(s, v(dome), { ...v(open), ease: 'csOut', duration: 0.14, immediateRender: false }, T0 + DU)
+    if (info) tl.fromTo(info, { autoAlpha: 0, y: 40 }, { autoAlpha: 1, y: 0, ease: 'csOut', duration: 0.16 }, T0 + DU + 0.1)
+    apply()
     tl.to({}, { duration: 0.08 })
   }
 }
