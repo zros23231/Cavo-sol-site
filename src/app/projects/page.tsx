@@ -2,7 +2,7 @@ import type { Metadata } from 'next'
 
 import { Note, PageHead } from '@/components/bits'
 import { Lockup, Mark } from '@/components/marks'
-import { STAGE, pages, projects } from '@/lib/content'
+import { STAGE, announcedProjects, pages } from '@/lib/content'
 import { Italic } from '@/lib/text'
 import { Icon } from '@/components/icons'
 import { seo } from '@/lib/seo'
@@ -16,7 +16,7 @@ export default function Projects() {
       <PageHead crumb="Projects" title={<Italic text={p.title} />} lede={p.lede} />
       <section className="g sec" style={{ paddingTop: 'clamp(32px,4vw,56px)' }} data-bg="light">
         <div className="plist" data-dim="">
-          {projects.map((x) =>
+          {announcedProjects.map((x) =>
             x.announced ? (
               <a href={`/projects/${x.slug}/`} className="prow" key={x.slug} data-hov={x.cardImage ?? x.heroImage ?? ''} data-dim-item="">
                 <span className="cap">N°{x.number}</span>
@@ -38,6 +38,7 @@ export default function Projects() {
         </div>
         <Note>{p.listNote}</Note>
       </section>
+      {p.familyPublic !== false ? (
       <section className="g sec sandb" data-bg="sand">
         <div className="statement-wrap">
           <p className="cap">{p.familyLabel}</p>
@@ -55,6 +56,7 @@ export default function Projects() {
           </div>
         </div>
       </section>
+      ) : null}
     </>
   )
 }

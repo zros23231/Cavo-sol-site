@@ -14,6 +14,7 @@ export default function Privacy() {
       <h1 className="ptitle">{P.title}</h1>
       <div className="legal">
         <p className="soft">{P.intro}</p>
+        {P.updated ? <p className="cap">Last updated {P.updated}</p> : null}
         {P.sections.map((s) => (
           <div key={s.h}>
             <h3>{s.h}</h3>

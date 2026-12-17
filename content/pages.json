@@ -148,30 +148,33 @@
       }
     ],
     "familyNote": "Concept marks for future projects, for review only. Names and places are not announced.",
-    "listNote": "N°2 is a placeholder row to show how the list grows."
+    "listNote": null,
+    "familyPublic": false
   },
   "about": {
     "title": "Built around *the light.*",
     "heroImage": "/media/mood/14-gallery-promenade.webp",
-    "heroCaption": "Photograph to come: the team on site, or the coast at first light",
+    "heroCaption": "The Limassol promenade in the morning",
     "statement": "Cavo Sol is a Limassol developer making a few homes at a time, each designed around sun, sea and shade.",
     "story": [
-      "Your company story goes here: who founded Cavo Sol, why Limassol, and what you have built before."
+      "Cavo Sol Developments is a Limassol company that builds a small number of homes at a time, each planned around sun, sea and shade.",
+      "Our first project is Sol Marina: eight two-bedroom residences in Agios Ioannis, Limassol, about 1.2 km from the sea, two homes to a floor. Every plan, floor and room is on this site, so you can choose a home from wherever you live.",
+      "Our listings, enquiries and building data run on Stega, our technology partner, so what you see here is what we work from."
     ],
     "principles": [
       {
         "title": "Light first",
-        "text": "Plans start from where the sun rises and sets, so rooms stay bright in winter and cool in summer.",
+        "text": "Plans start from where the sun rises and sets, then rooms, terraces and shade are shaped around it.",
         "icon": "sun"
       },
       {
         "title": "Clear terms",
-        "text": "Prices, payment plans and timelines shown up front, and kept in writing.",
+        "text": "The payment plan is set out before you reserve: 10% to reserve, the balance over 18 months.",
         "icon": "payment"
       },
       {
-        "title": "Here after the keys",
-        "text": "Help with residency, furnishing and property care once you have moved in.",
+        "title": "Easy from abroad",
+        "text": "Plans, rooms and floors online, viewings when you visit, and a reply within one working day.",
         "icon": "key"
       }
     ],
@@ -202,7 +205,8 @@
       }
     ],
     "teamNote": "Names, roles and portraits to come.",
-    "partners": "Architecture, engineering and construction partners are named here once you clear them."
+    "partners": null,
+    "teamPublic": false
   },
   "limassol": {
     "title": "Living in *Limassol*",
@@ -212,31 +216,31 @@
         "title": "The *sea*",
         "text": "A long, walkable seafront with swimming spots along the whole bay.",
         "image": "/media/mood/17-limassol-sea.webp",
-        "caption": "The seafront at sunset, photo to come"
+        "caption": "The seafront at sunset"
       },
       {
         "title": "The *marina*",
         "text": "Yachts, restaurants and evening walks, a short drive from Sol Marina.",
         "image": "/media/mood/18-limassol-marina.webp",
-        "caption": "Limassol Marina, photo to come"
+        "caption": "Limassol Marina"
       },
       {
         "title": "The *old town*",
         "text": "The castle, the old port and narrow streets of cafés and wine bars.",
         "image": "/media/mood/19-limassol-old-town.webp",
-        "caption": "Old town at night, photo to come"
+        "caption": "The old town at night"
       },
       {
         "title": "*Schools* and daily life",
         "text": "International schools, hospitals and supermarkets within a short drive.",
         "image": "/media/mood/20-limassol-market.webp",
-        "caption": "A school morning, photo to come"
+        "caption": "A morning in the city"
       },
       {
         "title": "The *mountains*",
         "text": "Troodos villages, vineyards and winter snow, about an hour inland.",
         "image": "/media/mood/21-limassol-mountains.webp",
-        "caption": "Troodos in winter, photo to come"
+        "caption": "Troodos in winter"
       }
     ],
     "distances": [
@@ -250,7 +254,7 @@
       },
       {
         "place": "Paphos airport",
-        "time": "about 50 min",
+        "time": "about 40 min",
         "inland": false,
         "lon": 32.486,
         "lat": 34.718,
@@ -273,7 +277,7 @@
         "side": "t"
       }
     ],
-    "distancesNote": "Approximate drive times from central Limassol, to be checked against the Sol Marina site.",
+    "distancesNote": "Approximate drive times from central Limassol, outside rush hour.",
     "marquee": [
       "The sea",
       "The marina",
@@ -406,32 +410,37 @@
   },
   "privacy": {
     "title": "Privacy and cookies",
-    "intro": "This text is a layout placeholder. The final policy will be written or approved by your lawyer under the GDPR.",
+    "intro": "How Cavo Sol handles what you share with us on this site. In short: we only collect what you type into our enquiry form, we use it to answer you, and the site sets no cookies.",
     "sections": [
       {
         "h": "Who we are",
-        "p": "Company name, registration number and contact for privacy questions."
+        "p": "Cavo Sol Developments LTD, Limassol, Cyprus, is responsible for the personal data collected on cavosol.com.cy. For any privacy question or request, write to moshokir@cavo-sol.com."
       },
       {
         "h": "What we collect",
-        "p": "What you enter in our enquiry form (name, email, phone, message and how you'd like a reply), and basic, anonymous site analytics if you allow them."
+        "p": "Only what you enter in our enquiry form: your name, email, phone number if you give it, how you would like a reply, the project or residence you ask about and your message. With it we keep the page you sent it from, any campaign tags in the link you followed, and the country your connection comes from (not your IP address)."
       },
       {
-        "h": "Why",
-        "p": "To answer your enquiry and send you the information you asked for."
+        "h": "Why we use it",
+        "p": "To answer your enquiry, arrange a viewing and send you the information you asked for. The legal basis is your request to us before a possible purchase, and your consent, which you give with the tick box on the form and can withdraw at any time."
+      },
+      {
+        "h": "Where it is kept and who sees it",
+        "p": "Enquiries are stored in our database on Cloudflare, which hosts this site, and passed to our customer records on Stega, our technology partner, so our team can reply. We do not sell your data or share it for advertising."
       },
       {
         "h": "How long we keep it",
-        "p": "Retention period to confirm."
+        "p": "Up to 24 months after our last contact with you. If you reserve or buy a home, we keep what the law requires for the sale."
       },
       {
         "h": "Your rights",
-        "p": "To see, correct or delete your data, and to complain to the Cyprus data protection commissioner."
+        "p": "You can ask to see, correct or delete your data, to limit or object to how we use it, or to receive a copy, by writing to moshokir@cavo-sol.com. You can also complain to the Commissioner for Personal Data Protection in Cyprus (dataprotection.gov.cy)."
       },
       {
-        "h": "Cookies",
-        "p": "The site itself sets no cookies. If you choose a song from the music list on our mark, it plays through Spotify, which may set its own cookies."
+        "h": "Cookies and your browser",
+        "p": "The site itself sets no cookies and uses no tracking or analytics. Homes you save and the fact that you have seen the opening are kept only in your own browser's storage, never sent to us. If you choose a song from the music list on our mark, it plays through Spotify, which may set its own cookies under its own policy."
       }
-    ]
+    ],
+    "updated": "17 December 2026"
   }
 }

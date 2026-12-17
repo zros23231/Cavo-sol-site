@@ -3,7 +3,7 @@ import { Arrow, CircleLink, Note, Ph, Ticks, TypeSlider } from '@/components/bit
 import { Cutout } from '@/components/Cutout'
 import { Giant, Lockup, Mark } from '@/components/marks'
 import { ResidenceCard } from '@/components/ResidenceCard'
-import { CATEGORY, STAGE, featuredProject as p, homes, homesOf, inWords, monthYear, pages, posts } from '@/lib/content'
+import { CATEGORY, STAGE, featuredProject as p, homes, homesOf, inWords, livePosts as posts, monthYear, pages } from '@/lib/content'
 import { Italic, WithSun } from '@/lib/text'
 import { HousePick } from '@/components/HousePick'
 import { Ar, Door, Icon } from '@/components/icons'
@@ -244,6 +244,7 @@ export default function Home() {
         <Note>{h.numbersNote}</Note>
       </section>
 
+      {posts.length ? (
       <section className="sec g" data-bg="light">
         <div className="sechead bighead">
           <h2 className="bigt bigt-s">
@@ -263,6 +264,7 @@ export default function Home() {
         </div>
         <Note>{h.journalNote}</Note>
       </section>
+      ) : null}
 
       {homes.length ? (
         <section className="ctab sunb" data-bg="sun">

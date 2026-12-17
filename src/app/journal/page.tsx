@@ -1,20 +1,21 @@
 import type { Metadata } from 'next'
 
-import { Note, PageHead } from '@/components/bits'
+import { PageHead } from '@/components/bits'
 import { JournalFilter } from '@/components/Client'
-import { CATEGORY, monthYear, posts } from '@/lib/content'
+import { CATEGORY, livePosts as posts, monthYear } from '@/lib/content'
 import { Icon } from '@/components/icons'
 import { seo } from '@/lib/seo'
 
-export const metadata: Metadata = seo({ path: '/journal/', title: 'Journal', description: 'Building news, guides to Limassol and notes on buying in Cyprus.', card: 'journal', hide: posts.every((x) => x.sample) })
+export const metadata: Metadata = seo({ path: '/journal/', title: 'Journal', description: 'Building news, guides to Limassol and notes on buying in Cyprus.', card: 'journal', hide: !posts.length })
 
 export default function Journal() {
   const cats = [...new Set(posts.map((p) => p.category))].map((c) => [c, CATEGORY[c]] as [string, string])
   return (
     <>
-      <PageHead crumb="Journal" title="Journal" art="almond">
-        <JournalFilter cats={cats} />
+      <PageHead crumb="Journal" title="Journal" art="almond" lede={posts.length ? undefined : 'Building news, guides to Limassol and notes on buying in Cyprus start here soon.'}>
+        {posts.length ? <JournalFilter cats={cats} /> : null}
       </PageHead>
+      {posts.length ? (
       <section className="g sec" style={{ paddingTop: 'clamp(24px,3vw,40px)' }} data-bg="light">
         <div className="idx" id="jfull" data-dim="">
           {posts.map((j) => (
@@ -29,8 +30,26 @@ export default function Journal() {
         <p className="cap jempty" id="jempty" hidden>
           Nothing here yet. <button type="button" className="ul" data-jall="">Show all entries</button>
         </p>
-        {posts.some((p) => p.sample) && <Note>Sample entries to show the layout.</Note>}
       </section>
+      ) : (
+        <section className="g sec" style={{ paddingTop: 'clamp(24px,3vw,40px)' }} data-bg="light">
+          <p className="cap">Until then</p>
+          <div className="idx" data-dim="">
+            <a href="/living-in-limassol/" data-dim-item="">
+              <span className="cap d">Guide</span>
+              <span className="t">Living in Limassol</span>
+              <span className="cap k">The city</span>
+              <span aria-hidden="true" className="jarr"><Icon name="arrow" /></span>
+            </a>
+            <a href="/buying-in-cyprus/" data-dim-item="">
+              <span className="cap d">Guide</span>
+              <span className="t">Buying in Cyprus</span>
+              <span className="cap k">Buying</span>
+              <span aria-hidden="true" className="jarr"><Icon name="arrow" /></span>
+            </a>
+          </div>
+        </section>
+      )}
     </>
   )
 }

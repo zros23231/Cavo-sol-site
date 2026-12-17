@@ -47,6 +47,7 @@ export default function About() {
           ))}
         </div>
       </section>
+      {a.teamPublic !== false ? (
       <section className="sec g sandb" data-bg="sand">
         <h2 className="bigt bigt-s sech">
           The <em>people</em>
@@ -73,6 +74,8 @@ export default function About() {
         </div>
         <Note>{a.teamNote}</Note>
       </section>
+      ) : null}
+      {a.partners ? (
       <section className="sec g" style={{ paddingTop: 0 }} data-bg="light">
         <div className="statement-wrap">
           <p className="cap">Partners</p>
@@ -81,6 +84,7 @@ export default function About() {
           </p>
         </div>
       </section>
+      ) : null}
     </>
   )
 }

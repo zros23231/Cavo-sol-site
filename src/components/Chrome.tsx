@@ -1,4 +1,4 @@
-import { announcedProjects, homes, playable, settings } from '@/lib/content'
+import { announcedProjects, homes, livePosts, playable, settings } from '@/lib/content'
 
 import { ArchMark, Badge, Giant } from './marks'
 import { Sound } from './Sound'
@@ -44,7 +44,7 @@ const nav = () => {
     { href: '/about/', label: 'About', k: '', pic: pic('about') },
     { href: '/living-in-limassol/', label: 'Living in Limassol', k: '', pic: pic('limassol') },
     { href: '/buying-in-cyprus/', label: 'Buying in Cyprus', k: '', pic: pic('buying') },
-    { href: '/journal/', label: 'Journal', k: '', pic: pic('journal') },
+    ...(livePosts.length ? [{ href: '/journal/', label: 'Journal', k: '', pic: pic('journal') }] : []),
     { href: '/contact/', label: 'Contact', k: '', pic: pic('contact') },
   ]
 }
@@ -263,9 +263,11 @@ export function Footer() {
             <a href="/about/" data-dim-item="">
               About
             </a>
-            <a href="/journal/" data-dim-item="">
-              Journal
-            </a>
+            {livePosts.length ? (
+              <a href="/journal/" data-dim-item="">
+                Journal
+              </a>
+            ) : null}
             <a href="/contact/" data-dim-item="">
               Contact
             </a>

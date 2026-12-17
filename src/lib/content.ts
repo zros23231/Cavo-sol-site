@@ -171,6 +171,8 @@ export const projects = (projectsJson as Project[]).slice().sort((a, b) => a.num
 export const residences = residencesJson as Residence[]
 export const twinSample = twinSampleJson as SampleUnit[]
 export const posts = (postsJson as Post[]).slice().sort((a, b) => b.date.localeCompare(a.date))
+/** posts that are real entries, not layout samples; the journal shows in menus only when there is one */
+export const livePosts = posts.filter((p) => !p.sample)
 
 export const announcedProjects = projects.filter((p) => p.announced)
 export const featuredProject = projects.find((p) => p.featured && p.announced) ?? announcedProjects[0]
