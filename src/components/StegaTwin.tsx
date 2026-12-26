@@ -5,8 +5,8 @@
 //
 // Renders nothing unless content/stega.json switches the project to 'stega' and
 // gives an embed id and Stega's origin (see stegaTwin()); callers keep showing the
-// site's own stand-in when it returns null, so the twin stays hidden until the
-// owner clears the model and Stega switches its embed on.
+// site's own 3D view when it returns null, so the twin stays hidden until Stega
+// switches its embed on.
 //
 // Privacy: nothing is fetched from Stega, not even its loader script, until the visitor
 // presses our own cover button: loading anything from Stega sends their address to it.

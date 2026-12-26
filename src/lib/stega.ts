@@ -54,7 +54,7 @@ export function codeForStegaUnit(slug: string, unitId: string): string | null {
 
 /**
  * The embed to show, or null. Null unless the project is switched to 'stega' AND has an embed id AND
- * the origin is set, so the stand-in stays until the owner clears the model and Stega is ready.
+ * the origin is set, so the site keeps its own 3D view until Stega is ready.
  */
 export function stegaTwin(slug: string): { origin: string; embedId: string } | null {
   const p = stegaProject(slug)

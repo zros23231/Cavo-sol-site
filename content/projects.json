@@ -82,79 +82,9 @@
     ],
     "brochure": null,
     "twin": {
-      "model": null,
-      "standIn": true,
-      "latitude": 34.7,
-      "northAngle": 0,
-      "start": {
-        "angle": -0.55,
-        "distance": 82,
-        "tilt": 0.2
-      },
-      "pois": [
-        {
-          "title": "Sol Marina",
-          "text": "Open the building and choose a residence.",
-          "opens": "building",
-          "pos": [
-            0,
-            30,
-            0
-          ]
-        },
-        {
-          "title": "Pool and sun deck",
-          "text": "Photograph or cleared render to come.",
-          "opens": "card",
-          "pos": [
-            0,
-            1.5,
-            21
-          ]
-        },
-        {
-          "title": "Gardens",
-          "text": "Planting plan and photographs to come.",
-          "opens": "card",
-          "pos": [
-            -34,
-            1.5,
-            8
-          ]
-        },
-        {
-          "title": "Seafront promenade",
-          "text": "Walking distance to be confirmed against the site.",
-          "opens": "card",
-          "pos": [
-            10,
-            1.5,
-            60
-          ]
-        },
-        {
-          "title": "Marina",
-          "text": "Berths, restaurants and evening walks. Distance to be confirmed.",
-          "opens": "card",
-          "pos": [
-            96,
-            1.5,
-            104
-          ]
-        },
-        {
-          "title": "Parking entrance",
-          "text": "Covered parking and storage rooms below the building.",
-          "opens": "card",
-          "pos": [
-            28,
-            1.5,
-            -16
-          ]
-        }
-      ],
       "enabled": true,
-      "sampleNote": "Stand-in model and sample data. The real Sol Marina model replaces it once cleared."
+      "model": "/media/twin/sol-marina",
+      "note": "Computer-generated model, indicative only. Furniture, planting, neighbouring buildings and light are illustrative."
     },
     "seo": {
       "title": "Sol Marina, Agios Ioannis, Limassol",
