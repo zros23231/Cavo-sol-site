@@ -7,7 +7,8 @@ reserving a home through Stega.)
 
 ## Renders (exterior, aerial, interior)
 
-Only renders the owner has cleared. MIP renders and the 3D view are not cleared yet.
+Only renders the owner has cleared. On 26 Dec 2026 the owner sent two Sol Marina renders for the site (corner view and
+roof from above): they are placed as `01-exterior` and `02-aerial`. The 3D model is still not cleared.
 
 | Where it shows | Filled by |
 | --- | --- |
@@ -16,7 +17,9 @@ Only renders the owner has cleared. MIP renders and the 3D view are not cleared 
 | Residence page arch picture: the first interior render of that home's layout, labelled CGI | interior render with `--layout <key>` (or none: all homes) |
 | "Inside No. 101" strip on the residence page, when a layout has two or more interiors | more interior renders |
 | Architecture block (`architecture.kind: "render"`) | content edit in `content/projects.json` |
-| At a glance card, arch window, chapters (mood pictures today) | can switch to an exterior render by editing the image path |
+| At a glance picture | `glance.image`, with its label in `glance.note` (the aerial since 26 Dec) |
+| Amenities window | `amenityViews`: per amenity, a render and the point to look at (`x`, `y` in %, `zoom`), or `null` for its icon |
+| Arch window, chapters (mood pictures today) | can switch to an exterior render by editing the image path |
 
 To place one: `python3 scripts/place-render.py sol-marina interior "Living room" render.jpg --layout a`
 (kind: exterior, aerial or interior). It writes `public/media/renders/<project>/`, adds the entry to

@@ -215,5 +215,31 @@
     1280
    ]
   ]
+ },
+ "/media/renders/sol-marina/01-exterior.webp": {
+  "w": 2560,
+  "v": [
+   [
+    "/media/renders/sol-marina/01-exterior-720.webp",
+    720
+   ],
+   [
+    "/media/renders/sol-marina/01-exterior-1280.webp",
+    1280
+   ]
+  ]
+ },
+ "/media/renders/sol-marina/02-aerial.webp": {
+  "w": 2350,
+  "v": [
+   [
+    "/media/renders/sol-marina/02-aerial-720.webp",
+    720
+   ],
+   [
+    "/media/renders/sol-marina/02-aerial-1280.webp",
+    1280
+   ]
+  ]
  }
 }

@@ -480,6 +480,8 @@ export function page(root: HTMLElement, lenis: Lenis | null) {
   chapters(root, lenis)
   glance(root)
   archWall(root)
+  pack(root)
+  arches(root)
   family(root)
   projectDoors(root)
 }
@@ -686,6 +688,68 @@ function archWall(root: HTMLElement) {
       if (cap) tl.fromTo(cap, { autoAlpha: 0, y: 12 }, { autoAlpha: 1, y: 0, ease: 'csOut', duration: 0.2 }, 0.8)
       const m = desk() ? 1 : 0.45
       gsap.fromTo(it, { y: (40 + (i % 3) * 30) * m }, { y: -(20 + ((i + 1) % 3) * 30) * m, ease: 'none', scrollTrigger: { trigger: w, start: 'top bottom', end: 'bottom top', scrub: true } })
+    })
+  }
+}
+
+/* ---------- pack light: the things slide out from the middle to their places, then drift; the orange rolls in ---------- */
+let offPack: (() => void) | null = null
+function pack(root: HTMLElement) {
+  offPack?.()
+  offPack = null
+  const s = root.querySelector<HTMLElement>('.pk')
+  const st = s?.querySelector<HTMLElement>('.pk-st')
+  if (!s || !st) return
+  const items = [...s.querySelectorAll<HTMLElement>('.pk-i')]
+  const pull = desk() ? 0.55 : 0.4
+  // where each thing starts: part of the way back to the middle of the section
+  const dx = (e: HTMLElement) => (st.clientWidth / 2 - (e.offsetLeft + e.offsetWidth / 2)) * pull
+  const dy = (e: HTMLElement) => (st.clientHeight / 2 - (e.offsetTop + e.offsetHeight / 2)) * pull
+  const tl = gsap.timeline({ scrollTrigger: { trigger: s, start: 'top 75%', end: 'top 5%', scrub: 0.8, invalidateOnRefresh: true } })
+  items.forEach((e, i) => {
+    const m = e.querySelector('.pk-m'),
+      p = e.querySelector('p')
+    tl.fromTo(e, { x: () => dx(e), y: () => dy(e) }, { x: 0, y: 0, ease: 'csOut', duration: 0.8 }, 0)
+    if (m) tl.fromTo(m, { rotate: i % 2 ? 26 : -26, scale: 0.72 }, { rotate: 0, scale: 1, ease: 'csOut', duration: 0.8 }, 0)
+    if (p) tl.fromTo(p, { autoAlpha: 0 }, { autoAlpha: 1, ease: 'none', duration: 0.2 }, 0.72)
+  })
+  const o = s.querySelector<HTMLElement>('.pk-o')
+  if (o) {
+    // it really rolls: one full turn for each circumference travelled
+    const far = () => innerWidth - o.getBoundingClientRect().left + Number(gsap.getProperty(o, 'x')) + o.offsetWidth
+    tl.fromTo(o, { x: far, rotate: () => (far() / (Math.PI * o.offsetWidth)) * 360 }, { x: 0, rotate: 0, ease: 'csOut', duration: 0.9 }, 0.1)
+  }
+  if (!matchMedia('(hover:hover) and (pointer:fine)').matches) return
+  const movers = items.map((e, i) => {
+    const img = e.querySelector('.pk-m img')
+    const v = { duration: 1.4, ease: 'power3' }
+    return { x: gsap.quickTo(img, 'x', v), y: gsap.quickTo(img, 'y', v), d: 14 + (i % 3) * 10 }
+  })
+  const mv = (ev: PointerEvent) => {
+    const nx = ev.clientX / innerWidth - 0.5,
+      ny = ev.clientY / innerHeight - 0.5
+    for (const m of movers) {
+      m.x(-nx * m.d)
+      m.y(-ny * m.d)
+    }
+  }
+  s.addEventListener('pointermove', mv, { passive: true })
+  offPack = () => s.removeEventListener('pointermove', mv)
+}
+
+/* ---------- two old arches: the ground line draws, each building rises from it, then its doorway is traced ---------- */
+function arches(root: HTMLElement) {
+  for (const a of root.querySelectorAll<HTMLElement>('.acs')) {
+    const tl = gsap.timeline({ scrollTrigger: { trigger: a, start: 'top 65%', end: 'bottom 98%', scrub: 0.8 } })
+    const g = a.querySelector('.acs-g')
+    if (g) tl.fromTo(g, { scaleX: 0 }, { scaleX: 1, ease: 'csInOut', duration: 0.4 }, 0)
+    a.querySelectorAll<HTMLElement>('.acs-f').forEach((f, i) => {
+      const img = f.querySelector('img'),
+        path = f.querySelector('path'),
+        cap = f.querySelector('figcaption')
+      if (img) tl.fromTo(img, { yPercent: 102 }, { yPercent: 0, ease: 'csOut', duration: 0.5 }, 0.12 + i * 0.12)
+      if (path) tl.fromTo(path, { strokeDasharray: 1, strokeDashoffset: 1.02 }, { strokeDashoffset: 0, ease: 'csInOut', duration: 0.34 }, 0.6 + i * 0.08)
+      if (cap) tl.fromTo(cap, { autoAlpha: 0 }, { autoAlpha: 1, ease: 'none', duration: 0.12 }, 0.6 + i * 0.08)
     })
   }
 }

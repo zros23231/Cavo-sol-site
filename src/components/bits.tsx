@@ -86,7 +86,7 @@ export function PageHead({
   lede,
   children,
   className = '',
-  art = 'blossom',
+  art = 'judas-hang',
 }: {
   crumb: string
   title: ReactNode
@@ -97,7 +97,7 @@ export function PageHead({
 }) {
   return (
     <section className={`phero g ${className}`} data-bg="light">
-      {art ? <Cutout art={art} at="phead" flip={art === 'bougainvillea' ? 'xy' : ''} tilt={art === 'almond' ? -6 : -3} sway={7.5} delay={1.5} depth={0.5} eager /> : null}
+      {art ? <Cutout art={art} at="phead" flip={art === 'bougainvillea' ? 'xy' : art.startsWith('judas') ? 'x' : ''} tilt={art === 'almond' ? -6 : -3} sway={7.5} delay={1.5} depth={0.5} eager /> : null}
       <Crumb items={[['Cavo Sol', '/'], [crumb]]} />
       <h1 className="ptitle">{title}</h1>
       {lede ? (

@@ -127,6 +127,7 @@ export function Glance({
   title,
   image,
   alt = '',
+  note,
   facts,
   children,
 }: {
@@ -134,6 +135,8 @@ export function Glance({
   title: ReactNode
   image: string
   alt?: string
+  /** label over the picture, for a render */
+  note?: string
   facts: Fact[]
   children?: ReactNode
 }) {
@@ -146,6 +149,7 @@ export function Glance({
         <p className="gla-name" aria-hidden="true">
           {name}
         </p>
+        {note ? <p className="gla-note">{note}</p> : null}
         <div className="gla-card">
           <h2 className="gla-t" id="gla-h">
             {title}
@@ -272,6 +276,120 @@ export function ProjectDoor({
           <div className="pdr-go">{children}</div>
           <p className="pdr-cap">{caption}</p>
         </div>
+      </div>
+    </section>
+  )
+}
+
+const THINGS = {
+  surfboard: { w: 420, h: 1500, s: 240 },
+  sunglasses: { w: 1000, h: 364, s: 520 },
+  fig: { w: 600, h: 831, s: 320 },
+  flipflops: { w: 850, h: 1000, s: 440 },
+  orange: { w: 800, h: 810, s: 400 },
+  chapel: { w: 1200, h: 1223, s: 640 },
+  mosque: { w: 1300, h: 1438, s: 640 },
+} as const
+
+/** A cut-out object from public/media/objects (transparent, with a half-size copy). Decorative: the words carry it. */
+function Thing({ art, sizes }: { art: keyof typeof THINGS; sizes: string }) {
+  const t = THINGS[art]
+  return (
+    // eslint-disable-next-line @next/next/no-img-element
+    <img
+      src={`/media/objects/${art}.webp`}
+      srcSet={`/media/objects/${art}-s.webp ${t.s}w, /media/objects/${art}.webp ${t.w}w`}
+      sizes={sizes}
+      width={t.w}
+      height={t.h}
+      alt=""
+      loading="lazy"
+      decoding="async"
+      draggable={false}
+    />
+  )
+}
+
+/** A packing list laid out like a still life: the things slide out from the middle to their places as you
+ *  scroll, and half an orange rolls in along the title to become its full stop. Placement: .pk-i--<art>. */
+export function Pack({
+  title,
+  line,
+  items,
+  children,
+}: {
+  title: ReactNode
+  line: string
+  items: { art: string; name: string; note: string }[]
+  children?: ReactNode
+}) {
+  return (
+    <section className="pk" data-bg="light" aria-labelledby="pk-h">
+      <div className="pk-st">
+        <div className="pk-h">
+          <h2 className="pk-t" id="pk-h">
+            {title}
+          </h2>
+          <span className="pk-o" aria-hidden="true">
+            <Thing art="orange" sizes="12vw" />
+          </span>
+        </div>
+        <ul className="pk-l">
+          {items.map((it) => (
+            <li className={`pk-i pk-i--${it.art}`} key={it.art}>
+              <span className="pk-m">
+                <Thing art={it.art as keyof typeof THINGS} sizes="(max-width: 700px) 50vw, 28vw" />
+              </span>
+              <p>
+                <b>{it.name}</b>
+                <span>{it.note}</span>
+              </p>
+            </li>
+          ))}
+        </ul>
+        <div className="pk-end">
+          <p>{line}</p>
+          {children}
+        </div>
+      </div>
+    </section>
+  )
+}
+
+/** Two old arches standing on one ground line, a chapel and a mosque; a sun-coloured line traces each doorway. */
+export function Arches({ label, title, text, left, right }: { label: string; title: ReactNode; text: string; left: string; right: string }) {
+  return (
+    <section className="acs sandb" data-bg="sand" aria-labelledby="acs-h">
+      <Dapple at="acs" />
+      <div className="acs-in g">
+        <figure className="acs-f acs-f--l">
+          <div>
+            <Thing art="chapel" sizes="(max-width: 700px) 46vw, 30vw" />
+            <svg viewBox="0 0 1482 1510" aria-hidden="true">
+              <path pathLength={1} d="M500 1492V1104A223 223 0 0 1 946 1104V1492" />
+            </svg>
+          </div>
+          <figcaption className="cap">{left}</figcaption>
+        </figure>
+        <div className="acs-c">
+          <p className="cap">{label}</p>
+          <h2 className="bigt" id="acs-h">
+            {title}
+          </h2>
+          <p className="soft" data-r="p">
+            {text}
+          </p>
+        </div>
+        <figure className="acs-f acs-f--r">
+          <div>
+            <Thing art="mosque" sizes="(max-width: 700px) 50vw, 34vw" />
+            <svg viewBox="0 0 1720 1902" aria-hidden="true">
+              <path pathLength={1} d="M618 1881V1530C618 1370 720 1262 886 1208C1052 1262 1158 1370 1158 1530V1881" />
+            </svg>
+          </div>
+          <figcaption className="cap">{right}</figcaption>
+        </figure>
+        <span className="acs-g" aria-hidden="true" />
       </div>
     </section>
   )

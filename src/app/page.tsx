@@ -3,12 +3,12 @@ import { Arrow, CircleLink, Note, Ph, Ticks, TypeSlider } from '@/components/bit
 import { Cutout } from '@/components/Cutout'
 import { Giant, Lockup, Mark } from '@/components/marks'
 import { ResidenceCard } from '@/components/ResidenceCard'
-import { CATEGORY, STAGE, featuredProject as p, homes, homesOf, inWords, livePosts as posts, monthYear, pages } from '@/lib/content'
+import { CATEGORY, CGI, STAGE, featuredProject as p, homes, homesOf, inWords, livePosts as posts, monthYear, pages } from '@/lib/content'
 import { Italic, WithSun } from '@/lib/text'
 import { HousePick } from '@/components/HousePick'
 import { Ar, Door, Icon } from '@/components/icons'
 import { seo } from '@/lib/seo'
-import { ArchOpen, Chapters, Dapple, type Chapter } from '@/components/Layers'
+import { ArchOpen, Chapters, Dapple, Pack, type Chapter } from '@/components/Layers'
 
 export const metadata = seo({ path: '/', description: pages.home.intro })
 
@@ -55,7 +55,7 @@ export default function Home() {
         <Giant />
         <div className="heroframe">
           <DayDusk caption={h.heroCaption} day={h.heroDay} dusk={h.heroDusk} />
-          <Cutout art="blossom" at="hero" tilt={-4} sway={7} depth={1.2} eager />
+          <Cutout art="judas-hang" at="hero" flip="x" tilt={3} sway={7} depth={1.2} eager />
         </div>
         <div className="heroline">
           <h1>
@@ -123,7 +123,9 @@ export default function Home() {
       <section className="sec g featsec" data-bg="light" data-snap="">
         <div className="feat">
           <a href={`/projects/${p.slug}/`} aria-label={`${p.name} project page`} className="imgcard" data-cur="View">
-            <Ph className="archs" src={p.cardImage ?? p.heroImage} caption="Photograph to come" />
+            <Ph className={`archs${p.heroImage ? ' cgi-card' : ''}`} src={p.heroImage ?? p.cardImage} caption="Photograph to come">
+              {p.heroImage ? <figcaption className="mood-cap">{CGI}</figcaption> : null}
+            </Ph>
           </a>
           <div>
             <div className="no">
@@ -192,7 +194,7 @@ export default function Home() {
 
       {hs.length ? (
         <section className="sec g hres" data-bg="light" aria-labelledby="hres-t">
-          <Cutout art="blossom" at="hres" tilt={-12} sway={6.5} delay={3.5} depth={1.3} />
+          <Cutout art="judas-long" at="hres" flip="x" tilt={-6} sway={6.5} delay={3.5} depth={1.3} />
           <div className="hres-head">
             <h2 className="bigt bigt-s" id="hres-t">
               Choose a <em>residence</em>
@@ -223,6 +225,10 @@ export default function Home() {
         </span>
         <Strip items={h.gallery} label="Photographs" />
       </section>
+
+      <Pack title={<Italic text={h.pack.title} />} line={h.pack.line} items={h.pack.items}>
+        <Arrow href={h.pack.link.href}>{h.pack.link.label}</Arrow>
+      </Pack>
 
       <section className="sec g sandb" data-bg="sand">
         <Dapple at="nums" flip />

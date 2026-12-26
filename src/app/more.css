@@ -1421,3 +1421,94 @@ i.ar{display:inline-flex;font-style:normal;vertical-align:-.22em}
 .caddr{font-style:normal;display:grid;font-size:clamp(20px,1.9vw,28px);line-height:1.25;margin:6px 0 12px}
 .caddr span:last-child{color:var(--soft)}
 .csoc{margin:14px 0 0}
+
+/* ---------- the owner's Judas tree branches (they enter from the right, mirrored) ---------- */
+.cut--hero[data-art=judas-hang]{--cw:min(31vw,580px);top:-9%;right:-5vw}
+.cut--hres[data-art=judas-long]{--cw:min(38vw,640px);top:-7vw;right:-5vw}
+.cut--phead[data-art=judas-hang],.cut--pjhero[data-art=judas-hang]{--cw:min(25vw,440px);top:max(96px,7vw);right:-4vw}
+.cut--phead[data-art=judas-long]{--cw:min(31vw,560px);top:max(100px,7.4vw);right:-7.5vw}
+@media(max-width:700px){
+  .cut--hero[data-art=judas-hang]{--cw:52vw;top:2%;right:-14vw}
+  .cut--hres[data-art=judas-long]{--cw:58vw;top:-15vw;right:-14vw}
+  .cut--phead[data-art=judas-hang],.cut--pjhero[data-art=judas-hang]{--cw:34vw;top:70px;right:-14vw}
+  .cut--phead[data-art=judas-long]{--cw:56vw;top:84px;right:-16vw}
+}
+
+/* ---------- cleared renders: the whole building stays in the window, under a shallow arch ---------- */
+.phero .ph.arch.cgi-hero{aspect-ratio:4/3;height:auto;width:min(100%,120vh);margin-inline:auto!important;border-radius:50% 50% 0 0/26% 26% 0 0!important}
+.ph.cgi-card .img{object-position:44% 50%}
+.ph.cgi-card .mood-cap{left:0;right:0;max-width:none;text-align:center}
+.ph.cgi-card::after,.ph.cgi-hero::after{content:"";position:absolute;inset:auto 0 0;height:26%;background:linear-gradient(180deg,rgba(20,12,6,0),rgba(20,12,6,.55));pointer-events:none}
+.gla-note{position:absolute;left:max(4vw,16px);bottom:14px;margin:0;font-size:13px;color:rgba(255,255,255,.88);text-shadow:0 1px 10px rgba(0,0,0,.5)}
+@media(max-width:700px){.phero .ph.arch.cgi-hero{aspect-ratio:1/1;width:100%;border-radius:50% 50% 0 0/20% 20% 0 0!important}.gla-note{bottom:auto;top:clamp(74px,10.6vh,98px);font-size:12px}
+  /* the card covers the lower half on a phone, so a render sits in the part that stays in view */
+  .gla:has(.gla-note) .gla-pic .ph img.img{height:64%;object-position:24% 50%}}
+.amen-pic .ph.archs{overflow:hidden}
+.amen-ic.amen-v{display:block;transform:none}
+.amen-v img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:var(--x) var(--y);transform-origin:var(--x) var(--y);transform:scale(calc(var(--z)*1.12));transition:transform 1.8s var(--e)}
+.amen-v.on img{transform:scale(var(--z))}
+.amen-pic .ph.archs::after{content:"";position:absolute;inset:auto 0 0;height:22%;background:linear-gradient(180deg,rgba(20,12,6,0),rgba(20,12,6,.6));pointer-events:none}
+.amen-pic .ph figcaption{z-index:1;color:#fff}
+
+/* ---------- pack light (Home): a still life around two words ---------- */
+.pk{position:relative;background:var(--bg);overflow:clip}
+.pk-st{position:relative;height:max(66vw,680px);max-height:1240px}
+.pk-h{position:absolute;left:0;right:0;top:46%;translate:0 -50%;display:flex;justify-content:center;align-items:baseline;z-index:2;pointer-events:none}
+.pk-t{font:400 clamp(72px,15vw,290px)/.9 var(--f-display),serif;letter-spacing:-.02em;white-space:nowrap}
+.pk-t em{font-family:var(--f-serif),serif;font-style:italic;letter-spacing:-.03em}
+.pk-o{display:block;width:clamp(34px,6.2vw,120px);margin-left:1vw;translate:0 6%;filter:drop-shadow(0 10px 12px rgba(120,60,10,.22))}
+.pk-o img{display:block;width:100%;height:auto}
+.pk-l{list-style:none;margin:0;padding:0}
+.pk-i{position:absolute;margin:0;z-index:1;width:var(--w);left:var(--l);top:var(--t)}
+.pk-m{display:block;will-change:transform}
+.pk-m img{display:block;width:100%;height:auto;rotate:var(--r);filter:drop-shadow(0 22px 22px rgba(70,40,20,.2));transition:rotate .9s var(--e),scale .9s var(--e)}
+.pk-i:hover .pk-m img{rotate:calc(var(--r)*.35);scale:1.04}
+.pk-i p{margin:0;font-size:14px;line-height:1.45;color:var(--soft);max-width:22ch}
+.pk-i b{display:block;font:400 clamp(20px,1.7vw,27px)/1.2 var(--f-serif),serif;font-style:italic;color:var(--ink)}
+.pk-i--surfboard{--w:min(11.4vw,215px);--l:8vw;--t:7%;--r:-13deg}
+.pk-i--sunglasses{--w:min(25vw,470px);--l:58vw;--t:9%;--r:9deg;z-index:3}
+.pk-i--fig{--w:min(9.4vw,176px);--l:35vw;--t:63%;--r:-12deg;z-index:3}
+.pk-i--flipflops{--w:min(16vw,300px);--l:74vw;--t:59%;--r:17deg}
+.pk-i--surfboard p{position:absolute;left:112%;top:4%;width:18ch}
+.pk-i--sunglasses p{position:absolute;right:104%;top:18%;width:22ch;text-align:right}
+.pk-i--fig p{position:absolute;left:114%;bottom:6%;width:22ch}
+.pk-i--flipflops p{position:absolute;right:112%;bottom:4%;width:20ch;text-align:right}
+.pk-end{position:absolute;left:max(4vw,16px);bottom:5%;z-index:2}
+.pk-end p{margin:0 0 6px;max-width:24ch}
+@media(max-width:700px){
+  .pk-st{height:232vw;max-height:none;min-height:0}
+  .pk-h{top:43%}
+  .pk-t{font-size:18.5vw}
+  .pk-o{width:8.6vw;margin-left:1.4vw}
+  .pk-i--surfboard{--w:21vw;--l:8vw;--t:5%;--r:-9deg}
+  .pk-i--sunglasses{--w:50vw;--l:44vw;--t:7%;--r:8deg}
+  .pk-i--fig{--w:22vw;--l:9vw;--t:51%;--r:-10deg}
+  .pk-i--flipflops{--w:34vw;--l:58vw;--t:50%;--r:13deg}
+  .pk-i--sunglasses p{position:static;margin:22px 0 0;width:auto;max-width:none;text-align:right;padding-right:2vw}
+  .pk-i--surfboard p{left:134%;top:67%}
+  .pk-i--fig p{left:-4vw;top:calc(100% + 16px);bottom:auto;width:40vw}
+  .pk-i--flipflops p{right:auto;left:0;width:36vw;top:calc(100% + 18px);bottom:auto;text-align:left}
+  .pk-end{bottom:4%}
+}
+
+/* ---------- two old arches on one ground line (About) ---------- */
+.acs{position:relative;overflow:hidden;padding-block:clamp(72px,10vw,170px)}
+.acs-in{position:relative;display:grid;grid-template-columns:minmax(0,27fr) minmax(0,40fr) minmax(0,33fr);gap:clamp(18px,3vw,56px);align-items:end}
+.acs-f{margin:0;position:relative}
+.acs-f>div{position:relative;overflow:hidden}
+.acs-f>div::before{content:"";position:absolute;left:0;right:0;bottom:0;height:9%;background:radial-gradient(50% 100% at 50% 100%,rgba(92,62,36,.42),rgba(92,62,36,0))}
+.acs-f img{position:relative;display:block;width:100%;height:auto}
+.acs-f svg{position:absolute;inset:0;width:100%;height:100%}
+.acs-f path{fill:none;stroke:var(--sun);stroke-width:2.5px;vector-effect:non-scaling-stroke}
+.acs-f figcaption{margin-top:14px}
+.acs-f--r figcaption{text-align:right}
+.acs-c{align-self:center;text-align:center;justify-self:center;padding-bottom:clamp(40px,6vw,110px)}
+.acs-c .bigt{font-size:clamp(46px,6.4vw,124px);margin:14px 0 24px}
+.acs-c .soft{margin-inline:auto;max-width:36ch}
+.acs-g{position:absolute;left:max(4vw,16px);right:max(4vw,16px);bottom:36px;height:1px;background:var(--ink);transform-origin:left}
+@media(max-width:700px){
+  .acs-in{grid-template-columns:minmax(0,45fr) minmax(0,55fr);gap:44px 12px}
+  .acs-c{grid-column:1/-1;grid-row:1;padding:0}
+  .acs-c .bigt{font-size:15vw}
+}
+@media(min-width:701px) and (max-width:1100px){.pk-i--fig p{width:13ch}.pk-i--flipflops p{width:15ch}}

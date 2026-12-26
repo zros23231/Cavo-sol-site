@@ -13,7 +13,7 @@ export const metadata: Metadata = seo({ path: '/living-in-limassol/', title: 'Li
 export default function Limassol() {
   return (
     <>
-      <PageHead art="blossom" crumb="Living in Limassol" title={<Italic text={L.title} />} lede={L.lede} />
+      <PageHead art="judas-long" crumb="Living in Limassol" title={<Italic text={L.title} />} lede={L.lede} />
 
       <div className="marq" aria-hidden="true">
         {[0, 1].map((row) => (
