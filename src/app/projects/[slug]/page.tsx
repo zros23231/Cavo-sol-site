@@ -139,6 +139,20 @@ export default async function ProjectPage({ params }: Props) {
           </div>
           <StegaTwin project={p.slug} height={620} loadLabel={`Explore ${p.name} in 3D`} />
         </section>
+      ) : p.twin?.enabled && p.twin.model ? (
+        <section className="sec g" data-bg="light" id="in-3d" aria-labelledby="t3d">
+          <div className="sechead bighead">
+            <h2 className="bigt bigt-s" id="t3d">
+              The building <em>in 3D</em>
+            </h2>
+          </div>
+          <a className="mtw-door" href={`/projects/${p.slug}/explore/`} aria-label={`Open ${p.name} in 3D`}>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src={`${p.twin.model}/still.webp`} alt={`${p.name} seen from the street corner, in the 3D view`} width={1600} height={1100} loading="lazy" />
+            <span>Turn the building</span>
+          </a>
+          <p className="cgi">{p.twin.note}</p>
+        </section>
       ) : null}
 
       {pay && (

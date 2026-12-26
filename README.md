@@ -12,8 +12,9 @@ Workers static assets, with one small Worker route for the enquiry form.
   layer styling and later additions.
 - `src/components/era.ts` + `Motion.tsx`: page transitions, loader, reveals,
   parallax, header colour switching, scroll rail, magnetic buttons, sliders.
-- `src/components/Explorer.tsx` + `twin/scene.ts`: the 3D residence selector
-  (`/projects/<slug>/explore/`). Stand-in model until the real one is cleared.
+- `src/components/ModelTwin.tsx` + `twin/sol.ts`: the 3D page
+  (`/projects/<slug>/explore/`), the architect's model beside the real homes. How
+  the model file is made: `scripts/twin/README.md`.
 - `worker/index.ts`: `POST /api/enquire` saves to D1 (`enquiries` table) and
   emails the team once the `send_email` binding is switched on (needs the
   Workers Paid plan and Email Service onboarding; see `wrangler.jsonc`).

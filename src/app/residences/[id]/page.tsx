@@ -176,7 +176,7 @@ export default async function ResidencePage({ params }: Props) {
             </Prefill>
             <SaveButton id={h.id} label={`residence ${h.code}`} big />
           </div>
-          {p.twin?.enabled && stegaTwin(p.slug) ? (
+          {p.twin?.enabled && (p.twin.model || stegaTwin(p.slug)) ? (
             <p className="rz-3d">
               <Arrow href={`/projects/${p.slug}/explore/?r=${encodeURIComponent(h.code)}`}>See No. {h.code} in the 3D building</Arrow>
             </p>

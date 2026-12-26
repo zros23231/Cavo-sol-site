@@ -13,6 +13,7 @@ import { indexing } from '@/lib/seo'
 
 import './site.css'
 import './more.css'
+import './twin.css'
 import { Ld, siteLd } from '@/components/Ld'
 
 const display = Italiana({

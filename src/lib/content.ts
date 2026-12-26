@@ -5,30 +5,8 @@ import postsJson from '@content/posts.json'
 import projectsJson from '@content/projects.json'
 import residencesJson from '@content/residences.json'
 import settingsJson from '@content/settings.json'
-import twinSampleJson from '@content/twin-sample.json'
 
 export type Status = 'available' | 'reserved' | 'sold'
-
-/** A unit in the stand-in 3D explorer. Sample data only (content/twin-sample.json) until the real twin is cleared. */
-export type SampleUnit = {
-  code: string
-  project: string
-  floor: number
-  slot: number
-  type: string
-  beds: number
-  baths: number
-  area: number
-  terrace: number
-  facing: string
-  status: Status
-  price: number
-  showPrice: boolean
-  floorPlan: string | null
-  interior: string[]
-  views: string[]
-  tour: string | null
-}
 
 /** A floor layout shared by several residences: rooms, sizes and the plan drawings. */
 export type Layout = {
@@ -84,17 +62,13 @@ export type Residence = {
   stegaUnitId?: string
 }
 
-export type Poi = { title: string; text: string; opens: string; pos: [number, number, number] }
 
 export type Twin = {
   enabled: boolean
+  /** Folder of the project's 3D model (building.glb, stucco.webp, deck.webp, still.webp). */
   model: string | null
-  standIn: boolean
-  latitude: number
-  northAngle: number
-  start: { angle: number; distance: number; tilt: number }
-  pois: Poi[]
-  sampleNote?: string
+  /** Said under the 3D view: what is illustrative. */
+  note: string
 }
 
 export type Project = {
@@ -202,7 +176,6 @@ export const settings = settingsJson as Settings
 export const pages = pagesJson
 export const projects = (projectsJson as Project[]).slice().sort((a, b) => a.number - b.number)
 export const residences = residencesJson as Residence[]
-export const twinSample = twinSampleJson as SampleUnit[]
 export const posts = (postsJson as Post[]).slice().sort((a, b) => b.date.localeCompare(a.date))
 /** posts that are real entries, not layout samples; the journal shows in menus only when there is one */
 export const livePosts = posts.filter((p) => !p.sample)
@@ -210,7 +183,6 @@ export const livePosts = posts.filter((p) => !p.sample)
 export const announcedProjects = projects.filter((p) => p.announced)
 export const featuredProject = projects.find((p) => p.featured && p.announced) ?? announcedProjects[0]
 export const getProject = (slug: string) => announcedProjects.find((p) => p.slug === slug)
-export const twinSampleOf = (slug: string) => twinSample.filter((r) => r.project === slug)
 
 /** A residence joined with its project and layout, ready for cards and pages. */
 export type Home = Residence & { id: string; p: Project; l: Layout }
