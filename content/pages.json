@@ -122,7 +122,37 @@
           "label": "How buying works"
         }
       }
-    ]
+    ],
+    "pack": {
+      "title": "Pack *light*",
+      "line": "And an orange for the road. The island has the rest.",
+      "link": {
+        "href": "/residences/",
+        "label": "Choose where to unpack"
+      },
+      "items": [
+        {
+          "art": "surfboard",
+          "name": "Surfboard",
+          "note": "Wind permitting."
+        },
+        {
+          "art": "sunglasses",
+          "name": "Sunglasses",
+          "note": "Over 300 sunny days a year."
+        },
+        {
+          "art": "fig",
+          "name": "A fig",
+          "note": "Best in August, off the tree."
+        },
+        {
+          "art": "flipflops",
+          "name": "Flip-flops",
+          "note": "The sea is about 1.2 km from Sol Marina."
+        }
+      ]
+    }
   },
   "projects": {
     "title": "Projects",
@@ -236,6 +266,13 @@
       "image": "/media/mood/14-gallery-promenade.webp",
       "place": "Cyprus",
       "line": "A few homes at a time, each one drawn around the light."
+    },
+    "arches": {
+      "label": "Why the arch",
+      "title": "The island drew it *first.*",
+      "text": "Chapels, mosques, doorways, courtyards: in Cyprus the arch has long marked the way in. Every Cavo Sol project is drawn inside one.",
+      "left": "A whitewashed chapel",
+      "right": "An old stone mosque"
     }
   },
   "limassol": {

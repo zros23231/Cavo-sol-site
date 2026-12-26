@@ -15,9 +15,9 @@
       "Sol Marina is a small building of eight two-bedroom residences in Agios Ioannis, Limassol, about 1.2 km from the sea.",
       "Each floor holds two mirrored homes of about 89 m², with two bathrooms, an open kitchen, dining and living room, and a 15 m² balcony along the living room. Cars park under the building."
     ],
-    "heroImage": null,
+    "heroImage": "/media/renders/sol-marina/01-exterior.webp",
     "cardImage": "/media/mood/07-sol-marina-table.webp",
-    "heroCaption": "Computer-generated image, indicative only.",
+    "heroCaption": "The building from the corner of the street. Computer-generated image, indicative only.",
     "heroMood": "/media/mood/17-limassol-sea.webp",
     "heroMoodCaption": "Mood picture: the Limassol shore at sunset, about 1.2 km from the site.",
     "residencesCount": 8,
@@ -163,7 +163,7 @@
     "pins": [],
     "architecture": {
       "title": "The *architecture*",
-      "text": "A small building with a calm rhythm: parking under the building, then four floors with two mirrored homes on each. Every living room opens onto a 15 m² balcony. Renders follow once they are cleared.",
+      "text": "A small building with a calm rhythm: soft corners, long balconies, parking under the building, then four floors with two mirrored homes on each. Every living room opens onto a 15 m² balcony.",
       "caption": "Typical floor, floors 1 to 4: Residence A on the left, Residence B on the right.",
       "image": "/media/plans/sol-marina/floor.webp",
       "kind": "plan"
@@ -292,7 +292,7 @@
     },
     "glance": {
       "title": "At a *glance*",
-      "image": "/media/mood/11-penthouse.webp",
+      "image": "/media/renders/sol-marina/02-aerial.webp",
       "facts": [
         {
           "k": "Residences",
@@ -326,9 +326,21 @@
       "link": {
         "href": "#residences",
         "label": "See every residence"
-      }
+      },
+      "note": "Computer-generated image, indicative only."
     },
-    "renders": [],
+    "renders": [
+      {
+        "image": "/media/renders/sol-marina/01-exterior.webp",
+        "caption": "The building from the corner of the street",
+        "kind": "exterior"
+      },
+      {
+        "image": "/media/renders/sol-marina/02-aerial.webp",
+        "caption": "The roof terraces from above",
+        "kind": "aerial"
+      }
+    ],
     "stegaShow": {
       "page": false,
       "map": false,
@@ -336,7 +348,28 @@
       "tours": false,
       "finishes": false,
       "reserve": false
-    }
+    },
+    "amenityViews": [
+      {
+        "image": "/media/renders/sol-marina/01-exterior.webp",
+        "x": 52,
+        "y": 88,
+        "zoom": 2.1
+      },
+      null,
+      {
+        "image": "/media/renders/sol-marina/01-exterior.webp",
+        "x": 70,
+        "y": 52,
+        "zoom": 2.2
+      },
+      {
+        "image": "/media/renders/sol-marina/01-exterior.webp",
+        "x": 52,
+        "y": 45,
+        "zoom": 1
+      }
+    ]
   },
   {
     "slug": "n2",

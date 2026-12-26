@@ -699,8 +699,10 @@ export function Motion({ places = {} }: { places?: Record<string, string> }) {
       }
       // arch windows open from a narrow arch as they scroll in, picture drifts inside (the hero is already open: the intro lands on it)
       for (const a of root.querySelectorAll('.ph.arch:not(.heroimg),.ph.archs')) {
-        G.fromTo(a, { clipPath: 'inset(26% 24% 0% 24% round 50vw 50vw 0 0)' }, {
-          clipPath: 'inset(0% 0% 0% 0% round 50vw 50vw 0 0)',
+        // a render keeps its whole building in view: a shallower dome (same shape as .cgi-hero in more.css)
+        const dome = a.classList.contains('cgi-hero') ? '50% 50% 0% 0% / 26% 26% 0% 0%' : '50vw 50vw 0 0'
+        G.fromTo(a, { clipPath: `inset(26% 24% 0% 24% round ${dome})` }, {
+          clipPath: `inset(0% 0% 0% 0% round ${dome})`,
           ease: 'none',
           scrollTrigger: { trigger: a, start: 'top 95%', end: 'top 35%', scrub: 0.6 },
         })

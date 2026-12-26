@@ -8,6 +8,10 @@ import type { CSSProperties } from 'react'
 const ART = {
   // where the branch enters its picture: it sways from there
   blossom: { w: 1306, h: 1398, origin: '92% 2%' },
+  // the owner's Judas tree branches (Dec 2026): one that hangs, one that reaches across, one that climbs
+  'judas-hang': { w: 1200, h: 1204, origin: '0% 25%' },
+  'judas-long': { w: 1200, h: 592, origin: '0% 7%' },
+  'judas-rise': { w: 1200, h: 1247, origin: '86% 96%' },
   almond: { w: 901, h: 1169, origin: '96% 1%' },
   bougainvillea: { w: 1105, h: 960, origin: '30% 100%' },
 } as const

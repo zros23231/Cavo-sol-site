@@ -125,6 +125,9 @@ export type Project = {
   typesNote?: string
   amenities?: string[]
   amenitiesNote?: string
+  /** Where on a cleared render each amenity shows (same order as amenities); null keeps its icon.
+   *  x and y: the point looked at, in % of the picture; zoom: how close. */
+  amenityViews?: ({ image: string; x: number; y: number; zoom: number } | null)[]
   mapImage?: string | null
   /** Rough position for the island map (longitude, latitude). */
   geo?: { lon: number; lat: number }
@@ -143,7 +146,7 @@ export type Project = {
   /** Which Stega pieces the site shows for this project. Each stays off until Stega really serves it. */
   stegaShow?: StegaShow
   /** Key confirmed facts on a held picture; values count up. */
-  glance?: { title: string; image: string; alt?: string; facts: { k: string; v: number; unit?: string; note?: string }[]; link?: { href: string; label: string } }
+  glance?: { title: string; image: string; alt?: string; note?: string; facts: { k: string; v: number; unit?: string; note?: string }[]; link?: { href: string; label: string } }
   seo?: { title?: string; description?: string }
 }
 

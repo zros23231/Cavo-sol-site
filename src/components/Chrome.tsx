@@ -324,7 +324,7 @@ export function Footer() {
             © {new Date().getFullYear()} {settings.legalName}
           </span>
           <span className="moodnote">
-            Pictures are mood images, not photographs of our developments.
+            Pictures are mood images and computer-generated views, not photographs of our developments.
           </span>
           <span className="fpartner">
             <span>Technology partner</span>

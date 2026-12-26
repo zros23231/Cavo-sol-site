@@ -1,3 +1,4 @@
+import type { CSSProperties } from 'react'
 import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 
@@ -15,6 +16,7 @@ import { StegaLinks } from '@/components/StegaLinks'
 import { stegaPlaceLinks } from '@/lib/stegaPaths'
 import { stegaTwin } from '@/lib/stega'
 import { StegaTwin } from '@/components/StegaTwin'
+import { srcSet } from '@/lib/img'
 import { seo } from '@/lib/seo'
 import { Ld, projectLd } from '@/components/Ld'
 
@@ -38,6 +40,7 @@ export default async function ProjectPage({ params }: Props) {
   if (!p) notFound()
   const hs = homesOf(p.slug).sort((a, b) => a.floor - b.floor || a.code.localeCompare(b.code))
   const pay = p.payment
+  const view = (i: number) => p.amenityViews?.[i] ?? null
   // real photographs first, then renders (each marked CGI): exterior and aerial, then interiors
   const order = { aerial: 0, exterior: 1, interior: 2 } as const
   const pics = [
@@ -48,7 +51,7 @@ export default async function ProjectPage({ params }: Props) {
     <>
       <Ld data={projectLd(p, homesOf(p.slug).length)} />
       <section className="phero g" data-bg="light">
-        <Cutout art="blossom" at="pjhero" tilt={-4} sway={7} depth={0.5} eager />
+        <Cutout art="judas-hang" at="pjhero" flip="x" tilt={3} sway={7} depth={0.5} eager />
         <Crumb items={[['Cavo Sol', '/'], ['Projects', '/projects/'], [`N°${p.number}`]]} />
         <h1 className="pmark" style={{ margin: '28px 0 0' }}>
           <Lockup emblem={p.emblem} name={p.name} sub={p.byline} />
@@ -79,11 +82,11 @@ export default async function ProjectPage({ params }: Props) {
           </div>
         )}
         <Ph
-          className={`arch pinned${!p.heroImage && p.heroMood ? ' mood' : ''}`}
+          className={`arch pinned${p.heroImage ? ' cgi-hero' : p.heroMood ? ' mood' : ''}`}
           sizes="100vw"
           src={p.heroImage ?? p.heroMood}
           caption={p.heroImage ? p.heroCaption : (p.heroMoodCaption ?? p.heroCaption)}
-          style={{ height: 'clamp(320px,70vh,820px)', marginTop: 'clamp(24px,3vw,40px)' }}
+          style={{ height: p.heroImage ? undefined : 'clamp(320px,70vh,820px)', marginTop: 'clamp(24px,3vw,40px)' }}
         >
           {p.heroImage ? (
             <>
@@ -121,7 +124,7 @@ export default async function ProjectPage({ params }: Props) {
       </section>
 
       {p.glance ? (
-        <Glance name={p.name} title={<Italic text={p.glance.title} />} image={p.glance.image} alt={p.glance.alt} facts={p.glance.facts}>
+        <Glance name={p.name} title={<Italic text={p.glance.title} />} image={p.glance.image} alt={p.glance.alt} note={p.glance.note} facts={p.glance.facts}>
           {p.glance.link ? <Arrow href={p.glance.link.href}>{p.glance.link.label}</Arrow> : null}
         </Glance>
       ) : null}
@@ -242,13 +245,26 @@ export default async function ProjectPage({ params }: Props) {
           <div className="amen-pic">
             <Ph className="archs">
               {p.amenities.map((a, i) => (
-                <span key={`i${a}`} className={`amen-ic${i ? '' : ' on'}`} aria-hidden="true">
-                  <Icon name={iconFor(a, 'home')} />
+                <span key={`i${a}`} className={`amen-ic${view(i) ? ' amen-v' : ''}${i ? '' : ' on'}`} aria-hidden="true">
+                  {view(i) ? (
+                    // eslint-disable-next-line @next/next/no-img-element
+                    <img
+                      src={view(i)!.image}
+                      srcSet={srcSet(view(i)!.image)}
+                      sizes={`(max-width: 991px) ${Math.round(100 * view(i)!.zoom)}vw, ${Math.round(60 * view(i)!.zoom)}vw`}
+                      alt=""
+                      loading="lazy"
+                      decoding="async"
+                      style={{ '--x': `${view(i)!.x}%`, '--y': `${view(i)!.y}%`, '--z': view(i)!.zoom } as CSSProperties}
+                    />
+                  ) : (
+                    <Icon name={iconFor(a, 'home')} />
+                  )}
                 </span>
               ))}
               {p.amenities.map((a, i) => (
                 <figcaption key={a} className={i ? '' : 'on'}>
-                  {a}, photograph to come
+                  {view(i) ? CGI : a}
                 </figcaption>
               ))}
             </Ph>

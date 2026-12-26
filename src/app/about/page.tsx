@@ -2,7 +2,7 @@ import type { Metadata } from 'next'
 
 import { Note, PageHead, Ph } from '@/components/bits'
 import { Icon, type IconName } from '@/components/icons'
-import { ArchOpen, Dapple } from '@/components/Layers'
+import { ArchOpen, Arches, Dapple } from '@/components/Layers'
 import { pages } from '@/lib/content'
 import { Italic, plain } from '@/lib/text'
 import { seo } from '@/lib/seo'
@@ -32,6 +32,7 @@ export default function About() {
           </div>
         </div>
       </section>
+      <Arches label={a.arches.label} title={<Italic text={a.arches.title} />} text={a.arches.text} left={a.arches.left} right={a.arches.right} />
       {a.archOpen ? <ArchOpen words={a.archOpen.words} image={a.archOpen.image} place={a.archOpen.place} line={a.archOpen.line} /> : null}
       <section className="sec g dark" style={{ paddingTop: 'clamp(56px,8vw,120px)' }} data-bg="dark">
         <h2 className="cap" style={{ margin: '0 0 20px' }}>
