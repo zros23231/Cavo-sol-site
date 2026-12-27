@@ -7,6 +7,7 @@ import { Icon } from './icons'
 import { small } from '@/lib/img'
 import { HeartMark } from './Details'
 import { CyprusNow } from './CyprusNow'
+import { LanguagePick, LanguageRow } from './Language'
 import { t, u } from '@/lib/i18n'
 
 const nav = () => {
@@ -53,7 +54,7 @@ const nav = () => {
 }
 
 export function Header() {
-  const langs = settings.languages as string[]
+  const langs = settings.languages
   const main = announcedProjects[0]
   return (
     <>
@@ -100,15 +101,7 @@ export function Header() {
               </a>
             </span>
           </div>
-          {langs.length > 1 && (
-            <div className="lang" role="group" aria-label={t('Language')}>
-              {langs.map((l) => (
-                <button type="button" key={l} aria-pressed={l === 'en'}>
-                  {{ en: 'EN', el: 'ΕΛ', ru: 'RU' }[l]}
-                </button>
-              ))}
-            </div>
-          )}
+          {langs.length > 1 ? <LanguagePick languages={langs} /> : null}
           <button type="button" id="mopen" aria-expanded="false" aria-controls="menu" data-roll="">
             <span className="lt">{t('Menu')}</span>
             <span className="mi" aria-hidden="true">
@@ -168,6 +161,7 @@ export function Header() {
             <span className="m-cap" id="mcap" />
           </div>
         </div>
+        {langs.length > 1 ? <LanguageRow languages={langs} /> : null}
         <div className="bot cap">
           <CyprusNow mode="menu" city={settings.city} greetings={settings.greetings} />
           <a href={`mailto:${settings.email}`}>{settings.email}</a>

@@ -15,6 +15,7 @@ import { indexing } from '@/lib/seo'
 import './site.css'
 import './more.css'
 import './details.css'
+import './i18n.css'
 import { Ld, siteLd } from '@/components/Ld'
 import { LANGUAGE, LOCALE, RTL, t } from '@/lib/i18n'
 

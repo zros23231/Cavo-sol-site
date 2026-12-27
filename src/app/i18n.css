@@ -1,0 +1,41 @@
+/* Languages: the switcher, and what each language's letters need. Loaded last.
+   Arabic is mirrored by rtlcss (postcss.config.mjs), so everything here is written left to right too. */
+
+/* ---------- the switcher ---------- */
+.lang{position:relative;display:block;margin-top:-8px}
+.hr .lang-b{display:inline-flex;align-items:center;gap:7px;color:var(--ink);font:400 14px/1 var(--f-sans),sans-serif;letter-spacing:.06em}
+.lang-b .ic{width:18px;height:18px;transition:rotate var(--dur-m) var(--out)}
+.lang-b:hover .ic,.lang.on .lang-b .ic{rotate:180deg}
+.lang-l{position:absolute;right:-14px;top:calc(100% + 4px);z-index:2;width:max-content;min-width:168px;padding:8px;background:var(--bg);color:var(--ink);border:1px solid var(--hair);border-radius:22px;box-shadow:0 22px 44px -24px rgba(40,22,10,.45);opacity:0;visibility:hidden;translate:0 -8px;transition:opacity var(--dur-s) var(--out),translate var(--dur-s) var(--out),visibility 0s var(--dur-s)}
+.lang.on .lang-l{opacity:1;visibility:visible;translate:0 0;transition-delay:0s}
+.lang ul,.lang-row ul{list-style:none;margin:0;padding:0}
+.lang li a{display:flex;align-items:center;justify-content:space-between;gap:20px;min-height:44px;padding:0 14px;border-radius:14px;font:400 16px/1.2 var(--f-sans),sans-serif;letter-spacing:0;transition:background-color var(--dur-s) var(--out)}
+.lang li a:hover{background:color-mix(in srgb,var(--sun) 12%,transparent)}
+.lang li a[aria-current]::after,.lang-row a[aria-current]::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--sun);flex:none}
+header[data-on=sun] .lang li a[aria-current]::after{background:#fff}
+header.solid .lang-b{background:var(--bg);border-radius:999px;padding:8px 14px;box-shadow:0 0 0 1px var(--hair)}
+.lang-row ul{display:flex;flex-wrap:wrap;gap:4px clamp(20px,2.4vw,36px)}
+.lang-row a{display:inline-flex;align-items:center;gap:9px;min-height:44px;font:400 16px/1.2 var(--f-sans),sans-serif;color:var(--soft);transition:color var(--dur-s) var(--out)}
+.lang-row a:hover,.lang-row a[aria-current]{color:var(--ink)}
+.menu:has(.lang-row){grid-template-rows:auto 1fr auto auto}
+.lang-row{padding-bottom:14px}
+@media(max-width:991px){.lang{margin-top:0}}
+@media(max-width:700px){.lang{display:none}}
+@media print{.lang{display:none}}
+
+/* ---------- typefaces: Latin names and codes keep the site's own faces, the rest falls to the language's ---------- */
+html[lang=el]{--f-display:var(--f-bodoni),var(--f-didot);--f-serif:var(--f-bodoni),var(--f-notod);--f-sans:var(--f-jost),var(--f-comm)}
+html[lang=ru]{--f-display:var(--f-forum);--f-serif:var(--f-bodoni),var(--f-playfair);--f-sans:var(--f-jost)}
+html[lang=ar]{--f-display:var(--f-bodoni),var(--f-messiri);--f-serif:var(--f-bodoni),var(--f-messiri);--f-sans:var(--f-jost),var(--f-alex)}
+/* a language named in its own letters, on a page in another */
+.lang-l a,.lang-row a,.toast{font-family:var(--f-sans),system-ui,sans-serif}
+
+/* ---------- Greek and Russian: longer words, looser capitals ---------- */
+html:is([lang=el],[lang=ru]) :is(h1,h2,h3,.ptitle){overflow-wrap:break-word;hyphens:manual}
+html:is([lang=el],[lang=ru]) :is(.cap,.t5s,.hr-sub,.cm-t){letter-spacing:.14em}
+
+/* ---------- Arabic: letters join, so nothing is spaced out, slanted or cut tight ---------- */
+html[lang=ar] body :is(*,*::before,*::after){letter-spacing:0!important;font-style:normal!important}
+html[lang=ar] :is(h1,h2,h3,h4,.ptitle,.hbig,.lede,.statement){line-height:1.35}
+html[lang=ar] body{line-height:1.8}
+html[lang=ar] svg{direction:ltr}

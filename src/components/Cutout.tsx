@@ -1,5 +1,7 @@
 import type { CSSProperties } from 'react'
 
+import { DIR, RTL } from '@/lib/i18n'
+
 // Branches that hang into the page: Cypriot blossom, almond and bougainvillea cut out on transparent
 // pictures. Each placement turns, tilts and sizes the branch its own way (CSS: .cut--<at>); era.ts moves
 // it with the scroll and the pointer, and it sways on its own clock while it is near the screen.
@@ -41,7 +43,8 @@ export function Cutout({
   eager?: boolean
 }) {
   const a = ART[art]
-  const fx = flip.includes('x'),
+  // a page that reads right to left hangs its branches from the other side
+  const fx = flip.includes('x') !== RTL,
     fy = flip.includes('y')
   // the attachment point after the mirror: the tilt turns around it on screen
   const [ox, oy] = a.origin.split(' ').map(parseFloat)
@@ -49,7 +52,7 @@ export function Cutout({
   const style = {
     '--fx': fx ? -1 : 1,
     '--fy': fy ? -1 : 1,
-    '--tilt': `${tilt}deg`,
+    '--tilt': `${tilt * DIR}deg`,
     '--sway': `${sway}s`,
     '--delay': `${-Math.abs(delay)}s`,
     '--origin': a.origin,

@@ -18,11 +18,11 @@ export const DIR = RTL ? -1 : 1
 export const BASE = LOCALE === 'en' ? '' : `/${LOCALE}`
 
 /** Each language as its own readers write it, with its short form for the header. */
-export const LANGUAGE: Record<Locale, { name: string; short: string; og: string }> = {
-  en: { name: 'English', short: 'EN', og: 'en_GB' },
-  el: { name: 'Ελληνικά', short: 'ΕΛ', og: 'el_GR' },
-  ru: { name: 'Русский', short: 'RU', og: 'ru_RU' },
-  ar: { name: 'العربية', short: 'ع', og: 'ar_EG' },
+export const LANGUAGE: Record<Locale, { name: string; short: string; og: string; /** offered, in that language, to a visitor whose browser speaks it */ offer: string }> = {
+  en: { name: 'English', short: 'EN', og: 'en_GB', offer: 'This site is also in English.' },
+  el: { name: 'Ελληνικά', short: 'ΕΛ', og: 'el_GR', offer: 'Η ιστοσελίδα υπάρχει και στα ελληνικά.' },
+  ru: { name: 'Русский', short: 'RU', og: 'ru_RU', offer: 'Сайт есть и на русском.' },
+  ar: { name: 'العربية', short: 'ع', og: 'ar_EG', offer: 'الموقع متاح بالعربية أيضًا.' },
 }
 
 // a number with its own word forms: {"one": "...", "few": "...", "many": "...", "other": "..."}

@@ -196,7 +196,9 @@ html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!
 .pin .count{position:absolute;right:max(4vw,16px);top:0;font-size:14px;color:var(--soft)}
 /* on a phone the pinned gallery fills the screen while it slides, so nothing of the next section shows below it */
 @media(max-width:991px){.pin.pin--on{min-height:100vh;min-height:100svh;display:flex;flex-direction:column;justify-content:center}.pin--on .strip figure{flex-basis:74vw}.pin--on .count{position:static;order:-1;align-self:flex-end;height:0;overflow:visible}}
+/*rtl:begin:ignore*/
 .cur{position:fixed;left:0;top:0;z-index:60;width:96px;height:96px;margin:-48px 0 0 -48px;border-radius:50%;background:var(--ink);color:var(--bg);display:grid;place-items:center;font-size:14px;font-weight:400;pointer-events:none;transform:scale(0);opacity:0}
+/*rtl:end:ignore*/
 @media(pointer:coarse){.cur{display:none}}
 .wipe{position:fixed;inset:0;z-index:45;pointer-events:none;background:var(--ink);clip-path:inset(100% 0% 0% 0% round 50vw 50vw 0vw 0vw)}
 .wipe .wm{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);color:var(--bg);font-size:clamp(40px,7vw,90px)}
@@ -234,7 +236,9 @@ a.prow:hover{padding-left:16px}
 .lockup.sm .t5{font-size:clamp(22px,3vw,44px)}
 .arr{font-size:24px;justify-self:end}
 @media(max-width:700px){.prow{grid-template-columns:minmax(0,1fr) 24px}.prow>.cap{display:none}}
+/*rtl:begin:ignore*/
 .hov{position:fixed;left:0;top:0;z-index:14;width:clamp(200px,20vw,300px);aspect-ratio:3/4;pointer-events:none;opacity:0;transform:translate(-50%,-50%) scale(.8)}
+/*rtl:end:ignore*/
 .fam{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(28px,4vw,56px) clamp(16px,3vw,40px);margin-top:clamp(28px,4vw,48px)}
 .fam figure{margin:0;text-align:center}
 .fam svg{width:100%;max-width:140px;aspect-ratio:104/154;display:block;margin:0 auto 14px}
