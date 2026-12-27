@@ -167,7 +167,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
             </span>
             <span className="bvp-t">
               <b>Book a viewing</b>
-              <small>No obligation. {settings.replyTime}</small>
+              <small>Looking is free. {settings.replyTime}</small>
             </span>
           </a>
           <div className="mbar">
@@ -183,7 +183,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
             ) : (
               <a href="#enquire" data-ask="Please call me back." data-via="Phone">
                 <Icon name="phone" />
-                Call back
+                Call me back
               </a>
             )}
           </div>

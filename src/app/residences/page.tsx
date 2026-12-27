@@ -41,7 +41,7 @@ export default function Residences() {
           {
             kind: 'sun' as const,
             big: `${pay.deposit}%`,
-            title: `on reservation, then the balance over ${inWords(pay.months)} months.`,
+            title: `to reserve, then the balance over ${inWords(pay.months)} months.`,
             href: `/projects/${p.slug}/#plan`,
             link: 'See the payment plan',
           },

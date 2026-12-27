@@ -415,7 +415,7 @@ export function Enquire({ email, replyTime, modal = false, onSent }: { email: st
       <div className="send">
         <button type="submit" disabled={state === 'sending'} aria-busy={state === 'sending' ? true : undefined} className="ab ab--ink">
           <span className="ab-fill" aria-hidden="true" />
-          <span className="ab-t">{state === 'sending' ? 'Sending…' : 'Send enquiry'}</span>
+          <span className="ab-t">{state === 'sending' ? 'Sending…' : 'Send'}</span>
           <Door />
         </button>
         <span className="err" role="alert">
@@ -438,14 +438,14 @@ export function Enquire({ email, replyTime, modal = false, onSent }: { email: st
               <path className="ty-arch" d="M2,90 V32 A30,30 0 0 1 62,32 V90" pathLength="1" />
               <path className="ty-hz" d="M2,64 H62" pathLength="1" />
             </svg>
-            <h3>{who ? `Thank you, ${who}.` : 'Thank you.'} We have your enquiry.</h3>
+            <h3>{who ? `Thank you, ${who}.` : 'Thank you.'} We have your message.</h3>
             <ol className="ty-next">
               <li>{replyTime}</li>
               <li>We send you the plans and the payment terms.</li>
               <li>We arrange a viewing on site, at our office or by video call.</li>
             </ol>
             <button type="button" className="lnk" onClick={() => setState('idle')}>
-              <span className="lt">Send another</span> <Ar />
+              <span className="lt">Send another message</span> <Ar />
             </button>
           </>
         )}

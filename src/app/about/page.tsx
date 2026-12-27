@@ -66,7 +66,7 @@ export default function About() {
                   <span className="tport-ic" aria-hidden="true">
                     <Icon name={(r.icon ?? 'arch') as IconName} />
                   </span>
-                  <span className="tport-n">Portrait to come</span>
+                  <span className="tport-n">Portrait coming soon</span>
                 </Ph>
               )}
               <figcaption>

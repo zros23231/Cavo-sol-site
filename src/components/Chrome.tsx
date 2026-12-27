@@ -176,7 +176,7 @@ export function Header() {
               Saved residences <b data-saved-n="">0</b>
             </a>
           ) : null}
-          <a href="#enquire">Enquire <Icon name="arrow" /></a>
+          <a href="#enquire">Talk to us <Icon name="arrow" /></a>
         </div>
       </div>
     </>

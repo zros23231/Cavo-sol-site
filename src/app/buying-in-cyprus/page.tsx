@@ -94,8 +94,8 @@ export default function Buying() {
               <p className="res-src" data-r="p">
                 {B.residency.text}
               </p>
-              <Prefill project="Residency through property" msg="I'd like a residency consultation.">
-                Book a residency consultation <Ar />
+              <Prefill project="Residency through property" msg="I'd like to know more about residency.">
+                Ask us about residency <Ar />
               </Prefill>
             </div>
           </div>

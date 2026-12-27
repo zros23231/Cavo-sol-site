@@ -82,7 +82,7 @@ export default async function ResidencePage({ params }: Props) {
       ? [
           {
             src: l.plan,
-            title: 'This residence',
+            title: 'This home',
             alt: `Floor plan of residence ${h.code}: ${l.rooms.map(([r, a]) => `${r.toLowerCase()} ${a} m²`).join(', ')}.`,
           },
         ]
@@ -142,7 +142,7 @@ export default async function ResidencePage({ params }: Props) {
           ) : l.mood ? (
             <div className="rz-pic" data-px-w="">
               <Ph className="arch" src={l.mood} alt="" />
-              <p className="cap">Mood picture. Interiors of {p.name} to come.</p>
+              <p className="cap">A picture for the mood. The real interiors of {p.name} are still to come.</p>
             </div>
           ) : null}
         </div>
@@ -173,7 +173,7 @@ export default async function ResidencePage({ params }: Props) {
           <div className="rz-acts">
             <Prefill className="ab ab--ink rz-cta" project={p.name} residence={h.code} msg={msg}>
               <span className="ab-fill" aria-hidden="true" />
-              <span className="ab-t">Request a viewing</span>
+              <span className="ab-t">Book a viewing</span>
               <Door name="calendar" />
             </Prefill>
             <SaveButton id={h.id} label={`residence ${h.code}`} big />
@@ -185,7 +185,7 @@ export default async function ResidencePage({ params }: Props) {
               data-share-text={`Residence ${h.code} at ${p.name} by Cavo Sol`}
             >
               <Icon name="share" />
-              Share this residence
+              Send this home to someone
             </button>
           </div>
           {p.twin?.enabled && stegaTwin(p.slug) ? (
@@ -195,7 +195,7 @@ export default async function ResidencePage({ params }: Props) {
           ) : null}
           {pay ? (
             <p className="rz-pay">
-              <b>{pay.deposit}%</b> on reservation, the balance over {inWords(pay.months)} months.
+              <b>{pay.deposit}%</b> to reserve, the balance over {inWords(pay.months)} months.
             </p>
           ) : null}
           <StegaLinks links={stegaHomeLinks(p, h.code)} title="This home with our technology partner" home={`${h.project}:${h.code}`} status={h.status} compact />
@@ -206,12 +206,12 @@ export default async function ResidencePage({ params }: Props) {
           {shots.length ? (
             <PlanViewer shots={shots} download={l.plan} />
           ) : (
-            <Ph className="flat" caption="Plan to come" style={{ aspectRatio: '4/5' }} />
+            <Ph className="flat" caption="Plan coming soon" style={{ aspectRatio: '4/5' }} />
           )}
 
           <div className="rz-two">
             <div className="rz-key">
-              <p className="cap">Where it sits</p>
+              <p className="cap">Where it is in the building</p>
               <FloorKey
                 floors={floors}
                 perFloor={perFloor}
@@ -256,7 +256,7 @@ export default async function ResidencePage({ params }: Props) {
         <section className="rz-sim sandb" data-bg="sand" aria-labelledby="sim-t">
           <div className="rz-sim-in g">
             <h2 className="bigt bigt-s" id="sim-t">
-              Similar <em>options</em>
+              More homes <em>like this</em>
             </h2>
             <ul className="rgrid rgrid-s">
               {sim.map((x, i) => (

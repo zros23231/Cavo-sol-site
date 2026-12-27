@@ -159,7 +159,7 @@ export function Details({ away }: { away?: string }) {
       if (c) {
         e.preventDefault()
         void copyText(c.dataset.copy!).then((ok) => {
-          if (!ok) return toast({ text: 'Copying is blocked in this browser. Select the text instead.', icon: 'info', key: 'copy' })
+          if (!ok) return toast({ text: 'Your browser blocked the copy. Select the text and copy it by hand.', icon: 'info', key: 'copy' })
           c.classList.add('done')
           setTimeout(() => c.classList.remove('done'), 1600)
           toast({ text: c.dataset.copied || 'Copied', key: 'copy' })
@@ -175,7 +175,7 @@ export function Details({ away }: { away?: string }) {
         if (navigator.share && matchMedia('(pointer:coarse)').matches) {
           navigator.share({ title, text: s.dataset.shareText, url }).catch(() => {})
         } else {
-          void copyText(url).then((ok) => toast(ok ? { text: 'Link copied. Paste it to share this home.', key: 'copy' } : { text: url, icon: 'info', key: 'copy' }))
+          void copyText(url).then((ok) => toast(ok ? { text: 'Link copied. Paste it wherever you like.', key: 'copy' } : { text: url, icon: 'info', key: 'copy' }))
         }
         return
       }

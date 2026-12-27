@@ -162,12 +162,12 @@ export function TypeSlider({
                 </dt>
                 <dd data-sc="">{t.size}</dd>
               </dl>
-              <Ph className={`sl-ph${t.image?.includes('/plans/') ? ' plan' : ''}`} src={t.image} alt={t.image?.includes('/plans/') ? `Floor plan of ${t.name}` : ''} caption="Plan to come" />
+              <Ph className={`sl-ph${t.image?.includes('/plans/') ? ' plan' : ''}`} src={t.image} alt={t.image?.includes('/plans/') ? `Floor plan of ${t.name}` : ''} caption="Plan coming soon" />
               <div className="sl-r">
                 <p className="cap" data-sc="">
                   {STATUS[t.status] ?? t.status}
                 </p>
-                <p data-sp="">{t.text ?? 'Plan, orientation, terrace and price appear here once confirmed.'}</p>
+                <p data-sp="">{t.text ?? 'The plan and the price will be here as soon as they are confirmed.'}</p>
                 <div data-sc="">{action?.(t.name, t.href)}</div>
               </div>
             </div>

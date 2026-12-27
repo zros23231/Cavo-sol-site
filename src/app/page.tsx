@@ -123,7 +123,7 @@ export default function Home() {
       <section className="sec g featsec" data-bg="light" data-snap="">
         <div className="feat">
           <a href={`/projects/${p.slug}/`} aria-label={`${p.name} project page`} className="imgcard" data-cur="View">
-            <Ph className={`archs${p.heroImage ? ' cgi-card' : ''}`} src={p.heroImage ?? p.cardImage} caption="Photograph to come">
+            <Ph className={`archs${p.heroImage ? ' cgi-card' : ''}`} src={p.heroImage ?? p.cardImage} caption="Photograph coming soon">
               {p.heroImage ? <figcaption className="mood-cap">{CGI}</figcaption> : null}
             </Ph>
           </a>
@@ -147,7 +147,7 @@ export default function Home() {
                 <dd className={p.residencesCount ? '' : 'it soft'}>{p.residencesCount ?? 'to be announced'}</dd>
               </div>
               <div>
-                <dt>Delivery</dt>
+                <dt>Completion</dt>
                 <dd className={p.delivery ? '' : 'it soft'}>{p.delivery ?? 'to be announced'}</dd>
               </div>
             </dl>

@@ -280,10 +280,10 @@ export function Sound({ label, note, tracks, children }: { label: string; note?:
     st === 'blocked'
       ? 'Your browser held the song back. Press play on the player above.'
       : st === 'error'
-        ? 'Spotify could not be reached just now. Please try again in a moment.'
+        ? "Spotify isn't answering. Try again in a moment."
         : anySp
-          ? 'Plays through Spotify once you choose a song, then carries on through the list until you pause it. Full songs if you are signed in to Spotify, previews otherwise. Spotify may set its own cookies.'
-          : 'Plays once you choose a song, then carries on through the list until you pause it.'
+          ? 'Pick a song and Spotify plays the list until you pause it. You get full songs if you are signed in to Spotify, and short previews if not. Spotify may set its own cookies.'
+          : 'Pick a song and the list plays until you pause it.'
 
   return (
     <div className={`snd${open ? ' open' : ''}${playing ? ' on' : ''}`} ref={wrap} onPointerEnter={hoverOpen} onPointerLeave={hoverClose}>
