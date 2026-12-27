@@ -159,9 +159,22 @@ export type Post = {
   category: 'construction' | 'guide' | 'buying' | 'news'
   excerpt: string
   cover: string | null
-  body: string[]
+  /** The few points a reader in a hurry needs, shown before the text. */
+  short?: string[]
+  /** A string is a paragraph; the rest are a heading, a list or a small table.
+   *  Text may hold links as [words](/page/ or https://…). */
+  body: PostBlock[]
+  /** Official pages and reading the entry was checked against, as [name, address]. */
+  sources?: [string, string][]
+  /** The day the facts were last checked. Update it whenever the text is checked again. */
+  checked?: string
+  /** Small print under the text, e.g. that this is not legal advice. */
+  note?: string
+  /** The question at the end; the button opens the enquiry form with msg typed in. */
+  ask?: { text: string; label: string; msg: string }
   sample?: boolean
 }
+export type PostBlock = string | { h: string } | { list: string[] } | { table: { caption: string; head: string[]; rows: string[][] } }
 
 export type Settings = {
   company: string
@@ -214,7 +227,7 @@ export const pages = localize(pagesJson)
 export const projects = (localize(projectsJson) as Project[]).slice().sort((a, b) => a.number - b.number)
 export const residences = residencesJson as Residence[]
 export const twinSample = twinSampleJson as SampleUnit[]
-export const posts = (localize(postsJson) as Post[]).slice().sort((a, b) => b.date.localeCompare(a.date))
+export const posts = (localize(postsJson) as unknown as Post[]).slice().sort((a, b) => b.date.localeCompare(a.date))
 /** posts that are real entries, not layout samples; the journal shows in menus only when there is one */
 export const livePosts = posts.filter((p) => !p.sample)
 

@@ -24,7 +24,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     u('/living-in-limassol/', 0.6),
     u('/buying-in-cyprus/', 0.7),
     ...(posts.some((p) => !p.sample) ? [u('/journal/', 0.5, 'weekly')] : []),
-    ...posts.filter((p) => !p.sample).map((p) => ({ ...u(`/journal/${p.slug}/`, 0.5), lastModified: p.date })),
+    ...posts.filter((p) => !p.sample).map((p) => ({ ...u(`/journal/${p.slug}/`, 0.5), lastModified: p.checked ?? p.date })),
     u('/contact/', 0.6),
     u('/privacy/', 0.2, 'yearly'),
   ]

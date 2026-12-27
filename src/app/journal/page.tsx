@@ -7,13 +7,13 @@ import { Icon } from '@/components/icons'
 import { seo } from '@/lib/seo'
 import { t, u } from '@/lib/i18n'
 
-export const metadata: Metadata = seo({ path: '/journal/', title: t('Journal'), description: t('Building news, guides to Limassol and notes on buying in Cyprus.'), card: 'journal', hide: !posts.length })
+export const metadata: Metadata = seo({ path: '/journal/', title: t('Journal'), description: t('Straight answers about buying a home in Cyprus: permits, VAT, title deeds and residency. Plus guides to Limassol.'), card: 'journal', hide: !posts.length })
 
 export default function Journal() {
   const cats = [...new Set(posts.map((p) => p.category))].map((c) => [c, CATEGORY[c]] as [string, string])
   return (
     <>
-      <PageHead crumb={t('Journal')} title={t('Journal')} art="almond" lede={posts.length ? undefined : t('Building news, guides to Limassol and notes on buying in Cyprus start here soon.')}>
+      <PageHead crumb={t('Journal')} title={t('Journal')} art="almond" lede={posts.length ? t('Straight answers about buying in Cyprus, and notes on living here.') : t('Building news, guides to Limassol and notes on buying in Cyprus start here soon.')}>
         {posts.length ? <JournalFilter cats={cats} /> : null}
       </PageHead>
       {posts.length ? (
