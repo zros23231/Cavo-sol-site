@@ -277,6 +277,12 @@ export function Footer() {
   const main = announcedProjects[0]
   return (
     <footer className="g" data-bg="dark">
+      {/* the evening pattern: the door turned three ways and the emblem. After sunset in Cyprus a few doors are lit */}
+      <div className="fpat" aria-hidden="true">
+        {[1, 5, 13, 21].map((i) => (
+          <i key={i} style={{ ['--i' as string]: i }} />
+        ))}
+      </div>
       <div className="f-in">
         <div className="fcols" data-dim="">
           <div>
@@ -345,7 +351,7 @@ export function Footer() {
           <div className="fb-word">
             <Giant className="fwm" label={null} />
             <p className="fb-sub">
-              <span>{t('Your name on the door')}</span>
+              <span>{t('Your name on a door in Cyprus')}</span>
               {/* the hour in Cyprus right now: a buyer abroad sees at a glance whether the office is awake */}
               <CyprusNow mode="footer" city={settings.city} greetings={settings.greetings} />
             </p>

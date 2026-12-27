@@ -21,6 +21,7 @@ import {
   sqm,
   type Home,
 } from '@/lib/content'
+import { HomeDoor } from '@/components/HomeDoor'
 import { Door, Icon, type IconName } from '@/components/icons'
 import { StegaServices } from '@/components/StegaServices'
 import { StegaLinks } from '@/components/StegaLinks'
@@ -124,6 +125,7 @@ export default async function ResidencePage({ params }: Props) {
         <Crumb items={[['Cavo Sol', '/'], [t('Residences'), '/residences/'], [t('No. {code}', { code: h.code })]]} />
         <div className="rz-hgrid">
           <div className="rz-title">
+            <HomeDoor door={h.door} className="rz-door" />
             <p className="cap">
               <a href={u(`/projects/${p.slug}/`)}>{p.name}</a> <i className="odot" aria-hidden="true" /> {p.location}
             </p>

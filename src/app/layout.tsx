@@ -103,7 +103,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
             </div>
             <Wordmark id="lword" className="l-word" label={null} />
             <i className="l-rule" id="lrule" />
-            <span className="t5s l-s" id="lsub">{t('Your name on the door')}</span>
+            <span className="t5s l-s" id="lsub">{t('Your name on a door in Cyprus')}</span>
           </div>
           <span className="l-side l-l" id="lk1">{t('Developments')}</span>
           <span className="l-side l-r" id="lk2">{t('Cyprus')}</span>

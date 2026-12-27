@@ -36,6 +36,7 @@ export default function Residences() {
     price: priceText(h),
     plan: h.l.plan,
     mood: h.l.mood ?? null,
+    door: h.door ?? null,
   }))
   const p = featuredProject
   const pay = p.payment

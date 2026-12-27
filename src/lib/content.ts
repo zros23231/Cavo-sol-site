@@ -84,6 +84,9 @@ export type Residence = {
   showPrice: boolean
   pictures?: string[]
   stegaUnitId?: string
+  /** The home's own front door: its window, frame and inner-line colours (pink, pine, lemon, leaf, sun, shell,
+   *  white) and the one thing that stands in it (a picture in /media/doors/). */
+  door?: { window: string; frame: string; line: string; thing?: string }
 }
 
 export type Poi = { title: string; text: string; opens: string; pos: [number, number, number] }

@@ -64,6 +64,14 @@ export function Details({ away }: { away?: string }) {
       offs.push(() => el.removeEventListener(ev, fn, o))
     }
 
+    /* ---------- the footer's lit doors come on as the footer arrives ---------- */
+    const fpat = document.querySelector('footer .fpat')
+    if (fpat && 'IntersectionObserver' in window) {
+      const io = new IntersectionObserver((es) => es.forEach((e) => fpat.classList.toggle('on', e.isIntersecting)), { threshold: 0.2 })
+      io.observe(fpat)
+      offs.push(() => io.disconnect())
+    } else fpat?.classList.add('on')
+
     /* ---------- short messages ---------- */
     const box = region.current!
     const live = new Map<HTMLElement, ReturnType<typeof setTimeout>>()

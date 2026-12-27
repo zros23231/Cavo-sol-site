@@ -1,16 +1,17 @@
-// A Cavo Sol front door, drawn in hairlines: the arch with its inner line and a dot at each foot, the sun as the
-// fanlight, two leaves that open when the pointer comes near, a number plate, a step and a strip of terrazzo.
-// Decoration only: every use hides it from screen readers.
+// A Cavo Sol front door, drawn to the brand's measures: the frame is four units wide (band one, opening two) under
+// a true half circle, with ONE line inside the band that ends in a dot at each foot. The fanlight has five spokes
+// and a half hub, the leaves are flat orange and open when the pointer comes near, the knob is a dot.
+// 'half' is the stable door: the lower leaf shut, the top left open. Decoration only: hidden from screen readers.
 
-/** Terrazzo chips for the pavement, the same on every build (a small fixed generator, no Math.random). */
+/** Mosaic chips for the pavement, the same on every build (a small fixed generator, no Math.random). */
 const chips = (() => {
   let s = 7
   const rnd = () => ((s = (s * 16807) % 2147483647) - 1) / 2147483646
-  const tones = ['c1', 'c2', 'c3', 'c4']
-  return Array.from({ length: 46 }, (_, i) => {
-    const x = 6 + rnd() * 288,
-      y = 287 + rnd() * 20,
-      r = 1.6 + rnd() * 2.8,
+  const tones = ['c1', 'c2', 'c3', 'c1', 'c3']
+  return Array.from({ length: 30 }, (_, i) => {
+    const x = 3 + rnd() * 144,
+      y = 190.5 + rnd() * 9,
+      r = 1 + rnd() * 1.7,
       a = rnd() * Math.PI
     const pts = [0, 1, 2, 3].map((k) => {
       const t = a + (k * Math.PI) / 2 + (rnd() - 0.5) * 0.7,
@@ -21,50 +22,61 @@ const chips = (() => {
   })
 })()
 
-/** The rays of the fanlight, fanned around the middle of the transom. */
-const rays = Array.from({ length: 9 }, (_, i) => {
-  const t = Math.PI - (Math.PI * (i + 1)) / 10
-  return { x1: 110 + Math.cos(t) * 22, y1: 110 - Math.sin(t) * 22, x2: 110 + Math.cos(t) * 62, y2: 110 - Math.sin(t) * 62 }
+/** Five spokes at 30, 60, 90, 120 and 150 degrees, from the middle of the transom to the opening's arch. */
+const spokes = [30, 60, 90, 120, 150].map((d) => {
+  const t = (d * Math.PI) / 180
+  return `M75 60L${(75 + Math.cos(t) * 25).toFixed(2)} ${(60 - Math.sin(t) * 25).toFixed(2)}`
 })
 
-export function Door({ number, className = '' }: { number?: string; className?: string }) {
+export function Door({ number, half = false, className = '' }: { number?: string; half?: boolean; className?: string }) {
   return (
-    <svg className={`door-d ${className}`} viewBox="0 0 300 312" aria-hidden="true" focusable="false">
+    <svg className={`door-d ${half ? 'door-h' : ''} ${className}`} viewBox="0 0 180 202" aria-hidden="true" focusable="false">
+      <rect className="dd-s1" x="12.5" y="170" width="125" height="7.5" />
+      <rect className="dd-s2" x="0" y="177.5" width="150" height="7.5" />
+      <path className="dd-f" d="M25 170V60A50 50 0 0 1 125 60V170H100V60A25 25 0 0 0 50 60V170Z" />
+      <path className="dd-i" d="M37.5 159.5V60A37.5 37.5 0 0 1 112.5 60V159.5" />
+      <circle className="dd-k" cx="37.5" cy="159.5" r="2.64" />
+      <circle className="dd-k" cx="112.5" cy="159.5" r="2.64" />
+      <path className="dd-w" d="M50 170V60A25 25 0 0 1 100 60V170Z" />
       {/* what the open door shows: the sun on its way up */}
-      <g className="dd-in">
-        <circle cx="110" cy="232" r="30" />
-      </g>
-      <g className="dd-leaf dd-l">
-        <rect x="40" y="110" width="70" height="160" />
-        <rect className="dd-p" x="51" y="124" width="48" height="58" />
-        <rect className="dd-p" x="51" y="196" width="48" height="60" />
-        <circle className="dd-k" cx="103" cy="190" r="2.6" />
-      </g>
-      <g className="dd-leaf dd-r">
-        <rect x="110" y="110" width="70" height="160" />
-        <rect className="dd-p" x="121" y="124" width="48" height="58" />
-        <rect className="dd-p" x="121" y="196" width="48" height="60" />
-        <circle className="dd-k" cx="117" cy="190" r="2.6" />
-      </g>
-      {/* the fanlight is the emblem's sun */}
-      <g className="dd-fan">
-        <path d="M40 110A70 70 0 0 1 180 110Z" />
-        <path className="dd-s" d="M92 110A18 18 0 0 1 128 110" />
-        {rays.map((r, i) => (
-          <line key={i} className="dd-s" x1={r.x1.toFixed(1)} y1={r.y1.toFixed(1)} x2={r.x2.toFixed(1)} y2={r.y2.toFixed(1)} />
-        ))}
-      </g>
-      <path className="dd-o" d="M14 270V110A96 96 0 0 1 206 110V270" />
-      <path className="dd-i" d="M27 270V110A83 83 0 0 1 193 110V270" />
-      <circle className="dd-k" cx="27" cy="270" r="3" />
-      <circle className="dd-k" cx="193" cy="270" r="3" />
+      <circle className="dd-in" cx="75" cy={half ? 124 : 150} r="13" />
+      {half ? (
+        <g className="dd-leaf dd-b">
+          <rect className="dd-o" x="50" y="106" width="50" height="64" />
+          <rect className="dd-e" x="50" y="105.3" width="50" height="1.44" />
+          <rect className="dd-p" x="60" y="119" width="30" height="38" />
+          <circle className="dd-n" cx="93.5" cy="138" r="2.04" />
+        </g>
+      ) : (
+        <>
+          <g className="dd-leaf dd-l">
+            <rect className="dd-o" x="50" y="60" width="25" height="110" />
+            <rect className="dd-e" x="74.4" y="60" width="0.6" height="110" />
+            <rect className="dd-p" x="55" y="71" width="15" height="41.8" />
+            <rect className="dd-p" x="55" y="121.6" width="15" height="37.4" />
+            <circle className="dd-n" cx="71.16" cy="115" r="2.04" />
+          </g>
+          <g className="dd-leaf dd-r">
+            <rect className="dd-o" x="75" y="60" width="25" height="110" />
+            <rect className="dd-e" x="75" y="60" width="0.6" height="110" />
+            <rect className="dd-p" x="80" y="71" width="15" height="41.8" />
+            <rect className="dd-p" x="80" y="121.6" width="15" height="37.4" />
+            <circle className="dd-n" cx="78.84" cy="115" r="2.04" />
+          </g>
+          <path className="dd-w" d="M50 60A25 25 0 0 1 100 60Z" />
+          {spokes.map((d) => (
+            <path key={d} className="dd-sp" d={d} />
+          ))}
+          <path className="dd-e" d="M66 60A9 9 0 0 1 84 60Z" />
+          <rect className="dd-e" x="50" y="59.4" width="50" height="1.2" />
+        </>
+      )}
       {number && (
         <g className="dd-plate">
-          <rect x="222" y="150" width="70" height="34" rx="17" />
-          <text x="257" y="174.5" textAnchor="middle">{number}</text>
+          <rect x="133.75" y="74" width="42.5" height="22.5" rx="11.25" />
+          <text x="155" y="90.4" textAnchor="middle">{number}</text>
         </g>
       )}
-      <path className="dd-o" d="M0 270H220M-8 282H300" />
       {chips.map((c, i) => (
         <polygon key={i} className={`dd-${c.tone}`} points={c.pts} />
       ))}
