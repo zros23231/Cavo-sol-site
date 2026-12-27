@@ -357,13 +357,15 @@ html.lift-up .seal-up{animation:lift-ride 1.5s var(--out,ease)}
 .rm .rz-door .hd-w,.rm .rz-door .hd-t{animation:none}
 @media print{.hd-t{display:none}}
 
-/* the footer's ground: the evening pattern (scripts/pattern.mjs draws the tile). One turn is --turn wide.
+/* the footer is light: the pale pattern on shell (scripts/pattern.mjs draws the tile). One turn is --turn wide.
    The top row is kept clear of words, so the doors that light up after sunset in Cyprus never sit under text */
 /*rtl:begin:ignore*/
-footer[data-bg=dark]{--turn:100px;position:relative;padding-top:max(clamp(56px,8vw,100px),calc(var(--turn) + 30px))}
-footer[data-bg=dark] .f-in{position:relative;z-index:1}
-.fpat{position:absolute;inset:0;pointer-events:none;background:url(/media/pattern/evening.svg) 0 0/calc(var(--turn)*4) calc(var(--turn)*4)}
-.fpat i{position:absolute;top:calc(var(--turn)*.25);left:calc(var(--turn)*(var(--i) + .25));width:calc(var(--turn)*.5);height:calc(var(--turn)*.75);border-radius:999px 999px 0 0;background:var(--d-lemon);opacity:0;transition:opacity .6s var(--out)}
+footer{--turn:100px;position:relative;background:#fbf6f0;padding-top:max(clamp(56px,8vw,100px),calc(var(--turn) + 30px))}
+footer .f-in{position:relative;z-index:1}
+.fpat{position:absolute;inset:0;pointer-events:none;background:url(/media/pattern/whisper.svg) 0 0/calc(var(--turn)*4) calc(var(--turn)*4)}
+/* the pattern is clearest along the top and quieter behind the name */
+.fpat::after{content:"";position:absolute;inset:var(--turn) 0 0;background:linear-gradient(rgba(251,246,240,0),rgba(251,246,240,.5) 38%,rgba(251,246,240,.5))}
+.fpat i{position:absolute;top:calc(var(--turn)*.25);left:calc(var(--turn)*(var(--i) + .25));width:calc(var(--turn)*.5);height:calc(var(--turn)*.75);border-radius:999px 999px 0 0;background:var(--sun);opacity:0;transition:opacity .6s var(--out)}
 /*rtl:end:ignore*/
 [data-night] .fpat.on i{opacity:1;animation:fwin 1.1s steps(1,end) calc(.5s + var(--i)*.09s) both}
 @keyframes fwin{0%{opacity:0}18%{opacity:.85}26%{opacity:.15}40%{opacity:1}100%{opacity:1}}
@@ -371,7 +373,7 @@ footer[data-bg=dark] .f-in{position:relative;z-index:1}
 /* on a wide screen the first door would sit under the header's seal; a phone has room for that one only */
 .fpat i:first-child{display:none}
 /*rtl:begin:ignore*/
-@media(max-width:700px){footer[data-bg=dark]{--turn:72px}.fpat{background-position:var(--turn) 0}.fpat i{display:none}.fpat i:first-child{display:block;--i:2!important}}
+@media(max-width:700px){footer{--turn:72px}.fpat{background-position:var(--turn) 0}.fpat i{display:none}.fpat i:first-child{display:block;--i:2!important}}
 /*rtl:end:ignore*/
 @media print{.fpat{display:none}}
 /* the dot rule: a row of the orange dot closes the footer's name */

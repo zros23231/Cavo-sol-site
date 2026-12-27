@@ -276,8 +276,8 @@ export const handle = (url: string, label: string) => {
 export function Footer() {
   const main = announcedProjects[0]
   return (
-    <footer className="g" data-bg="dark">
-      {/* the evening pattern: the door turned three ways and the emblem. After sunset in Cyprus a few doors are lit */}
+    <footer className="g" data-bg="warm">
+      {/* the pattern: the door turned three ways and the emblem. After sunset in Cyprus a few doors are lit */}
       <div className="fpat" aria-hidden="true">
         {[1, 5, 13, 21].map((i) => (
           <i key={i} style={{ ['--i' as string]: i }} />
