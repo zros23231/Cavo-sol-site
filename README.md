@@ -19,6 +19,23 @@ Workers static assets, with one small Worker route for the enquiry form.
   Workers Paid plan and Email Service onboarding; see `wrangler.jsonc`).
 - `cms/`: the Payload admin panel, parked for a later stage. Not built.
 
+## Languages
+
+English is written in the code and in `content/*.json`; Greek, Russian and Arabic
+live in `content/i18n/{el,ru,ar}.json`, keyed by the English sentence.
+
+- `pnpm build` builds the site once per language: English at `/`, the others at
+  `/el/`, `/ru/`, `/ar/`.
+- Wrap every new sentence in `t('...')` and every internal link in `u('/...')`
+  (`src/lib/i18n.ts`). Text in `content/*.json` is translated as it is read.
+- After changing words run `pnpm i18n:check`: it lists sentences without a
+  translation and translations nobody uses. A missing one shows in English.
+- Arabic is mirrored by rtlcss in `postcss.config.mjs`. Write CSS for left to
+  right; wrap what must not flip in `/*rtl:begin:ignore*/ ... /*rtl:end:ignore*/`.
+- Typefaces per language: `src/fonts/`. Per-language adjustments: `src/app/i18n.css`.
+- Journal articles are not translated; the other languages say so on the page.
+- Form values are always posted in English.
+
 ## Commands
 
     pnpm install
