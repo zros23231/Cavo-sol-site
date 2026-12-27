@@ -2,6 +2,7 @@
 
 // Residences: the filterable grid (with story cards between the homes), the save
 // button, and the plan viewer that opens a full-screen picture viewer with zoom.
+import { Door } from './Door'
 import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
 import { toast } from './Details'
 import { SeenMark } from './Seen'
@@ -435,6 +436,9 @@ export function ResidenceGrid({
         </ul>
       ) : (
         <div className="rempty g">
+          <span className="rempty-d">
+            <Door />
+          </span>
           <p className="rempty-t">
             {f.saved ? t('Nothing saved yet.') : t('No home fits all of these filters.')}
           </p>

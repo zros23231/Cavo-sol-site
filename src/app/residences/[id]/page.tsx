@@ -125,7 +125,7 @@ export default async function ResidencePage({ params }: Props) {
         <div className="rz-hgrid">
           <div className="rz-title">
             <p className="cap">
-              <a href={u(`/projects/${p.slug}/`)}>{p.name}</a> · {p.location}
+              <a href={u(`/projects/${p.slug}/`)}>{p.name}</a> <i className="odot" aria-hidden="true" /> {p.location}
             </p>
             <h1 className="rz-no">
               <span className="rz-nol">{t('No.')}</span>

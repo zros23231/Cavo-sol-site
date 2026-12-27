@@ -86,6 +86,12 @@ export default function RootLayout({ children }: { children: ReactNode }) {
             into the hero's arch while the wordmark lands as the hero's and the emblem settles into the header seal */}
         <div className="loader" id="loader" aria-hidden="true">
           <div className="l-c">
+            {/* the door the name goes on: one line and a dot at each foot, drawn by the intro, then it opens into the hero's arch */}
+            <svg className="l-door" id="ldoor" aria-hidden="true">
+              <path />
+              <circle r="2.6" />
+              <circle r="2.6" />
+            </svg>
             <div className="l-mk">
               <div className="l-win" id="lwin">
                 {(pages.home.introImages ?? []).map((src) => (
