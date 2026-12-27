@@ -146,8 +146,8 @@ export default function Home() {
                 <dd className={p.residencesCount ? '' : 'it soft'}>{p.residencesCount ?? t('to be announced')}</dd>
               </div>
               <div>
-                <dt>{t('Completion')}</dt>
-                <dd className={p.delivery ? '' : 'it soft'}>{p.delivery ?? t('to be announced')}</dd>
+                <dt>{p.delivery ? t('Completion') : t('Price and completion')}</dt>
+                <dd>{p.delivery ?? <a href={u('/contact/')}>{t('Contact us')}</a>}</dd>
               </div>
             </dl>
             {pay && (

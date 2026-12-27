@@ -33,7 +33,7 @@ function sun(d: Date) {
 }
 
 type Hello = { morning: string; evening: string; night: string }
-type Now = { time: string; hello: string; sun: string; sunFull: string; gap: string }
+type Now = { time: string; hello: string; sun: string; sunFull: string; gap: string; dark: boolean }
 
 function read(g: Hello): Now {
   const now = new Date()
@@ -67,6 +67,7 @@ function read(g: Hello): Now {
     sun: set ? t('Sunset {time}', { time }) : t('Sunrise {time}', { time }),
     sunFull: set ? t('Sunset in Limassol today at {time}', { time }) : t('Sunrise in Limassol at {time}', { time }),
     gap,
+    dark: !set,
   }
 }
 
@@ -79,14 +80,19 @@ export function CyprusNow({ mode, city, greetings }: { mode: 'footer' | 'menu' |
   const [n, setN] = useState<Now | null>(null)
   const { morning = 'Kalimera', evening = 'Kalispera', night = 'Kalinixta' } = greetings ?? {}
   useEffect(() => {
-    const tick = () => setN(read({ morning, evening, night }))
+    const tick = () => {
+      const now = read({ morning, evening, night })
+      setN(now)
+      // the footer's pattern lights a few doors once the sun is down over Limassol
+      if (mode === 'footer') document.documentElement.toggleAttribute('data-night', now.dark)
+    }
     const first = setTimeout(tick, 0)
     const id = setInterval(tick, 15000)
     return () => {
       clearTimeout(first)
       clearInterval(id)
     }
-  }, [morning, evening, night])
+  }, [morning, evening, night, mode])
 
   if (mode === 'line') {
     const [before, after] = t('It is {time} here now, {gap}.', { gap: n?.gap ?? '' }).split('{time}')

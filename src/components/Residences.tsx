@@ -2,6 +2,8 @@
 
 // Residences: the filterable grid (with story cards between the homes), the save
 // button, and the plan viewer that opens a full-screen picture viewer with zoom.
+import { Door } from './Door'
+import { HomeDoor } from './HomeDoor'
 import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
 import { toast } from './Details'
 import { SeenMark } from './Seen'
@@ -27,6 +29,7 @@ export type Card = {
   price: string
   plan: string | null
   mood?: string | null
+  door?: { window: string; frame: string; line: string; thing?: string } | null
 }
 
 export type Story = {
@@ -354,7 +357,8 @@ export function ResidenceGrid({
                 data-st={it.c.status}
               >
                 <a href={u(`/residences/${it.c.id}/`)} className="rc-a">
-                  <span className="rc-top">
+                  <span className={`rc-top${it.c.door ? ' rc-top--d' : ''}`}>
+                    <HomeDoor door={it.c.door} />
                     <span className="rc-no">
                       <small>{t('No.')}</small>
                       {it.c.code}
@@ -435,6 +439,9 @@ export function ResidenceGrid({
         </ul>
       ) : (
         <div className="rempty g">
+          <span className="rempty-d">
+            <Door half />
+          </span>
           <p className="rempty-t">
             {f.saved ? t('Nothing saved yet.') : t('No home fits all of these filters.')}
           </p>

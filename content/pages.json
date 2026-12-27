@@ -115,7 +115,7 @@
       {
         "name": "The payment",
         "title": "{Deposit} percent to reserve, the rest over {months} months.",
-        "text": "{deposit}% takes the home off the market. The balance is spread over {monthsN} months, and you see the schedule before you reserve.",
+        "text": "{deposit}% takes the home off the market. The balance is spread over {monthsN} months. The schedule is not set yet. Contact us and we will send it when it is.",
         "image": "/media/mood/07-sol-marina-table.webp",
         "link": {
           "href": "/buying-in-cyprus/",
@@ -219,7 +219,7 @@
       },
       {
         "title": "Clear terms",
-        "text": "At Sol Marina, 10% reserves a home and the balance is paid over 18 months. You see the payment schedule before you reserve.",
+        "text": "At Sol Marina, 10% reserves a home and the balance is paid over 18 months. The payment schedule is not set yet. Contact us for the details.",
         "icon": "payment"
       },
       {
@@ -407,7 +407,7 @@
       {
         "mark": "18",
         "title": "Pay over 18 months",
-        "text": "The balance in instalments, on a schedule you see before you reserve.",
+        "text": "The balance in instalments. We send you the schedule as soon as it is set.",
         "icon": "calendar"
       },
       {
@@ -442,7 +442,7 @@
       },
       {
         "q": "What does the 10% cover?",
-        "a": "It takes the home you chose off the market. The balance is spread over 18 months, on a schedule you see before you reserve."
+        "a": "It takes the home you chose off the market. The balance is spread over 18 months. The schedule is not set yet. Contact us and we will send it when it is."
       },
       {
         "q": "Do I need to be in Cyprus to buy?",
@@ -463,7 +463,7 @@
     ],
     "costs": {
       "title": "What you pay *on top*",
-      "lede": "On a new home, it is mostly VAT. Move the sliders to see your total.",
+      "lede": "On a new home, it is mostly VAT. Move the sliders to see your total. The starting price is an example, not the price of a Cavo Sol home.",
       "rules": {
         "vat": 0.19,
         "reduced": 0.05,

@@ -394,6 +394,21 @@ export function Motion({ places = {} }: { places?: Record<string, string> }) {
       last.alt = ''
       const tl = gsap.timeline()
       let t = 0.35 // when the stage leaves
+      // the door around the name: its line is written in pixels, so it stays a true arch at any size
+      const door = $('ldoor') as unknown as SVGSVGElement | null
+      const dline = door?.querySelector('path') ?? null
+      const dfeet = door ? [...door.querySelectorAll('circle')] : []
+      const doorShape = (w: number, h: number) => {
+        const r = Math.max(1, Math.min(w / 2, h) - 0.5)
+        dline?.setAttribute('d', `M.5 ${h}V${r + 0.5}A${r} ${r} 0 0 1 ${r + 0.5} .5H${w - r - 0.5}A${r} ${r} 0 0 1 ${w - 0.5} ${r + 0.5}V${h}`)
+        dfeet[0]?.setAttribute('cx', '0.5')
+        dfeet[1]?.setAttribute('cx', String(w - 0.5))
+        for (const c of dfeet) c.setAttribute('cy', String(h))
+      }
+      if (door) {
+        const b = door.getBoundingClientRect()
+        doorShape(b.width, b.height)
+      }
       // the sea's drift and the lettering's turn run on their own (killing a tween inside the playing timeline from
       // one of its own callbacks makes the timeline fire that callback twice)
       let drift: gsap.core.Tween | null = null,
@@ -425,6 +440,16 @@ export function Motion({ places = {} }: { places?: Record<string, string> }) {
           SHOT = 0.85
         const shots = hero ? [...phs, last] : phs
         t = P0 + (shots.length - 1) * GAP + SHOT + 0.15
+        // the line draws the door from one foot to the other, and a dot lands at each
+        if (dline) {
+          const len = dline.getTotalLength()
+          gsap.set(dline, { strokeDasharray: len, strokeDashoffset: len })
+          gsap.set(dfeet, { scale: 0, transformOrigin: '50% 50%' })
+          tl.to(dfeet[0], { scale: 1, duration: 0.5, ease: 'back.out(2.5)' }, 0.2)
+            .to(dline, { strokeDashoffset: 0, duration: 2.0, ease: 'csInOut' }, 0.3)
+            .to(dfeet[1], { scale: 1, duration: 0.5, ease: 'back.out(2.5)' }, 2.15)
+            .set(dline, { clearProps: 'strokeDasharray,strokeDashoffset' }, 2.4)
+        }
         tl.add(draw, 0.15)
           .add(write, 1.85)
           .add(() => {
@@ -548,6 +573,35 @@ export function Motion({ places = {} }: { places?: Record<string, string> }) {
         })
       }
 
+      // the door opens: its line grows into the hairline around the hero's arch, where the page's own line takes over
+      const flyDoor = (dur: number) => {
+        if (!door || !dline) return
+        if (!frame) return void gsap.to(door, { opacity: 0, duration: 0.6, ease: 'csIn' })
+        const a = door.getBoundingClientRect(),
+          f = frame.getBoundingClientRect()
+        const g = Math.abs(parseFloat(getComputedStyle(frame, '::before').left)) || 8
+        const o = { x: a.left, y: a.top, w: a.width, h: a.height }
+        const put = () => {
+          gsap.set(door, { left: o.x, top: o.y, width: o.w, height: o.h })
+          doorShape(o.w, o.h)
+        }
+        document.body.append(door)
+        door.classList.add('l-dfly')
+        gsap.set(dline, { clearProps: 'strokeDasharray,strokeDashoffset' })
+        gsap.set(dfeet, { scale: 1 })
+        put()
+        gsap.to(o, {
+          x: f.left - g,
+          y: f.top - g,
+          w: f.width + 2 * g,
+          h: f.height + g,
+          duration: dur,
+          ease: 'csInOut',
+          onUpdate: put,
+          onComplete: () => void gsap.to(door, { opacity: 0, duration: 0.9, delay: 0.5, ease: 'csOut', onComplete: () => door.remove() }),
+        })
+      }
+
       if (hero) {
         // the circle flies down and opens into the hero's arch (every corner written out in pixels at both ends)
         tl.add(() => {
@@ -558,6 +612,7 @@ export function Motion({ places = {} }: { places?: Record<string, string> }) {
             r1 = rx * Math.min(1, b.width / (2 * rx), b.height / rx)
           toSeal(1.4)
           flyWord(1.45)
+          flyDoor(1.5)
           win.classList.add('l-fly')
           document.body.append(win)
           gsap.set(hero, { visibility: 'hidden' })
@@ -593,6 +648,7 @@ export function Motion({ places = {} }: { places?: Record<string, string> }) {
         tl.add(() => toSeal(1.2), t)
           .to(win, { opacity: 0, scale: 0.92, duration: 0.6, ease: 'csIn' }, t)
           .to(word, { opacity: 0, y: -30, duration: 0.6, ease: 'csIn' }, t)
+          .to(door ? [door] : [], { opacity: 0, duration: 0.5, ease: 'csIn' }, t)
           .fromTo(L, { clipPath: 'inset(0% 0% 0% 0%)' }, { clipPath: 'inset(0% 0% 100% 0%)', duration: 1.1, ease: 'csInOut', immediateRender: false }, t + 0.2)
           .add(() => build(), t + 0.45)
           .add(done)

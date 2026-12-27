@@ -1081,7 +1081,8 @@ function linkHovers(root: ParentNode) {
   for (const a of root.querySelectorAll<HTMLElement & { _sp?: SplitText }>('.lnk .lt, [data-roll] .lt')) {
     const host = a.closest<HTMLElement>('.lnk, [data-roll]')!
     if ((a as HTMLElement & { _lh?: boolean })._lh && live(a, a._sp, BIT)) continue
-    a._sp = SplitText.create(a, { ...WORDS, type: BIT, [`${BIT}Class`]: 'lc' })
+    // words too, so a link that runs onto a second line never breaks in the middle of a word
+    a._sp = SplitText.create(a, RTL ? { ...WORDS, type: 'words', wordsClass: 'lc' } : { type: 'words,chars', charsClass: 'lc' })
     ;(a as HTMLElement & { _lh?: boolean })._lh = true
     const ch = a._sp[BIT]
     host.addEventListener('pointerenter', () => {

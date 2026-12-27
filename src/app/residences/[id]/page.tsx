@@ -21,6 +21,7 @@ import {
   sqm,
   type Home,
 } from '@/lib/content'
+import { HomeDoor } from '@/components/HomeDoor'
 import { Door, Icon, type IconName } from '@/components/icons'
 import { StegaServices } from '@/components/StegaServices'
 import { StegaLinks } from '@/components/StegaLinks'
@@ -111,7 +112,7 @@ export default async function ResidencePage({ params }: Props) {
     ['Balconies', t('about {size}', { size: sqm(l.balcony) })],
     ['Floor', t('{floor} of {floors}', { floor: floorWord(h.floor), floors: inWords(floors) })],
     ['Layout', l.name],
-    ['Price', priceText(h)],
+    ['Price', h.status !== 'sold' && !(h.showPrice && h.price) ? t('Contact us') : priceText(h)],
   ]
   const sim = similar(h)
   const inside = (p.renders ?? []).filter((r) => r.kind === 'interior' && (!r.layout || r.layout === l.key))
@@ -124,8 +125,9 @@ export default async function ResidencePage({ params }: Props) {
         <Crumb items={[['Cavo Sol', '/'], [t('Residences'), '/residences/'], [t('No. {code}', { code: h.code })]]} />
         <div className="rz-hgrid">
           <div className="rz-title">
+            <HomeDoor door={h.door} className="rz-door" />
             <p className="cap">
-              <a href={u(`/projects/${p.slug}/`)}>{p.name}</a> · {p.location}
+              <a href={u(`/projects/${p.slug}/`)}>{p.name}</a> <i className="odot" aria-hidden="true" /> {p.location}
             </p>
             <h1 className="rz-no">
               <span className="rz-nol">{t('No.')}</span>

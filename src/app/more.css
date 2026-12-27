@@ -1465,14 +1465,16 @@ i.ar{display:inline-flex;font-style:normal;vertical-align:-.22em}
 .csoc{margin:14px 0 0}
 
 /* ---------- the owner's Judas tree branches (they enter from the right, mirrored) ---------- */
-.cut--hero[data-art=judas-hang]{--cw:min(31vw,580px);top:-9%;right:-5vw}
+.cut--hero[data-art=judas-hang]{--cw:min(24vw,460px);top:calc(6.5vw + 34px);right:-5vw}
 .cut--hres[data-art=judas-long]{--cw:min(38vw,640px);top:-7vw;right:-5vw}
-.cut--phead[data-art=judas-hang],.cut--pjhero[data-art=judas-hang]{--cw:min(25vw,440px);top:max(96px,7vw);right:-4vw}
+.cut--phead[data-art=judas-hang]{--cw:min(17vw,300px);top:max(84px,6vw);right:-12.6vw}
+.cut--pjhero[data-art=judas-hang]{--cw:min(25vw,440px);top:max(96px,7vw);right:-4vw}
 .cut--phead[data-art=judas-long]{--cw:min(31vw,560px);top:max(100px,7.4vw);right:-7.5vw}
 @media(max-width:700px){
-  .cut--hero[data-art=judas-hang]{--cw:52vw;top:2%;right:-14vw}
+  .cut--hero[data-art=judas-hang]{--cw:42vw;top:8%;right:-22vw}
   .cut--hres[data-art=judas-long]{--cw:58vw;top:-15vw;right:-14vw}
-  .cut--phead[data-art=judas-hang],.cut--pjhero[data-art=judas-hang]{--cw:34vw;top:70px;right:-14vw}
+  .cut--phead[data-art=judas-hang]{--cw:34vw;top:70px;right:-23vw}
+  .cut--pjhero[data-art=judas-hang]{--cw:34vw;top:70px;right:-14vw}
   .cut--phead[data-art=judas-long]{--cw:56vw;top:84px;right:-16vw}
 }
 

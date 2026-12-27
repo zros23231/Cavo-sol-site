@@ -90,8 +90,7 @@ export function createScene(T: typeof THREE, o: Opts) {
     olive = M(0x9da082, 1)
   const glass = M(0xb2aca3, 0.12),
     glassLit = M(0xb2aca3, 0.12, { emissive: new T.Color(0xffc78a), emissiveIntensity: 0 })
-  const water = M(0xd5dcd8, 0.25, { metalness: 0.05 }),
-    pool = M(0xcfe0dc, 0.2)
+  const water = M(0xd5dcd8, 0.25, { metalness: 0.05 })
   const rail = new T.MeshStandardMaterial({ color: 0xdfe5e2, roughness: 0.1, transparent: true, opacity: 0.35, depthWrite: false })
   const box = (w: number, h: number, d: number, m: THREE.Material, x: number, y: number, z: number, cast = true, rec = true) => {
     const b = new T.Mesh(new T.BoxGeometry(w, h, d), m)
@@ -116,7 +115,7 @@ export function createScene(T: typeof THREE, o: Opts) {
   box(1600, 1, 8, white2, 0, -0.4, 58, false)
   box(1600, 0.2, 26, path, 0, 0.02, -40, false)
   box(46, 0.12, 30, white2, 0, 0.07, 14, false) // podium deck
-  box(16, 0.3, 6, pool, 0, 0.12, 22, false) // pool
+  box(16, 0.16, 6, white, 0, 0.1, 22, false) // sun deck
   for (let i = 0; i < 6; i++) {
     box(0.8, 0.3, 2, white, -6 + i * 2.4, 0.25, 27, true)
     const u = new T.Mesh(new T.ConeGeometry(1.3, 0.6, 10), white)
