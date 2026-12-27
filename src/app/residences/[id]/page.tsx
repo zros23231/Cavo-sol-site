@@ -175,6 +175,16 @@ export default async function ResidencePage({ params }: Props) {
               <Door name="calendar" />
             </Prefill>
             <SaveButton id={h.id} label={`residence ${h.code}`} big />
+            <button
+              type="button"
+              className="sharebtn"
+              data-share=""
+              data-share-title={`Residence ${h.code}, ${p.name}`}
+              data-share-text={`Residence ${h.code} at ${p.name} by Cavo Sol`}
+            >
+              <Icon name="share" />
+              Share this residence
+            </button>
           </div>
           {p.twin?.enabled && stegaTwin(p.slug) ? (
             <p className="rz-3d">

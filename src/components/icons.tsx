@@ -12,6 +12,8 @@ export const ICONS = {
   menu: '<path d="M4 9h16M8 15h12"/>',
   plus: '<path d="M12 5v14M5 12h14"/>',
   check: '<path d="M5 12.5l4.5 4.5L19 7.5"/>',
+  share: '<path d="M12 15V4"/><path d="M7.5 8.5A4.5 4.5 0 0 0 12 4a4.5 4.5 0 0 0 4.5 4.5"/><path d="M5 12.5v7.5h14v-7.5"/>',
+  copy: '<path d="M9 9h10v11.5H9z"/><path d="M6 16H5V4.5h10V6"/>',
   heart: '<path d="M12 19.5S4.5 15 4.5 9.6A3.6 3.6 0 0 1 12 8a3.6 3.6 0 0 1 7.5 1.6C19.5 15 12 19.5 12 19.5z"/>',
   info: '<path d="M5 21V11a7 7 0 0 1 14 0v10"/><path d="M12 11.5V17M12 8.5v0"/>',
   search: '<path d="M5.5 11a5.5 5.5 0 1 1 11 0 5.5 5.5 0 0 1-11 0z"/><path d="M15 15l5 5"/>',

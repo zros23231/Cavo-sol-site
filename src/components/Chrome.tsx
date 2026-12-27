@@ -5,6 +5,8 @@ import { Sound } from './Sound'
 import { StegaMark } from './StegaMark'
 import { Icon } from './icons'
 import { small } from '@/lib/img'
+import { HeartMark } from './Details'
+import { LocalTime } from './LocalTime'
 
 const nav = () => {
   const main = announcedProjects[0]
@@ -82,6 +84,13 @@ export function Header() {
               </a>
             ) : null}
             <span className="hr-sub">
+              {homes.length ? (
+                <a className="hsaved" href="/residences/?saved=1" data-roll="" data-saved="" hidden>
+                  <HeartMark />
+                  <span className="lt">Saved</span>
+                  <b data-saved-n="">0</b>
+                </a>
+              ) : null}
               <a className="henq" href="#enquire" data-roll="">
                 <span className="lt">Book a viewing</span>
               </a>
@@ -161,6 +170,12 @@ export function Header() {
         <div className="bot cap">
           <span>{settings.city}</span>
           <a href={`mailto:${settings.email}`}>{settings.email}</a>
+          {homes.length ? (
+            <a className="msaved" href="/residences/?saved=1" data-saved="" hidden>
+              <HeartMark />
+              Saved residences <b data-saved-n="">0</b>
+            </a>
+          ) : null}
           <a href="#enquire">Enquire <Icon name="arrow" /></a>
         </div>
       </div>
@@ -315,7 +330,13 @@ export function Footer() {
             <Giant className="fwm" label={null} />
             <p className="fb-sub">
               <span>Residences facing the sun</span>
-              <span>{settings.city}</span>
+              {/* the hour in Cyprus right now: a buyer abroad sees at a glance whether the office is awake */}
+              <span className="fb-now" title="The time in Cyprus now">
+                <i aria-hidden="true" />
+                {settings.city}
+                <span className="sr"> time now</span>
+                <LocalTime />
+              </span>
             </p>
           </div>
         </div>

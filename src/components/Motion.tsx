@@ -31,6 +31,28 @@ type S = {
   reduce: boolean
   fine: boolean
   G: typeof gsap | null
+  /** this page was reached with the browser's Back or Forward button */
+  pop: boolean
+  /** the address the visitor is reading now, for remembering how far down they were */
+  here: string
+}
+
+// how far down each page was when the visitor left it, so Back returns them to the same spot
+const SPOTS = 'cs-spots'
+const spots = (): Record<string, number> => {
+  try {
+    return JSON.parse(sessionStorage.getItem(SPOTS) || '{}') || {}
+  } catch {
+    return {}
+  }
+}
+const keepSpot = (key: string, y: number) => {
+  if (!key) return
+  try {
+    const m = spots()
+    m[key] = Math.round(y)
+    sessionStorage.setItem(SPOTS, JSON.stringify(m))
+  } catch {}
 }
 
 export function Motion({ places = {} }: { places?: Record<string, string> }) {
@@ -47,6 +69,8 @@ export function Motion({ places = {} }: { places?: Record<string, string> }) {
     reduce: false,
     fine: false,
     G: null,
+    pop: false,
+    here: '',
   })
   const first = useRef(true)
 
@@ -93,9 +117,31 @@ export function Motion({ places = {} }: { places?: Record<string, string> }) {
       const enq = document.getElementById('enquire')
       const byForm = enq ? enq.getBoundingClientRect().top < innerHeight * 0.92 : false
       document.documentElement.classList.toggle('bvp-on', y > innerHeight * 0.75 && !byForm)
+      // phones: the booking bar leaves too, the form's own Send button is the next step there
+      document.documentElement.classList.toggle('by-form', byForm)
     }
     on(window, 'scroll', onScroll, { passive: true })
     onScroll()
+
+    // Back and Forward return to where the visitor was on that page, not to its top
+    // (inside the site only: after a full load or a reload the browser's own memory still does the job)
+    st.here = location.pathname + location.search
+    on(window, 'popstate', () => {
+      // the address has already changed; the page on screen is still the one being left
+      if (norm(location.pathname) === norm(st.here.split('?')[0])) return
+      // `last` is the page's own last scroll position: some browsers begin their own restoring before this runs
+      keepSpot(st.here, last)
+      st.pop = true
+      // Hand the page back as React made it before React swaps it: pinned and split elements have been
+      // re-parented by the motion layer, and removing them in that state stops the next page from loading.
+      const main = document.getElementById('main')
+      if (main && st.ctx) {
+        main.style.visibility = 'hidden'
+        setTimeout(() => (main.style.visibility = ''), 1500)
+      }
+      st.ctx?.revert()
+      st.ctx = null
+    })
 
     // menu
     const menu = $('menu')!,
@@ -547,7 +593,10 @@ export function Motion({ places = {} }: { places?: Record<string, string> }) {
       return
     }
     // arrived through the wipe, or the browser's back and forward buttons
-    scrollTop(true)
+    const back = st.pop && !st.navTo
+    st.pop = false
+    st.here = location.pathname + location.search
+    if (!back) scrollTop(true)
     requestAnimationFrame(() => {
       // the logo in the wipe finishes drawing (about 0.9 s) before the wipe lifts and the page starts its entrance
       const wait = st.navTo && st.G && st.drawn ? Math.max(0, 0.9 - (performance.now() - st.drawn) / 1000) : 0
@@ -556,7 +605,16 @@ export function Motion({ places = {} }: { places?: Record<string, string> }) {
       else arrive()
     })
     function arrive() {
+      if (back) document.getElementById('main')!.style.visibility = ''
       build()
+      if (back) {
+        // the page is laid out again (pinned sections change its height), then put back where it was left
+        const y = spots()[st.here] ?? 0
+        ScrollTrigger.refresh()
+        if (st.lenis) st.lenis.scrollTo(y, { immediate: true, force: true })
+        else window.scrollTo(0, y)
+        ScrollTrigger.update()
+      }
       const hash = st.hash
       st.hash = null
       const w = document.getElementById('wipe')!
@@ -611,6 +669,8 @@ export function Motion({ places = {} }: { places?: Record<string, string> }) {
       st.ctx?.revert()
       st.ctx = null
       st.navTo = href
+      st.pop = false
+      keepSpot(location.pathname + location.search, scrollY)
       router.push(href, { scroll: false })
       // if the page never arrives, fall back to a normal load
       const target = norm(href.split('?')[0])

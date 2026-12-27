@@ -1,0 +1,270 @@
+'use client'
+
+// The small behaviours of the detail pass (styles in src/app/details.css):
+// short messages ("saved", "copied"), the saved-homes count in the header and menu,
+// copy and share buttons, the phone's browser bar following the section colour,
+// pictures arriving softly, and the booking bar stepping aside while you type.
+// Everything here attaches to plain server-rendered HTML through data attributes.
+
+import { useEffect, useRef } from 'react'
+
+import { ICONS, type IconName } from './icons'
+
+export type ToastDetail = {
+  text: string
+  icon?: IconName
+  /** a link at the end of the message */
+  href?: string
+  link?: string
+  /** or a button (for example Undo) */
+  action?: string
+  onAction?: () => void
+  /** a newer message with the same key replaces the older one */
+  key?: string
+}
+
+/** Show a short message at the foot of the screen. */
+export const toast = (d: ToastDetail) => dispatchEvent(new CustomEvent<ToastDetail>('cs:toast', { detail: d }))
+
+const HOMES = 'cs-homes'
+// the section colours the header follows (data-bg values), as the browser bar should show them
+const BAR: Record<string, string> = { light: '#ffffff', warm: '#fbf6f0', sand: '#efe5d8', peach: '#f6d8c2', sun: '#ef7f3e', dark: '#1a1411' }
+
+async function copyText(text: string) {
+  try {
+    await navigator.clipboard.writeText(text)
+    return true
+  } catch {
+    // older browsers, or a page not served over https
+    const t = document.createElement('textarea')
+    t.value = text
+    t.setAttribute('readonly', '')
+    t.style.cssText = 'position:fixed;left:-9999px;top:0'
+    document.body.append(t)
+    t.select()
+    let ok = false
+    try {
+      ok = document.execCommand('copy')
+    } catch {}
+    t.remove()
+    return ok
+  }
+}
+
+export function Details() {
+  const region = useRef<HTMLDivElement>(null)
+
+  useEffect(() => {
+    const root = document.documentElement
+    const offs: (() => void)[] = []
+    const on = (t: EventTarget, ev: string, fn: EventListener, o?: AddEventListenerOptions | boolean) => {
+      t.addEventListener(ev, fn, o)
+      offs.push(() => t.removeEventListener(ev, fn, o))
+    }
+
+    /* ---------- short messages ---------- */
+    const box = region.current!
+    const live = new Map<HTMLElement, ReturnType<typeof setTimeout>>()
+    const drop = (el: HTMLElement) => {
+      if (!live.has(el)) return
+      clearTimeout(live.get(el))
+      live.delete(el)
+      el.classList.add('out')
+      setTimeout(() => el.remove(), 320)
+    }
+    const show = (e: Event) => {
+      const d = (e as CustomEvent<ToastDetail>).detail
+      if (!d?.text) return
+      // one message per subject, two on screen at most
+      for (const el of live.keys()) if (d.key && el.dataset.k === d.key) drop(el)
+      while (live.size > 1) drop(live.keys().next().value!)
+      const el = document.createElement('div')
+      el.className = 'toast'
+      if (d.key) el.dataset.k = d.key
+      const ic = document.createElement('span')
+      ic.className = 'toast-i'
+      ic.setAttribute('aria-hidden', 'true')
+      ic.innerHTML = `<svg class="ic" viewBox="0 0 24 24">${ICONS[d.icon ?? 'check'].replace(/<path /g, '<path pathLength="1" ')}</svg>`
+      const tx = document.createElement('span')
+      tx.textContent = d.text
+      el.append(ic, tx)
+      if (d.href && d.link) {
+        const a = document.createElement('a')
+        a.href = d.href
+        a.textContent = d.link
+        a.addEventListener('click', () => drop(el))
+        el.append(a)
+      } else if (d.action && d.onAction) {
+        const b = document.createElement('button')
+        b.type = 'button'
+        b.textContent = d.action
+        b.addEventListener('click', () => {
+          drop(el)
+          d.onAction!()
+        })
+        el.append(b)
+      }
+      const arm = () => live.set(el, setTimeout(() => drop(el), 4600))
+      el.addEventListener('pointerenter', () => clearTimeout(live.get(el)))
+      el.addEventListener('pointerleave', arm)
+      el.addEventListener('focusin', () => clearTimeout(live.get(el)))
+      el.addEventListener('focusout', arm)
+      box.append(el)
+      arm()
+    }
+    on(window, 'cs:toast', show)
+
+    /* ---------- saved homes: the count in the header and the menu ---------- */
+    let known = -1
+    const count = () => {
+      let n = 0
+      try {
+        const v = JSON.parse(localStorage.getItem(HOMES) || '[]')
+        n = Array.isArray(v) ? v.length : 0
+      } catch {}
+      for (const el of document.querySelectorAll<HTMLElement>('[data-saved]')) {
+        el.hidden = n === 0
+        const b = el.querySelector('[data-saved-n]')
+        if (b) b.textContent = String(n)
+        el.setAttribute('aria-label', `Your saved residences (${n})`)
+        if (known >= 0 && n > known) {
+          el.classList.remove('bump')
+          void el.offsetWidth
+          el.classList.add('bump')
+        }
+      }
+      // the Saved filter on the list of homes counts up with it
+      if (known >= 0 && n > known)
+        for (const el of document.querySelectorAll<HTMLElement>('.rf-saved')) {
+          el.classList.remove('bump')
+          void el.offsetWidth
+          el.classList.add('bump')
+        }
+      known = n
+    }
+    count()
+    on(window, 'cs:saved', count)
+    on(window, 'storage', ((e: StorageEvent) => {
+      if (e.key === HOMES) {
+        count()
+        dispatchEvent(new Event('cs:saved'))
+      }
+    }) as EventListener)
+
+    /* ---------- copy, share, and the saved list when you are already on Residences ---------- */
+    on(document, 'click', ((e: MouseEvent) => {
+      const t = e.target as Element
+      const c = t.closest<HTMLElement>('[data-copy]')
+      if (c) {
+        e.preventDefault()
+        void copyText(c.dataset.copy!).then((ok) => {
+          if (!ok) return toast({ text: 'Copying is blocked in this browser. Select the text instead.', icon: 'info', key: 'copy' })
+          c.classList.add('done')
+          setTimeout(() => c.classList.remove('done'), 1600)
+          toast({ text: c.dataset.copied || 'Copied', key: 'copy' })
+        })
+        return
+      }
+      const s = t.closest<HTMLElement>('[data-share]')
+      if (s) {
+        e.preventDefault()
+        const url = new URL(s.dataset.share || location.pathname, location.origin).href
+        const title = s.dataset.shareTitle || document.title
+        // a phone opens its own share sheet; a desktop copies the link
+        if (navigator.share && matchMedia('(pointer:coarse)').matches) {
+          navigator.share({ title, text: s.dataset.shareText, url }).catch(() => {})
+        } else {
+          void copyText(url).then((ok) => toast(ok ? { text: 'Link copied. Paste it to share this home.', key: 'copy' } : { text: url, icon: 'info', key: 'copy' }))
+        }
+        return
+      }
+      const sv = t.closest<HTMLAnchorElement>('a[href="/residences/?saved=1"]')
+      if (sv && /^\/residences\/?$/.test(location.pathname)) {
+        // already on the list of homes: switch its Saved filter on, no reload
+        e.preventDefault()
+        ;(window as unknown as { __closeMenu?: () => void }).__closeMenu?.()
+        dispatchEvent(new Event('cs:show-saved'))
+      }
+    }) as EventListener, true)
+
+    /* ---------- the phone's browser bar takes the colour of the section under the header ---------- */
+    const hdr = document.getElementById('hdr')
+    let meta = document.querySelector<HTMLMetaElement>('meta[name="theme-color"]')
+    const bar = () => {
+      if (!meta || !meta.isConnected) meta = document.querySelector<HTMLMetaElement>('meta[name="theme-color"]')
+      if (!meta) return
+      const c = document.body.classList.contains('menu-on') ? BAR.light : (BAR[hdr?.dataset.on ?? 'light'] ?? BAR.light)
+      if (meta.content !== c) meta.content = c
+    }
+    if (hdr) {
+      const mo = new MutationObserver(bar)
+      mo.observe(hdr, { attributes: true, attributeFilter: ['data-on'] })
+      mo.observe(document.body, { attributes: true, attributeFilter: ['class'] })
+      offs.push(() => mo.disconnect())
+      bar()
+    }
+
+    /* ---------- pictures arrive softly: hidden until loaded, then they fade onto the sand ---------- */
+    const PICS = '.ph img.img, .rc-arch .rc-pl, .rs-pic img'
+    const fades = (im: HTMLImageElement) => !im.closest('.heroimg, .loader, .l-fly')
+    const sweep = () => {
+      for (const im of document.querySelectorAll<HTMLImageElement>(PICS)) {
+        if (im.classList.contains('in') || im.classList.contains('wait') || !fades(im)) continue
+        if (!im.complete) im.classList.add('wait')
+      }
+    }
+    const arrived = (e: Event) => {
+      const im = e.target as HTMLImageElement
+      if (im?.tagName === 'IMG' && im.classList.contains('wait')) {
+        im.classList.remove('wait')
+        if (e.type === 'load') im.classList.add('in')
+      }
+    }
+    // belt and braces: a picture that finished without its event reaching us is never left hidden
+    let due = false
+    const settle = () => {
+      due = false
+      for (const im of document.querySelectorAll<HTMLImageElement>('img.wait'))
+        if (im.complete) {
+          im.classList.remove('wait')
+          if (im.naturalWidth) im.classList.add('in')
+        }
+    }
+    on(document, 'load', arrived, true)
+    on(document, 'error', arrived, true)
+    on(document, 'cs:page', () => requestAnimationFrame(sweep))
+    const soon = () => {
+      if (due || !document.querySelector('img.wait')) return
+      due = true
+      setTimeout(settle, 400)
+    }
+    on(window, 'scroll', soon, { passive: true })
+    on(document, 'pointerup', soon, { passive: true })
+    sweep()
+
+    /* ---------- phone: the booking bar steps aside while a field has the keyboard ---------- */
+    const typing = (e: Event) => {
+      const t = e.target as HTMLElement
+      const field = !!t.closest?.('input:not([type=checkbox]):not([type=radio]):not([type=range]), textarea, select')
+      root.classList.toggle('typing', e.type === 'focusin' && field)
+    }
+    on(document, 'focusin', typing)
+    on(document, 'focusout', typing)
+
+    return () => {
+      offs.forEach((f) => f())
+      for (const t of live.values()) clearTimeout(t)
+    }
+  }, [])
+
+  return <div className="toasts" ref={region} role="status" aria-live="polite" />
+}
+
+/** The heart used beside the saved count (same drawing as the save button's). */
+export function HeartMark() {
+  return (
+    <svg viewBox="0 0 24 24" aria-hidden="true" className="heart">
+      <path d="M12 20.5s-7.5-4.6-7.5-10.3A4.2 4.2 0 0 1 12 7.6a4.2 4.2 0 0 1 7.5 2.6c0 5.7-7.5 10.3-7.5 10.3Z" />
+    </svg>
+  )
+}

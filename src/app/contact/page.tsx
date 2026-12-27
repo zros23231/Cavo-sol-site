@@ -7,7 +7,7 @@ import { handle } from '@/components/Chrome'
 import { Mark } from '@/components/marks'
 import { featuredProject as fp, pages, settings } from '@/lib/content'
 import { Italic } from '@/lib/text'
-import { Ar } from '@/components/icons'
+import { Ar, Icon } from '@/components/icons'
 import { seo } from '@/lib/seo'
 
 const C = pages.contact
@@ -39,9 +39,15 @@ export default function Contact() {
                 {s.email}
               </a>
             </p>
-            <Prefill className="lnk">
-              Or use the form <Ar />
-            </Prefill>
+            <p className="cmail-row">
+              <button type="button" className="copybtn" data-copy={s.email} data-copied="Email address copied">
+                <Icon name="copy" />
+                Copy address
+              </button>
+              <Prefill className="lnk">
+                Or use the form <Ar />
+              </Prefill>
+            </p>
             {(s.socials ?? []).map((x) => (
               <p key={x.url} className="csoc">
                 <a className="lnk" href={x.url} target="_blank" rel="noopener me">

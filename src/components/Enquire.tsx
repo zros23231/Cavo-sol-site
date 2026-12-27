@@ -6,36 +6,90 @@ import { useEffect, useRef, useState, type FormEvent, type ReactNode } from 'rea
 import { announcedProjects } from '@/lib/content'
 import { Ar, Door, Icon } from './icons'
 
-type Errs = Partial<Record<'name' | 'email' | 'consent' | 'send', string>>
+type Key = 'name' | 'email' | 'phone'
+type Errs = Partial<Record<Key | 'consent' | 'send', string>>
 type Prefill = { project?: string; residence?: string; msg?: string; via?: string }
 
+const VIAS = ['WhatsApp', 'Phone', 'Telegram', 'Email'] as const
+// how each way of replying reads in a sentence; all but Email need a number
+const HOW: Record<string, string> = { WhatsApp: 'on WhatsApp', Phone: 'by phone', Telegram: 'on Telegram' }
+// kept short: each of these has to fit on one line under a half-width field
+const NEED: Record<string, string> = {
+  WhatsApp: 'Add a number for WhatsApp, or choose Email.',
+  Phone: 'Add a number we can call, or choose Email.',
+  Telegram: 'Add a number for Telegram, or choose Email.',
+}
+const digits = (v: string) => v.replace(/\D/g, '').length
 const rules = {
   name: (v: string) => (v.trim() ? '' : 'Add your name so we know who to reply to.'),
   email: (v: string) => (/^\S+@\S+\.\S+$/.test(v.trim()) ? '' : 'Add an email like name@example.com.'),
+  phone: (v: string, via: string) =>
+    !HOW[via] || digits(v) >= 7
+      ? ''
+      : v.trim()
+        ? 'That number looks too short.'
+        : NEED[via],
 }
 const UTM = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term'] as const
 
+// What has been typed is kept in this tab until it is sent, so closing the pop-up, changing page
+// or reloading never loses it. It stays in the browser; the two forms (section and pop-up) share it.
+const DRAFT = 'cs-draft'
+const KEPT = ['name', 'email', 'phone', 'message', 'via'] as const
+const readDraft = (): Partial<Record<(typeof KEPT)[number], string>> => {
+  try {
+    return JSON.parse(sessionStorage.getItem(DRAFT) || '{}') || {}
+  } catch {
+    return {}
+  }
+}
+
+/** A short sideways shake for a field that still needs something. */
+const nudge = (el?: Element | null) => {
+  if (!el || !el.animate || matchMedia('(prefers-reduced-motion: reduce)').matches) return
+  el.animate({ transform: ['translateX(0)', 'translateX(-6px)', 'translateX(5px)', 'translateX(-3px)', 'translateX(0)'] }, { duration: 380, easing: 'ease-out' })
+}
+/** A message box grows with what is written in it. */
+const grow = (t?: HTMLTextAreaElement | null) => {
+  if (!t) return
+  t.style.height = 'auto'
+  if (t.value) t.style.height = `${t.scrollHeight + 2}px`
+  else t.style.height = ''
+}
+
 /** One field with a label that sits in the line and lifts when you type. */
-function Field({ label, children, err, id }: { label: string; children: ReactNode; err?: string; id?: string }) {
+function Field({ label, children, err, hint, ok, id }: { label: ReactNode; children: ReactNode; err?: string; hint?: string; ok?: boolean; id?: string }) {
   return (
     <label className="fl">
       {children}
       <span className="fl-t">{label}</span>
-      <span className="err" id={id}>
-        {err}
+      {ok && !err ? (
+        <svg className="fl-ok" viewBox="0 0 16 16" aria-hidden="true">
+          <path pathLength="1" d="M3 8.6l3.2 3.2L13 4.8" />
+        </svg>
+      ) : null}
+      <span className={`err${!err && hint ? ' hint' : ''}`} id={id}>
+        {err || hint}
       </span>
     </label>
   )
 }
+const Optional = () => <i className="fl-o">optional</i>
 
 /** The enquiry form. `modal` is the copy inside the pop-up; it also receives prefilled details. */
 export function Enquire({ email, replyTime, modal = false, onSent }: { email: string; replyTime: string; modal?: boolean; onSent?: () => void }) {
   const p = modal ? 'm-' : ''
   const form = useRef<HTMLFormElement>(null)
   const [errs, setErrs] = useState<Errs>({})
+  const [ok, setOk] = useState<Partial<Record<Key, boolean>>>({})
   const [state, setState] = useState<'idle' | 'sending' | 'sent'>('idle')
   const [interest, setInterest] = useState(announcedProjects[0]?.name ?? 'Future projects')
   const [residence, setResidence] = useState('')
+  const [via, setVia] = useState<string>(VIAS[0])
+  // when a link last chose the way to reply, so the kept draft does not undo it
+  const chose = useRef(0)
+
+  const field = (k: string) => form.current?.elements.namedItem(k) as (HTMLInputElement & HTMLTextAreaElement) | null
 
   useEffect(() => {
     if (!modal) return
@@ -47,34 +101,98 @@ export function Enquire({ email, replyTime, modal = false, onSent }: { email: st
       if (d.project) setInterest(d.project)
       setResidence(d.residence ?? '')
       const m = f.elements.namedItem('message') as HTMLTextAreaElement
-      if (d.msg !== undefined) m.value = d.msg
-      if (d.via) {
-        const r = f.querySelector<HTMLInputElement>(`input[name=via][value="${d.via}"]`)
-        if (r) r.checked = true
+      if (d.msg !== undefined) {
+        m.value = d.msg
+        grow(m)
+      }
+      if (d.via && (VIAS as readonly string[]).includes(d.via)) {
+        chose.current = performance.now()
+        setVia(d.via)
       }
     }
     addEventListener('cs:prefill', onPrefill)
     return () => removeEventListener('cs:prefill', onPrefill)
   }, [modal])
 
-  const check = (k: 'name' | 'email', v: string) => {
-    const m = rules[k](v)
+  // bring back what was typed: on arrival, when the pop-up opens, and in the section's form when the pop-up closes
+  useEffect(() => {
+    const load = () => {
+      const d = readDraft()
+      const next: Partial<Record<Key, boolean>> = {}
+      for (const k of ['name', 'email', 'phone'] as const) {
+        const el = field(k)
+        if (!el) continue
+        if (typeof d[k] === 'string') el.value = d[k]
+        if (el.value) next[k] = k === 'phone' ? digits(el.value) >= 7 : !rules[k](el.value)
+      }
+      setOk(next)
+      const m = field('message')
+      if (m && typeof d.message === 'string' && (!modal || !m.value)) m.value = d.message
+      grow(m)
+      if (d.via && (VIAS as readonly string[]).includes(d.via) && performance.now() - chose.current > 800) setVia(d.via)
+    }
+    // sent from the other form: this one starts clean too
+    const clear = (e: Event) => {
+      if ((e as CustomEvent<boolean>).detail === modal) return
+      form.current?.reset()
+      grow(field('message'))
+      setOk({})
+      setErrs({})
+      setVia(VIAS[0])
+    }
+    load()
+    const ev = modal ? 'cs:open-enquire' : 'cs:close-enquire'
+    addEventListener(ev, load)
+    addEventListener('cs:sent', clear)
+    return () => {
+      removeEventListener(ev, load)
+      removeEventListener('cs:sent', clear)
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [modal])
+
+  const keep = () =>
+    queueMicrotask(() => {
+      const f = form.current
+      if (!f) return
+      const all = Object.fromEntries(new FormData(f)) as Record<string, string>
+      const d = Object.fromEntries(KEPT.map((k) => [k, all[k] ?? '']))
+      try {
+        if (d.name || d.email || d.phone || d.message) sessionStorage.setItem(DRAFT, JSON.stringify(d))
+        else sessionStorage.removeItem(DRAFT)
+      } catch {}
+    })
+
+  const test = (k: Key, v: string) => (k === 'phone' ? rules.phone(v, via) : rules[k](v))
+  const check = (k: Key, v: string) => {
+    const m = test(k, v)
     setErrs((e) => ({ ...e, [k]: m }))
+    setOk((o) => ({ ...o, [k]: !m && !!v.trim() }))
     return !m
+  }
+  // typing clears the complaint at once; the tick leaves the moment the field stops reading right
+  const typed = (k: Key, v: string) => {
+    if (errs[k]) setErrs((x) => ({ ...x, [k]: '' }))
+    if (ok[k] && (k === 'phone' ? digits(v) < 7 : !!rules[k](v))) setOk((o) => ({ ...o, [k]: false }))
   }
 
   async function submit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault()
     const f = e.currentTarget
     const data = Object.fromEntries(new FormData(f)) as Record<string, string>
-    const a = check('name', data.name ?? '')
-    const b = check('email', data.email ?? '')
-    if (!a || !b) {
-      f.querySelector<HTMLInputElement>('[aria-invalid=true]')?.focus()
-      return
+    const bad: Errs = {
+      name: rules.name(data.name ?? ''),
+      email: rules.email(data.email ?? ''),
+      phone: rules.phone(data.phone ?? '', data.via ?? via),
+      consent: data.consent ? '' : 'Tick the box so we can contact you about your enquiry.',
     }
-    if (!data.consent) {
-      setErrs((x) => ({ ...x, consent: 'Tick the box so we can contact you about your enquiry.' }))
+    const wrong = (['name', 'email', 'phone', 'consent'] as const).filter((k) => bad[k])
+    if (wrong.length) {
+      // everything that still needs attention is named at once, and the first of them takes the cursor
+      setErrs(bad)
+      setOk((o) => ({ ...o, ...Object.fromEntries(wrong.map((k) => [k, false])) }))
+      wrong.forEach((k) => nudge(field(k)?.closest('label')))
+      field(wrong[0])?.focus()
       return
     }
     if (data.website) return // bots fill the hidden field
@@ -91,7 +209,14 @@ export function Enquire({ email, replyTime, modal = false, onSent }: { email: st
       if (!res.ok) throw new Error(String(res.status))
       setState('sent')
       f.reset()
+      grow(field('message'))
       setResidence('')
+      setOk({})
+      setVia(VIAS[0])
+      try {
+        sessionStorage.removeItem(DRAFT)
+      } catch {}
+      dispatchEvent(new CustomEvent('cs:sent', { detail: modal }))
       onSent?.()
     } catch {
       setState('idle')
@@ -102,11 +227,14 @@ export function Enquire({ email, replyTime, modal = false, onSent }: { email: st
   const options = [...announcedProjects.map((x) => x.name), 'Future projects', 'Residency through property']
 
   return (
-    <form ref={form} id={`${p}f`} noValidate onSubmit={submit} className={state === 'sent' ? 'sent' : ''}>
-      <Field label="Name" err={errs.name} id={`${p}e-name`}>
+    <form ref={form} id={`${p}f`} noValidate onSubmit={submit} onChange={keep} className={state === 'sent' ? 'sent' : ''}>
+      <Field label="Name" err={errs.name} ok={ok.name} id={`${p}e-name`}>
         <input
           name="name"
           autoComplete="name"
+          autoCapitalize="words"
+          spellCheck={false}
+          enterKeyHint="next"
           placeholder=" "
           required
           aria-invalid={errs.name ? true : undefined}
@@ -116,33 +244,53 @@ export function Enquire({ email, replyTime, modal = false, onSent }: { email: st
           onInput={(e) => {
             const t = e.currentTarget
             t.value = t.value.replace(/[\d!@#$%^&*_+=[\]{};:"\\|,<>/?~`]/g, '')
-            if (errs.name) setErrs((x) => ({ ...x, name: '' }))
+            typed('name', t.value)
           }}
         />
       </Field>
-      <Field label="Email" err={errs.email} id={`${p}e-email`}>
+      <Field label="Email" err={errs.email} ok={ok.email} id={`${p}e-email`}>
         <input
           name="email"
           type="email"
           autoComplete="email"
+          inputMode="email"
+          autoCapitalize="none"
+          autoCorrect="off"
+          spellCheck={false}
+          enterKeyHint="next"
           placeholder=" "
           required
           aria-invalid={errs.email ? true : undefined}
           aria-describedby={`${p}e-email`}
           className={errs.email ? 'bad' : ''}
           onBlur={(e) => e.target.value && check('email', e.target.value)}
-          onInput={() => errs.email && setErrs((x) => ({ ...x, email: '' }))}
+          onInput={(e) => typed('email', e.currentTarget.value)}
         />
       </Field>
-      <Field label="Phone">
+      {/* a reply by WhatsApp, phone or Telegram needs a number; by email the number is a courtesy */}
+      <Field
+        label={HOW[via] ? 'Phone' : <>Phone <Optional /></>}
+        err={errs.phone}
+        hint={HOW[via] ? `With country code, so we can reply ${HOW[via]}.` : undefined}
+        ok={ok.phone}
+        id={`${p}e-phone`}
+      >
         <input
           name="phone"
           type="tel"
           autoComplete="tel"
+          inputMode="tel"
+          enterKeyHint="next"
           placeholder=" "
+          aria-required={HOW[via] ? true : undefined}
+          aria-invalid={errs.phone ? true : undefined}
+          aria-describedby={`${p}e-phone`}
+          className={errs.phone ? 'bad' : ''}
+          onBlur={(e) => (e.target.value ? check('phone', e.target.value) : setOk((o) => ({ ...o, phone: false })))}
           onInput={(e) => {
             const t = e.currentTarget
             t.value = t.value.replace(/[^\d+\-\s()]/g, '')
+            typed('phone', t.value)
           }}
         />
       </Field>
@@ -166,36 +314,58 @@ export function Enquire({ email, replyTime, modal = false, onSent }: { email: st
       <fieldset>
         <legend>Reply by</legend>
         <div className="via">
-          {['WhatsApp', 'Phone', 'Telegram', 'Email'].map((v, i) => (
+          {VIAS.map((v) => (
             <label key={v}>
-              <input type="radio" name="via" value={v} defaultChecked={i === 0} />
+              <input
+                type="radio"
+                name="via"
+                value={v}
+                checked={via === v}
+                onChange={() => {
+                  setVia(v)
+                  // the number is only asked for when the reply needs one
+                  if (errs.phone) setErrs((x) => ({ ...x, phone: '' }))
+                }}
+              />
               {v}
             </label>
           ))}
         </div>
       </fieldset>
       <label className="fl f">
-        <textarea name="message" placeholder=" " />
-        <span className="fl-t">Message</span>
+        <textarea name="message" placeholder=" " rows={3} onInput={(e) => grow(e.currentTarget)} />
+        <span className="fl-t">
+          Message <Optional />
+        </span>
       </label>
       <label className="hp" aria-hidden="true">
         Website
         <input name="website" tabIndex={-1} autoComplete="off" />
       </label>
-      <label className="consent">
-        <input type="checkbox" name="consent" value="yes" onChange={() => errs.consent && setErrs((x) => ({ ...x, consent: '' }))} />
+      <label className={`consent${errs.consent ? ' bad' : ''}`}>
+        <input
+          type="checkbox"
+          name="consent"
+          value="yes"
+          aria-invalid={errs.consent ? true : undefined}
+          aria-describedby={`${p}e-consent`}
+          onChange={() => errs.consent && setErrs((x) => ({ ...x, consent: '' }))}
+        />
         <span>
           I agree to the <a href="/privacy/">privacy policy</a> and to being contacted about my enquiry.
         </span>
+        <span className="err" id={`${p}e-consent`} role="alert">
+          {errs.consent}
+        </span>
       </label>
       <div className="send">
-        <button type="submit" disabled={state === 'sending'} className="ab ab--ink">
+        <button type="submit" disabled={state === 'sending'} aria-busy={state === 'sending' ? true : undefined} className="ab ab--ink">
           <span className="ab-fill" aria-hidden="true" />
           <span className="ab-t">{state === 'sending' ? 'Sending…' : 'Send enquiry'}</span>
           <Door />
         </button>
         <span className="err" role="alert">
-          {errs.consent || errs.send}
+          {errs.send}
         </span>
       </div>
       <div className="thanks" role="status">

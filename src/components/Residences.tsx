@@ -3,6 +3,7 @@
 // Residences: the filterable grid (with story cards between the homes), the save
 // button, and the plan viewer that opens a full-screen picture viewer with zoom.
 import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
+import { toast } from './Details'
 import { Ar, Icon } from './icons'
 import { srcSet } from '@/lib/img'
 
@@ -77,9 +78,9 @@ function useSaved() {
   return [saved, toggle] as const
 }
 
-function Heart({ on }: { on: boolean }) {
+function Heart({ on, pop }: { on: boolean; pop?: boolean }) {
   return (
-    <svg viewBox="0 0 24 24" aria-hidden="true" className={`heart${on ? ' on' : ''}`}>
+    <svg viewBox="0 0 24 24" aria-hidden="true" className={`heart${on ? ' on' : ''}${pop ? ' pop' : ''}`}>
       <path d="M12 20.5s-7.5-4.6-7.5-10.3A4.2 4.2 0 0 1 12 7.6a4.2 4.2 0 0 1 7.5 2.6c0 5.7-7.5 10.3-7.5 10.3Z" />
     </svg>
   )
@@ -87,16 +88,30 @@ function Heart({ on }: { on: boolean }) {
 
 export function SaveButton({ id, label, big }: { id: string; label: string; big?: boolean }) {
   const [saved, toggle] = useSaved()
+  const [pop, setPop] = useState(false)
   const on = saved.includes(id)
+  const name = label.charAt(0).toUpperCase() + label.slice(1)
+  // the heart answers, and a short message says what happened and how to take it back
+  const press = () => {
+    toggle(id)
+    if (on) {
+      toast({ text: `${name} removed from your list`, action: 'Undo', onAction: () => toggle(id), key: 'saved' })
+    } else {
+      setPop(true)
+      toast({ text: `${name} saved`, href: '/residences/?saved=1', link: 'View your list', key: 'saved' })
+    }
+  }
   return (
     <button
       type="button"
-      className={big ? 'savebig' : 'rc-save'}
+      className={`${big ? 'savebig' : 'rc-save'}${pop ? ' pop' : ''}`}
       aria-pressed={on}
-      onClick={() => toggle(id)}
+      onClick={press}
+      onAnimationEnd={() => setPop(false)}
       aria-label={big ? undefined : `${on ? 'Remove' : 'Save'} ${label}`}
+      data-tip={big ? undefined : on ? 'Saved' : 'Save'}
     >
-      <Heart on={on} />
+      <Heart on={on} pop={pop} />
       {big ? <span>{on ? 'Saved to your list' : 'Save to your list'}</span> : null}
     </button>
   )
@@ -189,6 +204,18 @@ export function ResidenceGrid({
         : 'floor') as Sort,
     })
     setReady(true)
+    // the Saved link in the header, the menu or a message, pressed while already on this page
+    const show = () => {
+      setF((x) => ({ ...x, saved: true }))
+      const bar = document.querySelector<HTMLElement>('.rf')
+      const lenis = (window as unknown as { __lenis?: { scrollTo: (t: HTMLElement, o: object) => void } }).__lenis
+      if (bar && bar.getBoundingClientRect().top < 0) {
+        if (lenis) lenis.scrollTo(bar, { offset: -110 })
+        else bar.scrollIntoView()
+      }
+    }
+    addEventListener('cs:show-saved', show)
+    return () => removeEventListener('cs:show-saved', show)
   }, [])
   useEffect(() => {
     if (!ready) return
@@ -501,6 +528,8 @@ export function Viewer({
 }) {
   const [i, setI] = useState(start)
   const [z, setZ] = useState(1)
+  // the hint under the picture speaks of a click on a desk and a tap on a phone
+  const [press] = useState(() => (matchMedia('(pointer:fine)').matches ? 'click' : 'tap'))
   const [o, setO] = useState({ x: 0, y: 0 })
   const box = useRef<HTMLDivElement>(null)
   const back = useRef<HTMLElement | null>(null)
@@ -613,7 +642,7 @@ export function Viewer({
           <span />
         )}
         <span className="cap">
-          {z > 1 ? 'Drag to look around, tap to zoom out' : 'Tap the picture to zoom in'}
+          {z > 1 ? `Drag to look around, ${press} to zoom out` : `${press === 'tap' ? 'Tap' : 'Click'} the picture to zoom in`}
         </span>
         {n > 1 ? (
           <button type="button" onClick={() => go(1)} aria-label="Next picture">
