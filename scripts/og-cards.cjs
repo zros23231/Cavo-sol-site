@@ -36,14 +36,14 @@ const FLOOR = ['Ground', 'First', 'Second', 'Third', 'Fourth', 'Fifth', 'Sixth',
 
 /** One card: k = small line above, t = title (*italic* allowed), s = line under, img = picture, plan = drawing */
 const cards = [
-  { f: 'home', k: 'Residential developer in Cyprus', t: 'Homes that face *the sun.*', s: 'A small number of residences in Cyprus, each planned around where the light falls.', img: pages.home.heroDusk },
-  { f: 'projects', k: 'Projects', t: 'Each named for *its place*', s: pages.projects.lede, img: '/media/mood/12-gallery-marina.webp' },
+  { f: 'home', k: 'Residential developer in Cyprus', t: 'Your name on a door *in Cyprus.*', s: 'Eight two-bedroom homes in Limassol, about 1.2 km from the sea.', img: pages.home.heroDusk },
+  { f: 'projects', k: 'Projects', t: 'Our *projects*', s: pages.projects.lede, img: '/media/mood/12-gallery-marina.webp' },
   { f: 'residences', k: 'Residences', t: 'Choose *a residence*', s: 'Every home for sale, with its plan, floor and size.', img: '/media/mood/08-residence-a.webp' },
-  { f: 'about', k: 'About Cavo Sol', t: 'Built around *the light.*', s: 'A Cyprus developer making a few homes at a time, each designed around sun, sea and shade.', img: '/media/mood/15-gallery-terrace.webp' },
-  { f: 'living', k: 'Living in Limassol', t: 'Limassol, *by the sea.*', s: pages.limassol.lede, img: '/media/mood/18-limassol-marina.webp' },
+  { f: 'about', k: 'About Cavo Sol', t: 'Who you are *buying from.*', s: 'Who we are, how we work and what you can expect from us.', img: '/media/mood/15-gallery-terrace.webp' },
+  { f: 'living', k: 'Living in Limassol', t: 'Limassol, *all year.*', s: pages.limassol.lede, img: '/media/mood/18-limassol-marina.webp' },
   { f: 'buying', k: 'Buying in Cyprus', t: 'Buying in *Cyprus*', s: pages.buying.lede, img: '/media/mood/06-collage-linen.webp' },
   { f: 'journal', k: 'Journal', t: 'Notes from *the coast*', s: 'Building news, area guides and notes on buying in Cyprus.', img: '/media/mood/13-gallery-linen.webp' },
-  { f: 'contact', k: 'Contact', t: 'Come and *see the light.*', s: 'Book a viewing or ask us anything. We reply within one working day.', img: '/media/mood/14-gallery-promenade.webp' },
+  { f: 'contact', k: 'Contact', t: 'Come for *a coffee.*', s: 'Book a viewing or ask us anything. We reply within one working day.', img: '/media/mood/14-gallery-promenade.webp' },
 ]
 
 for (const p of projects) {

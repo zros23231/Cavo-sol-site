@@ -22,7 +22,7 @@ export const metadata: Metadata = {
   metadataBase: new URL('https://cavosol.com.cy'),
   title: { default: t('Cavo Sol · Residential developer in Cyprus'), template: '%s · Cavo Sol' },
   description:
-    t('Cavo Sol designs and builds a small number of residences in Cyprus, each planned around where the light falls. The first, Sol Marina, is in Limassol.'),
+    t('Cavo Sol designs and builds homes in Cyprus. Our first building, Sol Marina, has eight two-bedroom homes in Limassol, about 1.2 km from the sea.'),
   openGraph: {
     siteName: 'Cavo Sol',
     type: 'website',
@@ -96,7 +96,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
             </div>
             <Wordmark id="lword" className="l-word" label={null} />
             <i className="l-rule" id="lrule" />
-            <span className="t5s l-s" id="lsub">{t('Residences facing the sun')}</span>
+            <span className="t5s l-s" id="lsub">{t('Your name on the door')}</span>
           </div>
           <span className="l-side l-l" id="lk1">{t('Developments')}</span>
           <span className="l-side l-r" id="lk2">{t('Cyprus')}</span>

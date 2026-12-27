@@ -38,7 +38,7 @@ export default function Limassol() {
       <section className="hs" data-hscroll="" data-bg="light" aria-label={t('Chapters')}>
         <div className="hs-track">
           <div className="hs-intro">
-            <p className="cap">{t('Five chapters')}</p>
+            <p className="cap">{t('Around the city')}</p>
             <h2 className="hs-title" aria-label={t('A city by the sea')}>
               {/* three lines, set apart by "/" so every language breaks where it reads best */}
               {t('A city / *by the* / sea')

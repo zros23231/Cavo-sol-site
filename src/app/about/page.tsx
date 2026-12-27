@@ -36,7 +36,7 @@ export default function About() {
       <Arches label={a.arches.label} title={<Italic text={a.arches.title} />} text={a.arches.text} left={a.arches.left} right={a.arches.right} />
       {a.archOpen ? <ArchOpen words={a.archOpen.words} image={a.archOpen.image} place={a.archOpen.place} line={a.archOpen.line} /> : null}
       <section className="sec g dark" style={{ paddingTop: 'clamp(56px,8vw,120px)' }} data-bg="dark">
-        <h2 className="cap" style={{ margin: '0 0 20px' }}>{t('What we hold to')}</h2>
+        <h2 className="cap" style={{ margin: '0 0 20px' }}>{t('What you can expect')}</h2>
         <div className="princ" data-dim="">
           {a.principles.map((p, i) => (
             <div key={p.title} data-dim-item="">

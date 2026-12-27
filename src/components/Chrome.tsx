@@ -349,7 +349,7 @@ export function Footer() {
           <div className="fb-word">
             <Giant className="fwm" label={null} />
             <p className="fb-sub">
-              <span>{t('Residences facing the sun')}</span>
+              <span>{t('Your name on the door')}</span>
               {/* the hour in Cyprus right now: a buyer abroad sees at a glance whether the office is awake */}
               <CyprusNow mode="footer" city={settings.city} greetings={settings.greetings} />
             </p>

@@ -55,14 +55,14 @@ export default function Residences() {
       kind: 'pic',
       image: '/media/mood/17-limassol-sea.webp',
       title: t('About 1.2 km from the sea'),
-      text: t('Agios Ioannis sits between the old town and the long Limassol seafront.'),
+      text: t('Agios Ioannis is west of the old town, a short drive from the marina.'),
       href: u('/living-in-limassol/'),
       link: t('Living in Limassol'),
     },
     {
       kind: 'line',
       title: t('Buying from abroad?'),
-      text: t('Residency, taxes, title deeds and how a purchase works from start to keys.'),
+      text: t('Residency, VAT, and what happens at each step until you have the keys.'),
       href: u('/buying-in-cyprus/'),
       link: t('Buying in Cyprus'),
     },
@@ -75,8 +75,8 @@ export default function Residences() {
         <h1 className="ptitle"><Italic text={t('Choose a *residence*')} /></h1>
         <div className="rhead-row">
           <p className="lede soft" data-r="p">{projectsCount > 1
-              ? t('{count} homes across {projects} Cavo Sol projects. Plans come from the architect’s proposal. Prices on request.', { count: cap(inWords(cards.length)), projects: inWords(projectsCount), n: cards.length })
-              : t('{count} homes at {name}, {place}. Plans come from the architect’s proposal. Prices on request.', { count: cap(inWords(cards.length)), name: p.name, place: p.location, n: cards.length })}</p>
+              ? t('{count} homes across {projects} Cavo Sol projects. Every plan is here. For a price, just ask.', { count: cap(inWords(cards.length)), projects: inWords(projectsCount), n: cards.length })
+              : t('{count} homes at {name}, {place}. Every plan is here. For a price, just ask.', { count: cap(inWords(cards.length)), name: p.name, place: p.location, n: cards.length })}</p>
           <p className="rhead-n" aria-hidden="true">
             <span>{String(cards.length).padStart(2, '0')}</span>
             <small>{t('residences')}</small>

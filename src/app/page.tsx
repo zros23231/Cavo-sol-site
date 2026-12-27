@@ -79,7 +79,7 @@ export default function Home() {
               <path id="carc" d="M90 500 A410 410 0 0 1 910 500" />
             </defs>
             <text data-circle-text="">
-              <textPath href="#carc" startOffset="50%" textAnchor="middle">{t('Homes that face the sun')}</textPath>
+              <textPath href="#carc" startOffset="50%" textAnchor="middle">{t('Your name on the door')}</textPath>
             </text>
           </svg>
           <div className="archsec-mid">
@@ -143,11 +143,11 @@ export default function Home() {
               </div>
               <div>
                 <dt>{t('Residences')}</dt>
-                <dd className={p.residencesCount ? '' : 'it soft'}>{p.residencesCount ?? t('to confirm')}</dd>
+                <dd className={p.residencesCount ? '' : 'it soft'}>{p.residencesCount ?? t('to be announced')}</dd>
               </div>
               <div>
                 <dt>{t('Delivery')}</dt>
-                <dd className={p.delivery ? '' : 'it soft'}>{p.delivery ?? t('to confirm')}</dd>
+                <dd className={p.delivery ? '' : 'it soft'}>{p.delivery ?? t('to be announced')}</dd>
               </div>
             </dl>
             {pay && (
@@ -271,7 +271,7 @@ export default function Home() {
           <div className="g ctab-in">
             <p className="cap">{p.name}</p>
             <h2><Italic text={t('Two homes to a floor. *Choose yours.*')} /></h2>
-            <p data-r="p">{t('See every plan, save the ones you like, and book a viewing from the residence page.')}</p>
+            <p data-r="p">{t('See every plan, save the ones you like, and book a viewing when you are ready.')}</p>
             <a className="ab ab--line" href={u('/residences/')}>
               <span className="ab-fill" aria-hidden="true" />
               <span className="ab-t">{t('View all residences')}</span>
