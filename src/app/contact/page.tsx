@@ -3,6 +3,7 @@ import type { Metadata } from 'next'
 import { PageHead, Ph } from '@/components/bits'
 import { Prefill } from '@/components/Client'
 import { CoastMap, type MapStop } from '@/components/CoastMap'
+import { CyprusNow } from '@/components/CyprusNow'
 import { handle } from '@/components/Chrome'
 import { Mark } from '@/components/marks'
 import { featuredProject as fp, pages, settings } from '@/lib/content'
@@ -73,6 +74,7 @@ export default function Contact() {
               </a>
             ) : null}
             <p className="soft">{s.hours ?? 'Please book your visit, so we are there to welcome you.'}</p>
+            <CyprusNow mode="line" city={s.city} greetings={s.greetings} />
           </div>
         </div>
         {fp?.geo ? (

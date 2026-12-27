@@ -3,7 +3,7 @@
 import gsap from 'gsap'
 import { useEffect, useRef, useState, type FormEvent, type ReactNode } from 'react'
 
-import { announcedProjects } from '@/lib/content'
+import { announcedProjects, settings } from '@/lib/content'
 import { Ar, Door, Icon } from './icons'
 
 type Key = 'name' | 'email' | 'phone'
@@ -50,6 +50,14 @@ const nudge = (el?: Element | null) => {
   el.animate({ transform: ['translateX(0)', 'translateX(-6px)', 'translateX(5px)', 'translateX(-3px)', 'translateX(0)'] }, { duration: 380, easing: 'ease-out' })
 }
 /** A message box grows with what is written in it. */
+// one-tap sentences for the message
+const QUICK = settings.quick ?? []
+/** The first name as typed, for the thank-you ("Thank you, Maria."); nothing if it does not look like a name. */
+const first = (name: string) => {
+  const w = name.trim().split(/\s+/)[0] ?? ''
+  return /^[\p{L}][\p{L}'’-]{1,23}$/u.test(w) ? w[0].toUpperCase() + w.slice(1) : ''
+}
+
 const grow = (t?: HTMLTextAreaElement | null) => {
   if (!t) return
   t.style.height = 'auto'
@@ -86,10 +94,17 @@ export function Enquire({ email, replyTime, modal = false, onSent }: { email: st
   const [interest, setInterest] = useState(announcedProjects[0]?.name ?? 'Future projects')
   const [residence, setResidence] = useState('')
   const [via, setVia] = useState<string>(VIAS[0])
+  // who to thank, and which quick requests are in the message
+  const [who, setWho] = useState('')
+  const [picked, setPicked] = useState<string[]>([])
   // when a link last chose the way to reply, so the kept draft does not undo it
   const chose = useRef(0)
 
   const field = (k: string) => form.current?.elements.namedItem(k) as (HTMLInputElement & HTMLTextAreaElement) | null
+  const sync = () => {
+    const v = field('message')?.value ?? ''
+    setPicked(QUICK.filter((q) => v.includes(q.text)).map((q) => q.text))
+  }
 
   useEffect(() => {
     if (!modal) return
@@ -104,6 +119,7 @@ export function Enquire({ email, replyTime, modal = false, onSent }: { email: st
       if (d.msg !== undefined) {
         m.value = d.msg
         grow(m)
+        sync()
       }
       if (d.via && (VIAS as readonly string[]).includes(d.via)) {
         chose.current = performance.now()
@@ -129,6 +145,7 @@ export function Enquire({ email, replyTime, modal = false, onSent }: { email: st
       const m = field('message')
       if (m && typeof d.message === 'string' && (!modal || !m.value)) m.value = d.message
       grow(m)
+      sync()
       if (d.via && (VIAS as readonly string[]).includes(d.via) && performance.now() - chose.current > 800) setVia(d.via)
     }
     // sent from the other form: this one starts clean too
@@ -136,6 +153,7 @@ export function Enquire({ email, replyTime, modal = false, onSent }: { email: st
       if ((e as CustomEvent<boolean>).detail === modal) return
       form.current?.reset()
       grow(field('message'))
+      setPicked([])
       setOk({})
       setErrs({})
       setVia(VIAS[0])
@@ -207,9 +225,11 @@ export function Enquire({ email, replyTime, modal = false, onSent }: { email: st
         body: JSON.stringify({ ...data, ...utm, residence, page: location.href, language: document.documentElement.lang }),
       })
       if (!res.ok) throw new Error(String(res.status))
+      setWho(first(String(data.name ?? '')))
       setState('sent')
       f.reset()
       grow(field('message'))
+      setPicked([])
       setResidence('')
       setOk({})
       setVia(VIAS[0])
@@ -333,11 +353,45 @@ export function Enquire({ email, replyTime, modal = false, onSent }: { email: st
         </div>
       </fieldset>
       <label className="fl f">
-        <textarea name="message" placeholder=" " rows={3} onInput={(e) => grow(e.currentTarget)} />
+        <textarea
+          name="message"
+          placeholder=" "
+          rows={3}
+          onInput={(e) => {
+            grow(e.currentTarget)
+            sync()
+          }}
+        />
         <span className="fl-t">
           Message <Optional />
         </span>
       </label>
+      {QUICK.length ? (
+        <div className="quick f" role="group" aria-label="Quick requests to add to your message">
+          {QUICK.map((q) => {
+            const on = picked.includes(q.text)
+            return (
+              <button
+                key={q.label}
+                type="button"
+                aria-pressed={on}
+                onClick={() => {
+                  // a tap writes the sentence into the message; a second tap takes it out again
+                  const m = field('message')
+                  if (!m) return
+                  m.value = on ? m.value.replace(q.text, '').replace(/\s{2,}/g, ' ').trim() : `${m.value.trim()} ${q.text}`.trim()
+                  grow(m)
+                  sync()
+                  keep()
+                }}
+              >
+                <i aria-hidden="true" />
+                {q.label}
+              </button>
+            )
+          })}
+        </div>
+      ) : null}
       <label className="hp" aria-hidden="true">
         Website
         <input name="website" tabIndex={-1} autoComplete="off" />
@@ -384,7 +438,7 @@ export function Enquire({ email, replyTime, modal = false, onSent }: { email: st
               <path className="ty-arch" d="M2,90 V32 A30,30 0 0 1 62,32 V90" pathLength="1" />
               <path className="ty-hz" d="M2,64 H62" pathLength="1" />
             </svg>
-            <h3>Thank you. We have your enquiry.</h3>
+            <h3>{who ? `Thank you, ${who}.` : 'Thank you.'} We have your enquiry.</h3>
             <ol className="ty-next">
               <li>{replyTime}</li>
               <li>We send you the plans and the payment schedule.</li>

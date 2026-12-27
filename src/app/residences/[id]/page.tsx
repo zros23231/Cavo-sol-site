@@ -6,6 +6,7 @@ import { FloorKey } from '@/components/FloorKey'
 import { Arrow, Crumb, Ph } from '@/components/bits'
 import { ResidenceCard } from '@/components/ResidenceCard'
 import { PlanViewer, SaveButton, type Shot } from '@/components/Residences'
+import { MarkSeen } from '@/components/Seen'
 import {
   CGI,
   STATUS,
@@ -168,6 +169,7 @@ export default async function ResidencePage({ params }: Props) {
               </div>
             ))}
           </dl>
+          <MarkSeen id={h.id} />
           <div className="rz-acts">
             <Prefill className="ab ab--ink rz-cta" project={p.name} residence={h.code} msg={msg}>
               <span className="ab-fill" aria-hidden="true" />

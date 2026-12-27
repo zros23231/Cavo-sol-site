@@ -189,7 +189,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
           </div>
         </aside>
         <Motion places={places} />
-        <Details />
+        <Details away={settings.away ? `${settings.away} · ${settings.company}` : undefined} />
         <LiveHomes />
         <noscript>
           <style>{`.loader,.rail,.sdown{display:none}`}</style>

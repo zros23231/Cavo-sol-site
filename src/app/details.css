@@ -170,3 +170,103 @@ footer .fcols a[data-dim-item]:focus-visible{background-size:100% 1px}
 .ph img,.cut-img,.pk-m img,.acs-f img,.rc-arch img,.m-img,.hov img,.l-ph{-webkit-user-drag:none;user-select:none}
 /* labels on controls are for pressing, not for selecting by accident */
 .ab,.cbtn,.mbar,.bvp,#mopen,.mclose,.rf button,.pv-tabs,.snav,.sl-pag,.dn,.chs-bar,.toast{user-select:none;-webkit-user-select:none}
+
+/* ---------- the lift: the page is a building, the scroll rail is its lift ----------
+   Roof at the top of a page, ground floor at its foot, a tick on the shaft for every floor. The cabin is the
+   arch door with the sun inside: its doors close while the page moves and open on the floor it stops at. */
+.sdown[data-on=peach]{--bg:#f6d8c2;--ink:#1b120b;--soft:#6b4733;--hair:#e8bc9b;color:var(--ink)}
+.sdown[data-on=sand]{--bg:#efe5d8;--ink:#1b140f;--soft:#6e5f52;--hair:#dacbb8;color:var(--ink)}
+.rail,.sdown{--lit:var(--sun)}
+.rail[data-on=sun],.sdown[data-on=sun]{--lit:#fff}
+.rail-a,.rail-b{opacity:.3}
+.rail-a{height:max(0px,calc(var(--p)*100% - 32px))}
+.rail-b{height:max(0px,calc((1 - var(--p))*100% - 17px));opacity:.18}
+.rail-fl{position:absolute;inset:0;pointer-events:none}
+.rail-fl i{position:absolute;left:50%;width:7px;height:1px;translate:-50% 0;background:currentColor;opacity:.45;transition:width var(--dur-s,.4s) var(--out,ease),background-color var(--dur-s,.4s) ease,opacity var(--dur-s,.4s) ease}
+.rail-fl i.on{width:15px;background:var(--lit);opacity:1}
+.rail:hover .rail-fl i:not(.on){width:11px;opacity:.7}
+.rail-t{height:36px}
+.cab{position:relative;display:grid;place-items:center;width:17px;height:25px;border:1px solid currentColor;border-radius:9px 9px 1.5px 1.5px;background:var(--bg);overflow:hidden;transition:scale var(--dur-s,.4s) var(--out,ease)}
+.rail-t .cab .disc{width:7px;height:7px;margin-top:5px;background:var(--lit)}
+.cab::before,.cab::after{content:"";position:absolute;top:0;bottom:0;width:50%;background:color-mix(in srgb,currentColor 10%,var(--bg));transition:transform .5s var(--out,ease) .12s}
+.cab::before{left:0;box-shadow:inset -.5px 0 currentColor;transform:translateX(-104%)}
+.cab::after{right:0;box-shadow:inset .5px 0 currentColor;transform:translateX(104%)}
+.rail.live .cab::before,.rail.live .cab::after,html.grabbing .cab::before,html.grabbing .cab::after{transform:none;transition-duration:.22s;transition-delay:0s}
+.rail:not(.live) .cab .disc{animation:lift-ding .7s var(--out,ease) .3s backwards}
+@keyframes lift-ding{0%{scale:.2;opacity:0}55%{scale:1.35;opacity:1}100%{scale:1}}
+.rail-t:hover .cab,html.grabbing .cab{scale:1.12}
+/* the floor it is on, with the way it is travelling */
+.rail-n{top:auto;bottom:calc(100% - 3px);display:inline-flex;align-items:center;gap:4px;line-height:1;letter-spacing:.06em}
+.rail-n b{font-weight:500;min-width:1ch;text-align:center}
+.rail-n svg{display:none;width:6px;height:5px;fill:var(--lit)}
+html[data-lift=up] .rail-n svg:first-child,html[data-lift=down] .rail-n svg:last-child{display:block}
+/* the call plate, where the word Scroll used to be: one floor up, one floor down */
+.sdown{writing-mode:horizontal-tb;flex-direction:column;align-items:center;gap:12px;width:32px;letter-spacing:.26em}
+@media(min-width:992px){.sdown{gap:12px}}
+.call-l{writing-mode:vertical-rl;white-space:nowrap}
+.call-l [data-d=up],html[data-lift=up] .call-l [data-d=down]{display:none}
+html[data-lift=up] .call-l [data-d=up]{display:inline}
+.call{display:grid;gap:1px;padding:3px;border:1px solid color-mix(in srgb,currentColor 32%,transparent);border-radius:999px;background:var(--bg);pointer-events:auto}
+.call button{all:unset;box-sizing:border-box;display:grid;place-items:center;width:22px;height:22px;border-radius:50%;cursor:pointer;transition:background-color var(--dur-s,.4s) ease,scale .2s ease}
+.call button svg{width:8px;height:7px;fill:currentColor;opacity:.4;transition:fill var(--dur-s,.4s) ease,opacity var(--dur-s,.4s) ease}
+.call button:hover{background:color-mix(in srgb,currentColor 9%,transparent)}
+.call button:hover svg{opacity:1}
+.call button:active{scale:.88}
+.call button:disabled{cursor:default;background:none}
+.call button:disabled svg{opacity:.16}
+/* the lit arrow: down while the page waits or goes down, up on the way up */
+html:not([data-lift=up]) .call [data-lift=down]:not(:disabled) svg,html[data-lift=up] .call [data-lift=up]:not(:disabled) svg{fill:var(--lit);opacity:1}
+html:not([data-lift]) .call [data-lift=down]:not(:disabled) svg{animation:lift-bob 2.4s var(--io,ease-in-out) infinite}
+@keyframes lift-bob{0%,100%{translate:0 -1.5px}50%{translate:0 2px}}
+.rm .call svg,.rm .cab .disc{animation:none!important}
+@media(prefers-reduced-motion:reduce){.call svg,.cab .disc{animation:none!important}.cab::before,.cab::after{transition:none}}
+/* footer: the seal's button rides up before the page does */
+.totop.seal{position:relative}
+.seal-up svg{width:12px;height:10px;fill:currentColor}
+html.lift-up .seal-up{animation:lift-ride 1.5s var(--out,ease)}
+@keyframes lift-ride{0%{translate:0}38%{translate:0 -58px;opacity:0}39%{translate:0 26px;opacity:0}100%{translate:0;opacity:1}}
+@media(prefers-reduced-motion:reduce){html.lift-up .seal-up{animation:none}}
+/* phones: a pocket lift that shows on the way back up, with the floor you are on */
+.liftm{display:none}
+@media(max-width:991px),(pointer:coarse){
+  .liftm{all:unset;box-sizing:border-box;position:fixed;right:14px;bottom:calc(86px + env(safe-area-inset-bottom,0px));z-index:17;display:grid;justify-items:center;align-content:center;gap:5px;width:42px;height:54px;padding-top:4px;border:1px solid var(--hair);border-radius:21px 21px 5px 5px;background:var(--bg);color:var(--ink);box-shadow:0 8px 22px -10px rgba(31,26,23,.4);cursor:pointer;-webkit-tap-highlight-color:transparent;opacity:0;visibility:hidden;translate:0 14px;transition:opacity .3s ease,translate .45s var(--out,ease),visibility 0s .45s,scale .2s ease}
+  .liftm.on{opacity:1;visibility:visible;translate:0;transition-delay:0s}
+  .liftm.go{opacity:0;translate:0 -46px;transition-duration:.5s}
+  .liftm:active{scale:.92}
+  .liftm:focus-visible{outline:2px solid var(--sun);outline-offset:3px}
+  .liftm svg{width:11px;height:9px;fill:var(--sun)}
+  .liftm b{font:500 11px/1 var(--f-sans),sans-serif;letter-spacing:.06em;font-variant-numeric:tabular-nums}
+  .by-form .liftm,.locked .liftm,.lb-open .liftm,.typing .liftm,body.menu-on .liftm,body:has(.xp) .liftm{opacity:0;visibility:hidden}
+}
+@media print{.liftm{display:none!important}}
+
+/* ---------- the hour in Cyprus, said the way it is said there ---------- */
+.fb-now .fb-sun{margin-left:.9em;padding-left:.9em;border-left:1px solid var(--hair)}
+@media(max-width:700px){footer .fb-sub{flex-wrap:wrap;row-gap:8px}.fb-now .fb-sun{display:none}}
+.mnow time{margin-left:.5em;font-variant-numeric:tabular-nums}
+.cnow{font-variant-numeric:tabular-nums;min-height:1.5em}
+.cnow i{display:inline-block;width:5px;height:5px;border-radius:50%;background:var(--sun);margin-right:.7em;translate:0 -2px;animation:now-dot 2.4s ease-in-out infinite}
+.cnow time{color:var(--ink)}
+.rm .cnow i{animation:none}
+@media(prefers-reduced-motion:reduce){.cnow i{animation:none}}
+
+/* ---------- the enquiry form: one-tap requests under the message ---------- */
+.quick{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px;margin-top:-6px}
+.quick button{all:unset;box-sizing:border-box;display:inline-flex;align-items:center;gap:8px;min-height:36px;padding:0 14px 0 12px;border:1px solid var(--hair);border-radius:999px;font:400 13px/1 var(--f-sans),sans-serif;color:var(--soft);cursor:pointer;-webkit-tap-highlight-color:transparent;transition:border-color var(--dur-s,.4s) ease,color var(--dur-s,.4s) ease,background-color var(--dur-s,.4s) ease,scale .2s ease}
+.quick button i{position:relative;width:9px;height:9px;flex:none}
+.quick button i::before,.quick button i::after{content:"";position:absolute;left:50%;top:50%;width:9px;height:1px;background:currentColor;translate:-50% -50%;transition:rotate var(--dur-s,.4s) var(--out,ease),background-color var(--dur-s,.4s) ease}
+.quick button i::after{rotate:90deg}
+.quick button:hover{border-color:var(--ink);color:var(--ink)}
+.quick button:active{scale:.96}
+.quick button:focus-visible{outline:2px solid var(--sun);outline-offset:2px}
+.quick button[aria-pressed=true]{border-color:var(--sun);color:var(--ink);background:color-mix(in srgb,var(--sun) 10%,transparent)}
+.quick button[aria-pressed=true] i::before{rotate:45deg;width:5px;translate:-90% 10%;background:var(--sun)}
+.quick button[aria-pressed=true] i::after{rotate:-50deg;width:9px;translate:-25% -50%;background:var(--sun)}
+@media(pointer:coarse){.quick button{min-height:40px}}
+
+/* ---------- a home you have already opened says so on its card ---------- */
+.rc-seen{margin-left:6px;padding-left:14px;border-left:1px solid var(--hair);color:var(--soft);animation:ty-in .6s var(--e) both}
+/* without motion the lift cannot travel, so it is not shown at all */
+.rm .rail,.rm .sdown,.rm .liftm{display:none!important}
+/* the floor label covers any tick it passes, so the two never cross */
+.rail-n{padding:2px 4px;border-radius:3px;background:var(--bg)}

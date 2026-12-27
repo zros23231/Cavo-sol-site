@@ -3,7 +3,8 @@
 // The small behaviours of the detail pass (styles in src/app/details.css):
 // short messages ("saved", "copied"), the saved-homes count in the header and menu,
 // copy and share buttons, the phone's browser bar following the section colour,
-// pictures arriving softly, and the booking bar stepping aside while you type.
+// pictures arriving softly, the booking bar stepping aside while you type, the footer seal's
+// lift button and the tab's word while the visitor is away.
 // Everything here attaches to plain server-rendered HTML through data attributes.
 
 import { useEffect, useRef } from 'react'
@@ -51,7 +52,7 @@ async function copyText(text: string) {
   }
 }
 
-export function Details() {
+export function Details({ away }: { away?: string }) {
   const region = useRef<HTMLDivElement>(null)
 
   useEffect(() => {
@@ -178,6 +179,15 @@ export function Details() {
         }
         return
       }
+      // back to the top: the seal's button rides up first, like a lift leaving the ground floor
+      if (t.closest('a[href="#top"]')) {
+        const h = document.documentElement
+        h.classList.remove('lift-up')
+        void h.offsetWidth
+        h.classList.add('lift-up')
+        setTimeout(() => h.classList.remove('lift-up'), 1600)
+        return
+      }
       const sv = t.closest<HTMLAnchorElement>('a[href="/residences/?saved=1"]')
       if (sv && /^\/residences\/?$/.test(location.pathname)) {
         // already on the list of homes: switch its Saved filter on, no reload
@@ -251,11 +261,21 @@ export function Details() {
     on(document, 'focusin', typing)
     on(document, 'focusout', typing)
 
+    /* ---------- the tab says a word while the visitor is away, and gives the page's title back on return ---------- */
+    let title = ''
+    on(document, 'visibilitychange', () => {
+      if (!away) return
+      if (document.hidden) {
+        title = document.title
+        document.title = away
+      } else if (title && document.title === away) document.title = title
+    })
+
     return () => {
       offs.forEach((f) => f())
       for (const t of live.values()) clearTimeout(t)
     }
-  }, [])
+  }, [away])
 
   return <div className="toasts" ref={region} role="status" aria-live="polite" />
 }

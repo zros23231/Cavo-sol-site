@@ -4,6 +4,7 @@
 // button, and the plan viewer that opens a full-screen picture viewer with zoom.
 import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
 import { toast } from './Details'
+import { SeenMark } from './Seen'
 import { Ar, Icon } from './icons'
 import { srcSet } from '@/lib/img'
 
@@ -363,6 +364,7 @@ export function ResidenceGrid({
                     <span className="rc-st">
                       <i />
                       {STATUS[it.c.status]}
+                      <SeenMark id={it.c.id} />
                     </span>
                   </span>
                   <span className="rc-plan" aria-hidden="true">
