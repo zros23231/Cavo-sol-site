@@ -270,3 +270,6 @@ html.lift-up .seal-up{animation:lift-ride 1.5s var(--out,ease)}
 .rm .rail,.rm .sdown,.rm .liftm{display:none!important}
 /* the floor label covers any tick it passes, so the two never cross */
 .rail-n{padding:2px 4px;border-radius:3px;background:var(--bg)}
+
+/* ---------- the seal: no star ornaments beside its lettering (owner, 2026-12-27) ---------- */
+.seal-l .s-star{display:none}
