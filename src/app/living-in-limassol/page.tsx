@@ -6,14 +6,15 @@ import { ArchWall } from '@/components/Layers'
 import { pages } from '@/lib/content'
 import { Italic } from '@/lib/text'
 import { seo } from '@/lib/seo'
+import { t } from '@/lib/i18n'
 
 const L = pages.limassol
-export const metadata: Metadata = seo({ path: '/living-in-limassol/', title: 'Living in Limassol', description: L.lede, card: 'living' })
+export const metadata: Metadata = seo({ path: '/living-in-limassol/', title: t('Living in Limassol'), description: L.lede, card: 'living' })
 
 export default function Limassol() {
   return (
     <>
-      <PageHead art="judas-long" crumb="Living in Limassol" title={<Italic text={L.title} />} lede={L.lede} />
+      <PageHead art="judas-long" crumb={t('Living in Limassol')} title={<Italic text={L.title} />} lede={L.lede} />
 
       <div className="marq" aria-hidden="true">
         {[0, 1].map((row) => (
@@ -34,16 +35,19 @@ export default function Limassol() {
         ))}
       </div>
 
-      <section className="hs" data-hscroll="" data-bg="light" aria-label="Chapters">
+      <section className="hs" data-hscroll="" data-bg="light" aria-label={t('Chapters')}>
         <div className="hs-track">
           <div className="hs-intro">
-            <p className="cap">Five chapters</p>
-            <h2 className="hs-title" aria-label="A city by the sea">
-              <span className="hs-line">A city</span>
-              <span className="hs-line">
-                <em>by the</em>
-              </span>
-              <span className="hs-line">sea</span>
+            <p className="cap">{t('Five chapters')}</p>
+            <h2 className="hs-title" aria-label={t('A city by the sea')}>
+              {/* three lines, set apart by "/" so every language breaks where it reads best */}
+              {t('A city / *by the* / sea')
+                .split(' / ')
+                .map((line) => (
+                  <span className="hs-line" key={line}>
+                    <Italic text={line} />
+                  </span>
+                ))}
             </h2>
           </div>
           {L.chapters.map((c, i) => (
@@ -66,10 +70,8 @@ export default function Limassol() {
       <ArchWall label={L.wall.label} title={<Italic text={L.wall.title} />} items={L.wall.items} />
 
       <section className="sec g sandb" data-bg="sand">
-        <h2 className="bigt bigt-s sech">
-          Getting <em>here</em>
-        </h2>
-        <CoastMap home={L.home} stops={L.distances as MapStop[]} title="By car from Limassol" note={L.distancesNote} />
+        <h2 className="bigt bigt-s sech"><Italic text={t('Getting *here*')} /></h2>
+        <CoastMap home={L.home} stops={L.distances as MapStop[]} title={t('By car from Limassol')} note={L.distancesNote} />
       </section>
     </>
   )

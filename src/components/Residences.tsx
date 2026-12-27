@@ -7,6 +7,8 @@ import { toast } from './Details'
 import { SeenMark } from './Seen'
 import { Ar, Icon } from './icons'
 import { srcSet } from '@/lib/img'
+import { bedsArea } from '@/lib/content'
+import { DIR, source, t, u } from '@/lib/i18n'
 
 export type Card = {
   id: string
@@ -40,9 +42,9 @@ export type Story = {
 
 const KEY = 'cs-homes'
 const STATUS: Record<Card['status'], string> = {
-  available: 'Available',
-  reserved: 'Reserved',
-  sold: 'Sold',
+  available: t('Available'),
+  reserved: t('Reserved'),
+  sold: t('Sold'),
 }
 type Sort = 'floor' | 'floor-desc' | 'code'
 type F = {
@@ -96,10 +98,10 @@ export function SaveButton({ id, label, big }: { id: string; label: string; big?
   const press = () => {
     toggle(id)
     if (on) {
-      toast({ text: `${name} removed from your list`, action: 'Undo', onAction: () => toggle(id), key: 'saved' })
+      toast({ text: t('{name} removed from your list', { name }), action: t('Undo'), onAction: () => toggle(id), key: 'saved' })
     } else {
       setPop(true)
-      toast({ text: `${name} saved`, href: '/residences/?saved=1', link: 'View your list', key: 'saved' })
+      toast({ text: t('{name} saved', { name }), href: u('/residences/?saved=1'), link: t('View your list'), key: 'saved' })
     }
   }
   return (
@@ -109,11 +111,11 @@ export function SaveButton({ id, label, big }: { id: string; label: string; big?
       aria-pressed={on}
       onClick={press}
       onAnimationEnd={() => setPop(false)}
-      aria-label={big ? undefined : `${on ? 'Remove' : 'Save'} ${label}`}
-      data-tip={big ? undefined : on ? 'Saved' : 'Save'}
+      aria-label={big ? undefined : on ? t('Remove {name}', { name: label }) : t('Save {name}', { name: label })}
+      data-tip={big ? undefined : on ? t('Saved') : t('Save')}
     >
       <Heart on={on} pop={pop} />
-      {big ? <span>{on ? 'Saved to your list' : 'Save to your list'}</span> : null}
+      {big ? <span>{on ? t('Saved to your list') : t('Save to your list')}</span> : null}
     </button>
   )
 }
@@ -182,7 +184,7 @@ export function ResidenceGrid({
     () =>
       base.map((c) =>
         live[c.id] && live[c.id] !== c.status
-          ? { ...c, status: live[c.id], price: live[c.id] === 'sold' ? 'Sold' : c.price }
+          ? { ...c, status: live[c.id], price: live[c.id] === 'sold' ? t('Sold') : c.price }
           : c,
       ),
     [base, live],
@@ -286,27 +288,27 @@ export function ResidenceGrid({
       <div className="rf g" data-r="c">
         {projects.length > 1 && (
           <Chips
-            label="Project"
+            label={t('Project')}
             value={f.project}
             opts={projects.map(([v, l]) => ({ v, l }))}
             set={(v) => set({ project: v, layout: '' })}
           />
         )}
         <Chips
-          label="Layout"
+          label={t('Layout')}
           value={f.layout}
-          opts={layouts.map(([v, l]) => ({ v, l: l.replace(/^Residence /, '') }))}
+          opts={layouts.map(([v, l]) => ({ v, l: source(l).replace(/^Residence /, '') }))}
           set={(v) => set({ layout: v })}
         />
         <Chips
-          label="Floor"
+          label={t('Floor')}
           value={f.floor}
           opts={floors.map((v) => ({ v, l: String(v) }))}
           set={(v) => set({ floor: v })}
         />
         {statuses.length > 1 && (
           <Chips
-            label="Status"
+            label={t('Status')}
             value={f.status}
             opts={statuses.map((v) => ({ v, l: STATUS[v] }))}
             set={(v) => set({ status: v })}
@@ -319,29 +321,25 @@ export function ResidenceGrid({
             aria-pressed={f.saved}
             onClick={() => set({ saved: !f.saved })}
           >
-            <Heart on={f.saved} /> Saved{' '}
+            <Heart on={f.saved} />{' '}{t('Saved')}{' '}
             <span className="rf-n">
               {saved.filter((s) => cards.some((c) => c.id === s)).length}
             </span>
           </button>
           <label className="rf-sort">
-            <span className="rf-l">Sort</span>
+            <span className="rf-l">{t('Sort')}</span>
             <select value={f.sort} onChange={(e) => set({ sort: e.target.value as Sort })}>
-              <option value="floor">Lowest floor first</option>
-              <option value="floor-desc">Highest floor first</option>
-              <option value="code">By number</option>
+              <option value="floor">{t('Lowest floor first')}</option>
+              <option value="floor-desc">{t('Highest floor first')}</option>
+              <option value="code">{t('By number')}</option>
             </select>
           </label>
         </div>
       </div>
       <div className="rf-sum g">
-        <p className="cap" aria-live="polite">
-          {shown.length} of {cards.length} residence{cards.length === 1 ? '' : 's'}
-        </p>
+        <p className="cap" aria-live="polite">{t(cards.length === 1 ? '{shown} of {n} residence' : '{shown} of {n} residences', { shown: shown.length, n: cards.length })}</p>
         {!blank && (
-          <button type="button" className="rf-clear" onClick={() => setF(BLANK)}>
-            Clear filters
-          </button>
+          <button type="button" className="rf-clear" onClick={() => setF(BLANK)}>{t('Clear filters')}</button>
         )}
       </div>
 
@@ -355,10 +353,10 @@ export function ResidenceGrid({
                 style={{ ['--i' as string]: n }}
                 data-st={it.c.status}
               >
-                <a href={`/residences/${it.c.id}/`} className="rc-a">
+                <a href={u(`/residences/${it.c.id}/`)} className="rc-a">
                   <span className="rc-top">
                     <span className="rc-no">
-                      <small>No.</small>
+                      <small>{t('No.')}</small>
                       {it.c.code}
                     </span>
                     <span className="rc-st">
@@ -394,26 +392,22 @@ export function ResidenceGrid({
                     </span>
                   </span>
                   <span className="rc-meta">
-                    <b>
-                      {it.c.beds} bed / {it.c.area} m²
-                    </b>
+                    <b>{bedsArea(it.c.beds, it.c.area)}</b>
                     <span>
                       <Icon name="floor" />
-                      {it.c.floorName} floor
-                    </span>
+                      {it.c.floorName}</span>
                   </span>
                   <span className="rc-foot">
                     <span>
                       {it.c.projectName}, {it.c.layoutName}
-                      {it.c.balcony ? ` · ${it.c.balcony} m² balconies` : ''}
+                      {it.c.balcony ? ` · ${t('{area} m² balconies', { area: it.c.balcony })}` : ''}
                     </span>
                     <span>{it.c.price}</span>
                   </span>
-                  <span className="rc-go" aria-hidden="true">
-                    View <Ar />
+                  <span className="rc-go" aria-hidden="true">{t('View')}{' '}<Ar />
                   </span>
                 </a>
-                <SaveButton id={it.c.id} label={`residence ${it.c.code}`} />
+                <SaveButton id={it.c.id} label={t('residence {code}', { code: it.c.code })} />
               </li>
             ) : (
               <li
@@ -442,16 +436,16 @@ export function ResidenceGrid({
       ) : (
         <div className="rempty g">
           <p className="rempty-t">
-            {f.saved ? 'Nothing saved yet.' : 'No residence matches these filters.'}
+            {f.saved ? t('Nothing saved yet.') : t('No residence matches these filters.')}
           </p>
           <p className="soft">
             {f.saved
-              ? 'Tap the heart on any residence to keep it here.'
-              : 'Clear a filter, or tell us what you are looking for and we will let you know when it comes up.'}
+              ? t('Tap the heart on any residence to keep it here.')
+              : t('Clear a filter, or tell us what you are looking for and we will let you know when it comes up.')}
           </p>
           <div className="rempty-a">
             <button type="button" className="lnk" onClick={() => setF(BLANK)}>
-              <span className="lt">Show all residences</span> <Ar />
+              <span className="lt">{t('Show all residences')}</span> <Ar />
             </button>
             {contact}
           </div>
@@ -471,7 +465,7 @@ export function PlanViewer({ shots, download }: { shots: Shot[]; download?: stri
   return (
     <div className="pv">
       <div className="pv-tabs">
-        <div className="pv-tl" role="tablist" aria-label="Plan">
+        <div className="pv-tl" role="tablist" aria-label={t('Plan')}>
           {shots.map((x, k) => (
             <button
               type="button"
@@ -485,17 +479,15 @@ export function PlanViewer({ shots, download }: { shots: Shot[]; download?: stri
           ))}
         </div>
         {download ? (
-          <a className="pv-dl" href={download} download>
-            Download plan
-          </a>
+          <a className="pv-dl" href={download} download>{t('Download plan')}</a>
         ) : null}
       </div>
       <button
         type="button"
         className="pv-fig"
         onClick={() => setOpen(true)}
-        aria-label={`Open ${s.title.toLowerCase()} full screen`}
-        data-cur="Zoom"
+        aria-label={t('Open {title} full screen', { title: s.title.toLowerCase() })}
+        data-cur={t('Zoom')}
       >
         {shots.map((x, k) => (
           // eslint-disable-next-line @next/next/no-img-element
@@ -554,8 +546,8 @@ export function Viewer({
     box.current?.querySelector<HTMLElement>('.lb-x')?.focus()
     const key = (e: KeyboardEvent) => {
       if (e.key === 'Escape') onClose()
-      if (e.key === 'ArrowRight') go(1)
-      if (e.key === 'ArrowLeft') go(-1)
+      if (e.key === 'ArrowRight') go(DIR)
+      if (e.key === 'ArrowLeft') go(-DIR)
       if (e.key === 'Tab' && box.current) {
         const f = [...box.current.querySelectorAll<HTMLElement>('button')]
         if (!f.length) return
@@ -587,7 +579,7 @@ export function Viewer({
       className="lb"
       role="dialog"
       aria-modal="true"
-      aria-label={`${s.title}, picture ${i + 1} of ${n}`}
+      aria-label={t('{title}, picture {i} of {n}', { title: s.title, i: i + 1, n })}
       ref={box}
     >
       <div className="lb-top">
@@ -595,7 +587,7 @@ export function Viewer({
           {String(i + 1).padStart(2, '0')} <i>/</i> {String(n).padStart(2, '0')}
         </span>
         <span className="lb-t">{s.title}</span>
-        <button type="button" className="lb-x" onClick={onClose} aria-label="Close">
+        <button type="button" className="lb-x" onClick={onClose} aria-label={t('Close')}>
           <svg viewBox="0 0 24 24" aria-hidden="true">
             <path d="M5 5l14 14M19 5 5 19" />
           </svg>
@@ -623,7 +615,7 @@ export function Viewer({
           drag.current = null
           if (!d) return
           if (!d.moved) zoomAt(e.clientX, e.clientY)
-          else if (z === 1 && Math.abs(e.clientX - d.x) > 60) go(e.clientX < d.x ? 1 : -1)
+          else if (z === 1 && Math.abs(e.clientX - d.x) > 60) go(e.clientX < d.x ? DIR : -DIR)
         }}
       >
         {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -637,17 +629,23 @@ export function Viewer({
       </div>
       <div className="lb-foot">
         {n > 1 ? (
-          <button type="button" onClick={() => go(-1)} aria-label="Previous picture">
+          <button type="button" onClick={() => go(-1)} aria-label={t('Previous picture')}>
             <Icon name="arrow" className="flip" />
           </button>
         ) : (
           <span />
         )}
         <span className="cap">
-          {z > 1 ? `Drag to look around, ${press} to zoom out` : `${press === 'tap' ? 'Tap' : 'Click'} the picture to zoom in`}
+          {z > 1
+            ? press === 'tap'
+              ? t('Drag to look around, tap to zoom out')
+              : t('Drag to look around, click to zoom out')
+            : press === 'tap'
+              ? t('Tap the picture to zoom in')
+              : t('Click the picture to zoom in')}
         </span>
         {n > 1 ? (
-          <button type="button" onClick={() => go(1)} aria-label="Next picture">
+          <button type="button" onClick={() => go(1)} aria-label={t('Next picture')}>
             <Icon name="arrow" />
           </button>
         ) : (

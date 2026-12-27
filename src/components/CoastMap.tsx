@@ -8,6 +8,7 @@ import { useEffect, useRef, useState } from 'react'
 
 import { CY_PATH, CY_VIEW, cyXY as toXY } from '@/lib/cyprus'
 import { Icon, iconFor } from './icons'
+import { t } from '@/lib/i18n'
 
 export type MapStop = { place: string; time: string; lon: number; lat: number; inland?: boolean; side?: 'l' | 'r' | 't' | 'b' }
 export type MapHome = { label: string; sub?: string; lon: number; lat: number }
@@ -93,12 +94,8 @@ export function CoastMap({ home, stops, title, note }: { home: MapHome; stops: M
         <span className="cm-north" aria-hidden="true">
           <i />N
         </span>
-        <span className="cm-sea" aria-hidden="true" style={pct(780, 560)}>
-          Mediterranean Sea
-        </span>
-        <span className="cm-km" aria-hidden="true" style={pct(bar + 14, CY_VIEW.h + 16)}>
-          20 km
-        </span>
+        <span className="cm-sea" aria-hidden="true" style={pct(780, 560)}>{t('Mediterranean Sea')}</span>
+        <span className="cm-km" aria-hidden="true" style={pct(bar + 14, CY_VIEW.h + 16)}>{t('20 km')}</span>
         {pts.map((p, i) => (
           <span
             key={p.place}

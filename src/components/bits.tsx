@@ -5,6 +5,7 @@ import { STATUS } from '@/lib/content'
 import { Cutout, type CutArt } from './Cutout'
 import { Ar, Icon } from './icons'
 import { srcSet } from '@/lib/img'
+import { t, u } from '@/lib/i18n'
 
 /** Photo window. Shows the picture when there is one, otherwise a soft placeholder with its caption. */
 export function Ph({
@@ -44,7 +45,7 @@ export function Ph({
 
 export function Arrow({ href, children, wa, className = 'lnk' }: { href: string; children: ReactNode; wa?: boolean; className?: string }) {
   return (
-    <a className={className} href={href} data-wa={wa ? '' : undefined}>
+    <a className={className} href={u(href)} data-wa={wa ? '' : undefined}>
       <span className="lt">{children}</span> <Ar />
     </a>
   )
@@ -52,11 +53,11 @@ export function Arrow({ href, children, wa, className = 'lnk' }: { href: string;
 
 export function Crumb({ items }: { items: [string, string?][] }) {
   return (
-    <nav className="crumb" aria-label="Breadcrumb">
+    <nav className="crumb" aria-label={t('Breadcrumb')}>
       {items.map(([label, href], i) => (
         <span key={i} style={{ display: 'contents' }}>
           {i > 0 && <span aria-hidden="true">/</span>}
-          {href ? <a href={href}>{label}</a> : <span aria-current="page">{label}</span>}
+          {href ? <a href={u(href)}>{label}</a> : <span aria-current="page">{label}</span>}
         </span>
       ))}
     </nav>
@@ -113,7 +114,7 @@ export function PageHead({
 /** Circular call to action: a hairline ring whose arc grows on hover. */
 export function CircleLink({ href, children, onClickPrefill }: { href: string; children: ReactNode; onClickPrefill?: boolean }) {
   return (
-    <a className="cbtn" href={href} data-mag="" data-prefill={onClickPrefill ? '' : undefined}>
+    <a className="cbtn" href={u(href)} data-mag="" data-prefill={onClickPrefill ? '' : undefined}>
       <svg viewBox="0 0 210 210" aria-hidden="true">
         <circle cx="105" cy="105" r="103.5" className="ring" />
         <circle cx="105" cy="105" r="103.5" className="arc" />
@@ -139,45 +140,41 @@ export function TypeSlider({
       <div className="sl-head">
         <p className="cap">{label}</p>
         <div className="sl-pag">
-          <button type="button" data-s-prev="" aria-label="Previous residence type"><Icon name="arrow" className="flip" /></button>
+          <button type="button" data-s-prev="" aria-label={t('Previous residence type')}><Icon name="arrow" className="flip" /></button>
           <span data-s-cur="">01</span>
           <span className="sl-bar" aria-hidden="true">
             <i data-s-bar="" />
           </span>
           <span data-s-next="">{String(Math.min(2, n)).padStart(2, '0')}</span>
-          <button type="button" data-s-nextb="" aria-label="Next residence type"><Icon name="arrow" /></button>
+          <button type="button" data-s-nextb="" aria-label={t('Next residence type')}><Icon name="arrow" /></button>
         </div>
       </div>
       <div className="sl-stage">
-        {items.map((t, i) => (
-          <article data-slide="" key={t.name} aria-roledescription="slide" aria-label={`${i + 1} of ${n}: ${t.name}`}>
+        {items.map((x, i) => (
+          <article data-slide="" key={x.name} aria-roledescription="slide" aria-label={t('{i} of {n}: {name}', { i: i + 1, n, name: x.name })}>
             <div className="sl-grid">
               <dl className="sl-l">
-                <dt className="cap" data-sc="">
-                  Bedrooms
-                </dt>
-                <dd data-sc="">{t.beds}</dd>
-                <dt className="cap" data-sc="">
-                  Size
-                </dt>
-                <dd data-sc="">{t.size}</dd>
+                <dt className="cap" data-sc="">{t('Bedrooms')}</dt>
+                <dd data-sc="">{x.beds}</dd>
+                <dt className="cap" data-sc="">{t('Size')}</dt>
+                <dd data-sc="">{x.size}</dd>
               </dl>
-              <Ph className={`sl-ph${t.image?.includes('/plans/') ? ' plan' : ''}`} src={t.image} alt={t.image?.includes('/plans/') ? `Floor plan of ${t.name}` : ''} caption="Plan to come" />
+              <Ph className={`sl-ph${x.image?.includes('/plans/') ? ' plan' : ''}`} src={x.image} alt={x.image?.includes('/plans/') ? t('Floor plan of {name}', { name: x.name }) : ''} caption={t('Plan to come')} />
               <div className="sl-r">
                 <p className="cap" data-sc="">
-                  {STATUS[t.status] ?? t.status}
+                  {STATUS[x.status] ?? x.status}
                 </p>
-                <p data-sp="">{t.text ?? 'Plan, orientation, terrace and price appear here once confirmed.'}</p>
-                <div data-sc="">{action?.(t.name, t.href)}</div>
+                <p data-sp="">{x.text ?? t('Plan, orientation, terrace and price appear here once confirmed.')}</p>
+                <div data-sc="">{action?.(x.name, x.href)}</div>
               </div>
             </div>
-            <h3 className="sl-name">{t.name}</h3>
+            <h3 className="sl-name">{x.name}</h3>
           </article>
         ))}
       </div>
       <div className="sl-dots" aria-hidden="true">
-        {items.map((t) => (
-          <i data-s-dot="" key={t.name} />
+        {items.map((x) => (
+          <i data-s-dot="" key={x.name} />
         ))}
       </div>
     </div>

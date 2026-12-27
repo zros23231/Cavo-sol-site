@@ -7,7 +7,8 @@
 // was repealed from 1 January 2026. Everything here is an estimate a lawyer confirms.
 import { useId, useState } from 'react'
 
-import { eur } from '@/lib/content'
+import { eur, sqm } from '@/lib/content'
+import { t } from '@/lib/i18n'
 
 export type CostRules = { vat: number; reduced: number; reducedM2: number; maxM2: number; reducedCap: number; totalCap: number }
 
@@ -30,59 +31,55 @@ export function CostCalc({ rules, price0 = 300000, m20 = 89, note }: { rules: Co
     <div className="cc">
       <div className="cc-in">
         <label className="cc-f" htmlFor={`${id}p`}>
-          <span className="cap">Price before VAT</span>
+          <span className="cap">{t('Price before VAT')}</span>
           <span className="cc-num">
             <b>{eur(price)}</b>
           </span>
           <input id={`${id}p`} type="range" min={150000} max={1000000} step={5000} value={price} onChange={(e) => setPrice(+e.target.value)} aria-valuetext={eur(price)} />
         </label>
         <label className="cc-f" htmlFor={`${id}m`}>
-          <span className="cap">Covered area</span>
+          <span className="cap">{t('Covered area')}</span>
           <span className="cc-num">
-            <b>{m2} m²</b>
+            <b>{sqm(m2)}</b>
           </span>
-          <input id={`${id}m`} type="range" min={40} max={300} step={1} value={m2} onChange={(e) => setM2(+e.target.value)} aria-valuetext={`${m2} square metres`} />
+          <input id={`${id}m`} type="range" min={40} max={300} step={1} value={m2} onChange={(e) => setM2(+e.target.value)} aria-valuetext={t('{n} square metres', { n: m2 })} />
         </label>
         <label className="cc-chk">
           <input type="checkbox" checked={main} onChange={(e) => setMain(e.target.checked)} />
-          <span>It will be my main, permanent home in Cyprus</span>
+          <span>{t('It will be my main, permanent home in Cyprus')}</span>
         </label>
       </div>
       <div className="cc-out" aria-live="polite">
         <dl>
           <div>
-            <dt>Price</dt>
+            <dt>{t('Price')}</dt>
             <dd>{eur(price)}</dd>
           </div>
           <div>
-            <dt>
-              VAT
-              <small>
+            <dt>{t('VAT')}<small>
                 {v.reduced
                   ? v.low < price
-                    ? `${pc(rules.reduced)} on ${eur(v.low)}, ${pc(rules.vat)} on the rest`
-                    : `${pc(rules.reduced)} reduced rate for a main home`
+                    ? t('{low} on {amount}, {full} on the rest', { low: pc(rules.reduced), amount: eur(v.low), full: pc(rules.vat) })
+                    : t('{low} reduced rate for a main home', { low: pc(rules.reduced) })
                   : main
-                    ? `${pc(rules.vat)}: the reduced rate needs ${rules.maxM2} m² or less and ${eur(rules.totalCap)} or less in all`
-                    : `${pc(rules.vat)} standard rate`}
+                    ? t('{full}: the reduced rate needs {area} m² or less and {amount} or less in all', { full: pc(rules.vat), area: rules.maxM2, amount: eur(rules.totalCap) })
+                    : t('{full} standard rate', { full: pc(rules.vat) })}
               </small>
             </dt>
             <dd>{eur(v.vat)}</dd>
           </div>
           <div>
-            <dt>
-              Transfer fees<small>Not charged when VAT applies</small>
+            <dt>{t('Transfer fees')}<small>{t('Not charged when VAT applies')}</small>
             </dt>
-            <dd>€0</dd>
+            <dd>{eur(0)}</dd>
           </div>
           <div>
-            <dt>
-              Stamp duty<small>Repealed from 1 January 2026</small>
+            <dt>{t('Stamp duty')}<small>{t('Repealed from 1 January 2026')}</small>
             </dt>
-            <dd>€0</dd>
+            <dd>{eur(0)}</dd>
           </div>
           <div className="cc-tot">
-            <dt>You pay</dt>
+            <dt>{t('You pay')}</dt>
             <dd>{eur(price + v.vat)}</dd>
           </div>
         </dl>

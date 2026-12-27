@@ -10,26 +10,27 @@ import { Door } from '@/components/icons'
 import { Italic } from '@/lib/text'
 import { Icon } from '@/components/icons'
 import { seo } from '@/lib/seo'
+import { source, t, u } from '@/lib/i18n'
 
-export const metadata: Metadata = seo({ path: '/projects/', title: 'Projects', description: pages.projects.lede, card: 'projects' })
+export const metadata: Metadata = seo({ path: '/projects/', title: t('Projects'), description: pages.projects.lede, card: 'projects' })
 
 export default function Projects() {
   const p = pages.projects
   return (
     <>
-      <PageHead crumb="Projects" title={<Italic text={p.title} />} lede={p.lede} />
+      <PageHead crumb={t('Projects')} title={<Italic text={p.title} />} lede={p.lede} />
       {announcedProjects
         .filter((x) => x.announced && MARKS_INLINE[x.emblem])
         .map((x) => {
           const g = x.glance?.facts ?? []
-          const fact = (k: string) => g.find((f) => f.k === k)
+          const fact = (k: string) => g.find((f) => source(f.k) === k)
           const facts = [
-            { k: 'Residences', v: String(homesOf(x.slug).length || x.residencesCount) },
+            { k: t('Residences'), v: String(homesOf(x.slug).length || x.residencesCount) },
             ...(['Home size', 'To the sea'] as const).flatMap((k) => {
               const f = fact(k)
-              return f ? [{ k, v: `${f.v}${f.unit ? ` ${f.unit}` : ''}` }] : []
+              return f ? [{ k: t(k), v: `${f.v}${f.unit ? ` ${f.unit}` : ''}` }] : []
             }),
-            ...(x.payment ? [{ k: 'On reservation', v: `${x.payment.deposit}%` }] : []),
+            ...(x.payment ? [{ k: t('On reservation'), v: `${x.payment.deposit}%` }] : []),
           ]
           return (
             <ProjectDoor
@@ -44,15 +45,13 @@ export default function Projects() {
               caption={(x.heroImage ? x.heroCaption : (x.heroMoodCaption ?? x.heroCaption)) ?? ''}
               facts={facts}
             >
-              <a className="ab ab--sun" href={`/projects/${x.slug}/`}>
+              <a className="ab ab--sun" href={u(`/projects/${x.slug}/`)}>
                 <span className="ab-fill" aria-hidden="true" />
-                <span className="ab-t">Enter {x.name}</span>
+                <span className="ab-t">{t('Enter {name}', { name: x.name })}</span>
                 <Door />
               </a>
               {homesOf(x.slug).length ? (
-                <a className="pdr-link" href="/residences/">
-                  Choose a residence
-                </a>
+                <a className="pdr-link" href={u('/residences/')}>{t('Choose a residence')}</a>
               ) : null}
             </ProjectDoor>
           )
@@ -61,7 +60,7 @@ export default function Projects() {
         <div className="plist" data-dim="">
           {announcedProjects.map((x) =>
             x.announced ? (
-              <a href={`/projects/${x.slug}/`} className="prow" key={x.slug} data-hov={x.cardImage ?? x.heroImage ?? ''} data-dim-item="">
+              <a href={u(`/projects/${x.slug}/`)} className="prow" key={x.slug} data-hov={x.cardImage ?? x.heroImage ?? ''} data-dim-item="">
                 <span className="cap">N°{x.number}</span>
                 <Lockup emblem={x.emblem} name={x.name} sub={`${x.location} · ${x.byline}`} size="sm" />
                 <span className="cap">{STAGE[x.stage]}</span>

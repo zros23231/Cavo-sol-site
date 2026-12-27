@@ -1,4 +1,5 @@
 import { SITE } from '@/lib/seo'
+import { LOCALE, source, t, u } from '@/lib/i18n'
 import { settings, type Home, type Project } from '@/lib/content'
 
 /** Structured data (schema.org JSON-LD): helps search engines read who we are and what each home is. */
@@ -15,7 +16,7 @@ const ORG = `${SITE}/#org`
 
 /** The office address from settings ("street lines…", "<street>, <postcode> <town>", "Cyprus"), as schema.org wants it. */
 function office() {
-  const lines = (settings.address ?? '').split('\n').map((l) => l.trim()).filter(Boolean)
+  const lines = source(settings.address ?? '').split('\n').map((l) => l.trim()).filter(Boolean)
   if (lines.length && /^cyprus$/i.test(lines[lines.length - 1])) lines.pop()
   const last = lines.pop() ?? ''
   const m = last.match(/^(.*?),?\s*(\d{4})\s+(.+)$/)
@@ -47,10 +48,10 @@ export const siteLd = () => ({
     {
       '@type': 'WebSite',
       '@id': `${SITE}/#site`,
-      url: `${SITE}/`,
+      url: SITE + u('/'),
       name: settings.company,
       alternateName: [settings.legalName.replace(/\s+(LTD|Ltd|Limited)\.?$/, ''), SITE.replace(/^https?:\/\//, '')],
-      inLanguage: 'en',
+      inLanguage: LOCALE,
       publisher: { '@id': ORG },
     },
   ],
@@ -61,7 +62,7 @@ export const projectLd = (p: Project, units: number) => ({
   '@type': 'ApartmentComplex',
   '@id': `${SITE}/projects/${p.slug}/#place`,
   name: p.name,
-  url: `${SITE}/projects/${p.slug}/`,
+  url: SITE + u(`/projects/${p.slug}/`),
   description: p.summary,
   image: `${SITE}/og/project-${p.slug}.jpg`,
   ...(units ? { numberOfAccommodationUnits: units } : {}),
@@ -72,8 +73,8 @@ export const projectLd = (p: Project, units: number) => ({
 /** One home. Price stays out while it is on request. */
 export const homeLd = (h: Home) => ({
   '@type': 'Apartment',
-  name: `Residence No. ${h.code}, ${h.p.name}`,
-  url: `${SITE}/residences/${h.id}/`,
+  name: t('Residence No. {code}, {name}', { code: h.code, name: h.p.name }),
+  url: SITE + u(`/residences/${h.id}/`),
   image: `${SITE}/og/residence-${h.project}-${h.code}.jpg`,
   numberOfBedrooms: h.l.beds,
   numberOfBathroomsTotal: h.l.baths,

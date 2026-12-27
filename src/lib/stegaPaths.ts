@@ -3,6 +3,7 @@
 // a Stega page that is not yet published. Stega's origin comes from content/stega.json.
 
 import type { Project } from '@/lib/content'
+import { t } from '@/lib/i18n'
 import { stegaOrigin } from '@/lib/stega'
 
 export type StegaLink = { key: string; label: string; url: string; icon: 'payment' | 'cube' | 'brochure' | 'home' | 'pin' | 'arch' }
@@ -22,10 +23,10 @@ export function stegaHomeLinks(p: Project, code: string): StegaLink[] {
   if (!s || !b || !CODE.test(code)) return []
   const u = `${b}/units/${encodeURIComponent(code)}`
   const out: StegaLink[] = []
-  if (s.reserve) out.push({ key: 'reserve', label: 'Reserve this home', url: `${u}/reserve`, icon: 'payment' })
-  if (s.tours) out.push({ key: 'tour', label: 'Walk through it in 3D', url: `${u}/tour`, icon: 'cube' })
-  if (s.finishes) out.push({ key: 'finishes', label: 'Choose your finishes', url: `${u}/configure`, icon: 'brochure' })
-  if (s.homePages) out.push({ key: 'unit', label: 'This home on Stega', url: u, icon: 'home' })
+  if (s.reserve) out.push({ key: 'reserve', label: t('Reserve this home'), url: `${u}/reserve`, icon: 'payment' })
+  if (s.tours) out.push({ key: 'tour', label: t('Walk through it in 3D'), url: `${u}/tour`, icon: 'cube' })
+  if (s.finishes) out.push({ key: 'finishes', label: t('Choose your finishes'), url: `${u}/configure`, icon: 'brochure' })
+  if (s.homePages) out.push({ key: 'unit', label: t('This home on Stega'), url: u, icon: 'home' })
   return out
 }
 
@@ -37,9 +38,9 @@ export function stegaPlaceLinks(p: Project): StegaLink[] {
   if (!s || !b || !o) return []
   const out: StegaLink[] = []
   if (s.map) {
-    out.push({ key: 'map', label: 'The exact location on the live map, with the building in 3D', url: `${o}/listings?view=map&project=${p.slug}`, icon: 'pin' })
-    out.push({ key: 'nearby', label: 'Schools, shops, beaches and clinics nearby', url: `${b}#pj-nearby`, icon: 'arch' })
+    out.push({ key: 'map', label: t('The exact location on the live map, with the building in 3D'), url: `${o}/listings?view=map&project=${p.slug}`, icon: 'pin' })
+    out.push({ key: 'nearby', label: t('Schools, shops, beaches and clinics nearby'), url: `${b}#pj-nearby`, icon: 'arch' })
   }
-  if (s.page) out.push({ key: 'page', label: `${p.name} on Stega`, url: b, icon: 'home' })
+  if (s.page) out.push({ key: 'page', label: t('{name} on Stega', { name: p.name }), url: b, icon: 'home' })
   return out
 }

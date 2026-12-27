@@ -54,6 +54,9 @@ importers:
       prettier:
         specifier: ^3.4.2
         version: 3.10.3
+      rtlcss:
+        specifier: 4.6.0
+        version: 4.6.0
       typescript:
         specifier: 5.7.3
         version: 5.7.3
@@ -2085,6 +2088,11 @@ packages:
   reusify@1.1.0:
     resolution: {integrity: sha512-g6QUff04oZpHs0eG5p83rFLhHeV00ug/Yf9nZM6fLeUrPguBTkTQOdpAWWspMh55TZfVQDPaN3NQJfbVRAxdIw==}
     engines: {iojs: '>=1.0.0', node: '>=0.10.0'}
+
+  rtlcss@4.6.0:
+    resolution: {integrity: sha512-VDlguCDevsmypU9NHOcO0pLEkKJ+tFgAI73BU4zVg+dSGkxNHOtgpVbW0hUxLofmoVS/rM4W6/ap+9OqYxK+2w==}
+    engines: {node: '>=12.0.0'}
+    hasBin: true
 
   run-parallel@1.2.0:
     resolution: {integrity: sha512-5l4VyZR86LZ/lDxZTR6jqL8AFE2S0IFLMP26AbjsLVADxHdhB/c0GUsH+y39UfCi3dzz8OlQuPmnaJOMoDHQBA==}
@@ -4452,6 +4460,13 @@ snapshots:
       supports-preserve-symlinks-flag: 1.0.0
 
   reusify@1.1.0: {}
+
+  rtlcss@4.6.0:
+    dependencies:
+      escalade: 3.2.0
+      picocolors: 1.1.1
+      postcss: 8.5.23
+      strip-json-comments: 3.1.1
 
   run-parallel@1.2.0:
     dependencies:

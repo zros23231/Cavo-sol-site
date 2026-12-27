@@ -1,7 +1,7 @@
 import type { MetadataRoute } from 'next'
 
 import { announcedProjects, homes, posts } from '@/lib/content'
-import { SITE } from '@/lib/seo'
+import { SITE, alternates } from '@/lib/seo'
 import { stegaTwin } from '@/lib/stega'
 
 export const dynamic = 'force-static'
@@ -13,7 +13,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority,
     changeFrequency,
   })
-  return [
+  const pages: MetadataRoute.Sitemap = [
     u('/', 1, 'weekly'),
     u('/projects/', 0.8),
     ...announcedProjects.map((p) => u(`/projects/${p.slug}/`, 0.9, 'weekly')),
@@ -28,4 +28,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
     u('/contact/', 0.6),
     u('/privacy/', 0.2, 'yearly'),
   ]
+  // every page once per language, each naming the others
+  return pages.flatMap((x) => {
+    const languages = alternates(x.url.slice(SITE.length))
+    if (!languages) return [x]
+    const { 'x-default': _, ...own } = languages as Record<string, string>
+    return Object.values(own).map((url) => ({ ...x, url, alternates: { languages } }))
+  })
 }
