@@ -101,7 +101,7 @@ export function SaveButton({ id, label, big }: { id: string; label: string; big?
       toast({ text: t('{name} removed from your list', { name }), action: t('Undo'), onAction: () => toggle(id), key: 'saved' })
     } else {
       setPop(true)
-      toast({ text: t('{name} saved', { name }), href: u('/residences/?saved=1'), link: t('View your list'), key: 'saved' })
+      toast({ text: t('{name} saved', { name }), href: u('/residences/?saved=1'), link: t('See your list'), key: 'saved' })
     }
   }
   return (
@@ -436,16 +436,16 @@ export function ResidenceGrid({
       ) : (
         <div className="rempty g">
           <p className="rempty-t">
-            {f.saved ? t('Nothing saved yet.') : t('No residence matches these filters.')}
+            {f.saved ? t('Nothing saved yet.') : t('No home fits all of these filters.')}
           </p>
           <p className="soft">
             {f.saved
-              ? t('Tap the heart on any residence to keep it here.')
-              : t('Clear a filter, or tell us what you are looking for and we will let you know when it comes up.')}
+              ? t('Tap the heart on a home you like and it will be here when you come back.')
+              : t('Clear a filter, or tell us what you need and we will write when one comes up.')}
           </p>
           <div className="rempty-a">
             <button type="button" className="lnk" onClick={() => setF(BLANK)}>
-              <span className="lt">{t('Show all residences')}</span> <Ar />
+              <span className="lt">{t('Show all homes')}</span> <Ar />
             </button>
             {contact}
           </div>
@@ -479,7 +479,7 @@ export function PlanViewer({ shots, download }: { shots: Shot[]; download?: stri
           ))}
         </div>
         {download ? (
-          <a className="pv-dl" href={download} download>{t('Download plan')}</a>
+          <a className="pv-dl" href={download} download>{t('Download the plan')}</a>
         ) : null}
       </div>
       <button

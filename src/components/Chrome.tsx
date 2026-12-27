@@ -170,7 +170,7 @@ export function Header() {
               <HeartMark />{t('Saved residences')}{' '}<b data-saved-n="">0</b>
             </a>
           ) : null}
-          <a href="#enquire">{t('Enquire')}{' '}<Icon name="arrow" /></a>
+          <a href="#enquire">{t('Talk to us')}{' '}<Icon name="arrow" /></a>
         </div>
       </div>
     </>

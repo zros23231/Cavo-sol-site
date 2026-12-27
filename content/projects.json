@@ -48,14 +48,14 @@
         "href": "/residences/?layout=B"
       }
     ],
-    "typesNote": "Plans from the architect's proposal. Areas are approximate; prices on request.",
+    "typesNote": "Plans from the architect's drawings. Areas are approximate. Ask us for prices.",
     "amenities": [
       "Covered parking under the building",
       "Two bathrooms in every home",
       "A 15 m² balcony along each living room",
       "Two homes per floor"
     ],
-    "amenitiesNote": "From the architect's proposal. Finishes and extras to be confirmed.",
+    "amenitiesNote": "From the architect's drawings. Finishes and extras are not final yet.",
     "mapImage": null,
     "mapCaption": "Map of the site, the sea, beaches and airports",
     "gallery": [
@@ -284,7 +284,7 @@
       "perFloor": 2,
       "ground": "Covered parking",
       "roof": "Roof",
-      "plansNote": "Plans from the architect's proposal. Areas are approximate and may change in the final design."
+      "plansNote": "Plans from the architect's drawings. Areas are approximate and may change in the final design."
     },
     "geo": {
       "lon": 33.035,
@@ -303,13 +303,13 @@
           "k": "Home size",
           "v": 89,
           "unit": "m²",
-          "note": "About, with two bathrooms"
+          "note": "Approximate, with two bathrooms"
         },
         {
           "k": "Front balcony",
           "v": 15,
           "unit": "m²",
-          "note": "About, along the living room"
+          "note": "Approximate, along the living room"
         },
         {
           "k": "Floors",
@@ -320,7 +320,7 @@
           "k": "To the sea",
           "v": 1.2,
           "unit": "km",
-          "note": "About, from Agios Ioannis"
+          "note": "Approximate, from Agios Ioannis"
         }
       ],
       "link": {

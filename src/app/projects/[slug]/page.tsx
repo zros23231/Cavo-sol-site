@@ -71,7 +71,7 @@ export default async function ProjectPage({ params }: Props) {
             {p.fromPrice == null ? <b className="tbc">{t('on request')}</b> : tbc(p.fromPrice, eur)}
           </div>
           <div>
-            <span>{t('Delivery')}</span>
+            <span>{t('Completion')}</span>
             {tbc(p.delivery)}
           </div>
         </div>
@@ -113,7 +113,7 @@ export default async function ProjectPage({ params }: Props) {
             ))}
             <div className="links">
               <Prefill project={p.name}>
-                <span className="lt">{t('Enquire')}</span> <Ar />
+                <span className="lt">{t('Ask us about it')}</span> <Ar />
               </Prefill>
               <Arrow href="#viewing">{t('Book a viewing')}</Arrow>
               <Arrow href="#enquire" wa>{t('WhatsApp')}</Arrow>
@@ -144,7 +144,7 @@ export default async function ProjectPage({ params }: Props) {
           <div className="pay" style={{ borderTop: '1px solid var(--ink)', paddingTop: 28 }}>
             <b data-pct={pay.deposit}>{pay.deposit}%</b>
             <div>
-              <p className="payline">{t('on reservation, then the balance over {months} months.', { months: inWords(pay.months), n: pay.months })}</p>
+              <p className="payline">{t('to reserve, then the balance over {months} months.', { months: inWords(pay.months), n: pay.months })}</p>
               <Ticks months={pay.months} />
             </div>
             <span />
@@ -204,7 +204,7 @@ export default async function ProjectPage({ params }: Props) {
             ))}
           </div>
           <div className="hl-more">
-            <Arrow href={u(`/residences/?project=${p.slug}`)}>{t('Filter and compare')}</Arrow>
+            <Arrow href={u(`/residences/?project=${p.slug}`)}>{t('Compare the homes')}</Arrow>
           </div>
           <Note>{p.typesNote}</Note>
         </section>
