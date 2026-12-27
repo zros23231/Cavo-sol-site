@@ -76,8 +76,8 @@ export default function Residences() {
         <h1 className="ptitle"><Italic text={t('Choose a *residence*')} /></h1>
         <div className="rhead-row">
           <p className="lede soft" data-r="p">{projectsCount > 1
-              ? t('{count} homes across {projects} Cavo Sol projects. Every plan is here. For a price, just ask.', { count: cap(inWords(cards.length)), projects: inWords(projectsCount), n: cards.length })
-              : t('{count} homes at {name}, {place}. Every plan is here. For a price, just ask.', { count: cap(inWords(cards.length)), name: p.name, place: p.location, n: cards.length })}</p>
+              ? t('{count} homes across {projects} Cavo Sol projects. Every plan is here. For a price, contact us.', { count: cap(inWords(cards.length)), projects: inWords(projectsCount), n: cards.length })
+              : t('{count} homes at {name}, {place}. Every plan is here. For a price, contact us.', { count: cap(inWords(cards.length)), name: p.name, place: p.location, n: cards.length })}</p>
           <p className="rhead-n" aria-hidden="true">
             <span>{String(cards.length).padStart(2, '0')}</span>
             <small>{t('residences')}</small>

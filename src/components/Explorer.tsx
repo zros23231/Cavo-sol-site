@@ -194,7 +194,9 @@ export default function Explorer({ slug, name, twin, residences, payment }: Prop
   const pois = twin.pois
 
   /* ---------- state ---------- */
-  const blank: Filters = { beds: [], st: [], fmin: 1, fmax: TOP, bud: bmax, saved: false, sort: 'price' }
+  // while no home shows a price there is no budget filter and no price sort
+  const priced = useMemo(() => U.some((u) => u.showPrice), [U])
+  const blank: Filters = { beds: [], st: [], fmin: 1, fmax: TOP, bud: bmax, saved: false, sort: priced ? 'price' : 'floor' }
   const [F, setF] = useState<Filters>(blank)
   const [saved, setSaved] = useState<string[]>([])
   const [sel, setSel] = useState<string | null>(null)
@@ -235,7 +237,7 @@ export default function Explorer({ slug, name, twin, residences, payment }: Prop
     (!F.beds.length || F.beds.includes(u.beds)) && (!F.st.length || F.st.includes(u.st)) && u.floor >= F.fmin && u.floor <= F.fmax && u.price <= F.bud && (!F.saved || saved.includes(u.id))
   const shown = U.filter(match).sort((a, b) => (F.sort === 'price' ? a.price - b.price : F.sort === 'floor' ? a.floor - b.floor || a.x0 - b.x0 : a.area - b.area))
   const listKey = shown.map((u) => u.id).join()
-  const price = (u: XU) => (u.st === 'sold' ? 'Sold' : u.showPrice ? eur(u.price) : 'On request')
+  const price = (u: XU) => (u.st === 'sold' ? 'Sold' : u.showPrice ? eur(u.price) : 'Contact us')
 
   /* ---------- address and saved list ---------- */
   useEffect(() => {
@@ -247,7 +249,7 @@ export default function Explorer({ slug, name, twin, residences, payment }: Prop
     const fl = (q.get('floors') ?? '').split('-').map(Number)
     if (fl.length === 2 && fl.every((n) => n >= 1 && n <= TOP) && fl[0] <= fl[1]) [f.fmin, f.fmax] = fl
     const b = Number(q.get('max'))
-    if (b >= bmin && b < bmax) f.bud = Math.round(b / 25000) * 25000
+    if (priced && b >= bmin && b < bmax) f.bud = Math.round(b / 25000) * 25000
     const s = q.get('sort')
     if (s === 'floor' || s === 'area') f.sort = s
     f.saved = q.get('saved') === '1'
@@ -273,7 +275,7 @@ export default function Explorer({ slug, name, twin, residences, payment }: Prop
     if (F.st.length) q.set('status', F.st.join(','))
     if (F.fmin !== 1 || F.fmax !== TOP) q.set('floors', `${F.fmin}-${F.fmax}`)
     if (F.bud < bmax) q.set('max', String(F.bud))
-    if (F.sort !== 'price') q.set('sort', F.sort)
+    if (F.sort !== blank.sort) q.set('sort', F.sort)
     if (F.saved) q.set('saved', '1')
     const qs = q.toString().replace(/%2C/g, ',')
     const url = location.pathname + (qs ? '?' + qs : '')
@@ -402,7 +404,7 @@ export default function Explorer({ slug, name, twin, residences, payment }: Prop
             if (!t) return
             if (!u) return t.classList.remove('on')
             t.firstChild!.textContent = u.id
-            t.lastChild!.textContent = `${u.beds} bed · ${u.area} m² · ${u.st === 'sold' ? 'Sold' : u.showPrice ? eur(u.price) : 'Price on request'}`
+            t.lastChild!.textContent = `${u.beds} bed · ${u.area} m² · ${u.st === 'sold' ? 'Sold' : u.showPrice ? eur(u.price) : 'Price: contact us'}`
             t.style.left = x + 'px'
             t.style.top = y + 'px'
             t.classList.add('on')
@@ -712,6 +714,7 @@ export default function Explorer({ slug, name, twin, residences, payment }: Prop
                 <XSel id="xf-fmax" label="Highest floor" value={F.fmax} options={floorOpts} onChange={(v) => setFilter({ fmax: v, fmin: Math.min(v, F.fmin) })} />
               </div>
             </div>
+            {priced && (
             <div className="xfr">
               <label htmlFor="xf-bud">Budget up to</label>
               <div className="xbud">
@@ -719,6 +722,7 @@ export default function Explorer({ slug, name, twin, residences, payment }: Prop
                 <output htmlFor="xf-bud">{F.bud >= bmax ? 'Any' : eurK(F.bud)}</output>
               </div>
             </div>
+            )}
             <div className="xfr xfoot">
               <span className="cap" aria-live="polite">
                 <span ref={count}>{shown.length}</span> of {U.length} residences
@@ -726,7 +730,7 @@ export default function Explorer({ slug, name, twin, residences, payment }: Prop
               <div>
                 <span className="xsort">
                   Sort
-                  <XSel id="xf-sort" label="Sort by" value={F.sort} options={SORTS} onChange={(v) => setFilter({ sort: v })} />
+                  <XSel id="xf-sort" label="Sort by" value={F.sort} options={priced ? SORTS : SORTS.filter((o) => o.v !== 'price')} onChange={(v) => setFilter({ sort: v })} />
                 </span>
                 <button type="button" className="xclear" onClick={clear} disabled={isBlank}>
                   Clear
@@ -751,7 +755,7 @@ export default function Explorer({ slug, name, twin, residences, payment }: Prop
                     <span>{u.area} m²</span>
                     <span className="f">{u.floor > FLOORS ? 'PH' : u.floor}</span>
                     <span className="p">
-                      {u.st === 'sold' ? '—' : u.showPrice ? eur(u.price) : 'On request'}
+                      {u.st === 'sold' ? '—' : u.showPrice ? eur(u.price) : 'Contact us'}
                       <small className={u.st === 'available' ? 'av' : undefined}>{ST[u.st]}</small>
                     </span>
                   </button>
@@ -769,7 +773,7 @@ export default function Explorer({ slug, name, twin, residences, payment }: Prop
               </div>
             )}
           </div>
-          {twin.standIn && <p className="cap xsample">Prices, sizes and availability are sample figures to show how the selector works.</p>}
+          {twin.standIn && <p className="cap xsample">{priced ? 'Prices, sizes' : 'Sizes'} and availability are sample figures to show how the selector works.</p>}
         </div>
 
         <article className="xdet" ref={det} hidden={view !== 'det' || !selU} data-lenis-prevent="">

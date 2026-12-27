@@ -12,6 +12,8 @@ h3,h4,.lede,.rz-sub,.aop-line,.rs-t,.rempty-t{text-wrap:balance}
 /* an address has to be read letter by letter: the display cut's hairline hyphen and @ nearly vanish at this
    size, so the email is set in the text cut of the same face */
 .cbig.cmail{font-optical-sizing:none;font-variation-settings:"opsz" 11;letter-spacing:.005em}
+/* a phone number has to be read digit by digit: the sturdier cut, so the + and the 4 keep their thin strokes */
+.cbig.ctel{font-optical-sizing:none;font-variation-settings:"opsz" 11;letter-spacing:.02em;white-space:nowrap}
 
 /* ---------- selection, caret ---------- */
 .sunb ::selection,.sunb::selection,.rs-sun ::selection,.mbar ::selection{background:#1f1a17;color:#fff4ea}

@@ -66,14 +66,24 @@ export default async function ProjectPage({ params }: Props) {
             <span>{t('Residences')}</span>
             {tbc(p.residencesCount)}
           </div>
-          <div>
-            <span>{t('From')}</span>
-            {p.fromPrice == null ? <b className="tbc">{t('on request')}</b> : tbc(p.fromPrice, eur)}
-          </div>
-          <div>
-            <span>{t('Completion')}</span>
-            {tbc(p.delivery)}
-          </div>
+          {p.fromPrice == null && p.delivery == null ? (
+            // neither is settled yet: one cell that sends the buyer to the enquiry form
+            <div style={{ gridColumn: 'span 2' }}>
+              <span>{t('Price and completion')}</span>
+              <b className="tbc"><a href="#viewing">{t('Contact us')}</a></b>
+            </div>
+          ) : (
+            <>
+              <div>
+                <span>{t('From')}</span>
+                {p.fromPrice == null ? <b className="tbc"><a href="#viewing">{t('Contact us')}</a></b> : tbc(p.fromPrice, eur)}
+              </div>
+              <div>
+                <span>{t('Completion')}</span>
+                {p.delivery == null ? <b className="tbc"><a href="#viewing">{t('Contact us')}</a></b> : tbc(p.delivery)}
+              </div>
+            </>
+          )}
         </div>
         <StegaVerified project={p.slug} />
         {p.twin?.enabled && (

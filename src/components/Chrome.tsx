@@ -317,9 +317,9 @@ export function Footer() {
               {settings.phone ? (
                 <>
                   <br />
-                  <a href={`tel:${settings.phone}`} className="ic-l">
+                  <a href={`tel:${settings.phone.replace(/[^+\d]/g, '')}`} className="ic-l">
                     <Icon name="phone" />
-                    {settings.phone}
+                    <bdi dir="ltr">{settings.phone}</bdi>
                   </a>
                 </>
               ) : null}

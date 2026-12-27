@@ -112,7 +112,7 @@ export default async function ResidencePage({ params }: Props) {
     ['Balconies', t('about {size}', { size: sqm(l.balcony) })],
     ['Floor', t('{floor} of {floors}', { floor: floorWord(h.floor), floors: inWords(floors) })],
     ['Layout', l.name],
-    ['Price', priceText(h)],
+    ['Price', h.status !== 'sold' && !(h.showPrice && h.price) ? t('Contact us') : priceText(h)],
   ]
   const sim = similar(h)
   const inside = (p.renders ?? []).filter((r) => r.kind === 'interior' && (!r.layout || r.layout === l.key))

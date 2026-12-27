@@ -26,7 +26,7 @@
     "payment": {
       "deposit": 10,
       "months": 18,
-      "note": "You see the date and amount of each instalment before you reserve."
+      "note": "The instalment dates and amounts are not set yet. Contact us and we will send them when they are."
     },
     "types": [
       {
@@ -48,7 +48,7 @@
         "href": "/residences/?layout=B"
       }
     ],
-    "typesNote": "Plans from the architect's drawings. Areas are approximate. Ask us for prices.",
+    "typesNote": "Plans from the architect's drawings. Areas are approximate. Contact us for prices.",
     "amenities": [
       "Covered parking under the building",
       "Two bathrooms in every home",
@@ -103,7 +103,7 @@
           ]
         },
         {
-          "title": "Pool and sun deck",
+          "title": "Sun deck",
           "text": "Photograph or cleared render to come.",
           "opens": "card",
           "pos": [
@@ -327,7 +327,7 @@
         "href": "#residences",
         "label": "See every residence"
       },
-      "note": "Computer-generated image, indicative only."
+      "note": "Computer-generated image, indicative only. It shows pools on the roof. The plan today is jacuzzis, and the structural engineer has the last word."
     },
     "renders": [
       {
@@ -337,7 +337,7 @@
       },
       {
         "image": "/media/renders/sol-marina/02-aerial.webp",
-        "caption": "The roof terraces from above",
+        "caption": "The roof terraces from above. Jacuzzis are planned where this image shows pools",
         "kind": "aerial"
       }
     ],

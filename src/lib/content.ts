@@ -258,7 +258,7 @@ export const onFloor = (f: number) => t('on the {floor} floor', { floor: floorWo
 /** "2 bed / 89 m²" */
 export const bedsArea = (beds: number, area: number) => t('{n} bed / {area} m²', { n: beds, area })
 export const sqm = (n: number) => t('{n} m²', { n })
-export const priceText = (h: Residence) => (h.status === 'sold' ? t('Sold') : h.showPrice && h.price ? eur(h.price) : t('Price on request'))
+export const priceText = (h: Residence) => (h.status === 'sold' ? t('Sold') : h.showPrice && h.price ? eur(h.price) : t('Price: contact us'))
 export const getPost = (slug: string) => posts.find((p) => p.slug === slug)
 
 export const STAGE: Record<Project['stage'], string> = {
