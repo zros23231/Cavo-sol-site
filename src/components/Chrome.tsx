@@ -8,7 +8,7 @@ import { small } from '@/lib/img'
 import { HeartMark } from './Details'
 import { CyprusNow } from './CyprusNow'
 import { LanguagePick, LanguageRow } from './Language'
-import { t, u } from '@/lib/i18n'
+import { RTL, t, u } from '@/lib/i18n'
 
 const nav = () => {
   const main = announcedProjects[0]
@@ -265,6 +265,8 @@ export function Tips() {
   )
 }
 
+const COMMA = RTL ? '، ' : ', '
+
 /** "@cavosol" for an Instagram link, the label for anything else. */
 export const handle = (url: string, label: string) => {
   const m = url.match(/instagram\.com\/([^/?#]+)/)
@@ -284,10 +286,10 @@ export function Footer() {
               {settings.address ? (
                 settings.mapLink ? (
                   <a href={settings.mapLink} target="_blank" rel="noopener">
-                    {settings.address.split('\n').slice(0, 2).join(', ')}, {settings.address.split('\n')[2]?.replace(/^.*\d{4}\s*/, '')}
+                    {settings.address.split('\n').slice(0, 2).join(COMMA)}{COMMA}{settings.address.split('\n')[2]?.replace(/^.*\d{4}\s*/, '')}
                   </a>
                 ) : (
-                  settings.address.split('\n').slice(0, 2).join(', ')
+                  settings.address.split('\n').slice(0, 2).join(COMMA)
                 )
               ) : (
                 settings.city
@@ -302,7 +304,7 @@ export function Footer() {
                   <br />
                   <a href={x.url} className="ic-l" target="_blank" rel="noopener me">
                     {/instagram\.com/.test(x.url) ? <Icon name="instagram" /> : null}
-                    {handle(x.url, x.label)}
+                    <bdi>{handle(x.url, x.label)}</bdi>
                   </a>
                 </span>
               ))}

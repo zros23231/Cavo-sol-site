@@ -64,10 +64,14 @@ export function LanguagePick({ languages }: { languages: Locale[] }) {
     try {
       const own = navigator.languages.map((x) => x.slice(0, 2)).find((x): x is Locale => languages.includes(x as Locale))
       if (!own || own === LOCALE || sessionStorage.getItem('cs-lang')) return
-      const id = setTimeout(() => {
+      let id: ReturnType<typeof setTimeout>
+      const offer = () => {
+        // not over the open menu
+        if (document.body.classList.contains('menu-on')) return void (id = setTimeout(offer, 4000))
         sessionStorage.setItem('cs-lang', '1')
         toast({ text: LANGUAGE[own].offer, href: inLocale(own, location.pathname.replace(/^\/(el|ru|ar)(?=\/)/, '')) + location.search, link: LANGUAGE[own].name, key: 'lang' })
-      }, 6000)
+      }
+      id = setTimeout(offer, 6000)
       return () => clearTimeout(id)
     } catch {}
   }, [languages])
@@ -88,8 +92,8 @@ export function LanguagePick({ languages }: { languages: Locale[] }) {
 /** Menu: all languages in a row, each in its own name. */
 export function LanguageRow({ languages }: { languages: Locale[] }) {
   return (
-    <nav className="lang-row" aria-label={t('Language')}>
+    <div className="lang-row" role="group" aria-label={t('Language')}>
       <Links languages={languages} />
-    </nav>
+    </div>
   )
 }

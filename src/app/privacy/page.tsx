@@ -12,7 +12,7 @@ export default function Privacy() {
   return (
     <section className="phero g" style={{ paddingBottom: 'clamp(72px,12vw,180px)' }} data-bg="light">
       <Crumb items={[['Cavo Sol', '/'], [P.title]]} />
-      <h1 className="ptitle">{P.title}</h1>
+      <h1 className="ptitle ptitle--long">{P.title}</h1>
       <div className="legal">
         <p className="soft">{P.intro}</p>
         {P.updated ? <p className="cap">{t('Last updated {updated}', { updated: P.updated })}</p> : null}

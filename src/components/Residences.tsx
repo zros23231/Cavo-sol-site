@@ -8,7 +8,7 @@ import { SeenMark } from './Seen'
 import { Ar, Icon } from './icons'
 import { srcSet } from '@/lib/img'
 import { bedsArea } from '@/lib/content'
-import { DIR, source, t, u } from '@/lib/i18n'
+import { DIR, RTL, source, t, u } from '@/lib/i18n'
 
 export type Card = {
   id: string
@@ -399,7 +399,7 @@ export function ResidenceGrid({
                   </span>
                   <span className="rc-foot">
                     <span>
-                      {it.c.projectName}, {it.c.layoutName}
+                      {it.c.projectName}{RTL ? '،' : ','} {it.c.layoutName}
                       {it.c.balcony ? ` · ${t('{area} m² balconies', { area: it.c.balcony })}` : ''}
                     </span>
                     <span>{it.c.price}</span>

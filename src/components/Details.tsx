@@ -89,6 +89,7 @@ export function Details({ away }: { away?: string }) {
       ic.innerHTML = `<svg class="ic" viewBox="0 0 24 24">${ICONS[d.icon ?? 'check'].replace(/<path /g, '<path pathLength="1" ')}</svg>`
       const tx = document.createElement('span')
       tx.textContent = d.text
+      tx.dir = 'auto'
       el.append(ic, tx)
       if (d.href && d.link) {
         const a = document.createElement('a')

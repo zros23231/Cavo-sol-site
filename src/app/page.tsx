@@ -9,7 +9,7 @@ import { HousePick } from '@/components/HousePick'
 import { Ar, Door, Icon } from '@/components/icons'
 import { seo } from '@/lib/seo'
 import { ArchOpen, Chapters, Dapple, Pack, type Chapter } from '@/components/Layers'
-import { t, u } from '@/lib/i18n'
+import { RTL, t, u } from '@/lib/i18n'
 
 export const metadata = seo({ path: '/', description: pages.home.intro })
 
@@ -50,7 +50,7 @@ export default function Home() {
         <div className="meta cap">
           <span>{h.kicker}</span>
           <a href={u(`/projects/${p.slug}/`)}>
-            N°{p.number} {p.name}, {STAGE[p.stage].toLowerCase()} <Icon name="arrow" />
+            N°{p.number} {p.name}{RTL ? '،' : ','} {STAGE[p.stage].toLowerCase()} <Icon name="arrow" />
           </a>
         </div>
         <Giant />

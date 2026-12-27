@@ -24,7 +24,7 @@ header.solid .lang-b{background:var(--bg);border-radius:999px;padding:8px 14px;b
 @media print{.lang{display:none}}
 
 /* ---------- typefaces: Latin names and codes keep the site's own faces, the rest falls to the language's ---------- */
-html[lang=el]{--f-display:var(--f-bodoni),var(--f-didot);--f-serif:var(--f-bodoni),var(--f-notod);--f-sans:var(--f-jost),var(--f-comm)}
+html[lang=el]{--f-display:var(--f-notod),var(--f-bodoni);--f-serif:var(--f-notod),var(--f-bodoni);--f-sans:var(--f-jost),var(--f-comm)}
 html[lang=ru]{--f-display:var(--f-forum);--f-serif:var(--f-bodoni),var(--f-playfair);--f-sans:var(--f-jost)}
 html[lang=ar]{--f-display:var(--f-bodoni),var(--f-messiri);--f-serif:var(--f-bodoni),var(--f-messiri);--f-sans:var(--f-jost),var(--f-alex)}
 /* a language named in its own letters, on a page in another */
@@ -39,3 +39,18 @@ html[lang=ar] body :is(*,*::before,*::after){letter-spacing:0!important;font-sty
 html[lang=ar] :is(h1,h2,h3,h4,.ptitle,.hbig,.lede,.statement){line-height:1.35}
 html[lang=ar] body{line-height:1.8}
 html[lang=ar] svg{direction:ltr}
+/* a Latin name set as separate words still reads left to right */
+html[lang=ar] .pdr-name{direction:ltr}
+
+/* ---------- headlines set to the width of the page: sized for each language's words ---------- */
+html[lang=el] .pk-t{font-size:clamp(48px,10vw,200px)}
+html[lang=ru] .pk-t{font-size:clamp(56px,12.4vw,240px)}
+html[lang=el] .ctext text{font-size:38px;letter-spacing:.03em}
+@media(max-width:700px){html[lang=el] .pk-t{font-size:11.4vw}html[lang=ru] .pk-t{font-size:14.5vw}html[lang=el] .ctext text{font-size:40px}}
+/* the Greek mu and rho hang lower than any Latin letter */
+html[lang=el] :is(.bigt,.ptitle){line-height:1.1}
+/* one long word on a line of its own: small enough to stay whole */
+html:is([lang=el],[lang=ru]) .arw-t{font-size:clamp(44px,6.4vw,112px);line-height:1.04}
+html[lang=ru] .ptitle{font-size:clamp(40px,8vw,136px)}
+@media(max-width:700px){html:is([lang=el],[lang=ru]) .arw-t{font-size:13vw}html[lang=ru] .ptitle--long{font-size:10.4vw}}
+@media(min-width:701px){html[lang=ru] .ptitle--long{font-size:clamp(52px,7vw,120px)}}

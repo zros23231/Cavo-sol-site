@@ -48,7 +48,7 @@ export default function Contact() {
             {(s.socials ?? []).map((x) => (
               <p key={x.url} className="csoc">
                 <a className="lnk" href={x.url} target="_blank" rel="noopener me">
-                  {x.label} {handle(x.url, x.label)} <Ar />
+                  {x.label} <bdi>{handle(x.url, x.label)}</bdi> <Ar />
                 </a>
               </p>
             ))}

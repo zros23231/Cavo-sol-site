@@ -36,9 +36,18 @@ const desk = () => innerWidth >= 992
    Arabic letters join, so a word must never be cut into letters: where other languages move letter by letter, Arabic
    moves word by word. Sideways movement is multiplied by DIR (-1 where the page reads right to left). */
 const BIT = RTL ? 'words' : 'chars'
+/** Latin names inside Arabic ("Cavo Sol") stay in one piece: set apart, their words would line up right to left. */
+const space = () => {
+  try {
+    return new RegExp('(?<![A-Za-z]) | (?![A-Za-z])')
+  } catch {
+    return / (?![A-Za-z])/ // browsers without lookbehind
+  }
+}
+export const WORDS: Pick<SplitText.Vars, 'wordDelimiter'> = RTL ? { wordDelimiter: { delimiter: space(), replaceWith: ' ' } } : {}
 /** Split into the smallest pieces this language allows, each with the class `cls`. */
 const bits = (el: Element, cls: string, vars: Omit<SplitText.Vars, 'type'> = {}) =>
-  SplitText.create(el, RTL ? { ...vars, type: 'words', wordsClass: `sw ${cls}` } : { ...vars, type: 'words,chars', wordsClass: 'sw', charsClass: cls })
+  SplitText.create(el, RTL ? { ...vars, ...WORDS, type: 'words', wordsClass: `sw ${cls}` } : { ...vars, type: 'words,chars', wordsClass: 'sw', charsClass: cls })
 /** A clip shape, mirrored where the page reads right to left. */
 const poly = (...pts: [number, number][]) => `polygon(${pts.map(([x, y]) => `${RTL ? 100 - x : x}% ${y}%`).join(', ')})`
 /** Runs once when `el` comes into a track that moves sideways. */
@@ -1072,7 +1081,7 @@ function linkHovers(root: ParentNode) {
   for (const a of root.querySelectorAll<HTMLElement & { _sp?: SplitText }>('.lnk .lt, [data-roll] .lt')) {
     const host = a.closest<HTMLElement>('.lnk, [data-roll]')!
     if ((a as HTMLElement & { _lh?: boolean })._lh && live(a, a._sp, BIT)) continue
-    a._sp = SplitText.create(a, { type: BIT, [`${BIT}Class`]: 'lc' })
+    a._sp = SplitText.create(a, { ...WORDS, type: BIT, [`${BIT}Class`]: 'lc' })
     ;(a as HTMLElement & { _lh?: boolean })._lh = true
     const ch = a._sp[BIT]
     host.addEventListener('pointerenter', () => {
@@ -1241,8 +1250,8 @@ export function once(lenis: Lenis | null) {
         b = ml.querySelector<HTMLElement>('.r2')
       if (!a || !b || ml.dataset.rolled) continue
       ml.dataset.rolled = '1'
-      const c1 = SplitText.create(a, { type: BIT, [`${BIT}Class`]: 'rc1' })[BIT]
-      const c2 = SplitText.create(b, { type: BIT, [`${BIT}Class`]: 'rc2' })[BIT]
+      const c1 = SplitText.create(a, { ...WORDS, type: BIT, [`${BIT}Class`]: 'rc1' })[BIT]
+      const c2 = SplitText.create(b, { ...WORDS, type: BIT, [`${BIT}Class`]: 'rc2' })[BIT]
       gsap.set(c2, { yPercent: 115 })
       b.style.visibility = 'visible'
       const host = ml.closest('a')!

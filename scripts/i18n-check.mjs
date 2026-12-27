@@ -24,7 +24,7 @@ for (const file of walk('src')) {
 }
 
 // words the code looks up from a list
-for (const k of ['Ground', 'First', 'Second', 'Third', 'Fourth', 'Fifth', 'Sixth', 'Seventh', 'Eighth', 'Ninth', 'Tenth', 'Interior', 'Balconies', 'Bathrooms', 'Future projects', 'Telegram']) keys.add(k)
+for (const k of ['Ground', 'First', 'Second', 'Third', 'Fourth', 'Fifth', 'Sixth', 'Seventh', 'Eighth', 'Ninth', 'Tenth', 'Interior', 'Balconies', 'Bathrooms', 'Future projects', 'Telegram', 'm²']) keys.add(k)
 
 // 2. every text in content/, with the same rules as localize() in src/lib/i18n.ts
 const codes = new Set(readFileSync('src/lib/i18n.ts', 'utf8').match(/const CODES = new Set\(\[(.*?)\]\)/s)[1].match(/[\w]+/g))

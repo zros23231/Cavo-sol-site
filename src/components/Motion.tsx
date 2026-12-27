@@ -771,7 +771,7 @@ export function Motion({ places = {} }: { places?: Record<string, string> }) {
       }
       // statements: words light up as you read down
       for (const stmt of root.querySelectorAll('.statement:not(.rv)')) {
-        const sp = SplitText.create(stmt, { type: 'words', wordsClass: 'word', aria: era.ariaFor(stmt) })
+        const sp = SplitText.create(stmt, { ...era.WORDS, type: 'words', wordsClass: 'word', aria: era.ariaFor(stmt) })
         G.to(sp.words, { opacity: 1, stagger: 0.1, ease: 'none', scrollTrigger: { trigger: stmt, start: 'top 88%', end: 'top 42%', scrub: true } })
         // our emblem stands in for the sun: it draws itself as the line reaches it, then its sea keeps moving gently
         for (const m of stmt.querySelectorAll('.disc-m')) {

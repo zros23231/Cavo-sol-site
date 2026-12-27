@@ -5,7 +5,10 @@ import { Crumb, Note, Ph } from '@/components/bits'
 import { CATEGORY, getPost, longDate, posts } from '@/lib/content'
 import { Ar } from '@/components/icons'
 import { seo } from '@/lib/seo'
-import { t, u } from '@/lib/i18n'
+import { LOCALE, t, u } from '@/lib/i18n'
+
+// the articles are written in English; on the other languages' pages say so and mark the text as English
+const EN = LOCALE === 'en' ? {} : ({ lang: 'en', dir: 'ltr' } as const)
 
 export const dynamicParams = false
 export const generateStaticParams = () => posts.map((p) => ({ slug: p.slug }))
@@ -28,11 +31,12 @@ export default async function Post({ params }: { params: Promise<{ slug: string 
           <span>{CATEGORY[p.category]}</span>
           <span>{longDate(p.date)}</span>
         </p>
-        <h1 className="ptitle post-t">{p.title}</h1>
+        <h1 className="ptitle post-t" {...EN}>{p.title}</h1>
         <div data-px-w="">
           <Ph className="flat post-cover" sizes="(max-width: 700px) 100vw, 80vw" src={p.cover} caption={t('Photograph to come')} />
         </div>
-        <div className="post-body">
+        {LOCALE !== 'en' && <Note>{t('This article is in English for now.')}</Note>}
+        <div className="post-body" {...EN}>
           {p.body.map((t, k) => (
             <p key={k} className={k === 0 ? 'post-lede' : ''} data-r="p">
               {t}
@@ -46,7 +50,7 @@ export default async function Post({ params }: { params: Promise<{ slug: string 
           <div className="big2 nextpost">
             <a href={u(`/journal/${next.slug}/`)}>
               <span className="cap">{t('Next entry')}</span>
-              <h3>{next.title}</h3>
+              <h3 {...EN}>{next.title}</h3>
               <span className="lnk">{t('Read')}{' '}<Ar />
               </span>
             </a>
