@@ -30,7 +30,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
   ]
   // every page once per language, each naming the others
   return pages.flatMap((x) => {
-    const languages = alternates(x.url.slice(SITE.length))
+    const path = x.url.slice(SITE.length)
+    // articles exist in English only (see englishOnly in lib/seo.ts)
+    const languages = /^\/journal\/./.test(path) ? undefined : alternates(path)
     if (!languages) return [x]
     const { 'x-default': _, ...own } = languages as Record<string, string>
     return Object.values(own).map((url) => ({ ...x, url, alternates: { languages } }))

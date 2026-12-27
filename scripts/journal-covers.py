@@ -21,6 +21,8 @@ COVERS = {
     'costs': ('orange', '#efa3c4', 560, 560, 0),
     'residency': ('flipflops', '#f07f3c', 580, 600, 0),
     'title-deeds': ('fig', '#5f8f4e', 540, 580, 0),
+    'towns': ('taxi', '#8fb7c9', 860, 560, 0),
+    'agios-ioannis': ('chair', '#e9583a', 560, 720, 0),
     'swim': ('surfboard', '#29452f', 560, 740, 0),
 }
 

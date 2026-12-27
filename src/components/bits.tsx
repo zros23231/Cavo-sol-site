@@ -1,3 +1,4 @@
+import { Ld, crumbLd } from '@/components/Ld'
 import type { CSSProperties, ReactNode } from 'react'
 
 import { STATUS } from '@/lib/content'
@@ -54,6 +55,7 @@ export function Arrow({ href, children, wa, className = 'lnk' }: { href: string;
 export function Crumb({ items }: { items: [string, string?][] }) {
   return (
     <nav className="crumb" aria-label={t('Breadcrumb')}>
+      <Ld data={crumbLd(items)} />
       {items.map(([label, href], i) => (
         <span key={i} style={{ display: 'contents' }}>
           {i > 0 && <span aria-hidden="true">/</span>}

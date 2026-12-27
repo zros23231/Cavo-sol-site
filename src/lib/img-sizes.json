@@ -216,6 +216,19 @@
    ]
   ]
  },
+ "/media/journal/agios-ioannis.webp": {
+  "w": 2000,
+  "v": [
+   [
+    "/media/journal/agios-ioannis-720.webp",
+    720
+   ],
+   [
+    "/media/journal/agios-ioannis-1280.webp",
+    1280
+   ]
+  ]
+ },
  "/media/journal/buying.webp": {
   "w": 2000,
   "v": [
@@ -277,6 +290,19 @@
    ],
    [
     "/media/journal/title-deeds-1280.webp",
+    1280
+   ]
+  ]
+ },
+ "/media/journal/towns.webp": {
+  "w": 2000,
+  "v": [
+   [
+    "/media/journal/towns-720.webp",
+    720
+   ],
+   [
+    "/media/journal/towns-1280.webp",
     1280
    ]
   ]

@@ -25,6 +25,7 @@ export function seo({
   description,
   card = 'home',
   hide = false,
+  englishOnly = false,
 }: {
   path: string
   title?: string
@@ -32,12 +33,14 @@ export function seo({
   card?: string
   /** keep this page out of search results even when indexing is on (sample entries, stand-in pages) */
   hide?: boolean
+  /** the text is not translated: the other languages' copies point search engines to the English page */
+  englishOnly?: boolean
 }): Metadata {
   const image = { url: `/og/${card}.jpg`, width: 1200, height: 630, alt: title ? `${title}, Cavo Sol` : t('Cavo Sol, Cyprus') }
   return {
     ...(title ? { title } : {}),
     ...(description ? { description } : {}),
-    alternates: { canonical: SITE + u(path), languages: hide ? undefined : alternates(path) },
+    alternates: { canonical: SITE + (englishOnly ? path : u(path)), languages: hide || englishOnly ? undefined : alternates(path) },
     openGraph: {
       siteName: 'Cavo Sol',
       type: 'website',

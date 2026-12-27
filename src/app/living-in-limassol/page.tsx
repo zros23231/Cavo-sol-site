@@ -9,7 +9,7 @@ import { seo } from '@/lib/seo'
 import { t } from '@/lib/i18n'
 
 const L = pages.limassol
-export const metadata: Metadata = seo({ path: '/living-in-limassol/', title: t('Living in Limassol'), description: L.lede, card: 'living' })
+export const metadata: Metadata = seo({ path: '/living-in-limassol/', title: t('Living in Limassol: distances and daily life'), description: t('What it is like to live in Limassol: the seafront, the old town, schools, and how far the airports, Nicosia and the mountains are.'), card: 'living' })
 
 export default function Limassol() {
   return (

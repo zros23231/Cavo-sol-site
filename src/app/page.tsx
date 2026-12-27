@@ -11,7 +11,7 @@ import { seo } from '@/lib/seo'
 import { ArchOpen, Chapters, Dapple, Pack, type Chapter } from '@/components/Layers'
 import { RTL, t, u } from '@/lib/i18n'
 
-export const metadata = seo({ path: '/', description: pages.home.intro })
+export const metadata = seo({ path: '/', title: t('Property developer in Cyprus, new homes in Limassol'), description: pages.home.intro })
 
 /** How fast each collage picture travels past the pinned title (1 = a third of the screen either way). */
 const SPEEDS = [0.9, -0.35, 1.3, 0.5]

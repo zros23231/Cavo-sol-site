@@ -13,7 +13,7 @@ import { seo } from '@/lib/seo'
 import { t } from '@/lib/i18n'
 
 const C = pages.contact
-export const metadata: Metadata = seo({ path: '/contact/', title: t('Contact'), description: t('Talk to Cavo Sol in {city}. Book a viewing or ask us anything.', { city: settings.city }), card: 'contact' })
+export const metadata: Metadata = seo({ path: '/contact/', title: t('Contact and office in Nicosia'), description: t('Talk to Cavo Sol, property developer in Cyprus. Visit our Nicosia office, book a viewing in Limassol or ask us anything.'), card: 'contact' })
 
 export default function Contact() {
   const s = settings

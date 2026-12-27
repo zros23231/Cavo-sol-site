@@ -1,0 +1,21 @@
+name: Tell search engines
+# After a change to the pages reaches main, wait for Cloudflare to publish it, then send the page list to IndexNow.
+on:
+  push:
+    branches: [main]
+    paths: ['content/**', 'src/app/**']
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: indexnow
+  cancel-in-progress: true
+jobs:
+  send:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - if: github.event_name == 'push'
+        run: sleep 600
+      - run: node scripts/indexnow.mjs

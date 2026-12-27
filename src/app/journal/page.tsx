@@ -7,7 +7,7 @@ import { Icon } from '@/components/icons'
 import { seo } from '@/lib/seo'
 import { t, u } from '@/lib/i18n'
 
-export const metadata: Metadata = seo({ path: '/journal/', title: t('Journal'), description: t('Straight answers about buying a home in Cyprus: permits, VAT, title deeds and residency. Plus guides to Limassol.'), card: 'journal', hide: !posts.length })
+export const metadata: Metadata = seo({ path: '/journal/', title: t('Buying and living in Cyprus: guides'), description: t('Straight answers about buying a home in Cyprus: permits, VAT, title deeds and residency. Plus guides to Limassol.'), card: 'journal', hide: !posts.length })
 
 export default function Journal() {
   const cats = [...new Set(posts.map((p) => p.category))].map((c) => [c, CATEGORY[c]] as [string, string])

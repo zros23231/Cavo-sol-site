@@ -52,7 +52,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!h) return {}
   return seo({
     path: `/residences/${h.id}/`,
-    title: t('No. {code}, {name}', { code: h.code, name: h.p.name }),
+    title: t('{name} No. {code}, apartment for sale in Limassol', { code: h.code, name: h.p.name }),
     description: t('{beds}, about {area} m² {floor} of {name}, {place}. Plan, rooms and viewing requests.', { beds: t('{count} bedrooms', { count: h.l.beds, n: h.l.beds }), area: h.l.area, floor: onFloor(h.floor), name: h.p.name, place: h.p.location }),
     card: `residence-${h.project}-${h.code}`,
   })

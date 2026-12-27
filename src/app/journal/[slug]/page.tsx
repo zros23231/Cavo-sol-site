@@ -18,7 +18,7 @@ export const generateStaticParams = () => posts.map((p) => ({ slug: p.slug }))
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const p = getPost((await params).slug)
-  return p ? seo({ path: `/journal/${p.slug}/`, title: p.title, description: p.excerpt, card: p.sample ? 'journal' : `journal-${p.slug}`, hide: !!p.sample }) : {}
+  return p ? seo({ path: `/journal/${p.slug}/`, title: p.title, description: p.excerpt, card: p.sample ? 'journal' : `journal-${p.slug}`, hide: !!p.sample, englishOnly: true }) : {}
 }
 
 function Block({ b, lede }: { b: PostBlock; lede: boolean }) {

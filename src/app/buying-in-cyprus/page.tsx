@@ -12,7 +12,7 @@ import { seo } from '@/lib/seo'
 import { t } from '@/lib/i18n'
 
 const B = pages.buying
-export const metadata: Metadata = seo({ path: '/buying-in-cyprus/', title: t('Buying in Cyprus'), description: B.lede, card: 'buying' })
+export const metadata: Metadata = seo({ path: '/buying-in-cyprus/', title: t('Buying property in Cyprus: steps, costs and residency'), description: t('How to buy a home in Cyprus, step by step: the reservation, the lawyer, VAT, permits for non-EU buyers and permanent residency.'), card: 'buying' })
 
 export default function Buying() {
   return (

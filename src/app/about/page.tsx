@@ -4,12 +4,12 @@ import { Note, PageHead, Ph } from '@/components/bits'
 import { Icon, type IconName } from '@/components/icons'
 import { ArchOpen, Arches, Dapple } from '@/components/Layers'
 import { pages } from '@/lib/content'
-import { Italic, plain } from '@/lib/text'
+import { Italic } from '@/lib/text'
 import { seo } from '@/lib/seo'
 import { t } from '@/lib/i18n'
 
 const a = pages.about
-export const metadata: Metadata = seo({ path: '/about/', title: t('About'), description: plain(a.statement), card: 'about' })
+export const metadata: Metadata = seo({ path: '/about/', title: t('About us: a property developer in Cyprus'), description: t('Cavo Sol designs and builds homes in Cyprus, with an office in Nicosia. Who we are, how we work and what you can expect from us.'), card: 'about' })
 
 export default function About() {
   return (

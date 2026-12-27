@@ -1,5 +1,126 @@
 [
   {
+    "slug": "where-to-buy-in-cyprus-limassol-nicosia-larnaca-paphos",
+    "title": "Limassol, Nicosia, Larnaca or Paphos: where to buy in Cyprus",
+    "date": "2026-12-27",
+    "category": "buying",
+    "excerpt": "What flats sold for in each district in 2026, who is buying there, and which town suits which kind of life.",
+    "cover": "/media/journal/towns.webp",
+    "short": [
+      "Limassol is the most expensive for flats and the busiest market.",
+      "Nicosia is where Cypriots buy to live. It has the lowest share of buyers from abroad, and no sea.",
+      "Larnaca costs much less than Limassol and has the main airport.",
+      "Paphos sells mostly to buyers from abroad."
+    ],
+    "body": [
+      "Cyprus is small enough that people work in one town and swim in another. Where you buy still changes the price, the neighbours and what February feels like. Here is how the four main districts compare, with the numbers first and our opinion after.",
+      {
+        "h": "The numbers"
+      },
+      {
+        "table": {
+          "caption": "Flats and sales by district, 2026",
+          "head": [
+            "District",
+            "Typical new flat, sold off plan",
+            "Resale flat, per m²",
+            "Contracts, Jan to Nov"
+          ],
+          "rows": [
+            [
+              "Limassol",
+              "€297,600",
+              "€2,686",
+              "6,011"
+            ],
+            [
+              "Larnaca",
+              "€184,000",
+              "€1,528",
+              "4,117"
+            ],
+            [
+              "Nicosia",
+              "€175,000",
+              "€1,582",
+              "3,980"
+            ],
+            [
+              "Paphos",
+              "€302,500",
+              "€1,748",
+              "3,739"
+            ]
+          ]
+        }
+      },
+      "Prices are medians for January to June 2026 from Landbank Analytics, meaning half of the flats sold for less and half for more. They do not adjust for size, so a district that sells many small flats looks cheaper than it is. The contracts column counts every kind of property. It comes from Land Registry figures.",
+      {
+        "h": "Who is buying"
+      },
+      "Across the island, roughly four in ten properties sold between January and November 2026 went to buyers from abroad. The split between towns is wide: about two thirds in Paphos, just under half in Larnaca, a bit over a third in Limassol, and around 15% in Nicosia. If you want to live among other newcomers, or would rather not, that is worth knowing.",
+      {
+        "h": "Limassol"
+      },
+      "A working port and business city that stays open all winter. It suits people who will work here, have children at school, or want restaurants and offices as well as a beach. You pay for it: resale flats cost around 70% more per square metre than in Nicosia, and traffic is a regular complaint. Both airports are under an hour away. We have written more in [Living in Limassol](/living-in-limassol/).",
+      {
+        "h": "Nicosia"
+      },
+      "The capital, with the ministries, head offices, large hospitals and several universities. It is a city for living and working rather than holidays, so demand comes mainly from people who are here all year. Summers are hotter than on the coast, and the nearest beaches are a drive away. Our own office is here.",
+      {
+        "h": "Larnaca"
+      },
+      "A seaside town with the island's main airport next to it, and the shortest drive to Nicosia of the coastal towns. Flats cost far less than in Limassol. It suits people who fly often, or who work in Nicosia and want the sea. Some areas sit under the flight path, so visit at different times of day.",
+      {
+        "h": "Paphos"
+      },
+      "The west of the island, with its own airport and a long-settled community from abroad, many of them British. It suits retirement, second homes and people who want villas and space more than city life. It is the furthest of the four from Nicosia, and some areas get quiet out of season.",
+      {
+        "h": "And the Famagusta coast"
+      },
+      "Ayia Napa, Paralimni and Protaras have some of the best beaches and the smallest market of all: 822 contracts in the same eleven months. Much of it runs on summer visitors. Spend a week there in January before you decide to live there.",
+      {
+        "h": "How to choose"
+      },
+      {
+        "list": [
+          "Living here and working: start with Limassol or Nicosia.",
+          "Flying in and out: Larnaca, then Paphos.",
+          "A second home: decide how you feel about quiet winters first.",
+          "Renting it out: ask for signed rents in the same street, not a promised percentage.",
+          "Residency: the €300,000 minimum before VAT is the same in every town. [Our residency guide](/journal/cyprus-permanent-residency-through-property/) has the rest."
+        ]
+      },
+      "Whatever you prefer on paper, spend a weekday and a weekend in the place, and drive the commute at eight in the morning.",
+      "Our first building, [Sol Marina](/projects/sol-marina/), is in Limassol, so you know where we started. If another town suits you better, buy there."
+    ],
+    "sources": [
+      [
+        "CBN: Landbank Analytics on off-plan sales, first half of 2026",
+        "https://www.cbn.com.cy/article/133161/landbank-analytics-study-reveals-3-594-off-plan-sales-worth-1-149b-in-the-first-half-of-2026-tables"
+      ],
+      [
+        "Cyprus Mail, 23 September 2026: resale prices per square metre",
+        "https://cyprus-mail.com/2026/09/23/limassol-commands-highest-square-metre-prices-in-cyprus-property-market"
+      ],
+      [
+        "Cyprus Mail, 9 December 2026: contracts by district and buyers from abroad",
+        "https://cyprus-mail.com/2026/12/09/foreign-buyers-snap-up-4-out-of-10-properties-in-cyprus"
+      ],
+      [
+        "NoirEstates: Land Registry figures, January to November 2026",
+        "https://noirestates.com/data/cyprus-property-sales"
+      ]
+    ],
+    "ask": {
+      "text": "Not sure which town fits? Tell us how you would use the home.",
+      "label": "Ask for an opinion",
+      "msg": "I am deciding where to buy in Cyprus. This is how I would use the home: "
+    },
+    "checked": "2026-12-27",
+    "note": "General information, not advice. We build homes in Cyprus, so we have an interest in your buying one. Prices and rules change; check the current figures before you decide."
+  },
+  {
     "slug": "how-a-foreigner-buys-a-home-in-cyprus",
     "title": "How a foreigner buys a home in Cyprus",
     "date": "2026-12-27",
@@ -383,6 +504,69 @@
     },
     "checked": "2026-12-27",
     "note": "General information, not legal or tax advice. We build homes; we are not your lawyers. Rules change, so have an independent lawyer in Cyprus confirm what applies to you before you pay anything."
+  },
+  {
+    "slug": "living-in-agios-ioannis-limassol",
+    "title": "Living in Agios Ioannis, Limassol",
+    "date": "2026-12-27",
+    "category": "guide",
+    "excerpt": "A residential neighbourhood west of the old town. What it is like, who it suits, and what to check before you buy there.",
+    "cover": "/media/journal/agios-ioannis.webp",
+    "short": [
+      "An ordinary residential part of the city, west of the old town, mostly blocks of flats.",
+      "It is close to the centre without being in it, and lived in all year.",
+      "The buildings are mixed in age, parking on the street can be tight, and there is not much green space."
+    ],
+    "body": [
+      "Search for property in Limassol and you will mostly see towers on the seafront. Most people who live in the city live somewhere else, in neighbourhoods like Agios Ioannis. We are building our first project here, so read this knowing that. We have tried to include the parts a seller would leave out.",
+      {
+        "h": "Where it is"
+      },
+      "Agios Ioannis is in the western half of the city, between the old town and Kato Polemidia. Sol Marina's plot is about 1.2 km from the sea.",
+      {
+        "h": "How it grew"
+      },
+      "Until the 1940s this side of Limassol was mostly fields. Then people began buying plots north of Makariou III Avenue, which the British had built as a bypass, and the neighbourhood filled in around them. According to the Limassol Historical Archive, when the local primary school opened in the 1957 to 1958 school year there were no roads to it yet. Beyond it were cereal fields and carob trees. The streets came afterwards.",
+      "You can still see that in the way it looks. Houses, small blocks from the second half of the last century and new buildings stand next to each other.",
+      {
+        "h": "What it is like now"
+      },
+      "Mainly local families, few tourists, and the shops people use every week: bakeries, pharmacies, supermarkets, a kafeneio. For a long dinner or the seafront you go to the old town or the marina, a few minutes by car. There are several schools in and around the area.",
+      {
+        "h": "What to know before you buy"
+      },
+      {
+        "list": [
+          "Buildings vary a lot. In an older block, ask about the lift, the plumbing and who pays for repairs.",
+          "Street parking fills up in the evening. Check that your own space is written in the contract.",
+          "Green space is limited. Look for the nearest park if you have small children or a dog.",
+          "Main roads carry traffic at rush hour. Visit at eight in the morning as well as on a Sunday.",
+          "Look at the empty plots around the building, and ask what may be built on them."
+        ]
+      },
+      {
+        "h": "Who it suits"
+      },
+      "People who want to live in Limassol, rather than visit it: a first home, a family that needs school and work nearby, someone who prefers a normal street to a resort. If you want a beach outside the door or a quiet village, look elsewhere on the coast or in the hills.",
+      "For comparison with the rest of the island, see [where to buy in Cyprus](/journal/where-to-buy-in-cyprus-limassol-nicosia-larnaca-paphos/). To see what we are building here, go to [Sol Marina](/projects/sol-marina/)."
+    ],
+    "sources": [
+      [
+        "Agios Ioannis primary school: its history, by the Limassol Historical Archive (in Greek)",
+        "https://dim-lemesos5-ka-lem.schools.ac.cy/index.php?id=to-scoleo-mas"
+      ],
+      [
+        "The Cy Guide: Agios Ioannis",
+        "https://www.thecyguide.com/limassol/agios-ioannis"
+      ]
+    ],
+    "ask": {
+      "text": "Want to walk around the neighbourhood with us?",
+      "label": "Plan a visit",
+      "msg": "I would like to visit Agios Ioannis and see the neighbourhood."
+    },
+    "checked": "2026-12-27",
+    "note": "General information, not advice. We build homes in Cyprus, so we have an interest in your buying one. Prices and rules change; check the current figures before you decide."
   },
   {
     "slug": "where-to-swim-around-limassol",

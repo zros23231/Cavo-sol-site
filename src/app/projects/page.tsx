@@ -12,7 +12,7 @@ import { Icon } from '@/components/icons'
 import { seo } from '@/lib/seo'
 import { source, t, u } from '@/lib/i18n'
 
-export const metadata: Metadata = seo({ path: '/projects/', title: t('Projects'), description: pages.projects.lede, card: 'projects' })
+export const metadata: Metadata = seo({ path: '/projects/', title: t('New property developments in Cyprus'), description: t('What Cavo Sol is building in Cyprus, where it is, and which homes are still available. First project: Sol Marina in Limassol.'), card: 'projects' })
 
 export default function Projects() {
   const p = pages.projects

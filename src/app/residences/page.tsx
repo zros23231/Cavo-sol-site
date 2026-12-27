@@ -11,7 +11,7 @@ import { Italic } from '@/lib/text'
 
 export const metadata: Metadata = seo({
   path: '/residences/',
-  title: t('Choose a residence'),
+  title: t('Two-bedroom apartments for sale in Limassol'),
   description: t('Every Cavo Sol residence for sale, with its plan, floor and size. Filter, save the ones you like and request a viewing.'),
   card: 'residences',
 })

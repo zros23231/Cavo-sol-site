@@ -83,6 +83,12 @@ export const homeLd = (h: Home) => ({
   containedInPlace: { '@id': `${SITE}/projects/${h.p.slug}/#place`, '@type': 'ApartmentComplex', name: h.p.name },
 })
 
+/** The trail above a page's title, so results show "Cavo Sol › Projects › Sol Marina" instead of the address. */
+export const crumbLd = (items: [string, string?][]) => ({
+  '@type': 'BreadcrumbList',
+  itemListElement: items.map(([name, href], i) => ({ '@type': 'ListItem', position: i + 1, name, ...(href ? { item: SITE + u(href) } : {}) })),
+})
+
 /** One journal entry. dateModified follows the day its facts were last checked. */
 export const postLd = (p: Post) => ({
   '@type': 'BlogPosting',
