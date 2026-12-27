@@ -37,7 +37,7 @@ export default function Limassol() {
       <section className="hs" data-hscroll="" data-bg="light" aria-label="Chapters">
         <div className="hs-track">
           <div className="hs-intro">
-            <p className="cap">Five chapters</p>
+            <p className="cap">Around the city</p>
             <h2 className="hs-title" aria-label="A city by the sea">
               <span className="hs-line">A city</span>
               <span className="hs-line">

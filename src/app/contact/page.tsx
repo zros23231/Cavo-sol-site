@@ -22,7 +22,7 @@ export default function Contact() {
         <div className="cgrid" data-dim="">
           <div data-dim-item="">
             <p className="cap">Sales</p>
-            <p className="cbig">{s.phone ? <a href={`tel:${s.phone}`}>{s.phone}</a> : 'Phone to come'}</p>
+            <p className="cbig">{s.phone ? <a href={`tel:${s.phone}`}>{s.phone}</a> : 'We call you'}</p>
             {s.whatsapp ? (
               <a className="lnk" href={`https://wa.me/${s.whatsapp.replace(/\D/g, '')}`} target="_blank" rel="noopener">
                 WhatsApp us <Ar />

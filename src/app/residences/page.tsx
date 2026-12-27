@@ -51,14 +51,14 @@ export default function Residences() {
       kind: 'pic',
       image: '/media/mood/17-limassol-sea.webp',
       title: 'About 1.2 km from the sea',
-      text: 'Agios Ioannis sits between the old town and the long Limassol seafront.',
+      text: 'Agios Ioannis is west of the old town, a short drive from the marina.',
       href: '/living-in-limassol/',
       link: 'Living in Limassol',
     },
     {
       kind: 'line',
       title: 'Buying from abroad?',
-      text: 'Residency, taxes, title deeds and how a purchase works from start to keys.',
+      text: 'Residency, VAT, and what happens at each step until you have the keys.',
       href: '/buying-in-cyprus/',
       link: 'Buying in Cyprus',
     },
@@ -76,7 +76,7 @@ export default function Residences() {
             {projectsCount > 1
               ? `${inWords(cards.length)} homes across ${inWords(projectsCount)} Cavo Sol projects.`
               : `${cards.length === 8 ? 'Eight' : cards.length} homes at ${p.name}, ${p.location}.`}{' '}
-            Plans come from the architect&apos;s proposal. Prices on request.
+            Every plan is here. For a price, just ask.
           </p>
           <p className="rhead-n" aria-hidden="true">
             <span>{String(cards.length).padStart(2, '0')}</span>

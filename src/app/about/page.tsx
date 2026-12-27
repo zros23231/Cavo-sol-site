@@ -36,7 +36,7 @@ export default function About() {
       {a.archOpen ? <ArchOpen words={a.archOpen.words} image={a.archOpen.image} place={a.archOpen.place} line={a.archOpen.line} /> : null}
       <section className="sec g dark" style={{ paddingTop: 'clamp(56px,8vw,120px)' }} data-bg="dark">
         <h2 className="cap" style={{ margin: '0 0 20px' }}>
-          What we hold to
+          What you can expect
         </h2>
         <div className="princ" data-dim="">
           {a.principles.map((p, i) => (

@@ -441,7 +441,7 @@ export function Enquire({ email, replyTime, modal = false, onSent }: { email: st
             <h3>{who ? `Thank you, ${who}.` : 'Thank you.'} We have your enquiry.</h3>
             <ol className="ty-next">
               <li>{replyTime}</li>
-              <li>We send you the plans and the payment schedule.</li>
+              <li>We send you the plans and the payment terms.</li>
               <li>We arrange a viewing on site, at our office or by video call.</li>
             </ol>
             <button type="button" className="lnk" onClick={() => setState('idle')}>
@@ -463,7 +463,7 @@ export function EnquireSection({ email, replyTime }: { email: string; replyTime:
           <div>
             <h2 id="enq-h">Talk to us.</h2>
             <p className="soft" style={{ marginTop: 20 }}>
-              Tell us how you&apos;d like to hear back. {replyTime}
+              A question is enough. You don&apos;t have to be ready to buy. {replyTime}
             </p>
             <p className="cap">
               Or email{' '}

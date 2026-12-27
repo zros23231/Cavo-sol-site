@@ -79,7 +79,7 @@ export default function Home() {
             </defs>
             <text data-circle-text="">
               <textPath href="#carc" startOffset="50%" textAnchor="middle">
-                Homes that face the sun
+                Your name on the door
               </textPath>
             </text>
           </svg>
@@ -144,11 +144,11 @@ export default function Home() {
               </div>
               <div>
                 <dt>Residences</dt>
-                <dd className={p.residencesCount ? '' : 'it soft'}>{p.residencesCount ?? 'to confirm'}</dd>
+                <dd className={p.residencesCount ? '' : 'it soft'}>{p.residencesCount ?? 'to be announced'}</dd>
               </div>
               <div>
                 <dt>Delivery</dt>
-                <dd className={p.delivery ? '' : 'it soft'}>{p.delivery ?? 'to confirm'}</dd>
+                <dd className={p.delivery ? '' : 'it soft'}>{p.delivery ?? 'to be announced'}</dd>
               </div>
             </dl>
             {pay && (
@@ -280,7 +280,7 @@ export default function Home() {
             <h2>
               Two homes to a floor. <em>Choose yours.</em>
             </h2>
-            <p data-r="p">See every plan, save the ones you like, and book a viewing from the residence page.</p>
+            <p data-r="p">See every plan, save the ones you like, and book a viewing when you are ready.</p>
             <a className="ab ab--line" href="/residences/">
               <span className="ab-fill" aria-hidden="true" />
               <span className="ab-t">View all residences</span>

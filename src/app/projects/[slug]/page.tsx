@@ -33,7 +33,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 }
 
 const tbc = (v: unknown, fmt: (x: never) => string = (x) => String(x)) =>
-  v == null ? <b className="tbc">to confirm</b> : <b>{fmt(v as never)}</b>
+  v == null ? <b className="tbc">to be announced</b> : <b>{fmt(v as never)}</b>
 
 export default async function ProjectPage({ params }: Props) {
   const p = getProject((await params).slug)
@@ -67,7 +67,7 @@ export default async function ProjectPage({ params }: Props) {
           </div>
           <div>
             <span>From</span>
-            {tbc(p.fromPrice, eur)}
+            {p.fromPrice == null ? <b className="tbc">on request</b> : tbc(p.fromPrice, eur)}
           </div>
           <div>
             <span>Delivery</span>
@@ -272,7 +272,7 @@ export default async function ProjectPage({ params }: Props) {
           <div className="amen-side">
             <p className="cap">Amenities</p>
             <h2 className="amen-t">
-              Everything <em>within the gates.</em>
+              What comes <em>with the building.</em>
             </h2>
             <span className="amen-n cap" aria-hidden="true">
               01 / {String(p.amenities.length).padStart(2, '0')}
@@ -332,7 +332,7 @@ export default async function ProjectPage({ params }: Props) {
             <h3>
               Get the brochure <Ar />
             </h3>
-            <p className="soft">Plans, specification and the payment schedule in one PDF.</p>
+            <p className="soft">The plans, the sizes and the payment terms in one PDF.</p>
           </Prefill>
           <Prefill className="dimi" project={p.name} msg={`I'd like to book a viewing at ${p.name}.`}>
             <Icon name="calendar" className="bi" />
