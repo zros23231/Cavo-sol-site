@@ -163,7 +163,7 @@ export function writeWord(svg: Element, vars: gsap.TimelineVars = {}) {
     tl.fromTo(cs, { yPercent: 112 }, { yPercent: 0, duration: 1.2, ease: 'csOut', stagger: 0.1 }, 0)
   }
   let at = 0.4
-  const durs = [0.8, 0.34, 0.46]
+  const durs = [0.36, 0.62, 0.3]
   ss.forEach((p, i) => {
     const b = p.getBBox()
     if (!p._pen) {
