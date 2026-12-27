@@ -256,20 +256,41 @@ export function Motion({ places = {} }: { places?: Record<string, string> }) {
         const t = (e.target as Element).closest<HTMLElement>(sel)
         if (t) {
           cur.textContent = t.dataset.cur || (t.closest('.feat') ? 'View' : 'Scroll')
-          gsap.to(cur, { scale: 1, opacity: 1, duration: 0.4, ease: EO })
+          gsap.to(cur, { scale: 1, opacity: 1, duration: 0.4, ease: EO, overwrite: 'auto' })
         }
         const r = (e.target as Element).closest<HTMLElement>('a[data-hov]')
         if (r?.dataset.hov) {
           setHov(r.dataset.hov)
-          gsap.to(hov, { opacity: 1, scale: 1, duration: 0.5, ease: EO })
+          gsap.to(hov, { opacity: 1, scale: 1, duration: 0.5, ease: EO, overwrite: 'auto' })
         }
       }) as EventListener)
       on(document, 'pointerout', ((e: PointerEvent) => {
         const t = (e.target as Element).closest(sel)
-        if (t && !t.contains(e.relatedTarget as Node)) gsap.to(cur, { scale: 0, opacity: 0, duration: 0.3 })
+        // overwrite: a quick pass of the pointer used to let the slower "show" finish after the "hide",
+        // which left the label and the picture on screen for good
+        if (t && !t.contains(e.relatedTarget as Node)) gsap.to(cur, { scale: 0, opacity: 0, duration: 0.3, overwrite: 'auto' })
         const r = (e.target as Element).closest('a[data-hov]')
-        if (r && !r.contains(e.relatedTarget as Node)) gsap.to(hov, { opacity: 0, scale: 0.8, duration: 0.3 })
+        if (r && !r.contains(e.relatedTarget as Node)) gsap.to(hov, { opacity: 0, scale: 0.8, duration: 0.3, overwrite: 'auto' })
       }) as EventListener)
+      // a row that vanishes under a still pointer (a page change, a filter) sends no pointerout: look at what is
+      // really under the pointer when a page arrives and when scrolling stops, and hide what no longer belongs
+      let px = -1,
+        py = -1,
+        settleT: ReturnType<typeof setTimeout> | undefined
+      on(window, 'pointermove', ((e: PointerEvent) => {
+        px = e.clientX
+        py = e.clientY
+      }) as EventListener)
+      const settle = () => {
+        const el = px < 0 ? null : document.elementFromPoint(px, py)
+        if (!el?.closest(sel)) gsap.to(cur, { scale: 0, opacity: 0, duration: 0.3, overwrite: 'auto' })
+        if (!el?.closest('a[data-hov]')) gsap.to(hov, { opacity: 0, scale: 0.8, duration: 0.3, overwrite: 'auto' })
+      }
+      on(document, 'cs:page', settle)
+      on(window, 'scroll', () => {
+        clearTimeout(settleT)
+        settleT = setTimeout(settle, 160)
+      }, { passive: true })
     }
     if (G) offs.push(era.once(st.lenis))
     // sheet close for picture pins on phones
@@ -611,6 +632,8 @@ export function Motion({ places = {} }: { places?: Record<string, string> }) {
         // the page is laid out again (pinned sections change its height), then put back where it was left
         const y = spots()[st.here] ?? 0
         ScrollTrigger.refresh()
+        // Lenis measures the page a moment later on its own; without this a long page came back cut short
+        st.lenis?.resize()
         if (st.lenis) st.lenis.scrollTo(y, { immediate: true, force: true })
         else window.scrollTo(0, y)
         ScrollTrigger.update()
@@ -665,12 +688,14 @@ export function Motion({ places = {} }: { places?: Record<string, string> }) {
     }
     st.busy = true
     st.hash = hash
+    // where the visitor is now, read before the motion layer hands the page back (that changes its height)
+    const left = scrollY
     const nav = () => {
       st.ctx?.revert()
       st.ctx = null
       st.navTo = href
       st.pop = false
-      keepSpot(location.pathname + location.search, scrollY)
+      keepSpot(location.pathname + location.search, left)
       router.push(href, { scroll: false })
       // if the page never arrives, fall back to a normal load
       const target = norm(href.split('?')[0])
