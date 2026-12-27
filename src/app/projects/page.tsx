@@ -30,7 +30,7 @@ export default function Projects() {
               const f = fact(k)
               return f ? [{ k: t(k), v: `${f.v}${f.unit ? ` ${f.unit}` : ''}` }] : []
             }),
-            ...(x.payment ? [{ k: t('On reservation'), v: `${x.payment.deposit}%` }] : []),
+            ...(x.payment ? [{ k: t('To reserve'), v: `${x.payment.deposit}%` }] : []),
           ]
           return (
             <ProjectDoor
