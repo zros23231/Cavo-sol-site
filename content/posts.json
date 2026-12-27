@@ -1,80 +1,454 @@
 [
   {
-    "slug": "groundwork-begins-at-sol-marina",
-    "title": "Groundwork begins at Sol Marina",
-    "date": "2026-12-04",
-    "category": "construction",
-    "excerpt": "The site is fenced, surveyed and ready. What happens in the first months of building Sol Marina.",
-    "cover": "/media/mood/15-gallery-terrace.webp",
-    "body": [
-      "The site is fenced, surveyed and ready. What happens in the first months of building Sol Marina.",
-      "Sample entry to show the layout. The full article goes here."
-    ],
-    "sample": true
-  },
-  {
-    "slug": "a-weekend-on-the-limassol-marina",
-    "title": "A weekend on the Limassol marina",
-    "date": "2026-11-14",
-    "category": "guide",
-    "excerpt": "Breakfast by the yachts, a swim at Dasoudi and dinner in the old port: two days without a car.",
-    "cover": "/media/mood/18-limassol-marina.webp",
-    "body": [
-      "Breakfast by the yachts, a swim at Dasoudi and dinner in the old port: two days without a car.",
-      "Sample entry to show the layout. The full article goes here."
-    ],
-    "sample": true
-  },
-  {
-    "slug": "how-the-10-percent-payment-plan-works",
-    "title": "How the 10% payment plan works",
-    "date": "2026-10-09",
+    "slug": "how-a-foreigner-buys-a-home-in-cyprus",
+    "title": "How a foreigner buys a home in Cyprus",
+    "date": "2026-12-27",
     "category": "buying",
-    "excerpt": "Ten percent to reserve, then the balance over eighteen months. How the plan works, step by step.",
-    "cover": "/media/mood/13-gallery-linen.webp",
-    "body": [
-      "Ten percent to reserve, then the balance over eighteen months. How the plan works, step by step.",
-      "Sample entry to show the layout. The full article goes here."
+    "excerpt": "Who needs a permit, what your lawyer checks, and the one deadline you should not miss. The whole purchase in order.",
+    "cover": "/media/journal/buying.webp",
+    "short": [
+      "EU citizens can buy without a permit. Everyone else, including British buyers, needs one before the home is registered in their name.",
+      "The permit is usually limited to two homes per family. There is no application fee.",
+      "Your signed contract should be filed at the Land Registry within six months. Put that date in your calendar.",
+      "You can do all of it from abroad, through a lawyer with a power of attorney."
     ],
-    "sample": true
+    "body": [
+      "Foreigners buy homes in Cyprus every day, and the process is not difficult. It does have an order, though, and most of the trouble people run into comes from doing things out of that order. This is how a purchase of a new home normally goes.",
+      {
+        "h": "First, find out which rules apply to you"
+      },
+      "It depends on your passport, not on where you live. Citizens of EU countries buy on the same terms as Cypriots. If you hold any other passport, you need permission under a law known as Cap. 109. British citizens have been in this second group since Brexit.",
+      "For a non-EU buyer, the permit normally covers one of these, counted per couple rather than per person:",
+      {
+        "list": [
+          "up to two homes",
+          "one home and a shop of up to 100 m²",
+          "one home and an office of up to 250 m²",
+          "a plot of up to 4,000 m² for a house you will live in"
+        ]
+      },
+      "The application goes to the District Administration office where the property is. The Ministry of Interior gives two to three weeks for a complete file, as an estimate and not a promise. You can sign a contract and start paying before the permit arrives, but the home cannot be registered in your name without it. Ask your lawyer to write into the contract what happens if the permit is refused.",
+      {
+        "h": "Hire your own lawyer before you pay"
+      },
+      "Choose a lawyer who does not also act for the seller. Yes, that applies when you buy from us too. Before you sign, they should look at who owns the land, whether it is mortgaged, whether the building has its permits, and what the contract says about delays and defects. [Our guide to title deeds](/journal/title-deeds-in-cyprus-what-to-check/) lists the questions to ask.",
+      "If you are not in Cyprus, you can give the lawyer a power of attorney so they can sign for you. You normally sign it in front of a notary at home and have it certified with an apostille, or sign it at a Cypriot consulate. Keep it narrow: this home, this price, and an end date.",
+      {
+        "h": "Get your paperwork ready early"
+      },
+      "Banks, lawyers and developers in Cyprus have to check where the money comes from. Expect to show your passport, proof of address, bank statements and something that explains the funds, such as a tax return or the sale of another home. This step often takes longer than people think, and you can start on it before you have chosen a home.",
+      {
+        "h": "Sign, then file the contract"
+      },
+      "This is the deadline that matters. Your lawyer should deposit the signed contract at the District Lands Office within six months of signing. From that day your claim is on the property's record, and it ranks ahead of most things registered after it. If the seller later fails to transfer the home, a deposited contract lets you ask a court to order the transfer.",
+      "Missing the six months does not always end your rights, but you would need a court to accept a late filing. There is no reason to wait. Ask your lawyer to send you the receipt.",
+      {
+        "h": "Pay in stages, and collect the home"
+      },
+      "With a new building, you usually pay a deposit and then instalments. Make sure the dates or building stages are written in the contract, and pay only into the account it names. At handover, walk through the home with a list, write down every fault, and have the developer sign it.",
+      "At Sol Marina, our first building, you reserve with 10% and pay the balance over 18 months. [Buying in Cyprus](/buying-in-cyprus/) shows the steps.",
+      {
+        "h": "Then comes the title"
+      },
+      "With a new building, the title deed for your own flat often arrives after the keys, because the building has to be finished, approved and divided into separate titles first. Until then, the deposited contract is what protects you. When the title is ready, your non-EU permit has to be in place for the transfer.",
+      {
+        "h": "What may change"
+      },
+      "Politicians in Cyprus are discussing tighter limits for non-EU buyers. Ideas on the table include fewer homes per buyer, limits on land, and closer checks on purchases made through companies. In late October 2026 a parliamentary committee was still working on it, and we have found no sign that a new law has passed. If you hold a non-EU passport, ask your lawyer where this stands on the day you sign."
+    ],
+    "sources": [
+      [
+        "Ministry of Interior: purchasing property",
+        "https://www.gov.cy/moi/en/purchasing-property/"
+      ],
+      [
+        "Department of Lands and Surveys: sale and transfer",
+        "https://portal.dls.moi.gov.cy/en/application_forms/polisi-antallagi/"
+      ],
+      [
+        "Sale of Immovable Property (Specific Performance) Law, 81(I)/2011 (in Greek)",
+        "https://www.cylaw.org/nomoi/enop/non-ind/2011_1_81/full.html"
+      ],
+      [
+        "Cyprus Mail, 22 October 2026: MPs push for tighter rules on foreign property purchases",
+        "https://cyprus-mail.com/2026/10/22/mps-push-for-tighter-rules-on-foreign-property-purchases"
+      ]
+    ],
+    "ask": {
+      "text": "Buying from abroad and not sure where to start?",
+      "label": "Ask us a question",
+      "msg": "I am buying from abroad and I have a question: "
+    },
+    "checked": "2026-12-27",
+    "note": "General information, not legal or tax advice. We build homes; we are not your lawyers. Rules change, so have an independent lawyer in Cyprus confirm what applies to you before you pay anything."
   },
   {
-    "slug": "reading-a-cyprus-title-deed",
-    "title": "Reading a Cyprus title deed",
-    "date": "2026-09-18",
+    "slug": "what-a-new-home-in-cyprus-costs",
+    "title": "What a new home in Cyprus really costs",
+    "date": "2026-12-27",
     "category": "buying",
-    "excerpt": "What a title deed is, why it matters, and the questions your lawyer will ask before you sign.",
-    "cover": "/media/mood/19-limassol-old-town.webp",
-    "body": [
-      "What a title deed is, why it matters, and the questions your lawyer will ask before you sign.",
-      "Sample entry to show the layout. The full article goes here."
+    "excerpt": "VAT is the big one. Here is what to add to the price, with worked examples, and what you pay each year afterwards.",
+    "cover": "/media/journal/costs.webp",
+    "short": [
+      "New homes carry 19% VAT. Ask whether a price includes it.",
+      "If the home will be your main home, part of it may be taxed at 5%. Holiday homes and rentals do not qualify.",
+      "When VAT is charged, the usual Land Registry transfer fees are not. Stamp duty ended on 1 January 2026.",
+      "Set money aside for your lawyer, and for shared building costs every year."
     ],
-    "sample": true
+    "body": [
+      "A home advertised at €300,000 can cost you €315,000 or €357,000, depending on how you will use it. That gap is almost all VAT. The other costs are smaller, but it is better to know them before you fall for a flat.",
+      {
+        "h": "VAT: 19%, or 5% on your main home"
+      },
+      "The standard rate on a new home is 19%. A lower rate of 5% exists for people who will live in the home as their main, permanent residence in Cyprus. Your nationality does not matter, but how you use the home does. Companies, holiday homes and homes bought to rent out pay 19%.",
+      "The 5% rate has limits:",
+      {
+        "list": [
+          "it applies to the first 130 m² and the first €350,000 of the price",
+          "anything above that is taxed at 19%",
+          "if the home is larger than 190 m² or costs more than €475,000, all of it is taxed at 19%"
+        ]
+      },
+      "Areas are measured from the building plans, not from the brochure. The limits are wider for some families with four or more children and for buyers with a disability.",
+      {
+        "table": {
+          "caption": "Two examples, for homes under 130 m²",
+          "head": [
+            "Price before VAT",
+            "As your main home",
+            "As a holiday or rental home"
+          ],
+          "rows": [
+            [
+              "€300,000",
+              "€15,000 VAT, €315,000 in all",
+              "€57,000 VAT, €357,000 in all"
+            ],
+            [
+              "€400,000",
+              "€27,000 VAT, €427,000 in all",
+              "€76,000 VAT, €476,000 in all"
+            ]
+          ]
+        }
+      },
+      "You can try your own numbers with [the calculator on our buying page](/buying-in-cyprus/#costs).",
+      {
+        "h": "The ten-year condition"
+      },
+      "The 5% rate comes with a promise to live there for ten years. If you sell or rent the home out sooner, you must tell the Tax Department within 30 days and pay back part of what you saved, in proportion to the years left. Leave after six years, for example, and you repay four tenths of the difference. If you may move on in a few years, do the sums at 19% too.",
+      "You apply to the Tax Department yourself, or through your lawyer or accountant, after signing and before you take the keys.",
+      {
+        "h": "Land Registry fees and stamp duty"
+      },
+      "On a resale home with no VAT, the buyer pays transfer fees of 3% on the first €85,000, 5% up to €170,000 and 8% above that, normally cut by half. On a €300,000 resale that comes to €8,600.",
+      "On a new home sold with VAT, those transfer fees are not charged. Some small Land Registry charges remain, such as the fee to deposit your contract, usually quoted at €50. Lawyers also mention an extra charge at transfer on contracts that were deposited, so ask yours for a written figure.",
+      "Stamp duty used to be a standard line on every buyer's list. It was abolished for documents signed from 1 January 2026. If someone still quotes it to you on a new contract, ask why.",
+      {
+        "h": "Your lawyer"
+      },
+      "Legal fees are agreed between you and your lawyer. The figure often quoted is around 1% to 2% of the price, plus VAT. Ask for a fixed fee in writing, and check that it covers the contract, the filing at the Land Registry, the non-EU permit if you need one, and the title transfer at the end.",
+      {
+        "h": "What you pay every year"
+      },
+      "Cyprus abolished its national property tax in 2017. What is left is local:",
+      {
+        "list": [
+          "municipal charges and refuse collection",
+          "sewerage charges",
+          "your share of the building's running costs, such as cleaning, lift and lighting of shared areas",
+          "home insurance"
+        ]
+      },
+      "The first two depend on the property and the district. For the third, ask the developer for a monthly estimate before you sign, and ask what it includes."
+    ],
+    "sources": [
+      [
+        "Department of Lands and Surveys: sale and transfer",
+        "https://portal.dls.moi.gov.cy/en/application_forms/polisi-antallagi/"
+      ],
+      [
+        "Repeal of stamp duty, Law 239(I)/2025 (in Greek)",
+        "https://www.cylaw.org/nomoi/arith/2025_1_239.pdf"
+      ],
+      [
+        "Tax Department",
+        "https://www.gov.cy/mof-tax/en/"
+      ],
+      [
+        "GK Law Firm: the 5% VAT rules",
+        "https://gk-lawfirm.com/publications/new-reduced-scheme-5-vat-on-property-cyprus/"
+      ],
+      [
+        "Cyprus Mail, April 2026: taxes and costs for buyers",
+        "https://cyprus-mail.com/2026/04/20/cyprus-property-market-2026-taxes-costs-and-the-buy-vs-rent-debate"
+      ]
+    ],
+    "ask": {
+      "text": "Want the full cost of one of our homes on paper?",
+      "label": "Ask for a cost breakdown",
+      "msg": "Please send me a full cost breakdown, including VAT."
+    },
+    "checked": "2026-12-27",
+    "note": "General information, not legal or tax advice. We build homes; we are not your lawyers. Rules change, so have an independent lawyer in Cyprus confirm what applies to you before you pay anything."
   },
   {
-    "slug": "where-the-light-falls",
-    "title": "Where the light falls: designing for the sun",
-    "date": "2026-08-21",
-    "category": "construction",
-    "excerpt": "Why every Cavo Sol plan starts with the path of the sun, and how it shapes rooms and terraces.",
-    "cover": "/media/mood/06-collage-linen.webp",
-    "body": [
-      "Why every Cavo Sol plan starts with the path of the sun, and how it shapes rooms and terraces.",
-      "Sample entry to show the layout. The full article goes here."
+    "slug": "cyprus-permanent-residency-through-property",
+    "title": "Permanent residency through a home: what Cyprus asks for",
+    "date": "2026-12-27",
+    "category": "buying",
+    "excerpt": "The €300,000 route in plain words: the income you need, which family members it covers, and what it does not give you.",
+    "cover": "/media/journal/residency.webp",
+    "short": [
+      "The usual route is a new home from a developer for at least €300,000 plus VAT, paid with money from abroad.",
+      "You also need a secure income from abroad of €50,000 a year, and more with a family.",
+      "It covers your spouse and children under 18. Older students apply separately.",
+      "It lets you live in Cyprus. It is not citizenship, and it does not let you take a job."
     ],
-    "sample": true
+    "body": [
+      "If you are not an EU citizen, buying a new home in Cyprus can lead to a permanent residence permit. The route is called Regulation 6(2). Sellers tend to mention the €300,000 and stop there. The income test and the conditions afterwards matter just as much, so here they are together.",
+      {
+        "h": "The home"
+      },
+      "The most common version is a new house or flat bought directly from a developer for at least €300,000 plus VAT. You can combine two homes to reach the amount. A resale home does not normally count.",
+      "The money must come from abroad, from your own or your spouse's account, and go to the seller's account in Cyprus. It cannot be borrowed in Cyprus.",
+      "People often miss this one: signing a contract is not enough to apply. Lawyers who handle these files say you need receipts showing at least €300,000 paid, not counting VAT, although the home itself does not have to be finished. If you are buying on a payment plan, work out in which month you will pass that figure, because you cannot apply before then.",
+      {
+        "h": "The income"
+      },
+      {
+        "table": {
+          "caption": "Secure yearly income from outside Cyprus",
+          "head": [
+            "Who applies",
+            "Income needed"
+          ],
+          "rows": [
+            [
+              "One person",
+              "€50,000"
+            ],
+            [
+              "A couple",
+              "€65,000"
+            ],
+            [
+              "A couple with one child under 18",
+              "€75,000"
+            ],
+            [
+              "A couple with two children under 18",
+              "€85,000"
+            ]
+          ]
+        }
+      },
+      "Salaries, pensions, dividends, interest and rent can all count. You prove it with a tax return from the country where you pay tax, or a certificate from an independent accountant.",
+      {
+        "h": "Your family"
+      },
+      "The permit covers your spouse and your children under 18. Unmarried children from 18 to 25 who depend on you and study abroad can apply on their own file, if you show another €10,000 of income for each. Parents and parents-in-law have not been included since 2023.",
+      {
+        "h": "How long it takes"
+      },
+      "The government fee is €500 per application, plus €70 a person for registration. The official estimate is about two months from a complete file. One law firm that handles these cases says six is closer to what it sees. The clock starts when you submit, not when you buy.",
+      {
+        "h": "Keeping it"
+      },
+      {
+        "list": [
+          "Keep the home. If you sell without replacing the investment, you can lose the permit.",
+          "If you live abroad when you are approved, take up residence in Cyprus within one year.",
+          "Do not stay away for two years in a row.",
+          "Show every year that you still own the home and, if you are not in the public health system, that you have health insurance.",
+          "Provide a clean criminal record every three years."
+        ]
+      },
+      {
+        "h": "What it does not give you"
+      },
+      "It is not a passport. Cyprus closed its citizenship by investment programme in 2020. It does not allow you to take a job in Cyprus, though you can own shares in a company and receive dividends. It does not by itself give you the right to live in other EU countries. And it does not make you a tax resident, which has its own tests.",
+      {
+        "h": "Before you count on it"
+      },
+      "In September 2026 the deputy minister responsible told parliament that the rules are likely to get stricter. Your application is judged by the rules on the day you submit it. If residency is your main reason for buying, speak to an immigration lawyer first and choose the home second."
+    ],
+    "sources": [
+      [
+        "Migration Department: immigration permits for investors",
+        "https://www.gov.cy/mip-md/en/documents/companies-investors-permanent-residence-3/immigration-permits-for-investors/"
+      ],
+      [
+        "Philippou Law Firm: permanent residence by investment, 2026 rules",
+        "https://philippoulaw.com/articles/cyprus-permanent-residence-by-investment"
+      ],
+      [
+        "GK Law Firm: residency by investment, November 2026",
+        "https://gk-lawfirm.com/practice-areas/immigration-law/cyprus-residency-by-investment/"
+      ]
+    ],
+    "ask": {
+      "text": "Is residency part of your plan? Tell us, and we will say plainly whether one of our homes could fit.",
+      "label": "Ask about residency",
+      "msg": "I am interested in residency through property. Which of your homes could fit?"
+    },
+    "checked": "2026-12-27",
+    "note": "General information, not legal or tax advice. We build homes; we are not your lawyers. Rules change, so have an independent lawyer in Cyprus confirm what applies to you before you pay anything."
   },
   {
-    "slug": "five-swims-along-the-limassol-coast",
-    "title": "Five swims along the Limassol coast",
-    "date": "2026-07-10",
+    "slug": "title-deeds-in-cyprus-what-to-check",
+    "title": "Title deeds in Cyprus: what to check before you sign",
+    "date": "2026-12-27",
+    "category": "buying",
+    "excerpt": "Why new flats are often sold before their deeds exist, how you are protected in the meantime, and the questions to put to any developer.",
+    "cover": "/media/journal/title-deeds.webp",
+    "short": [
+      "New flats often have no separate title deed on the day you buy. That is normal, but you need protection until it arrives.",
+      "The seller must give you a recent Land Registry search with the contract.",
+      "If the land is mortgaged, ask for the bank's written promise to release your home.",
+      "File your contract at the Land Registry within six months."
+    ],
+    "body": [
+      "If you have read anything about buying in Cyprus, you have probably read a story about title deeds. Some buyers in the past paid in full and then waited years for a deed, because the developer had debts on the land. The law has since been tightened, and it helps to know how, because the protection only works if you use it.",
+      {
+        "h": "What the deed is"
+      },
+      "A title deed is the Land Registry's certificate of who owns a property. It gives the location, the plot and registration numbers, the area and the owner's share. It can also carry notes, for example about work done without a permit.",
+      {
+        "h": "Why a new flat may not have one yet"
+      },
+      "A new building starts as one piece of land with one deed. Separate deeds for each flat come later: the building is finished, the authorities approve it, any bank with a mortgage gives its consent, and the Land Registry divides the title. So \"the deeds are not out yet\" is a normal answer for a new building. \"We don't know what is holding them up\" is not.",
+      {
+        "h": "Ask for the search certificate"
+      },
+      "For contracts signed since 12 December 2023, the seller must attach a Land Registry search certificate dated within five working days of signing. It shows the registered owner and anything registered against the property, such as a mortgage, a court debt or another buyer's contract. Since May 2026, sellers who leave it out can be fined.",
+      "Read it with your lawyer. The owner's name should match the seller's. If it does not, ask why.",
+      {
+        "h": "If there is a mortgage"
+      },
+      "Many developments are built with a bank loan, so a mortgage is not a reason to walk away. What matters is the bank's signed declaration, often called Form A. It names an account and an amount, and commits the bank to release your home once that amount is paid into that account.",
+      "You may be offered another paper, Form C, which lets you go ahead without the bank's promise. Do not sign it because someone says it is routine. Talk it through with your lawyer first.",
+      {
+        "h": "File the contract"
+      },
+      "Deposit the signed contract at the District Lands Office within six months. It does not make you the owner yet, but it puts your claim on record from that date and lets you ask a court to order the transfer if the seller does not carry it out. A clause that forbids you from filing has no effect in law.",
+      {
+        "h": "Eight questions for any developer"
+      },
+      "Ask us these too.",
+      {
+        "list": [
+          "Who owns the land today?",
+          "Is there a mortgage on it, and with which bank?",
+          "Will the bank sign Form A for my home?",
+          "Has the building permit been issued? Can my lawyer have a copy?",
+          "Which account do I pay into, and is it the one on the bank's form?",
+          "What happens if you finish late?",
+          "Who applies for the separate deeds, and when?",
+          "What is my share of the land and of the common areas?"
+        ]
+      },
+      "A good developer will answer these in writing. If the answers are slow or vague, you have learned something useful before paying anything."
+    ],
+    "sources": [
+      [
+        "Sale of Immovable Property (Specific Performance) Law, 81(I)/2011 (in Greek)",
+        "https://www.cylaw.org/nomoi/enop/non-ind/2011_1_81/full.html"
+      ],
+      [
+        "Department of Lands and Surveys: sale and transfer",
+        "https://portal.dls.moi.gov.cy/en/application_forms/polisi-antallagi/"
+      ],
+      [
+        "Harneys: 2023 changes to the Specific Performance Law",
+        "https://www.harneys.com/our-blogs/regulatory/cyprus-introduces-amendments-to-the-sale-of-property-specific-performance-law-to-improve-the-interests-of-buyers-in-property-transactions/"
+      ],
+      [
+        "Koufettas Law: title deeds in Cyprus",
+        "https://koufettaslaw.com/title-deeds-in-cyprus-guide/"
+      ]
+    ],
+    "ask": {
+      "text": "Want to put the eight questions to us about Sol Marina?",
+      "label": "Send the questions",
+      "msg": "Please answer your eight title deed questions for Sol Marina."
+    },
+    "checked": "2026-12-27",
+    "note": "General information, not legal or tax advice. We build homes; we are not your lawyers. Rules change, so have an independent lawyer in Cyprus confirm what applies to you before you pay anything."
+  },
+  {
+    "slug": "where-to-swim-around-limassol",
+    "title": "Where to swim around Limassol",
+    "date": "2026-12-27",
     "category": "guide",
-    "excerpt": "From the promenade to the quieter coves east of the city: five places to swim near Limassol.",
-    "cover": "/media/mood/05-collage-ladder.webp",
-    "body": [
-      "From the promenade to the quieter coves east of the city: five places to swim near Limassol.",
-      "Sample entry to show the layout. The full article goes here."
+    "excerpt": "A quick dip in town, shallow water for children, or a proper beach day under the cliffs. Six places, and what each one is good for.",
+    "cover": "/media/journal/swim.webp",
+    "short": [
+      "For a quick swim in town: Akti Olympion or Dasoudi.",
+      "For small children: Lady's Mile, where the water stays shallow a long way out.",
+      "For a full beach day: Kourion or Pissouri, both to the west.",
+      "For rocks and snorkelling: Governor's Beach, to the east."
     ],
-    "sample": true
+    "body": [
+      "If you are thinking of living in Limassol, the beach stops being a holiday question and becomes a Tuesday question. Where do you go for half an hour after work? Where do you take the children? Here is how we would divide it up.",
+      {
+        "h": "In town"
+      },
+      "Akti Olympion is the long city beach beside the seafront path, about two kilometres of it, with parking and cycle lanes. Nobody drives across the island for it, but if you live nearby you can swim and be home for lunch. It has a ramp and a sea-access chair for wheelchair users.",
+      "Dasoudi, further east, feels more like a beach day. Trees behind the sand give real shade, and there are showers, changing rooms and sunbeds. The water gets deep fairly quickly, so watch small children.",
+      {
+        "h": "Lady's Mile"
+      },
+      "South-west of the city, on the Akrotiri peninsula, Lady's Mile is kilometres of flat, dark sand. It is not the prettiest beach on this list. It is the easiest with toddlers, because the water stays shallow a long way out, and there is always room. There is little shade, so bring your own.",
+      {
+        "h": "Kourion and Pissouri"
+      },
+      "Kourion is about 17 km west of the city, under white cliffs and next to the ancient theatre. It is wide and open, with fish tavernas on the beach, and it can get windy, which is why windsurfers like it. See the theatre first, swim second, eat third.",
+      "Pissouri is further on, about 30 km from Limassol, roughly halfway to Paphos. It is a bay of sand and small pebbles below the village, and worth the drive for a whole day.",
+      {
+        "h": "Governor's Beach"
+      },
+      "East of the city, near Pentakomo, smooth white rock runs down to dark sand. Bring a mask, because the rocks are the reason to come. There are places to eat above the water.",
+      {
+        "h": "Is the water clean?"
+      },
+      "It is a fair question to ask about any city by the sea. In 2026 the beaches along Limassol's city coast had no Blue Flags. After repeated complaints about water quality, the organisation behind the award paused it there for a year, and the local authorities agreed not to apply. Officials said this did not mean the water had got worse, and announced more frequent testing. Kourion and Pissouri, outside the city, were on the 2026 list.",
+      "We would check the latest results before the season starts, and so should you.",
+      {
+        "h": "Good to know"
+      },
+      {
+        "list": [
+          "Lifeguards on the organised beaches usually work from April to October.",
+          "Outside those months you will often have the place to yourself, and no one watching the water.",
+          "Kourion, Dasoudi, Governor's Beach and Akti Olympion are on the tourism ministry's list of beaches with ramps to the sea and accessible toilets."
+        ]
+      },
+      "Sol Marina is about 1.2 km from the sea. [Living in Limassol](/living-in-limassol/) has more on the city itself."
+    ],
+    "sources": [
+      [
+        "Deputy Ministry of Tourism: accessible beaches 2026",
+        "https://www.visitcyprus.com/wp-content/uploads/2026/07/ACCESSIBLE-BEACHES-2026_PL.pdf"
+      ],
+      [
+        "Limassol Tourism: beaches",
+        "https://www.limassoltourism.com/beaches/"
+      ],
+      [
+        "What's in Cyprus: Limassol beaches compared",
+        "https://whatsincyprus.com/blog/limassol-beaches/"
+      ],
+      [
+        "Cyprus Mail, 24 April 2026: Limassol beaches face stricter monitoring",
+        "https://cyprus-mail.com/2026/04/24/limassol-beaches-face-stricter-monitoring-under-new-plan"
+      ]
+    ],
+    "ask": {
+      "text": "Coming to look around? We can show you the neighbourhood as well as the plans.",
+      "label": "Plan a visit",
+      "msg": "I would like to visit and see the neighbourhood."
+    },
+    "checked": "2026-12-27"
   }
 ]

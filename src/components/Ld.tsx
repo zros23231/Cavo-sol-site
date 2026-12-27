@@ -1,5 +1,5 @@
 import { SITE } from '@/lib/seo'
-import { settings, type Home, type Project } from '@/lib/content'
+import { settings, type Home, type Post, type Project } from '@/lib/content'
 
 /** Structured data (schema.org JSON-LD): helps search engines read who we are and what each home is. */
 export function Ld({ data }: { data: object }) {
@@ -80,4 +80,18 @@ export const homeLd = (h: Home) => ({
   floorSize: { '@type': 'QuantitativeValue', value: h.l.area, unitCode: 'MTK' },
   floorLevel: String(h.floor),
   containedInPlace: { '@id': `${SITE}/projects/${h.p.slug}/#place`, '@type': 'ApartmentComplex', name: h.p.name },
+})
+
+/** One journal entry. dateModified follows the day its facts were last checked. */
+export const postLd = (p: Post) => ({
+  '@type': 'BlogPosting',
+  headline: p.title,
+  description: p.excerpt,
+  image: `${SITE}/og/journal-${p.slug}.jpg`,
+  datePublished: p.date,
+  dateModified: p.checked ?? p.date,
+  inLanguage: 'en',
+  mainEntityOfPage: `${SITE}/journal/${p.slug}/`,
+  author: { '@id': ORG },
+  publisher: { '@id': ORG },
 })

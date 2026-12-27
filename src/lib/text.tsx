@@ -21,3 +21,17 @@ export function WithSun({ text }: { text: string }): ReactNode {
     </Fragment>
   ))
 }
+
+/** Running text with links written as [words](address). Links to other sites open in a new tab. */
+export function Linked({ text }: { text: string }): ReactNode {
+  return text.split(/(\[[^\]]+\]\([^)\s]+\))/).map((p, i) => {
+    const m = i % 2 ? p.match(/^\[([^\]]+)\]\(([^)\s]+)\)$/) : null
+    if (!m) return <Fragment key={i}>{p}</Fragment>
+    const out = /^https?:/.test(m[2])
+    return (
+      <a key={i} href={m[2]} {...(out ? { target: '_blank', rel: 'noopener' } : {})}>
+        {m[1]}
+      </a>
+    )
+  })
+}

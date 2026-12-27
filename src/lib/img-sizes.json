@@ -216,6 +216,71 @@
    ]
   ]
  },
+ "/media/journal/buying.webp": {
+  "w": 2000,
+  "v": [
+   [
+    "/media/journal/buying-720.webp",
+    720
+   ],
+   [
+    "/media/journal/buying-1280.webp",
+    1280
+   ]
+  ]
+ },
+ "/media/journal/costs.webp": {
+  "w": 2000,
+  "v": [
+   [
+    "/media/journal/costs-720.webp",
+    720
+   ],
+   [
+    "/media/journal/costs-1280.webp",
+    1280
+   ]
+  ]
+ },
+ "/media/journal/residency.webp": {
+  "w": 2000,
+  "v": [
+   [
+    "/media/journal/residency-720.webp",
+    720
+   ],
+   [
+    "/media/journal/residency-1280.webp",
+    1280
+   ]
+  ]
+ },
+ "/media/journal/swim.webp": {
+  "w": 2000,
+  "v": [
+   [
+    "/media/journal/swim-720.webp",
+    720
+   ],
+   [
+    "/media/journal/swim-1280.webp",
+    1280
+   ]
+  ]
+ },
+ "/media/journal/title-deeds.webp": {
+  "w": 2000,
+  "v": [
+   [
+    "/media/journal/title-deeds-720.webp",
+    720
+   ],
+   [
+    "/media/journal/title-deeds-1280.webp",
+    1280
+   ]
+  ]
+ },
  "/media/renders/sol-marina/01-exterior.webp": {
   "w": 2560,
   "v": [

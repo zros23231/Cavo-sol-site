@@ -276,9 +276,34 @@ header{color:var(--ink)}
 .jempty{margin-top:20px}
 .post-meta{display:flex;gap:24px;margin-top:28px}
 .post-t{max-width:18ch}
-.post-cover{aspect-ratio:16/8;margin:clamp(28px,4vw,56px) 0 0}
+.post-cover{aspect-ratio:16/8}
+.post-t+div{margin-top:clamp(28px,4vw,56px)}
+.post .crumb a{white-space:nowrap;flex:none}
 .post-body{max-width:64ch;margin:clamp(32px,5vw,72px) 0 clamp(72px,12vw,180px) auto}
 .post-body p{margin:0 0 1.1em}
+.post-body h2{font:400 clamp(25px,2.2vw,32px)/1.2 var(--f-serif),serif;margin:1.9em 0 .55em;text-wrap:balance}
+.post-body ul{margin:0 0 1.3em;padding:0;list-style:none}
+.post-body li{position:relative;padding:.3em 0 .3em 1.4em}
+.post-body li::before{content:"";position:absolute;left:0;top:1.02em;width:.65em;height:1px;background:var(--sun)}
+.post-body .post-short{margin:clamp(28px,3vw,40px) 0;padding:22px 0 14px;border-block:1px solid var(--hair)}
+.post-body .post-short h2,.post-body .post-src h2{font:400 14px/1.4 var(--f-sans),sans-serif;color:var(--soft);margin:0 0 .7em}
+.post-body table{width:100%;border-collapse:collapse;margin:1.4em 0 1.8em;font-variant-numeric:tabular-nums}
+.post-body caption{text-align:left;font-size:14px;color:var(--soft);padding-bottom:10px}
+.post-body th,.post-body td{text-align:left;vertical-align:top;font-weight:300;padding:13px 16px 13px 0;border-bottom:1px solid var(--hair)}
+.post-body thead th{font-size:14px;color:var(--soft)}
+.post-body tbody th{font-weight:400}
+.post-ask{margin:clamp(40px,5vw,64px) 0;padding:clamp(22px,2.6vw,32px);background:color-mix(in srgb,var(--sun) 11%,var(--bg))}
+.post-body .post-ask p{font:400 clamp(20px,1.7vw,24px)/1.35 var(--f-serif),serif;margin:0 0 .5em}
+.post-body .post-ask a{text-decoration:none}
+.post-src{font-size:15px;color:var(--soft)}
+.post-src a{color:var(--ink);overflow-wrap:anywhere}
+@media(max-width:560px){
+  .post-body table:has(td+td) thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  .post-body table:has(td+td) :is(tbody,tr,th,td){display:block}
+  .post-body table:has(td+td) tr{padding:12px 0;border-bottom:1px solid var(--hair)}
+  .post-body table:has(td+td) :is(th,td){border:0;padding:2px 0}
+  .post-body table:has(td+td) td::before{content:attr(data-h);display:block;font-size:14px;color:var(--soft);margin-top:6px}
+}
 .post-lede{font:400 clamp(22px,2.2vw,30px)/1.35 var(--f-serif),serif}
 .nextpost a{display:block}
 
