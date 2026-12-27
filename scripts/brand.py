@@ -81,8 +81,7 @@ def seal() -> tuple[str, float]:
     for tr, d in re.findall(r'<g transform="([^"]+)"><path d="([^"]+)" fill="#1F1A17"/></g>', s):
         cs = parse(d)
         out += f'<g transform="{tr}"><path class="s-l" d="{"".join(emit(c, dp=1) for c in cs)}"/></g>'
-    for tr, d in re.findall(r'<path transform="([^"]+)" d="([^"]+)" fill="#EF7F3E"/>', s):
-        out += f'<path class="s-star" transform="{tr}" d="{d}"/>'
+    # the two stars of the pack's seal are left out (owner 2026-12-27: unnecessary)
     return out, rO
 
 

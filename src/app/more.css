@@ -435,9 +435,9 @@ html{overflow-x:clip}
 .wmk{display:block;overflow:visible;width:100%;height:auto}
 .wmk .w-c{fill:var(--wc,var(--ink))}
 .wmk .w-s{fill:var(--sun)}
-/* SOL's O is the sun-on-sea emblem: lines about half CAVO's stem, scaling with the wordmark */
+/* SOL's O is the sun-on-sea emblem: lines about a quarter of CAVO's stem, scaling with the wordmark */
 .wmk .w-sun{fill:none}
-.wmk .w-sun path{fill:none;stroke:var(--sun);stroke-width:2.7;stroke-linecap:round;stroke-linejoin:round}
+.wmk .w-sun path{fill:none;stroke:var(--sun);stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
 header[data-on=sun] .emb{color:var(--ink)}
 .badge .badge-mark{width:44%!important;height:auto!important;aspect-ratio:1}
 
