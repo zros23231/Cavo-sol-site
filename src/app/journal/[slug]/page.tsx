@@ -2,16 +2,70 @@ import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 
 import { Crumb, Note, Ph } from '@/components/bits'
-import { CATEGORY, getPost, longDate, posts } from '@/lib/content'
+import { Prefill } from '@/components/Client'
+import { Ld, postLd } from '@/components/Ld'
+import { CATEGORY, getPost, longDate, posts, type PostBlock } from '@/lib/content'
 import { Ar } from '@/components/icons'
 import { seo } from '@/lib/seo'
+import { Linked } from '@/lib/text'
+import { LOCALE, t, u } from '@/lib/i18n'
+
+// the articles are written in English; on the other languages' pages say so and mark the text as English
+const EN = LOCALE === 'en' ? {} : ({ lang: 'en', dir: 'ltr' } as const)
 
 export const dynamicParams = false
 export const generateStaticParams = () => posts.map((p) => ({ slug: p.slug }))
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const p = getPost((await params).slug)
-  return p ? seo({ path: `/journal/${p.slug}/`, title: p.title, description: p.excerpt, card: 'journal', hide: !!p.sample }) : {}
+  return p ? seo({ path: `/journal/${p.slug}/`, title: p.title, description: p.excerpt, card: p.sample ? 'journal' : `journal-${p.slug}`, hide: !!p.sample, englishOnly: true }) : {}
+}
+
+function Block({ b, lede }: { b: PostBlock; lede: boolean }) {
+  if (typeof b === 'string')
+    return (
+      <p className={lede ? 'post-lede' : ''}>
+        <Linked text={b} />
+      </p>
+    )
+  if ('h' in b) return <h2>{b.h}</h2>
+  if ('list' in b)
+    return (
+      <ul>
+        {b.list.map((t) => (
+          <li key={t}>
+            <Linked text={t} />
+          </li>
+        ))}
+      </ul>
+    )
+  const { caption, head, rows } = b.table
+  return (
+    <table>
+      <caption>{caption}</caption>
+      <thead>
+        <tr>
+          {head.map((t) => (
+            <th scope="col" key={t}>
+              {t}
+            </th>
+          ))}
+        </tr>
+      </thead>
+      <tbody>
+        {rows.map((r) => (
+          <tr key={r[0]}>
+            <th scope="row">{r[0]}</th>
+            {r.slice(1).map((t, k) => (
+              <td key={k} data-h={head[k + 1]}>
+                {t}
+              </td>
+            ))}
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  )
 }
 
 export default async function Post({ params }: { params: Promise<{ slug: string }> }) {
@@ -21,40 +75,75 @@ export default async function Post({ params }: { params: Promise<{ slug: string 
   const next = posts[(i + 1) % posts.length]
   return (
     <>
+      {!p.sample && <Ld data={postLd(p)} />}
       <article className="phero g post" data-bg="light">
-        <Crumb items={[['Cavo Sol', '/'], ['Journal', '/journal/'], [p.title]]} />
+        <Crumb items={[['Cavo Sol', '/'], [t('Journal'), '/journal/'], [p.title]]} />
         <p className="cap post-meta">
           <span>{CATEGORY[p.category]}</span>
           <span>{longDate(p.date)}</span>
         </p>
-        <h1 className="ptitle post-t">{p.title}</h1>
+        <h1 className="ptitle post-t" {...EN}>{p.title}</h1>
         <div data-px-w="">
-          <Ph className="flat post-cover" sizes="(max-width: 700px) 100vw, 80vw" src={p.cover} caption="Photograph to come" />
+          <Ph className="flat post-cover" sizes="(max-width: 700px) 100vw, 80vw" src={p.cover} caption={t('Photograph to come')} />
         </div>
-        <div className="post-body">
-          {p.body.map((t, k) => (
-            <p key={k} className={k === 0 ? 'post-lede' : ''} data-r="p">
-              {t}
-            </p>
+        {LOCALE !== 'en' && <Note>{t('This article is in English for now.')}</Note>}
+        <div className="post-body" {...EN}>
+          {p.body.slice(0, 1).map((b, k) => (
+            <Block b={b} lede key={k} />
           ))}
-          {p.sample && <Note>Sample entry to show the layout.</Note>}
+          {p.short?.length ? (
+            <section className="post-short" aria-labelledby="post-short">
+              <h2 id="post-short">In short</h2>
+              <ul>
+                {p.short.map((t) => (
+                  <li key={t}>{t}</li>
+                ))}
+              </ul>
+            </section>
+          ) : null}
+          {p.body.slice(1).map((b, k) => (
+            <Block b={b} lede={false} key={k} />
+          ))}
+          {p.ask && (
+            <div className="post-ask">
+              <p>{p.ask.text}</p>
+              <Prefill msg={p.ask.msg}>
+                {p.ask.label} <Ar />
+              </Prefill>
+            </div>
+          )}
+          {p.sources?.length ? (
+            <section className="post-src" aria-labelledby="post-src">
+              <h2 id="post-src">Where to check</h2>
+              <ul>
+                {p.sources.map(([t, u]) => (
+                  <li key={u}>
+                    <a href={u} target="_blank" rel="noopener">
+                      {t}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+              {p.checked && <p>Last checked {longDate(p.checked)}.</p>}
+              {p.note && <p>{p.note}</p>}
+            </section>
+          ) : null}
+          {p.sample && <Note>{t('Sample entry to show the layout.')}</Note>}
         </div>
       </article>
       {next && next.slug !== p.slug && (
         <section className="g sec" style={{ paddingTop: 0 }} data-bg="light">
           <div className="big2 nextpost">
-            <a href={`/journal/${next.slug}/`}>
-              <span className="cap">Next entry</span>
-              <h3>{next.title}</h3>
-              <span className="lnk">
-                Read <Ar />
+            <a href={u(`/journal/${next.slug}/`)}>
+              <span className="cap">{t('Next entry')}</span>
+              <h3 {...EN}>{next.title}</h3>
+              <span className="lnk">{t('Read')}{' '}<Ar />
               </span>
             </a>
-            <a href="/journal/">
-              <span className="cap">Journal</span>
-              <h3>All entries</h3>
-              <span className="lnk">
-                Browse <Ar />
+            <a href={u('/journal/')}>
+              <span className="cap">{t('Journal')}</span>
+              <h3>{t('All entries')}</h3>
+              <span className="lnk">{t('Browse')}{' '}<Ar />
               </span>
             </a>
           </div>

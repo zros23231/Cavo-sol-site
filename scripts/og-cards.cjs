@@ -4,6 +4,7 @@
 //
 //   1. start the local preview:  npx wrangler dev --port 8788 --ip 127.0.0.1
 //   2. node scripts/og-cards.cjs            (needs Playwright and Chrome)
+//      node scripts/og-cards.cjs journal-   (only the cards whose name starts like this)
 //
 // It opens the local site so the real fonts are used, lays a card over the page and screenshots it.
 // The logo (sun-on-sea emblem and CAVO Sol) comes from src/components/brand.ts, the same drawing the
@@ -36,14 +37,14 @@ const FLOOR = ['Ground', 'First', 'Second', 'Third', 'Fourth', 'Fifth', 'Sixth',
 
 /** One card: k = small line above, t = title (*italic* allowed), s = line under, img = picture, plan = drawing */
 const cards = [
-  { f: 'home', k: 'Residential developer in Cyprus', t: 'Homes that face *the sun.*', s: 'A small number of residences in Cyprus, each planned around where the light falls.', img: pages.home.heroDusk },
-  { f: 'projects', k: 'Projects', t: 'Each named for *its place*', s: pages.projects.lede, img: '/media/mood/12-gallery-marina.webp' },
+  { f: 'home', k: 'Residential developer in Cyprus', t: 'Your name on a door *in Cyprus.*', s: 'Eight two-bedroom homes in Limassol, about 1.2 km from the sea.', img: pages.home.heroDusk },
+  { f: 'projects', k: 'Projects', t: 'Our *projects*', s: pages.projects.lede, img: '/media/mood/12-gallery-marina.webp' },
   { f: 'residences', k: 'Residences', t: 'Choose *a residence*', s: 'Every home for sale, with its plan, floor and size.', img: '/media/mood/08-residence-a.webp' },
-  { f: 'about', k: 'About Cavo Sol', t: 'Built around *the light.*', s: 'A Cyprus developer making a few homes at a time, each designed around sun, sea and shade.', img: '/media/mood/15-gallery-terrace.webp' },
-  { f: 'living', k: 'Living in Limassol', t: 'Limassol, *by the sea.*', s: pages.limassol.lede, img: '/media/mood/18-limassol-marina.webp' },
+  { f: 'about', k: 'About Cavo Sol', t: 'Who you are *buying from.*', s: 'Who we are, how we work and what you can expect from us.', img: '/media/mood/15-gallery-terrace.webp' },
+  { f: 'living', k: 'Living in Limassol', t: 'Limassol, *all year.*', s: pages.limassol.lede, img: '/media/mood/18-limassol-marina.webp' },
   { f: 'buying', k: 'Buying in Cyprus', t: 'Buying in *Cyprus*', s: pages.buying.lede, img: '/media/mood/06-collage-linen.webp' },
   { f: 'journal', k: 'Journal', t: 'Notes from *the coast*', s: 'Building news, area guides and notes on buying in Cyprus.', img: '/media/mood/13-gallery-linen.webp' },
-  { f: 'contact', k: 'Contact', t: 'Come and *see the light.*', s: 'Book a viewing or ask us anything. We reply within one working day.', img: '/media/mood/14-gallery-promenade.webp' },
+  { f: 'contact', k: 'Contact', t: 'Come for *a coffee.*', s: 'Book a viewing or ask us anything. We reply within one working day.', img: '/media/mood/14-gallery-promenade.webp' },
 ]
 
 for (const p of projects) {
@@ -69,6 +70,11 @@ for (const p of projects) {
   }
 }
 
+for (const j of read('posts.json')) {
+  if (j.sample) continue
+  cards.push({ f: `journal-${j.slug}`, k: 'Journal', t: j.title, s: j.excerpt, img: j.cover, long: j.title.length > 34 })
+}
+
 const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c])
 const ital = (s) => esc(s).replace(/\*(.+?)\*/g, '<em>$1</em>')
 
@@ -80,6 +86,8 @@ const CSS = `
 #og .b .wmk{width:200px;height:auto;--wc:#1f1a17;margin-bottom:6px}
 #og .k{margin-top:auto;font:500 14px var(--f-sans),sans-serif;letter-spacing:.24em;text-transform:uppercase;color:#8a5a3c}
 #og h1{margin:18px 0 0;font:400 76px/1.02 var(--f-display),serif;letter-spacing:-.005em}
+#og h1.long{font-size:56px;line-height:1.08}
+#og h1.long+p{font-size:20px;-webkit-line-clamp:3}
 #og h1 em{font-family:var(--f-serif),serif;font-style:italic;font-weight:400;font-size:.92em}
 #og p{margin:22px 0 0;font:300 22px/1.42 var(--f-sans),sans-serif;color:#5b4f47;max-width:540px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 #og .f{margin-top:30px;padding-top:18px;border-top:1px solid #e9dfd5;display:flex;justify-content:space-between;font:500 12.5px var(--f-sans),sans-serif;letter-spacing:.28em;text-transform:uppercase;color:#6f6259}
@@ -101,10 +109,12 @@ const CSS = `
   await p.goto(BASE + '/legal/', { waitUntil: 'load' })
   await p.waitForTimeout(2500) // let the short intro finish
   await p.addStyleTag({ content: CSS })
+  const only = process.argv[2]
   for (const c of cards) {
+    if (only && !c.f.startsWith(only)) continue
     const pic = c.plan || c.img
     const html = `<div class="l"><div class="b">${LOGO}</div>
-      <div class="k">${esc(c.k)}</div><h1>${ital(c.t)}</h1>${c.s ? `<p>${esc(c.s)}</p>` : ''}
+      <div class="k">${esc(c.k)}</div><h1${c.long ? ' class="long"' : ''}>${ital(c.t)}</h1>${c.s ? `<p>${esc(c.s)}</p>` : ''}
       <div class="f"><span>Cavo Sol Developments · Cyprus</span><span>cavosol.com.cy</span></div></div>
       <div class="o"></div><div class="w${c.plan ? ' plan' : ''}">${pic ? `<img src="${esc(pic)}" alt="">` : ''}</div>`
     await p.evaluate((html) => {

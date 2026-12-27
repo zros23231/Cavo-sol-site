@@ -9,11 +9,11 @@
     "featured": true,
     "announced": true,
     "emblem": "sm",
-    "summary": "Eight two-bedroom residences in Agios Ioannis, Limassol, about 1.2 km from the sea.",
-    "statement": "Eight residences, two to a floor, each with a wide balcony along the living room.",
+    "summary": "Eight two-bedroom homes in Agios Ioannis, Limassol, about 1.2 km from the sea.",
+    "statement": "Eight homes, two to a floor. Small enough to know your neighbours.",
     "description": [
-      "Sol Marina is a small building of eight two-bedroom residences in Agios Ioannis, Limassol, about 1.2 km from the sea.",
-      "Each floor holds two mirrored homes of about 89 m², with two bathrooms, an open kitchen, dining and living room, and a 15 m² balcony along the living room. Cars park under the building."
+      "Sol Marina is in Agios Ioannis, west of Limassol's old town and about 1.2 km from the sea.",
+      "Each home is about 89 m², with two bedrooms, two bathrooms, and the kitchen, dining and living room in one open space. The front balcony is about 15 m² and runs along the living room. Cars park under the building."
     ],
     "heroImage": "/media/renders/sol-marina/01-exterior.webp",
     "cardImage": "/media/mood/07-sol-marina-table.webp",
@@ -26,7 +26,7 @@
     "payment": {
       "deposit": 10,
       "months": 18,
-      "note": "Whether the 18 months are equal instalments or follow construction stages is still to be confirmed."
+      "note": "You see the date and amount of each instalment before you reserve."
     },
     "types": [
       {
@@ -35,7 +35,7 @@
         "size": "about 89 m² + 17 m² balconies",
         "status": "available",
         "image": "/media/plans/sol-marina/flat-a.webp",
-        "text": "Four homes, one on each floor, numbers 101 to 401.",
+        "text": "Four homes, one on each floor: 101, 201, 301 and 401.",
         "href": "/residences/?layout=A"
       },
       {
@@ -44,18 +44,18 @@
         "size": "about 89 m² + 17 m² balconies",
         "status": "available",
         "image": "/media/plans/sol-marina/flat-b.webp",
-        "text": "The mirror of Residence A, numbers 102 to 402.",
+        "text": "Residence A in mirror image: 102, 202, 302 and 402.",
         "href": "/residences/?layout=B"
       }
     ],
-    "typesNote": "Plans from the architect's proposal. Areas are approximate; prices on request.",
+    "typesNote": "Plans from the architect's drawings. Areas are approximate. Ask us for prices.",
     "amenities": [
       "Covered parking under the building",
       "Two bathrooms in every home",
       "A 15 m² balcony along each living room",
       "Two homes per floor"
     ],
-    "amenitiesNote": "From the architect's proposal. Finishes and extras to be confirmed.",
+    "amenitiesNote": "From the architect's drawings. Finishes and extras are not final yet.",
     "mapImage": null,
     "mapCaption": "Map of the site, the sea, beaches and airports",
     "gallery": [
@@ -157,13 +157,13 @@
       "sampleNote": "Stand-in model and sample data. The real Sol Marina model replaces it once cleared."
     },
     "seo": {
-      "title": "Sol Marina, Agios Ioannis, Limassol",
-      "description": "Eight two-bedroom residences in Agios Ioannis, Limassol, about 1.2 km from the sea. Reserve with 10% and pay the balance over 18 months."
+      "title": "Sol Marina, new apartments in Agios Ioannis, Limassol",
+      "description": "Eight two-bedroom homes in Agios Ioannis, Limassol, about 1.2 km from the sea. Reserve with 10% and pay the balance over 18 months."
     },
     "pins": [],
     "architecture": {
       "title": "The *architecture*",
-      "text": "A small building with a calm rhythm: soft corners, long balconies, parking under the building, then four floors with two mirrored homes on each. Every living room opens onto a 15 m² balcony.",
+      "text": "Parking under the building, then four floors with two mirrored homes on each. The corners are rounded, the walls are finished in stucco, and every living room opens onto a balcony of about 15 m².",
       "caption": "Typical floor, floors 1 to 4: Residence A on the left, Residence B on the right.",
       "image": "/media/plans/sol-marina/floor.webp",
       "kind": "plan"
@@ -284,7 +284,7 @@
       "perFloor": 2,
       "ground": "Covered parking",
       "roof": "Roof",
-      "plansNote": "Plans from the architect's proposal. Areas are approximate and may change in the final design."
+      "plansNote": "Plans from the architect's drawings. Areas are approximate and may change in the final design."
     },
     "geo": {
       "lon": 33.035,
@@ -303,13 +303,13 @@
           "k": "Home size",
           "v": 89,
           "unit": "m²",
-          "note": "About, with two bathrooms"
+          "note": "Approximate, with two bathrooms"
         },
         {
           "k": "Front balcony",
           "v": 15,
           "unit": "m²",
-          "note": "About, along the living room"
+          "note": "Approximate, along the living room"
         },
         {
           "k": "Floors",
@@ -320,7 +320,7 @@
           "k": "To the sea",
           "v": 1.2,
           "unit": "km",
-          "note": "About, from Agios Ioannis"
+          "note": "Approximate, from Agios Ioannis"
         }
       ],
       "link": {

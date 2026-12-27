@@ -1,4 +1,5 @@
 import { STATUS, type Home } from '@/lib/content'
+import { t, u } from '@/lib/i18n'
 
 /**
  * The building as a picker: floors stacked over the covered parking, one arch window per
@@ -20,14 +21,12 @@ export function HousePick({ homes, floors, perFloor, label }: { homes: Home[]; f
             const code = `${f}${String(j + 1).padStart(2, '0')}`
             const h = byCode.get(code)
             return h ? (
-              <a key={code} className="bpk-w" href={`/residences/${h.id}/`} data-st={h.status}>
+              <a key={code} className="bpk-w" href={u(`/residences/${h.id}/`)} data-st={h.status}>
                 <span className="bpk-fill" aria-hidden="true" />
                 <span className="bpk-c" aria-hidden="true">
                   {code}
                 </span>
-                <span className="sr">
-                  Residence {code}, {STATUS[h.status].toLowerCase()}
-                </span>
+                <span className="sr">{t('Residence {code}, {status}', { code, status: STATUS[h.status].toLowerCase() })}</span>
               </a>
             ) : (
               <span key={code} className="bpk-w off" aria-hidden="true" />

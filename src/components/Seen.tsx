@@ -4,6 +4,7 @@
 // shows at a glance which ones are still new. Kept only in this browser (localStorage cs-seen).
 
 import { useEffect, useState } from 'react'
+import { t } from '@/lib/i18n'
 
 const KEY = 'cs-seen'
 const read = (): string[] => {
@@ -34,5 +35,5 @@ export function SeenMark({ id }: { id: string }) {
     const t = setTimeout(() => setSeen(read().includes(id)), 0)
     return () => clearTimeout(t)
   }, [id])
-  return seen ? <span className="rc-seen">Seen</span> : null
+  return seen ? <span className="rc-seen">{t('Seen')}</span> : null
 }

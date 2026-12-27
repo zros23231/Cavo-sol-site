@@ -5,11 +5,12 @@
 import { Icon } from './icons'
 import { StegaLogo } from './StegaMark'
 import type { StegaLink } from '@/lib/stegaPaths'
+import { t } from '@/lib/i18n'
 
 export function StegaLinks({ links, title, home, status, compact = false }: { links: StegaLink[]; title: string; home?: string; status?: string; compact?: boolean }) {
   if (!links.length) return null
   return (
-    <aside className={`ssv${compact ? ' ssv--c' : ''} ssl`} aria-label={`${title} with Stega`}>
+    <aside className={`ssv${compact ? ' ssv--c' : ''} ssl`} aria-label={t('{title} with Stega', { title })}>
       <p className="cap ssv-h">
         <span>{title}</span>
         <StegaLogo height={13} />
@@ -21,7 +22,7 @@ export function StegaLinks({ links, title, home, status, compact = false }: { li
               <Icon name={l.icon} />
               <span>{l.label}</span>
               <Icon name="arrow-up-right" className="ext" />
-              <span className="sr">(opens Stega in a new tab)</span>
+              <span className="sr">{t('(opens Stega in a new tab)')}</span>
             </a>
           </li>
         ))}

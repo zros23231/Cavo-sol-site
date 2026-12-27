@@ -12,6 +12,7 @@ import { usePathname, useRouter } from 'next/navigation'
 import { useEffect, useRef } from 'react'
 
 import { duskNow } from '@/lib/dusk'
+import { DIR, LOCALE, bare, localeOf, t as tr } from '@/lib/i18n'
 
 import * as era from './era'
 
@@ -255,7 +256,7 @@ export function Motion({ places = {} }: { places?: Record<string, string> }) {
       on(document, 'pointerover', ((e: PointerEvent) => {
         const t = (e.target as Element).closest<HTMLElement>(sel)
         if (t) {
-          cur.textContent = t.dataset.cur || (t.closest('.feat') ? 'View' : 'Scroll')
+          cur.textContent = t.dataset.cur || (t.closest('.feat') ? tr('View') : tr('Scroll'))
           gsap.to(cur, { scale: 1, opacity: 1, duration: 0.4, ease: EO, overwrite: 'auto' })
         }
         const r = (e.target as Element).closest<HTMLElement>('a[data-hov]')
@@ -321,6 +322,8 @@ export function Motion({ places = {} }: { places?: Record<string, string> }) {
       const url = new URL(a.href, location.href)
       if (url.origin !== location.origin) return
       if (/^\/(api|admin)\b/.test(url.pathname)) return
+      // each language is its own build: changing language is a full page load
+      if (localeOf(url.pathname) !== LOCALE) return
       const samePage = norm(url.pathname) === norm(location.pathname)
       if (samePage) {
         if (url.hash) {
@@ -345,7 +348,9 @@ export function Motion({ places = {} }: { places?: Record<string, string> }) {
       const a = (e.target as Element).closest<HTMLAnchorElement>('a[href^="/"]')
       if (a && !a.dataset.pf) {
         a.dataset.pf = '1'
-        router.prefetch(a.getAttribute('href')!)
+        const path = a.getAttribute('href')!
+        // the router adds the language itself
+        if (localeOf(path) === LOCALE) router.prefetch(bare(path))
       }
     }) as EventListener)
 
@@ -696,7 +701,7 @@ export function Motion({ places = {} }: { places?: Record<string, string> }) {
       st.navTo = href
       st.pop = false
       keepSpot(location.pathname + location.search, left)
-      router.push(href, { scroll: false })
+      router.push(bare(href), { scroll: false })
       // if the page never arrives, fall back to a normal load
       const target = norm(href.split('?')[0])
       setTimeout(() => {
@@ -710,7 +715,7 @@ export function Motion({ places = {} }: { places?: Record<string, string> }) {
     const w = document.getElementById('wipe')!
     // the wipe names where you are going
     const to = document.getElementById('wto')
-    if (to) to.textContent = places[norm(href.split('?')[0])] ?? ''
+    if (to) to.textContent = places[norm(bare(href.split('?')[0]))] ?? ''
     // the pointer's picture and bubble don't follow you onto the next page
     st.G.to(['#hov', '#cur'], { opacity: 0, scale: 0.8, duration: 0.25, overwrite: true })
     era.hideVisible(document.getElementById('main')!)
@@ -766,7 +771,7 @@ export function Motion({ places = {} }: { places?: Record<string, string> }) {
       }
       // statements: words light up as you read down
       for (const stmt of root.querySelectorAll('.statement:not(.rv)')) {
-        const sp = SplitText.create(stmt, { type: 'words', wordsClass: 'word', aria: era.ariaFor(stmt) })
+        const sp = SplitText.create(stmt, { ...era.WORDS, type: 'words', wordsClass: 'word', aria: era.ariaFor(stmt) })
         G.to(sp.words, { opacity: 1, stagger: 0.1, ease: 'none', scrollTrigger: { trigger: stmt, start: 'top 88%', end: 'top 42%', scrub: true } })
         // our emblem stands in for the sun: it draws itself as the line reaches it, then its sea keeps moving gently
         for (const m of stmt.querySelectorAll('.disc-m')) {
@@ -826,7 +831,7 @@ export function Motion({ places = {} }: { places?: Record<string, string> }) {
         const n = strip.children.length
         const dist = () => strip.scrollWidth - pin.clientWidth + 40
         G.to(strip, {
-          x: () => -dist(),
+          x: () => -DIR * dist(),
           ease: 'none',
           scrollTrigger: {
             trigger: pin,
@@ -842,12 +847,12 @@ export function Motion({ places = {} }: { places?: Record<string, string> }) {
         })
         for (const f of strip.querySelectorAll('figure')) G.from(f, { opacity: 0, y: 60, duration: 1, ease: EO, scrollTrigger: { trigger: pin, start: 'top 80%' } })
         // the strip no longer scrolls on its own: Previous and Next move the page to the neighbouring picture
-        strip.dataset.cur = 'Scroll'
+        strip.dataset.cur = tr('Scroll')
         const slide = (d: number) => {
-          const tr = ScrollTrigger.getAll().find((x) => x.trigger === pin && x.pin)
-          if (!tr || n < 2) return
-          const k = Math.max(0, Math.min(n - 1, Math.round(tr.progress * (n - 1)) + d))
-          const y = tr.start + (k / (n - 1)) * (tr.end - tr.start)
+          const at = ScrollTrigger.getAll().find((x) => x.trigger === pin && x.pin)
+          if (!at || n < 2) return
+          const k = Math.max(0, Math.min(n - 1, Math.round(at.progress * (n - 1)) + d))
+          const y = at.start + (k / (n - 1)) * (at.end - at.start)
           if (st.lenis) st.lenis.scrollTo(y, { duration: 1.2 })
           else scrollTo({ top: y, behavior: 'smooth' })
         }

@@ -1,18 +1,19 @@
-import { STATUS, floorWord, priceText, type Home } from '@/lib/content'
+import { STATUS, bedsArea, floorName, priceText, type Home } from '@/lib/content'
 
 import { SaveButton } from './Residences'
 import { SeenMark } from './Seen'
 import { Ar, Icon } from './icons'
 import { srcSet } from '@/lib/img'
+import { t, u } from '@/lib/i18n'
 
 /** A residence card for server pages (home strip, similar options). Matches the cards on /residences/. */
 export function ResidenceCard({ h, i = 0, save = false, project = false }: { h: Home; i?: number; save?: boolean; project?: boolean }) {
   return (
     <li className="rc" data-st={h.status} data-home={`${h.project}:${h.code}`} style={{ ['--i' as string]: i }}>
-      <a href={`/residences/${h.id}/`} className="rc-a">
+      <a href={u(`/residences/${h.id}/`)} className="rc-a">
         <span className="rc-top">
           <span className="rc-no">
-            <small>No.</small>
+            <small>{t('No.')}</small>
             {h.code}
           </span>
           <span className="rc-st">
@@ -31,26 +32,22 @@ export function ResidenceCard({ h, i = 0, save = false, project = false }: { h: 
           </span>
         </span>
         <span className="rc-meta">
-          <b>
-            {h.l.beds} bed / {h.l.area} m²
-          </b>
+          <b>{bedsArea(h.l.beds, h.l.area)}</b>
           <span>
             <Icon name="floor" />
-            {floorWord(h.floor)} floor
-          </span>
+            {floorName(h.floor)}</span>
         </span>
         <span className="rc-foot">
           <span>
             {project ? `${h.p.name}, ${h.l.name}` : h.l.name}
-            {h.l.balcony ? ` · ${h.l.balcony} m² balconies` : ''}
+            {h.l.balcony ? ` · ${t('{area} m² balconies', { area: h.l.balcony })}` : ''}
           </span>
           <span>{priceText(h)}</span>
         </span>
-        <span className="rc-go" aria-hidden="true">
-          View <Ar />
+        <span className="rc-go" aria-hidden="true">{t('View')}{' '}<Ar />
         </span>
       </a>
-      {save ? <SaveButton id={h.id} label={`residence ${h.code}`} /> : null}
+      {save ? <SaveButton id={h.id} label={t('residence {code}', { code: h.code })} /> : null}
     </li>
   )
 }

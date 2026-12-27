@@ -113,12 +113,14 @@ header{color:var(--ink)}
 .pin-dot i::before{width:12px;height:1px}.pin-dot i::after{width:1px;height:12px}
 .ppin:hover .pin-dot,.ppin:focus-visible .pin-dot{width:34px;height:34px;background:var(--sun)}
 .ppin:hover .pin-dot i,.ppin:focus-visible .pin-dot i{transform:scale(1) rotate(225deg)}
+/*rtl:begin:ignore*/
 .ftip{position:fixed;left:0;top:0;z-index:40;pointer-events:none;visibility:hidden}
 .ftip.on{visibility:visible}
 .ftip-c{width:min(320px,80vw);background:#fff;color:#111;padding:22px 24px;transform:translate(32px,-50%) scale(.75);opacity:0;transform-origin:left center;transition:transform var(--dur-s) var(--in),opacity var(--dur-s) var(--in);box-shadow:0 36px 36px rgba(0,0,0,.07),0 9px 20px rgba(0,0,0,.08)}
 .ftip.left .ftip-c{transform:translate(calc(-100% - 20px),-50%) scale(.75);transform-origin:right center}
 .ftip.on .ftip-c{transform:translate(32px,-50%) scale(1);opacity:1;transition:transform var(--dur-m) var(--out),opacity var(--dur-m) var(--out)}
 .ftip.on.left .ftip-c{transform:translate(calc(-100% - 20px),-50%) scale(1)}
+/*rtl:end:ignore*/
 .ftip h4,.psheet h4{font:400 26px/1.1 var(--f-serif),serif;margin:0 0 8px}
 .ftip p,.psheet p{margin:0;font-size:15px;color:#6f6a64}
 .psheet{position:fixed;inset:0;z-index:72}
@@ -276,15 +278,42 @@ header{color:var(--ink)}
 .jempty{margin-top:20px}
 .post-meta{display:flex;gap:24px;margin-top:28px}
 .post-t{max-width:18ch}
-.post-cover{aspect-ratio:16/8;margin:clamp(28px,4vw,56px) 0 0}
+.post-cover{aspect-ratio:16/8}
+.post-t+div{margin-top:clamp(28px,4vw,56px)}
+.post .crumb a{white-space:nowrap;flex:none}
 .post-body{max-width:64ch;margin:clamp(32px,5vw,72px) 0 clamp(72px,12vw,180px) auto}
 .post-body p{margin:0 0 1.1em}
+.post-body h2{font:400 clamp(25px,2.2vw,32px)/1.2 var(--f-serif),serif;margin:1.9em 0 .55em;text-wrap:balance}
+.post-body ul{margin:0 0 1.3em;padding:0;list-style:none}
+.post-body li{position:relative;padding:.3em 0 .3em 1.4em}
+.post-body li::before{content:"";position:absolute;left:0;top:1.02em;width:.65em;height:1px;background:var(--sun)}
+.post-body .post-short{margin:clamp(28px,3vw,40px) 0;padding:22px 0 14px;border-block:1px solid var(--hair)}
+.post-body .post-short h2,.post-body .post-src h2{font:400 14px/1.4 var(--f-sans),sans-serif;color:var(--soft);margin:0 0 .7em}
+.post-body table{width:100%;border-collapse:collapse;margin:1.4em 0 1.8em;font-variant-numeric:tabular-nums}
+.post-body caption{text-align:left;font-size:14px;color:var(--soft);padding-bottom:10px}
+.post-body th,.post-body td{text-align:left;vertical-align:top;font-weight:300;padding:13px 16px 13px 0;border-bottom:1px solid var(--hair)}
+.post-body thead th{font-size:14px;color:var(--soft)}
+.post-body tbody th{font-weight:400}
+.post-ask{margin:clamp(40px,5vw,64px) 0;padding:clamp(22px,2.6vw,32px);background:color-mix(in srgb,var(--sun) 11%,var(--bg))}
+.post-body .post-ask p{font:400 clamp(20px,1.7vw,24px)/1.35 var(--f-serif),serif;margin:0 0 .5em}
+.post-body .post-ask a{text-decoration:none}
+.post-src{font-size:15px;color:var(--soft)}
+.post-src a{color:var(--ink);overflow-wrap:anywhere}
+@media(max-width:560px){
+  .post-body table:has(td+td) thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  .post-body table:has(td+td) :is(tbody,tr,th,td){display:block}
+  .post-body table:has(td+td) tr{padding:12px 0;border-bottom:1px solid var(--hair)}
+  .post-body table:has(td+td) :is(th,td){border:0;padding:2px 0}
+  .post-body table:has(td+td) td::before{content:attr(data-h);display:block;font-size:14px;color:var(--soft);margin-top:6px}
+}
 .post-lede{font:400 clamp(22px,2.2vw,30px)/1.35 var(--f-serif),serif}
 .nextpost a{display:block}
 
 /* ---------- contact map pin ---------- */
 .cmap{position:relative}
+/*rtl:begin:ignore*/
 .mpin{position:absolute;transform:translate(-50%,-100%);z-index:2}
+/*rtl:end:ignore*/
 .mpin-c{display:flex;align-items:center;gap:12px;background:var(--ink);color:var(--bg);padding:12px 16px 20px;font-size:14px;clip-path:polygon(0 0,100% 0,100% calc(100% - 8px),calc(50% + 8px) calc(100% - 8px),50% 100%,calc(50% - 8px) calc(100% - 8px),0 calc(100% - 8px))}
 .mpin-c svg{height:auto;width:30px;color:var(--sun)}
 .mpin-c b{display:block;font-weight:500}
@@ -403,13 +432,17 @@ html{overflow-x:clip}
 .loader .l-c{display:grid;justify-items:center;position:relative}
 /* the seal's box: 160 units; the emblem's circle is r 50 in the middle, so the picture window is 62.5% of it */
 .loader .l-mk{position:relative;width:min(36vh,340px,62vw);aspect-ratio:1}
+/*rtl:begin:ignore*/
 .loader #lem{position:absolute;inset:0;width:100%;height:100%;--lw:1.25px;--sl-ink:#1b140f;z-index:1}
 /* over the pictures the emblem's sun, rays and waves turn to light; its circle stays sun orange around the window */
 .loader #lem .e-g>g{transition:color .9s var(--out)}
 .loader.lit #lem .e-g>g{color:#fff}
 .loader .l-win{position:absolute;left:18.75%;top:18.75%;width:62.5%;height:62.5%;border-radius:50%;overflow:hidden;background:transparent;transform:translateZ(0)}
+/*rtl:end:ignore*/
 .l-ph{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;clip-path:inset(100% 0% 0% 0%);will-change:clip-path,transform}
+/*rtl:begin:ignore*/
 .l-fly{position:fixed;z-index:51;pointer-events:none;overflow:hidden;will-change:left,top,width,height;transform:translateZ(0)}
+/*rtl:end:ignore*/
 .loader .l-word{width:min(50vh,440px,78vw);height:auto;margin-top:clamp(20px,3.4vh,38px);--wc:#1b140f;overflow:visible}
 .loader .l-rule{display:block;width:clamp(36px,4vw,56px);height:1px;background:var(--sun);margin:clamp(12px,1.8vh,18px) 0;transform-origin:50% 50%}
 .loader .l-s{font-size:11.5px;margin-right:-.32em;color:#6f6a64}
@@ -419,7 +452,9 @@ html{overflow-x:clip}
 .loader .num{position:absolute;right:max(4vw,16px);bottom:5vh;font:400 clamp(40px,6vw,88px)/1 var(--f-serif),serif;font-variant-numeric:tabular-nums;color:#111}
 .loader .num::after{content:"%";font-size:.32em;vertical-align:top;margin-left:.15em;color:var(--sun)}
 .loader .l-skip{position:absolute;left:max(4vw,16px);bottom:5vh;font:500 10.5px/1 var(--f-sans),sans-serif;letter-spacing:.3em;text-transform:uppercase;color:#8b847c;opacity:0;padding:14px 0}
+/*rtl:begin:ignore*/
 .l-wfly{position:fixed;z-index:52;margin:0;pointer-events:none;transform-origin:0 0;overflow:visible}
+/*rtl:end:ignore*/
 @media(max-width:700px){.loader .l-side{display:none}.loader .num{left:50%;right:auto;transform:translateX(-50%);bottom:4vh;font-size:30px}.loader .l-skip{left:50%;transform:translateX(-50%);bottom:auto;top:4vh;margin-right:-.3em}.loader .l-mk{width:min(58vw,38vh)}.loader .l-word{width:min(74vw,44vh)}}
 /* before the script takes over, keep the stage empty so nothing flashes */
 .js .loader .l-c,.js .loader .l-side,.js .loader .num{opacity:0}
@@ -793,6 +828,7 @@ header[data-on=sand],.rail[data-on=sand]{--bg:#efe5d8;--ink:#1b140f;--soft:#6e5f
 /* ---------- coastline map that draws itself ---------- */
 .cm{margin:0;display:grid;gap:clamp(28px,3vw,48px);align-items:end}
 @media(min-width:992px){.cm{grid-template-columns:minmax(0,1fr) minmax(240px,320px)}}
+/*rtl:begin:ignore*/
 .cm-map{position:relative;aspect-ratio:1083/735}
 .cm-map svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
 .cm-grid{stroke:var(--ink);stroke-opacity:.14;stroke-width:1.2;stroke-dasharray:3 8}
@@ -830,6 +866,7 @@ header[data-on=sand],.rail[data-on=sand]{--bg:#efe5d8;--ink:#1b140f;--soft:#6e5f
 .cm-home .cm-l{left:16px;top:12px}
 .cm-home b{font:400 clamp(18px,1.8vw,26px)/1.05 var(--f-serif),serif}
 .cm-home small{font-size:12.5px;color:var(--soft)}
+/*rtl:end:ignore*/
 .cm-key{margin:0}
 .cm-t{margin:0 0 12px;font:500 10.5px var(--f-sans),sans-serif;letter-spacing:.26em;text-transform:uppercase;color:var(--soft)}
 .cm-key ol{list-style:none;margin:0;padding:0;border-top:1px solid var(--ink)}
@@ -1106,6 +1143,7 @@ i.ar{display:inline-flex;font-style:normal;vertical-align:-.22em}
 }
 .ctab-pk{width:min(100%,380px);margin-top:28px}
 .ctab-pk .cap{margin:14px 0 0 38px;color:#1f1a17;opacity:.75}
+/*rtl:begin:ignore*/
 .bpk{display:grid;gap:12px;color:#1f1a17}
 .bpk-roof{display:block;height:1px;background:currentColor;margin-left:38px;position:relative}
 .bpk-roof::before{content:"";position:absolute;left:18%;right:18%;top:-10px;height:10px;border:1px solid currentColor;border-bottom:0}
@@ -1126,6 +1164,7 @@ i.ar{display:inline-flex;font-style:normal;vertical-align:-.22em}
 .bpk-cols::after{content:"";position:absolute;left:-30px;right:-12px;bottom:-1px;height:1px;background:currentColor}
 @media(max-width:600px){.bpk-cols::after{right:0}}
 .bpk-cols i{width:1px;background:currentColor;opacity:.7}
+/*rtl:end:ignore*/
 @media(prefers-reduced-motion:reduce){.bpk-fill,.bpk-c{transition-duration:.01s}}
 /* team portraits to come: a warm arch window with the role's arch icon */
 .team .ph.tport{background:#fffaf4;display:grid;place-items:center}
@@ -1278,7 +1317,7 @@ i.ar{display:inline-flex;font-style:normal;vertical-align:-.22em}
 .gla-pic{position:absolute;inset:0}
 .gla-pic .ph{position:absolute;inset:0;background:#3a2a1e}
 .gla-pic .ph::before{display:none}
-.gla .gla-pic .ph img.img{position:absolute;inset:0;top:0;width:100%;height:100%;object-fit:cover;object-position:50% 42%;will-change:transform}
+.gla .gla-pic .ph img.img{position:absolute;inset:0;top:0;width:100%;height:100%;object-fit:cover;/*rtl:ignore*/object-position:50% 42%;will-change:transform}
 .gla-pic::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(20,12,6,.38),rgba(20,12,6,0) 58%),linear-gradient(180deg,rgba(20,12,6,0) 46%,rgba(20,12,6,.42));pointer-events:none}
 .gla-name{position:absolute;left:max(4vw,16px);bottom:clamp(28px,5vw,64px);margin:0;font:400 clamp(60px,9.6vw,190px)/.86 var(--f-display),serif;letter-spacing:-.01em;color:#fff;white-space:nowrap;pointer-events:none}
 .gla-card{position:absolute;right:max(4vw,16px);bottom:0;width:min(460px,36vw);box-sizing:border-box;background:var(--bg);color:var(--ink);border-radius:999px 999px 0 0;padding:clamp(84px,8.4vw,120px) clamp(26px,2.6vw,42px) clamp(26px,3vh,40px);will-change:transform}
@@ -1441,16 +1480,16 @@ i.ar{display:inline-flex;font-style:normal;vertical-align:-.22em}
 
 /* ---------- cleared renders: the whole building stays in the window, under a shallow arch ---------- */
 .phero .ph.arch.cgi-hero{aspect-ratio:4/3;height:auto;width:min(100%,120vh);margin-inline:auto!important;border-radius:50% 50% 0 0/26% 26% 0 0!important}
-.ph.cgi-card .img{object-position:44% 50%}
+.ph.cgi-card .img{/*rtl:ignore*/object-position:44% 50%}
 .ph.cgi-card .mood-cap{left:0;right:0;max-width:none;text-align:center}
 .ph.cgi-card::after,.ph.cgi-hero::after{content:"";position:absolute;inset:auto 0 0;height:26%;background:linear-gradient(180deg,rgba(20,12,6,0),rgba(20,12,6,.55));pointer-events:none}
 .gla-note{position:absolute;left:max(4vw,16px);bottom:14px;margin:0;font-size:13px;color:rgba(255,255,255,.88);text-shadow:0 1px 10px rgba(0,0,0,.5)}
 @media(max-width:700px){.phero .ph.arch.cgi-hero{aspect-ratio:1/1;width:100%;border-radius:50% 50% 0 0/20% 20% 0 0!important}.gla-note{bottom:auto;top:clamp(74px,10.6vh,98px);font-size:12px}
   /* the card covers the lower half on a phone, so a render sits in the part that stays in view */
-  .gla:has(.gla-note) .gla-pic .ph img.img{height:64%;object-position:24% 50%}}
+  .gla:has(.gla-note) .gla-pic .ph img.img{height:64%;/*rtl:ignore*/object-position:24% 50%}}
 .amen-pic .ph.archs{overflow:hidden}
 .amen-ic.amen-v{display:block;transform:none}
-.amen-v img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:var(--x) var(--y);transform-origin:var(--x) var(--y);transform:scale(calc(var(--z)*1.12));transition:transform 1.8s var(--e)}
+.amen-v img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;/*rtl:ignore*/object-position:var(--x) var(--y);transform-origin:var(--x) var(--y);transform:scale(calc(var(--z)*1.12));transition:transform 1.8s var(--e)}
 .amen-v.on img{transform:scale(var(--z))}
 .amen-pic .ph.archs::after{content:"";position:absolute;inset:auto 0 0;height:22%;background:linear-gradient(180deg,rgba(20,12,6,0),rgba(20,12,6,.6));pointer-events:none}
 .amen-pic .ph figcaption{z-index:1;color:#fff}

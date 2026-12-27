@@ -5,29 +5,35 @@ import { useEffect, useRef, useState, type FormEvent, type ReactNode } from 'rea
 
 import { announcedProjects, settings } from '@/lib/content'
 import { Ar, Door, Icon } from './icons'
+import { t, u } from '@/lib/i18n'
+import { Italic } from '@/lib/text'
 
 type Key = 'name' | 'email' | 'phone'
 type Errs = Partial<Record<Key | 'consent' | 'send', string>>
 type Prefill = { project?: string; residence?: string; msg?: string; via?: string }
 
 const VIAS = ['WhatsApp', 'Phone', 'Telegram', 'Email'] as const
-// how each way of replying reads in a sentence; all but Email need a number
-const HOW: Record<string, string> = { WhatsApp: 'on WhatsApp', Phone: 'by phone', Telegram: 'on Telegram' }
+// the hint under the number for each way of replying; all but Email need one
+const HOW: Record<string, string> = {
+  WhatsApp: t('With country code, so we can reply on WhatsApp.'),
+  Phone: t('With country code, so we can reply by phone.'),
+  Telegram: t('With country code, so we can reply on Telegram.'),
+}
 // kept short: each of these has to fit on one line under a half-width field
 const NEED: Record<string, string> = {
-  WhatsApp: 'Add a number for WhatsApp, or choose Email.',
-  Phone: 'Add a number we can call, or choose Email.',
-  Telegram: 'Add a number for Telegram, or choose Email.',
+  WhatsApp: t('Add a number for WhatsApp, or choose Email.'),
+  Phone: t('Add a number we can call, or choose Email.'),
+  Telegram: t('Add a number for Telegram, or choose Email.'),
 }
 const digits = (v: string) => v.replace(/\D/g, '').length
 const rules = {
-  name: (v: string) => (v.trim() ? '' : 'Add your name so we know who to reply to.'),
-  email: (v: string) => (/^\S+@\S+\.\S+$/.test(v.trim()) ? '' : 'Add an email like name@example.com.'),
+  name: (v: string) => (v.trim() ? '' : t('Add your name so we know who to reply to.')),
+  email: (v: string) => (/^\S+@\S+\.\S+$/.test(v.trim()) ? '' : t('Add an email like name@example.com.')),
   phone: (v: string, via: string) =>
     !HOW[via] || digits(v) >= 7
       ? ''
       : v.trim()
-        ? 'That number looks too short.'
+        ? t('That number looks too short.')
         : NEED[via],
 }
 const UTM = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term'] as const
@@ -82,7 +88,7 @@ function Field({ label, children, err, hint, ok, id }: { label: ReactNode; child
     </label>
   )
 }
-const Optional = () => <i className="fl-o">optional</i>
+const Optional = () => <i className="fl-o">{t('optional')}</i>
 
 /** The enquiry form. `modal` is the copy inside the pop-up; it also receives prefilled details. */
 export function Enquire({ email, replyTime, modal = false, onSent }: { email: string; replyTime: string; modal?: boolean; onSent?: () => void }) {
@@ -202,7 +208,7 @@ export function Enquire({ email, replyTime, modal = false, onSent }: { email: st
       name: rules.name(data.name ?? ''),
       email: rules.email(data.email ?? ''),
       phone: rules.phone(data.phone ?? '', data.via ?? via),
-      consent: data.consent ? '' : 'Tick the box so we can contact you about your enquiry.',
+      consent: data.consent ? '' : t('Tick the box so we can contact you about your enquiry.'),
     }
     const wrong = (['name', 'email', 'phone', 'consent'] as const).filter((k) => bad[k])
     if (wrong.length) {
@@ -240,7 +246,7 @@ export function Enquire({ email, replyTime, modal = false, onSent }: { email: st
       onSent?.()
     } catch {
       setState('idle')
-      setErrs({ send: `This didn't go through. Try again, or email us at ${email}.` })
+      setErrs({ send: t("This didn't go through. Try again, or email us at {email}.", { email }) })
     }
   }
 
@@ -248,7 +254,7 @@ export function Enquire({ email, replyTime, modal = false, onSent }: { email: st
 
   return (
     <form ref={form} id={`${p}f`} noValidate onSubmit={submit} onChange={keep} className={state === 'sent' ? 'sent' : ''}>
-      <Field label="Name" err={errs.name} ok={ok.name} id={`${p}e-name`}>
+      <Field label={t('Name')} err={errs.name} ok={ok.name} id={`${p}e-name`}>
         <input
           name="name"
           autoComplete="name"
@@ -262,13 +268,13 @@ export function Enquire({ email, replyTime, modal = false, onSent }: { email: st
           className={errs.name ? 'bad' : ''}
           onBlur={(e) => e.target.value && check('name', e.target.value)}
           onInput={(e) => {
-            const t = e.currentTarget
-            t.value = t.value.replace(/[\d!@#$%^&*_+=[\]{};:"\\|,<>/?~`]/g, '')
-            typed('name', t.value)
+            const el = e.currentTarget
+            el.value = el.value.replace(/[\d!@#$%^&*_+=[\]{};:"\\|,<>/?~`]/g, '')
+            typed('name', el.value)
           }}
         />
       </Field>
-      <Field label="Email" err={errs.email} ok={ok.email} id={`${p}e-email`}>
+      <Field label={t('Email')} err={errs.email} ok={ok.email} id={`${p}e-email`}>
         <input
           name="email"
           type="email"
@@ -289,9 +295,9 @@ export function Enquire({ email, replyTime, modal = false, onSent }: { email: st
       </Field>
       {/* a reply by WhatsApp, phone or Telegram needs a number; by email the number is a courtesy */}
       <Field
-        label={HOW[via] ? 'Phone' : <>Phone <Optional /></>}
+        label={HOW[via] ? t('Phone') : <>{t('Phone')}{' '}<Optional /></>}
         err={errs.phone}
-        hint={HOW[via] ? `With country code, so we can reply ${HOW[via]}.` : undefined}
+        hint={HOW[via]}
         ok={ok.phone}
         id={`${p}e-phone`}
       >
@@ -308,31 +314,32 @@ export function Enquire({ email, replyTime, modal = false, onSent }: { email: st
           className={errs.phone ? 'bad' : ''}
           onBlur={(e) => (e.target.value ? check('phone', e.target.value) : setOk((o) => ({ ...o, phone: false })))}
           onInput={(e) => {
-            const t = e.currentTarget
-            t.value = t.value.replace(/[^\d+\-\s()]/g, '')
-            typed('phone', t.value)
+            const el = e.currentTarget
+            el.value = el.value.replace(/[^\d+\-\s()]/g, '')
+            typed('phone', el.value)
           }}
         />
       </Field>
       <label className="fl sel">
         <select name="interest" value={interest} onChange={(e) => setInterest(e.target.value)}>
           {options.map((o) => (
-            <option key={o}>{o}</option>
+            <option key={o} value={o}>
+              {t(o)}
+            </option>
           ))}
         </select>
-        <span className="fl-t up">Interested in</span>
+        <span className="fl-t up">{t('Interested in')}</span>
         <span className="err" />
       </label>
       {residence ? (
-        <p className="chip-line">
-          Residence <b>{residence}</b>{' '}
-          <button type="button" onClick={() => setResidence('')} aria-label={`Remove residence ${residence}`}>
+        <p className="chip-line">{t('Residence')}{' '}<b>{residence}</b>{' '}
+          <button type="button" onClick={() => setResidence('')} aria-label={t('Remove residence {residence}', { residence })}>
             <Icon name="close" />
           </button>
         </p>
       ) : null}
       <fieldset>
-        <legend>Reply by</legend>
+        <legend>{t('Reply by')}</legend>
         <div className="via">
           {VIAS.map((v) => (
             <label key={v}>
@@ -347,7 +354,7 @@ export function Enquire({ email, replyTime, modal = false, onSent }: { email: st
                   if (errs.phone) setErrs((x) => ({ ...x, phone: '' }))
                 }}
               />
-              {v}
+              {t(v)}
             </label>
           ))}
         </div>
@@ -362,12 +369,11 @@ export function Enquire({ email, replyTime, modal = false, onSent }: { email: st
             sync()
           }}
         />
-        <span className="fl-t">
-          Message <Optional />
+        <span className="fl-t">{t('Message')}{' '}<Optional />
         </span>
       </label>
       {QUICK.length ? (
-        <div className="quick f" role="group" aria-label="Quick requests to add to your message">
+        <div className="quick f" role="group" aria-label={t('Quick requests to add to your message')}>
           {QUICK.map((q) => {
             const on = picked.includes(q.text)
             return (
@@ -392,9 +398,7 @@ export function Enquire({ email, replyTime, modal = false, onSent }: { email: st
           })}
         </div>
       ) : null}
-      <label className="hp" aria-hidden="true">
-        Website
-        <input name="website" tabIndex={-1} autoComplete="off" />
+      <label className="hp" aria-hidden="true">{t('Website')}<input name="website" tabIndex={-1} autoComplete="off" />
       </label>
       <label className={`consent${errs.consent ? ' bad' : ''}`}>
         <input
@@ -406,7 +410,10 @@ export function Enquire({ email, replyTime, modal = false, onSent }: { email: st
           onChange={() => errs.consent && setErrs((x) => ({ ...x, consent: '' }))}
         />
         <span>
-          I agree to the <a href="/privacy/">privacy policy</a> and to being contacted about my enquiry.
+          {/* the words between * * are the link */}
+          {t('I agree to the *privacy policy* and to being contacted about my enquiry.')
+            .split('*')
+            .map((w, i) => (i === 1 ? <a key={i} href={u('/privacy/')}>{w}</a> : w))}
         </span>
         <span className="err" id={`${p}e-consent`} role="alert">
           {errs.consent}
@@ -415,7 +422,7 @@ export function Enquire({ email, replyTime, modal = false, onSent }: { email: st
       <div className="send">
         <button type="submit" disabled={state === 'sending'} aria-busy={state === 'sending' ? true : undefined} className="ab ab--ink">
           <span className="ab-fill" aria-hidden="true" />
-          <span className="ab-t">{state === 'sending' ? 'Sending…' : 'Send enquiry'}</span>
+          <span className="ab-t">{state === 'sending' ? t('Sending…') : t('Send')}</span>
           <Door />
         </button>
         <span className="err" role="alert">
@@ -438,14 +445,14 @@ export function Enquire({ email, replyTime, modal = false, onSent }: { email: st
               <path className="ty-arch" d="M2,90 V32 A30,30 0 0 1 62,32 V90" pathLength="1" />
               <path className="ty-hz" d="M2,64 H62" pathLength="1" />
             </svg>
-            <h3>{who ? `Thank you, ${who}.` : 'Thank you.'} We have your enquiry.</h3>
+            <h3>{who ? t('Thank you, {name}. We have your message.', { name: who }) : t('Thank you. We have your message.')}</h3>
             <ol className="ty-next">
               <li>{replyTime}</li>
-              <li>We send you the plans and the payment schedule.</li>
-              <li>We arrange a viewing on site, at our office or by video call.</li>
+              <li>{t('We send you the plans and the payment terms.')}</li>
+              <li>{t('We arrange a viewing on site, at our office or by video call.')}</li>
             </ol>
             <button type="button" className="lnk" onClick={() => setState('idle')}>
-              <span className="lt">Send another</span> <Ar />
+              <span className="lt">{t('Send another message')}</span> <Ar />
             </button>
           </>
         )}
@@ -461,12 +468,9 @@ export function EnquireSection({ email, replyTime }: { email: string; replyTime:
       <div className="enq-in">
         <div className="enq">
           <div>
-            <h2 id="enq-h">Talk to us.</h2>
-            <p className="soft" style={{ marginTop: 20 }}>
-              Tell us how you&apos;d like to hear back. {replyTime}
-            </p>
-            <p className="cap">
-              Or email{' '}
+            <h2 id="enq-h">{t('Talk to us.')}</h2>
+            <p className="soft" style={{ marginTop: 20 }}>{t('A question is enough. You don’t have to be ready to buy. {replyTime}', { replyTime })}</p>
+            <p className="cap">{t('Or email')}{' '}
               <a href={`mailto:${email}`} className="ul">
                 {email}
               </a>
@@ -550,14 +554,12 @@ export function EnquireModal({ email, replyTime }: { email: string; replyTime: s
       <div className="emod-over" onClick={close} />
       <div className="emod-card" data-lenis-prevent="">
         <div className="emod-top">
-          <p className="cap">Enquiry</p>
+          <p className="cap">{t('Enquiry')}</p>
           <button type="button" className="emod-x" onClick={close} data-roll="">
-            <span className="lt">Close</span>
+            <span className="lt">{t('Close')}</span>
           </button>
         </div>
-        <h2 id="emod-t">
-          Talk to <em>us.</em>
-        </h2>
+        <h2 id="emod-t"><Italic text={t('Talk to *us.*')} /></h2>
         <p className="soft">{replyTime}</p>
         <Enquire email={email} replyTime={replyTime} modal />
       </div>
