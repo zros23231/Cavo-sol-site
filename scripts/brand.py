@@ -4,7 +4,7 @@
     python3 scripts/brand.py [pack folder]
 
 The pack (default: the project's logo/wordmark/cavo-sol-pack, chosen by the owner 2026-12-17)
-holds emblem.svg (sun with rays over flowing waves in a circle), seal.svg (the emblem with
+holds emblem.svg, wordmark-parts.json (the current CAVO SOL wordmark, sun as the O), (sun with rays over flowing waves in a circle), seal.svg (the emblem with
 CAVO SOL above and LIMASSOL · CYPRUS below, between two rings) and wordmark.svg (thin CAVO in
 ink and the script Sol in sun orange, as outlines).
 
@@ -86,7 +86,41 @@ def seal() -> tuple[str, float]:
     return out, rO
 
 
+def word_parts(j: dict) -> tuple[str, list[float]]:
+    """2026-12-27 wordmark (owner's pick U4): thin CAVO, then SOL with the emblem as its O. Read from
+    wordmark-parts.json: CAVO, S and L as outlines; the sun as stroke paths in emblem units placed by cx, cy, k."""
+    cs = parse(j['cavo'])
+    # CAVO's letters: outlines whose x ranges overlap belong to one letter
+    spans = sorted((bbox(c)[0], bbox(c)[1], c) for c in cs)
+    groups: list[list] = []
+    for x0, x1, c in spans:
+        if groups and x0 < groups[-1][0][1]:
+            groups[-1][0][1] = max(groups[-1][0][1], x1)
+            groups[-1][1].append(c)
+        else:
+            groups.append([[x0, x1], [c]])
+    assert len(groups) == 4, len(groups)
+    g = ''.join(f'<path class="w-c w-{n}" d="{"".join(emit(c) for c in grp[1])}"/>' for n, grp in zip('cavo', groups))
+    sun = j['sun']
+    k = sun['k']
+    strokes = ''.join(f'<path d="{d.replace(",", " ")}"/>' for d in sun['strokes'])
+    g += f'<path class="w-s w-s" d="{"".join(emit(c) for c in parse(j["s"]))}"/>'
+    g += (f'<g class="w-s w-sun" transform="translate({sun["cx"]:.2f} {sun["cy"]:.2f}) scale({k:.4f})">'
+          f'<path class="w-ring" d="{sun["ring"].replace(",", " ")}"/>{strokes}</g>')
+    g += f'<path class="w-s w-l" d="{"".join(emit(c) for c in parse(j["l"]))}"/>'
+    xs, ys = [], []
+    for c in cs + parse(j['s']) + parse(j['l']):
+        b = bbox(c)
+        xs += [b[0], b[1]]
+        ys += [b[2], b[3]]
+    xs += [sun['cx'] - 50 * k, sun['cx'] + 50 * k]
+    ys += [sun['cy'] - 50 * k, sun['cy'] + 50 * k]
+    return g, [min(xs), min(ys), max(xs) - min(xs), max(ys) - min(ys)]
+
+
 def word() -> tuple[str, list[float]]:
+    if (PACK / 'wordmark-parts.json').exists():
+        return word_parts(json.loads((PACK / 'wordmark-parts.json').read_text()))
     s = (PACK / 'wordmark.svg').read_text()
     (cx, cd), (sx, sd) = [(float(a), d) for a, b, d, f in re.findall(r'<path transform="translate\(([-\d.]+),([-\d.]+)\)" d="([^"]+)" fill="([^"]+)"/>', s)]
     # group outlines into letters: an outline inside another one (a counter) belongs to it
