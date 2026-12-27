@@ -52,7 +52,7 @@ html[lang=el] :is(.bigt,.ptitle){line-height:1.1}
 /* one long word on a line of its own: small enough to stay whole */
 html:is([lang=el],[lang=ru]) .arw-t{font-size:clamp(44px,6.4vw,112px);line-height:1.04}
 html[lang=ru] .ptitle{font-size:clamp(40px,8vw,136px)}
-@media(max-width:700px){html:is([lang=el],[lang=ru]) .arw-t{font-size:13vw}html[lang=ru] .ptitle--long{font-size:10.4vw}}
+@media(max-width:700px){html:is([lang=el],[lang=ru]) .arw-t{font-size:13vw}html[lang=ru] .ptitle--long{font-size:8.2vw}}
 @media(min-width:701px){html[lang=ru] .ptitle--long{font-size:clamp(52px,7vw,120px)}}
 /* longer headlines turn onto a second line before they reach the branch in the corner */
 @media(min-width:701px){html:is([lang=el],[lang=ru]) .phero .ptitle:not(.ptitle--long,.post-t){max-width:min(11.5em,72vw)}}
