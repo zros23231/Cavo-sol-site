@@ -31,6 +31,28 @@ type S = {
   reduce: boolean
   fine: boolean
   G: typeof gsap | null
+  /** this page was reached with the browser's Back or Forward button */
+  pop: boolean
+  /** the address the visitor is reading now, for remembering how far down they were */
+  here: string
+}
+
+// how far down each page was when the visitor left it, so Back returns them to the same spot
+const SPOTS = 'cs-spots'
+const spots = (): Record<string, number> => {
+  try {
+    return JSON.parse(sessionStorage.getItem(SPOTS) || '{}') || {}
+  } catch {
+    return {}
+  }
+}
+const keepSpot = (key: string, y: number) => {
+  if (!key) return
+  try {
+    const m = spots()
+    m[key] = Math.round(y)
+    sessionStorage.setItem(SPOTS, JSON.stringify(m))
+  } catch {}
 }
 
 export function Motion({ places = {} }: { places?: Record<string, string> }) {
@@ -47,6 +69,8 @@ export function Motion({ places = {} }: { places?: Record<string, string> }) {
     reduce: false,
     fine: false,
     G: null,
+    pop: false,
+    here: '',
   })
   const first = useRef(true)
 
@@ -93,9 +117,31 @@ export function Motion({ places = {} }: { places?: Record<string, string> }) {
       const enq = document.getElementById('enquire')
       const byForm = enq ? enq.getBoundingClientRect().top < innerHeight * 0.92 : false
       document.documentElement.classList.toggle('bvp-on', y > innerHeight * 0.75 && !byForm)
+      // phones: the booking bar leaves too, the form's own Send button is the next step there
+      document.documentElement.classList.toggle('by-form', byForm)
     }
     on(window, 'scroll', onScroll, { passive: true })
     onScroll()
+
+    // Back and Forward return to where the visitor was on that page, not to its top
+    // (inside the site only: after a full load or a reload the browser's own memory still does the job)
+    st.here = location.pathname + location.search
+    on(window, 'popstate', () => {
+      // the address has already changed; the page on screen is still the one being left
+      if (norm(location.pathname) === norm(st.here.split('?')[0])) return
+      // `last` is the page's own last scroll position: some browsers begin their own restoring before this runs
+      keepSpot(st.here, last)
+      st.pop = true
+      // Hand the page back as React made it before React swaps it: pinned and split elements have been
+      // re-parented by the motion layer, and removing them in that state stops the next page from loading.
+      const main = document.getElementById('main')
+      if (main && st.ctx) {
+        main.style.visibility = 'hidden'
+        setTimeout(() => (main.style.visibility = ''), 1500)
+      }
+      st.ctx?.revert()
+      st.ctx = null
+    })
 
     // menu
     const menu = $('menu')!,
@@ -210,20 +256,41 @@ export function Motion({ places = {} }: { places?: Record<string, string> }) {
         const t = (e.target as Element).closest<HTMLElement>(sel)
         if (t) {
           cur.textContent = t.dataset.cur || (t.closest('.feat') ? 'View' : 'Scroll')
-          gsap.to(cur, { scale: 1, opacity: 1, duration: 0.4, ease: EO })
+          gsap.to(cur, { scale: 1, opacity: 1, duration: 0.4, ease: EO, overwrite: 'auto' })
         }
         const r = (e.target as Element).closest<HTMLElement>('a[data-hov]')
         if (r?.dataset.hov) {
           setHov(r.dataset.hov)
-          gsap.to(hov, { opacity: 1, scale: 1, duration: 0.5, ease: EO })
+          gsap.to(hov, { opacity: 1, scale: 1, duration: 0.5, ease: EO, overwrite: 'auto' })
         }
       }) as EventListener)
       on(document, 'pointerout', ((e: PointerEvent) => {
         const t = (e.target as Element).closest(sel)
-        if (t && !t.contains(e.relatedTarget as Node)) gsap.to(cur, { scale: 0, opacity: 0, duration: 0.3 })
+        // overwrite: a quick pass of the pointer used to let the slower "show" finish after the "hide",
+        // which left the label and the picture on screen for good
+        if (t && !t.contains(e.relatedTarget as Node)) gsap.to(cur, { scale: 0, opacity: 0, duration: 0.3, overwrite: 'auto' })
         const r = (e.target as Element).closest('a[data-hov]')
-        if (r && !r.contains(e.relatedTarget as Node)) gsap.to(hov, { opacity: 0, scale: 0.8, duration: 0.3 })
+        if (r && !r.contains(e.relatedTarget as Node)) gsap.to(hov, { opacity: 0, scale: 0.8, duration: 0.3, overwrite: 'auto' })
       }) as EventListener)
+      // a row that vanishes under a still pointer (a page change, a filter) sends no pointerout: look at what is
+      // really under the pointer when a page arrives and when scrolling stops, and hide what no longer belongs
+      let px = -1,
+        py = -1,
+        settleT: ReturnType<typeof setTimeout> | undefined
+      on(window, 'pointermove', ((e: PointerEvent) => {
+        px = e.clientX
+        py = e.clientY
+      }) as EventListener)
+      const settle = () => {
+        const el = px < 0 ? null : document.elementFromPoint(px, py)
+        if (!el?.closest(sel)) gsap.to(cur, { scale: 0, opacity: 0, duration: 0.3, overwrite: 'auto' })
+        if (!el?.closest('a[data-hov]')) gsap.to(hov, { opacity: 0, scale: 0.8, duration: 0.3, overwrite: 'auto' })
+      }
+      on(document, 'cs:page', settle)
+      on(window, 'scroll', () => {
+        clearTimeout(settleT)
+        settleT = setTimeout(settle, 160)
+      }, { passive: true })
     }
     if (G) offs.push(era.once(st.lenis))
     // sheet close for picture pins on phones
@@ -547,7 +614,10 @@ export function Motion({ places = {} }: { places?: Record<string, string> }) {
       return
     }
     // arrived through the wipe, or the browser's back and forward buttons
-    scrollTop(true)
+    const back = st.pop && !st.navTo
+    st.pop = false
+    st.here = location.pathname + location.search
+    if (!back) scrollTop(true)
     requestAnimationFrame(() => {
       // the logo in the wipe finishes drawing (about 0.9 s) before the wipe lifts and the page starts its entrance
       const wait = st.navTo && st.G && st.drawn ? Math.max(0, 0.9 - (performance.now() - st.drawn) / 1000) : 0
@@ -556,7 +626,18 @@ export function Motion({ places = {} }: { places?: Record<string, string> }) {
       else arrive()
     })
     function arrive() {
+      if (back) document.getElementById('main')!.style.visibility = ''
       build()
+      if (back) {
+        // the page is laid out again (pinned sections change its height), then put back where it was left
+        const y = spots()[st.here] ?? 0
+        ScrollTrigger.refresh()
+        // Lenis measures the page a moment later on its own; without this a long page came back cut short
+        st.lenis?.resize()
+        if (st.lenis) st.lenis.scrollTo(y, { immediate: true, force: true })
+        else window.scrollTo(0, y)
+        ScrollTrigger.update()
+      }
       const hash = st.hash
       st.hash = null
       const w = document.getElementById('wipe')!
@@ -607,10 +688,14 @@ export function Motion({ places = {} }: { places?: Record<string, string> }) {
     }
     st.busy = true
     st.hash = hash
+    // where the visitor is now, read before the motion layer hands the page back (that changes its height)
+    const left = scrollY
     const nav = () => {
       st.ctx?.revert()
       st.ctx = null
       st.navTo = href
+      st.pop = false
+      keepSpot(location.pathname + location.search, left)
       router.push(href, { scroll: false })
       // if the page never arrives, fall back to a normal load
       const target = norm(href.split('?')[0])

@@ -1,6 +1,7 @@
 import { STATUS, floorWord, priceText, type Home } from '@/lib/content'
 
 import { SaveButton } from './Residences'
+import { SeenMark } from './Seen'
 import { Ar, Icon } from './icons'
 import { srcSet } from '@/lib/img'
 
@@ -17,6 +18,7 @@ export function ResidenceCard({ h, i = 0, save = false, project = false }: { h: 
           <span className="rc-st">
             <i />
             <span data-st-text="">{STATUS[h.status]}</span>
+            <SeenMark id={h.id} />
           </span>
         </span>
         {/* the plan sits in an arch window; on hover the mood picture rises over it */}

@@ -433,7 +433,7 @@ export function page(root: HTMLElement, lenis: Lenis | null) {
     if (clipT) tl.fromTo(clipT, { scale: 1, borderRadius: 0 }, { scale: isDesk ? 0.86 : 0.94, borderRadius: isDesk ? 28 : 18, transformOrigin: '50% 0%', ease: 'none' }, 0)
     if (inner) tl.fromTo(inner, { opacity: 0, scale: 0.9 }, { opacity: 1, scale: 1, ease: 'none' }, 0)
     const sd = document.getElementById('sdown')
-    if (sd) gsap.fromTo(sd, { opacity: 1 }, { opacity: 0, ease: 'none', scrollTrigger: { trigger: foot, start: 'top bottom', end: 'top 60%', scrub: true } })
+    if (sd) gsap.fromTo(sd, { autoAlpha: 1 }, { autoAlpha: 0, ease: 'none', scrollTrigger: { trigger: foot, start: 'top bottom', end: 'top 60%', scrub: true } })
   }
 
   // 11. video plays only while on screen
@@ -854,6 +854,8 @@ function theme(root: HTMLElement) {
     for (const s of secs) {
       ScrollTrigger.create({
         trigger: s,
+        // worked out after every pinned section has made its room, or the colours run early below a pin
+        refreshPriority: -1,
         start: () => `top top+=${y()}`,
         end: () => `bottom top+=${y()}`,
         onEnter: () => apply(s.dataset.bg!),
@@ -1092,42 +1094,125 @@ export function once(lenis: Lenis | null) {
     })
   }
 
-  // scroll rail: the sun is the thumb, its number is how far down you are; drag or click to travel
+  // the lift: the rail is its shaft, every section of the page is a floor (roof at the top, ground at the foot)
+  // and the arch cabin rides between them; drag it or click the shaft to travel, or call it a floor at a time
   const rail = document.getElementById('rail')
   if (rail && lenis) {
-    const lab = rail.querySelector('.rail-n')!
+    const lab = rail.querySelector<HTMLElement>('.rail-n b')!
+    const shaft = rail.querySelector<HTMLElement>('.rail-fl')!
+    const cue = document.getElementById('sdown')
+    const pocket = document.getElementById('liftm')
+    const root = document.documentElement
+    const roof = rail.dataset.roof || 'R'
+    const ground = rail.dataset.ground || 'G'
+    let floors: number[] = [0]
+    let marks: HTMLElement[] = []
+    let at = -1
+    let dir = 0
     let liveT: ReturnType<typeof setTimeout> | undefined
-    const upd = () => {
-      const max = document.documentElement.scrollHeight - innerHeight
-      const p = max > 0 ? Math.min(1, Math.max(0, scrollY / max)) : 0
+    const max = () => Math.max(0, root.scrollHeight - innerHeight)
+    const name = (i: number) => (i <= 0 ? roof : i >= floors.length - 1 ? ground : String(floors.length - 1 - i))
+    // where each floor starts: the top of every coloured section, the enquiry band and the footer
+    const plan = () => {
+      const m = max()
+      const tops = [...document.querySelectorAll<HTMLElement>('#main [data-bg], #enquire[data-bg], footer[data-bg]')]
+        .map((el) => {
+          const box = el.parentElement?.classList.contains('pin-spacer') ? el.parentElement : el
+          return Math.min(m, Math.max(0, box.getBoundingClientRect().top + scrollY))
+        })
+        .sort((a, b) => a - b)
+      floors = [0]
+      for (const y of tops) if (y - floors[floors.length - 1] > innerHeight * 0.6) floors.push(y)
+      if (m > innerHeight * 0.6 && m - floors[floors.length - 1] > 4) {
+        if (m - floors[floors.length - 1] > innerHeight * 0.6) floors.push(m)
+        else floors[floors.length - 1] = m
+      }
+      shaft.textContent = ''
+      marks = floors.map((y) => {
+        const i = document.createElement('i')
+        i.style.top = `${m ? (y / m) * 100 : 0}%`
+        shaft.append(i)
+        return i
+      })
+      at = -1
+      upd(false)
+    }
+    const upd = (moving = true) => {
+      const m = max()
+      const p = m > 0 ? Math.min(1, Math.max(0, scrollY / m)) : 0
       rail.style.setProperty('--p', String(p))
-      lab.textContent = String(Math.round(p * 100)).padStart(2, '0')
-      // the number shows while the page moves, then fades so it never sits over a headline
+      let f = 0
+      for (let i = 0; i < floors.length; i++) if (floors[i] <= scrollY + innerHeight * 0.4) f = i
+      if (m > 0 && scrollY >= m - 2) f = floors.length - 1
+      if (f !== at) {
+        marks[at]?.classList.remove('on')
+        marks[f]?.classList.add('on')
+        at = f
+        const n = name(f)
+        lab.textContent = n
+        const pb = pocket?.querySelector('b')
+        if (pb) pb.textContent = n
+      }
+      const up = cue?.querySelector<HTMLButtonElement>('[data-lift=up]')
+      const down = cue?.querySelector<HTMLButtonElement>('[data-lift=down]')
+      if (up) up.disabled = scrollY < 4
+      if (down) down.disabled = scrollY > m - 4
+      if (!moving) return
+      // the doors close and the floor shows while the page moves, then the doors open on the floor it stopped at
       rail.classList.add('live')
       clearTimeout(liveT)
-      liveT = setTimeout(() => rail.classList.remove('live'), 900)
+      liveT = setTimeout(() => {
+        rail.classList.remove('live')
+        dir = 0
+        delete root.dataset.lift
+      }, 700)
     }
-    lenis.on('scroll', upd)
-    addEventListener('resize', upd)
-    upd()
+    lenis.on('scroll', ({ velocity }: { velocity: number }) => {
+      const d = velocity > 0.02 ? 1 : velocity < -0.02 ? -1 : dir
+      if (d !== dir) {
+        dir = d
+        if (d) root.dataset.lift = d > 0 ? 'down' : 'up'
+      }
+      upd()
+      // the pocket lift (phones) shows on the way back up, once there is somewhere to go back to
+      if (pocket) pocket.classList.toggle('on', dir < 0 && scrollY > innerHeight * 1.5)
+    })
+    addEventListener('resize', () => upd(false))
+    ScrollTrigger.addEventListener('refresh', plan)
+    offs.push(() => ScrollTrigger.removeEventListener('refresh', plan))
+    plan()
     const thumb = rail.querySelector<HTMLElement>('.rail-t')!
     let drag = false
     const to = (y: number, dur: number) => {
       const r = rail.getBoundingClientRect()
       const p = Math.max(0, Math.min(1, (y - r.top) / r.height))
-      lenis.scrollTo(p * (document.documentElement.scrollHeight - innerHeight), { duration: dur })
+      lenis.scrollTo(p * max(), { duration: dur })
     }
     thumb.addEventListener('pointerdown', (e) => {
       drag = true
       thumb.setPointerCapture(e.pointerId)
-      document.documentElement.classList.add('grabbing')
+      root.classList.add('grabbing')
     })
     thumb.addEventListener('pointermove', (e) => drag && to(e.clientY, 1.6))
     thumb.addEventListener('pointerup', () => {
       drag = false
-      document.documentElement.classList.remove('grabbing')
+      root.classList.remove('grabbing')
     })
     rail.querySelector('.rail-hit')?.addEventListener('click', (e) => to((e as MouseEvent).clientY, 2.4))
+    // call buttons: one floor up, one floor down
+    cue?.addEventListener('click', (e) => {
+      const b = (e.target as Element).closest<HTMLElement>('[data-lift]')
+      if (!b) return
+      const y =
+        b.dataset.lift === 'up'
+          ? [...floors].reverse().find((v) => v < scrollY - 8) ?? 0
+          : floors.find((v) => v > scrollY + 8) ?? max()
+      lenis.scrollTo(y, { duration: 1.5 })
+    })
+    pocket?.addEventListener('click', () => {
+      pocket.classList.add('go')
+      lenis.scrollTo(0, { duration: 1.6, onComplete: () => pocket.classList.remove('go', 'on') })
+    })
   }
 
   // menu links roll letter by letter into an italic copy, as on Era

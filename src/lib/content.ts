@@ -184,6 +184,14 @@ export type Settings = {
   music?: { label: string; note?: string; tracks: Track[] }
   /** false until launch: every page says noindex */
   indexing?: boolean
+  /** Said with the Cyprus hour in the footer and the menu. */
+  greetings?: { morning: string; evening: string; night: string }
+  /** Words of the scroll lift: its two call buttons, the top and bottom floor letters, the back-to-top label. */
+  lift?: { down: string; up: string; roof: string; ground: string; top: string }
+  /** The browser tab's title while the visitor is on another tab. */
+  away?: string
+  /** One-tap sentences in the enquiry form. */
+  quick?: { label: string; text: string }[]
 }
 export type Track = {
   title: string

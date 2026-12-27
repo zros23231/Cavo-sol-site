@@ -30,6 +30,38 @@
     "contact": "/media/mood/02-hero-dusk.webp"
   },
   "_menuNote": "menuPictures: the picture shown in the menu's arch when a link is hovered. The featured project uses its own card image.",
+  "_playNote": "Small words of the playful details. greetings: said with the Cyprus hour in the footer and menu. lift: the scroll rail is a lift (roof at the top of a page, ground at the foot), its call buttons say down/up, top is the back-to-top button's label. away: the browser tab's title while a visitor is on another tab. quick: one-tap sentences in the enquiry form.",
+  "greetings": {
+    "morning": "Kalimera",
+    "evening": "Kalispera",
+    "night": "Kalinixta"
+  },
+  "lift": {
+    "down": "Going down",
+    "up": "Going up",
+    "roof": "R",
+    "ground": "G",
+    "top": "Back up to the top"
+  },
+  "away": "Siga siga. We will wait.",
+  "quick": [
+    {
+      "label": "Send me the plans",
+      "text": "Please send me the floor plans."
+    },
+    {
+      "label": "A video call",
+      "text": "I would like a video call."
+    },
+    {
+      "label": "The payment plan",
+      "text": "Please tell me more about the payment plan."
+    },
+    {
+      "label": "A viewing on site",
+      "text": "I would like to visit the site."
+    }
+  ],
   "music": {
     "_note": "Hover the seal to pick a song. Each song plays through Spotify: paste a Spotify song link (in Spotify: Share > Copy song link) into spotify. A licensed file of our own can go in src instead. Songs with neither are hidden.",
     "label": "Sounds of summer",

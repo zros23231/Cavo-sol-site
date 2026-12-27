@@ -6,6 +6,7 @@ import { FloorKey } from '@/components/FloorKey'
 import { Arrow, Crumb, Ph } from '@/components/bits'
 import { ResidenceCard } from '@/components/ResidenceCard'
 import { PlanViewer, SaveButton, type Shot } from '@/components/Residences'
+import { MarkSeen } from '@/components/Seen'
 import {
   CGI,
   STATUS,
@@ -168,6 +169,7 @@ export default async function ResidencePage({ params }: Props) {
               </div>
             ))}
           </dl>
+          <MarkSeen id={h.id} />
           <div className="rz-acts">
             <Prefill className="ab ab--ink rz-cta" project={p.name} residence={h.code} msg={msg}>
               <span className="ab-fill" aria-hidden="true" />
@@ -175,6 +177,16 @@ export default async function ResidencePage({ params }: Props) {
               <Door name="calendar" />
             </Prefill>
             <SaveButton id={h.id} label={`residence ${h.code}`} big />
+            <button
+              type="button"
+              className="sharebtn"
+              data-share=""
+              data-share-title={`Residence ${h.code}, ${p.name}`}
+              data-share-text={`Residence ${h.code} at ${p.name} by Cavo Sol`}
+            >
+              <Icon name="share" />
+              Share this residence
+            </button>
           </div>
           {p.twin?.enabled && stegaTwin(p.slug) ? (
             <p className="rz-3d">

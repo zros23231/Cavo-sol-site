@@ -4,6 +4,7 @@ import type { ReactNode } from 'react'
 
 import { Footer, Header, Rail, Tips } from '@/components/Chrome'
 import { Icon } from '@/components/icons'
+import { Details } from '@/components/Details'
 import { EnquireModal, EnquireSection } from '@/components/Enquire'
 import { LiveHomes } from '@/components/LiveHomes'
 import { Motion } from '@/components/Motion'
@@ -13,6 +14,7 @@ import { indexing } from '@/lib/seo'
 
 import './site.css'
 import './more.css'
+import './details.css'
 import { Ld, siteLd } from '@/components/Ld'
 
 const display = Italiana({
@@ -187,6 +189,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
           </div>
         </aside>
         <Motion places={places} />
+        <Details away={settings.away ? `${settings.away} · ${settings.company}` : undefined} />
         <LiveHomes />
         <noscript>
           <style>{`.loader,.rail,.sdown{display:none}`}</style>

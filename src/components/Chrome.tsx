@@ -5,6 +5,8 @@ import { Sound } from './Sound'
 import { StegaMark } from './StegaMark'
 import { Icon } from './icons'
 import { small } from '@/lib/img'
+import { HeartMark } from './Details'
+import { CyprusNow } from './CyprusNow'
 
 const nav = () => {
   const main = announcedProjects[0]
@@ -82,6 +84,13 @@ export function Header() {
               </a>
             ) : null}
             <span className="hr-sub">
+              {homes.length ? (
+                <a className="hsaved" href="/residences/?saved=1" data-roll="" data-saved="" hidden>
+                  <HeartMark />
+                  <span className="lt">Saved</span>
+                  <b data-saved-n="">0</b>
+                </a>
+              ) : null}
               <a className="henq" href="#enquire" data-roll="">
                 <span className="lt">Book a viewing</span>
               </a>
@@ -159,8 +168,14 @@ export function Header() {
           </div>
         </div>
         <div className="bot cap">
-          <span>{settings.city}</span>
+          <CyprusNow mode="menu" city={settings.city} greetings={settings.greetings} />
           <a href={`mailto:${settings.email}`}>{settings.email}</a>
+          {homes.length ? (
+            <a className="msaved" href="/residences/?saved=1" data-saved="" hidden>
+              <HeartMark />
+              Saved residences <b data-saved-n="">0</b>
+            </a>
+          ) : null}
           <a href="#enquire">Enquire <Icon name="arrow" /></a>
         </div>
       </div>
@@ -168,25 +183,59 @@ export function Header() {
   )
 }
 
-/** Fixed chrome: the scroll rail with the sun as its thumb, and the scroll cue. */
+/** Up or down arrow of the lift's call buttons. */
+function Tri({ up }: { up?: boolean }) {
+  return (
+    <svg viewBox="0 0 10 8" width="10" height="8" aria-hidden="true" focusable="false">
+      <path d={up ? 'M5 1 9 7H1z' : 'M5 7 1 1h8z'} />
+    </svg>
+  )
+}
+
+/**
+ * Fixed chrome: the page is a building and the scroll rail is its lift. The roof is the top of the page, the
+ * ground floor is its foot, every section is a floor with a tick on the shaft, and the cabin is an arch door
+ * with the sun inside. Its doors close while the page moves and open when it stops. The scroll cue is the
+ * lift's call plate (one floor up, one floor down); phones get a small arch button that rides back to the top.
+ */
 export function Rail() {
+  const lift = settings.lift ?? { down: 'Going down', up: 'Going up', roof: 'R', ground: 'G', top: 'Back up to the top' }
   return (
     <>
-      <div className="rail" id="rail" data-theme="" aria-hidden="true">
+      <div className="rail" id="rail" data-theme="" data-roof={lift.roof} data-ground={lift.ground} aria-hidden="true">
         <span className="rail-hit" />
         <span className="rail-a" />
         <span className="rail-b" />
+        <span className="rail-fl" />
         <span className="rail-t">
-          <i className="disc" />
-          <span className="rail-n">00</span>
+          <span className="cab">
+            <i className="disc" />
+          </span>
+          <span className="rail-n">
+            <Tri up />
+            <b>{lift.roof}</b>
+            <Tri />
+          </span>
         </span>
       </div>
       <div className="sdown" id="sdown" data-theme="" aria-hidden="true">
-        <span className="sd-l">
-          <i />
+        <span className="call">
+          <button type="button" tabIndex={-1} data-lift="up" disabled>
+            <Tri up />
+          </button>
+          <button type="button" tabIndex={-1} data-lift="down">
+            <Tri />
+          </button>
         </span>
-        <span>Scroll</span>
+        <span className="call-l">
+          <span data-d="down">{lift.down}</span>
+          <span data-d="up">{lift.up}</span>
+        </span>
       </div>
+      <button type="button" className="liftm" id="liftm" aria-label={lift.top}>
+        <Tri up />
+        <b aria-hidden="true">{lift.roof}</b>
+      </button>
     </>
   )
 }
@@ -315,7 +364,8 @@ export function Footer() {
             <Giant className="fwm" label={null} />
             <p className="fb-sub">
               <span>Residences facing the sun</span>
-              <span>{settings.city}</span>
+              {/* the hour in Cyprus right now: a buyer abroad sees at a glance whether the office is awake */}
+              <CyprusNow mode="footer" city={settings.city} greetings={settings.greetings} />
             </p>
           </div>
         </div>
@@ -330,9 +380,11 @@ export function Footer() {
             <span>Technology partner</span>
             <StegaMark label="" height={14} />
           </span>
-          <a href="#top" className="totop seal" aria-label="Cavo Sol Developments · Cyprus · back to top">
+          <a href="#top" className="totop seal" aria-label="Cavo Sol Developments · Cyprus · back to top" data-tip={settings.lift?.up ?? 'Going up'} data-tip-up="">
             <Badge uid="fcirc">
-              <span className="seal-up">↑</span>
+              <span className="seal-up">
+                <Tri up />
+              </span>
             </Badge>
           </a>
         </div>
