@@ -2,8 +2,8 @@
 
 // Residences: the filterable grid (with story cards between the homes), the save
 // button, and the plan viewer that opens a full-screen picture viewer with zoom.
-import { Door } from './Door'
-import { HomeDoor } from './HomeDoor'
+import { FrontDoor, HOUSE_DOOR } from './FrontDoor'
+import { Knocker } from './Knocker'
 import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
 import { toast } from './Details'
 import { SeenMark } from './Seen'
@@ -11,6 +11,10 @@ import { Ar, Icon } from './icons'
 import { srcSet } from '@/lib/img'
 import { bedsArea } from '@/lib/content'
 import { DIR, RTL, source, t, u } from '@/lib/i18n'
+import { HOME_THINGS } from '@/lib/homeThings'
+import type { Walk } from '@/lib/content'
+import { RoomWalk } from './RoomWalk'
+import { HomeThing } from './HomeThing'
 
 export type Card = {
   id: string
@@ -40,6 +44,8 @@ export type Story = {
   href: string
   link: string
   image?: string | null
+  /** a real thing, cut out, that stands in the card and out of its edge */
+  art?: { src: string; w: number; h: number }
   caption?: string
 }
 
@@ -352,13 +358,13 @@ export function ResidenceGrid({
             it.t === 'c' ? (
               <li
                 className="rc"
+                data-ground={HOME_THINGS[it.c.code]?.ground}
                 key={it.c.id}
                 style={{ ['--i' as string]: n }}
                 data-st={it.c.status}
               >
                 <a href={u(`/residences/${it.c.id}/`)} className="rc-a">
-                  <span className={`rc-top${it.c.door ? ' rc-top--d' : ''}`}>
-                    <HomeDoor door={it.c.door} />
+                  <span className="rc-top">
                     <span className="rc-no">
                       <small>{t('No.')}</small>
                       {it.c.code}
@@ -370,30 +376,15 @@ export function ResidenceGrid({
                     </span>
                   </span>
                   <span className="rc-plan" aria-hidden="true">
-                    <span className="rc-arch">
+                    <FrontDoor door={it.c.door} className="rc-arch rc-door">
                       {/* eslint-disable-next-line @next/next/no-img-element */}
-                      {it.c.plan ? (
-                        <img
-                          className="rc-pl"
-                          src={it.c.plan}
-                          alt=""
-                          loading="lazy"
-                          decoding="async"
-                        />
-                      ) : null}
-                      {/* eslint-disable-next-line @next/next/no-img-element */}
+                      {it.c.plan ? <img className="rc-pl" src={it.c.plan} alt="" loading="lazy" decoding="async" /> : null}
                       {it.c.mood ? (
-                        <img
-                          className="rc-mood"
-                          src={it.c.mood}
-                          srcSet={srcSet(it.c.mood)}
-                          sizes="(max-width: 700px) 92vw, 30vw"
-                          alt=""
-                          loading="lazy"
-                          decoding="async"
-                        />
+                        // eslint-disable-next-line @next/next/no-img-element
+                        <img className="rc-mood" src={it.c.mood} srcSet={srcSet(it.c.mood)} sizes="(max-width: 700px) 92vw, 30vw" alt="" loading="lazy" decoding="async" />
                       ) : null}
-                    </span>
+                    </FrontDoor>
+                    <HomeThing code={it.c.code} cls="rc-th" sizes="(max-width: 700px) 60vw, 20vw" />
                   </span>
                   <span className="rc-meta">
                     <b>{bedsArea(it.c.beds, it.c.area)}</b>
@@ -404,7 +395,7 @@ export function ResidenceGrid({
                   <span className="rc-foot">
                     <span>
                       {it.c.projectName}{RTL ? '،' : ','} {it.c.layoutName}
-                      {it.c.balcony ? ` · ${t('{area} m² balconies', { area: it.c.balcony })}` : ''}
+                      {it.c.balcony ? ` · ${t('{area} m² balconies', { area: it.c.balcony }).replace(' m²', '\u00a0m²')}` : ''}
                     </span>
                     <span>{it.c.price}</span>
                   </span>
@@ -421,7 +412,7 @@ export function ResidenceGrid({
               >
                 <a href={it.s.href}>
                   {it.s.kind === 'pic' ? (
-                    <span className="rs-pic">
+                    <span className="rs-win">
                       {/* eslint-disable-next-line @next/next/no-img-element */}
                       {it.s.image ? <img src={it.s.image} alt="" loading="lazy" /> : null}
                     </span>
@@ -429,6 +420,11 @@ export function ResidenceGrid({
                   {it.s.big ? <span className="rs-big">{it.s.big}</span> : null}
                   <span className="rs-t">{it.s.title}</span>
                   {it.s.text ? <span className="rs-x">{it.s.text}</span> : null}
+                  {it.s.kind === 'sun' ? <Knocker className="rs-kn" large /> : null}
+                  {it.s.art ? (
+                    // eslint-disable-next-line @next/next/no-img-element
+                    <img className="rs-art" src={it.s.art.src} width={it.s.art.w} height={it.s.art.h} alt="" loading="lazy" draggable={false} />
+                  ) : null}
                   <span className="rs-l">
                     <span className="lt">{it.s.link}</span> <Ar />
                   </span>
@@ -440,7 +436,7 @@ export function ResidenceGrid({
       ) : (
         <div className="rempty g">
           <span className="rempty-d">
-            <Door half />
+            <FrontDoor door={{ ...HOUSE_DOOR, stand: 'half' }} leaves />
           </span>
           <p className="rempty-t">
             {f.saved ? t('Nothing saved yet.') : t('No home fits all of these filters.')}
@@ -465,10 +461,22 @@ export function ResidenceGrid({
 /* ---------- plan viewer and full-screen picture viewer ---------- */
 export type Shot = { src: string; title: string; alt: string }
 
-export function PlanViewer({ shots, download }: { shots: Shot[]; download?: string | null }) {
+export function PlanViewer({
+  shots,
+  download,
+  rooms,
+  walk,
+}: {
+  shots: Shot[]
+  download?: string | null
+  rooms?: [string, number][]
+  walk?: Walk
+}) {
   const [i, setI] = useState(0)
   const [open, setOpen] = useState(false)
   const s = shots[i]
+  // the first drawing is this home alone: there the rooms are numbered and can be walked through
+  const inside = !i && walk && rooms
   return (
     <div className="pv">
       <div className="pv-tabs">
@@ -489,30 +497,35 @@ export function PlanViewer({ shots, download }: { shots: Shot[]; download?: stri
           <a className="pv-dl" href={download} download>{t('Download the plan')}</a>
         ) : null}
       </div>
-      <button
-        type="button"
-        className="pv-fig"
-        onClick={() => setOpen(true)}
-        aria-label={t('Open {title} full screen', { title: s.title.toLowerCase() })}
-        data-cur={t('Zoom')}
-      >
-        {shots.map((x, k) => (
-          // eslint-disable-next-line @next/next/no-img-element
-          <img
-            key={x.src}
-            src={x.src}
-            alt={x.alt}
-            className={k === i ? 'on' : ''}
-            decoding="async"
-          />
-        ))}
-        <span className="pv-z" aria-hidden="true">
-          <svg viewBox="0 0 24 24">
-            <circle cx="10.5" cy="10.5" r="6.5" />
-            <path d="M15.5 15.5 21 21M10.5 7.5v6M7.5 10.5h6" />
-          </svg>
-        </span>
-      </button>
+      <div className={`pv-fig${walk ? ' pv-fig--walk' : ''}`}>
+        <div className="pv-stage">
+          <button
+            type="button"
+            className="pv-open"
+            onClick={() => setOpen(true)}
+            aria-label={t('Open {title} full screen', { title: s.title.toLowerCase() })}
+            data-cur={t('Zoom')}
+          >
+            {shots.map((x, k) => (
+              // eslint-disable-next-line @next/next/no-img-element
+              <img
+                key={x.src}
+                src={x.src}
+                alt={x.alt}
+                className={k === i ? 'on' : ''}
+                decoding="async"
+              />
+            ))}
+            <span className="pv-z" aria-hidden="true">
+              <svg viewBox="0 0 24 24">
+                <circle cx="10.5" cy="10.5" r="6.5" />
+                <path d="M15.5 15.5 21 21M10.5 7.5v6M7.5 10.5h6" />
+              </svg>
+            </span>
+          </button>
+        </div>
+        {inside ? <RoomWalk rooms={rooms} walk={walk} /> : null}
+      </div>
       {open ? <Viewer shots={shots} start={i} onClose={() => setOpen(false)} /> : null}
     </div>
   )

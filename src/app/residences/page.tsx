@@ -62,6 +62,8 @@ export default function Residences() {
     },
     {
       kind: 'line',
+      // swallows come from abroad every spring and move in
+      art: { src: '/media/things/swallow.webp', w: 574, h: 620 },
       title: t('Buying from abroad?'),
       text: t('Residency, VAT, and what happens at each step until you have the keys.'),
       href: u('/buying-in-cyprus/'),

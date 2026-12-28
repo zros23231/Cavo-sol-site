@@ -66,8 +66,8 @@ export function LanguagePick({ languages }: { languages: Locale[] }) {
       if (!own || own === LOCALE || sessionStorage.getItem('cs-lang')) return
       let id: ReturnType<typeof setTimeout>
       const offer = () => {
-        // not over the open menu
-        if (document.body.classList.contains('menu-on')) return void (id = setTimeout(offer, 4000))
+        // not over the open menu, nor over a dialog
+        if (document.body.classList.contains('menu-on') || document.documentElement.classList.contains('locked')) return void (id = setTimeout(offer, 4000))
         sessionStorage.setItem('cs-lang', '1')
         toast({ text: LANGUAGE[own].offer, href: inLocale(own, location.pathname.replace(/^\/(el|ru|ar)(?=\/)/, '')) + location.search, link: LANGUAGE[own].name, key: 'lang' })
       }

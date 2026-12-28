@@ -32,7 +32,7 @@ const HOMES = 'cs-homes'
 // the section colours the header follows (data-bg values), as the browser bar should show them
 const BAR: Record<string, string> = { light: '#ffffff', warm: '#fbf6f0', sand: '#efe5d8', peach: '#f6d8c2', sun: '#ef7f3e', dark: '#1a1411' }
 
-async function copyText(text: string) {
+export async function copyText(text: string) {
   try {
     await navigator.clipboard.writeText(text)
     return true
@@ -225,7 +225,7 @@ export function Details({ away }: { away?: string }) {
     }
 
     /* ---------- pictures arrive softly: hidden until loaded, then they fade onto the sand ---------- */
-    const PICS = '.ph img.img, .rc-arch .rc-pl, .rs-pic img'
+    const PICS = '.ph img.img, .rc-arch .rc-pl, .rs-win img'
     const fades = (im: HTMLImageElement) => !im.closest('.heroimg, .loader, .l-fly')
     const sweep = () => {
       for (const im of document.querySelectorAll<HTMLImageElement>(PICS)) {

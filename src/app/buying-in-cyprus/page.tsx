@@ -1,6 +1,7 @@
 import type { Metadata } from 'next'
 
 import { PageHead } from '@/components/bits'
+import { BuySteps } from '@/components/BuySteps'
 import { Prefill } from '@/components/Client'
 import { CostCalc } from '@/components/CostCalc'
 import { LocalTime } from '@/components/LocalTime'
@@ -17,25 +18,10 @@ export const metadata: Metadata = seo({ path: '/buying-in-cyprus/', title: t('Bu
 export default function Buying() {
   return (
     <>
-      <PageHead crumb={t('Buying in Cyprus')} title={<Italic text={B.title} />} lede={B.lede} />
+      <PageHead crumb={t('Buying in Cyprus')} title={<Italic text={B.title} />} lede={B.lede} art={null} />
       <section className="g sec" style={{ paddingTop: 'clamp(32px,4vw,56px)' }} data-bg="light">
         <h2 className="sr">{t('How buying works, step by step')}</h2>
-        <div className="steps" id="steps">
-          <div className="track" aria-hidden="true">
-            <i className="fill" />
-            <span className="ssun" />
-          </div>
-          <ol>
-            {B.steps.map((x) => (
-              <li key={x.title}>
-                <Icon name={x.icon as IconName} className="si" />
-                <b>{x.mark}</b>
-                <h3>{x.title}</h3>
-                <p className="soft">{x.text}</p>
-              </li>
-            ))}
-          </ol>
-        </div>
+        <BuySteps steps={B.steps} />
       </section>
       <section className="sec g sandb" data-bg="sand" id="costs">
         <div className="cc-head">

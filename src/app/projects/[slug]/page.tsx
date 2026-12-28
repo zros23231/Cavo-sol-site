@@ -1,3 +1,6 @@
+import { BuildTeaser } from '@/components/Construction'
+import { CutOpen } from '@/components/CutOpen'
+import { FrontDoor } from '@/components/FrontDoor'
 import type { CSSProperties } from 'react'
 import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
@@ -7,9 +10,10 @@ import { Arrow, CircleLink, Crumb, Note, Ph, Ticks, TypeSlider } from '@/compone
 import { CoastMap, type MapStop } from '@/components/CoastMap'
 import { Cutout } from '@/components/Cutout'
 import { Dapple, Glance } from '@/components/Layers'
+import { Landing } from '@/components/Landing'
 import { Lockup } from '@/components/marks'
 import { Italic } from '@/lib/text'
-import { CGI, STATUS, announcedProjects, bedsArea, eur, floorWord, getProject, homesOf, inWords, pages, priceText } from '@/lib/content'
+import { CGI, STATUS, announcedProjects, bedsArea, eur, floorName, floorWord, getProject, homesOf, inWords, pages, priceText } from '@/lib/content'
 import { Ar, Icon, iconFor } from '@/components/icons'
 import { StegaVerified } from '@/components/StegaServices'
 import { StegaLinks } from '@/components/StegaLinks'
@@ -167,6 +171,8 @@ export default async function ProjectPage({ params }: Props) {
         </section>
       )}
 
+      <BuildTeaser project={p.slug} />
+
       {p.types?.length ? (
         <section className="sec g sldr peachb" data-bg="peach">
           <TypeSlider
@@ -185,6 +191,34 @@ export default async function ProjectPage({ params }: Props) {
         </section>
       ) : null}
 
+      {p.cutOpen && hs.length ? (
+        <CutOpen
+          title={<Italic text={p.cutOpen.title} />}
+          text={p.cutOpen.text}
+          note={p.cutOpen.note}
+          homes={hs.filter((h) => h.l.side === 'left')}
+        />
+      ) : null}
+
+      {p.landing && hs.some((h) => h.door) ? (
+        <Landing
+          name={p.name}
+          title={<Italic text={p.landing.title} />}
+          text={p.landing.text}
+          homes={hs.map((h) => ({
+            place: p.landing?.fromStairs?.indexOf(h.l.side ?? 'left') ?? 0,
+            id: h.id,
+            code: h.code,
+            floor: h.floor,
+            door: h.door,
+            status: h.status,
+            floorName: floorName(h.floor),
+            taken: h.status === 'available' ? undefined : STATUS[h.status],
+            sub: bedsArea(h.l.beds, h.l.area),
+          }))}
+        />
+      ) : null}
+
       {hs.length ? (
         <section className="sec g" data-bg="light" id="residences">
           <h2 className="bigt bigt-s sech"><Italic text={t('Every *residence*')} /></h2>
@@ -200,7 +234,10 @@ export default async function ProjectPage({ params }: Props) {
             </div>
             {hs.map((h) => (
               <a className="hl-r" key={h.id} href={u(`/residences/${h.id}/`)} data-hov={h.l.plan ?? ''} data-st={h.status} data-home={`${h.project}:${h.code}`}>
-                <span className="hl-no"><span className="sr">{t('Residence')}{' '}</span>{h.code}</span>
+                <span className="hl-no">
+                  <span className="hl-d"><FrontDoor door={h.door} leaves /></span>
+                  <span><span className="sr">{t('Residence')}{' '}</span>{h.code}</span>
+                </span>
                 <span>{floorWord(h.floor)}</span>
                 <span className="x">{h.l.name}</span>
                 <span>{bedsArea(h.l.beds, h.l.area)}</span>

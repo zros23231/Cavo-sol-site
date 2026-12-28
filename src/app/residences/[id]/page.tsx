@@ -4,12 +4,12 @@ import { notFound } from 'next/navigation'
 import { Prefill } from '@/components/Client'
 import { FloorKey } from '@/components/FloorKey'
 import { Arrow, Crumb, Ph } from '@/components/bits'
-import { ResidenceCard } from '@/components/ResidenceCard'
 import { PlanViewer, SaveButton, type Shot } from '@/components/Residences'
 import { MarkSeen } from '@/components/Seen'
 import {
   CGI,
   STATUS,
+  bedsArea,
   floorName,
   floorWord,
   getHome,
@@ -21,14 +21,17 @@ import {
   sqm,
   type Home,
 } from '@/lib/content'
-import { HomeDoor } from '@/components/HomeDoor'
+import { DoorWay } from '@/components/FrontDoor'
+import { Lamp } from '@/components/Lamp'
+import { NamePlate } from '@/components/NamePlate'
+import { SendHome } from '@/components/Postcard'
 import { Door, Icon, type IconName } from '@/components/icons'
 import { StegaServices } from '@/components/StegaServices'
 import { StegaLinks } from '@/components/StegaLinks'
 import { stegaHomeLinks } from '@/lib/stegaPaths'
 import { stegaTwin } from '@/lib/stega'
 import { Strip } from '@/components/Client'
-import { seo } from '@/lib/seo'
+import { SITE, seo } from '@/lib/seo'
 import { Ld, homeLd } from '@/components/Ld'
 import { t, u } from '@/lib/i18n'
 import { Italic } from '@/lib/text'
@@ -59,16 +62,26 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   })
 }
 
-/** Other homes worth a look: same layout first, then the nearest floors. */
-function similar(h: Home) {
+/** The nearest front doors: the home across the landing, then the ones above and below on the same side. */
+function neighbours(h: Home) {
   return homesOf(h.project)
     .filter((x) => x.id !== h.id && x.status !== 'sold')
     .sort(
       (a, b) =>
+        Number(a.floor !== h.floor) - Number(b.floor !== h.floor) ||
         Number(a.layout !== h.layout) - Number(b.layout !== h.layout) ||
-        Math.abs(a.floor - h.floor) - Math.abs(b.floor - h.floor),
+        Math.abs(a.floor - h.floor) - Math.abs(b.floor - h.floor) ||
+        b.floor - a.floor,
     )
     .slice(0, 3)
+}
+
+/** Where a neighbour's door is, seen from this one. */
+function whereTo(h: Home, x: Home) {
+  const d = x.floor - h.floor
+  if (!d) return t('Next door')
+  if (Math.abs(d) === 1) return d > 0 ? t('One floor up') : t('One floor down')
+  return t(d > 0 ? '{count} floors up' : '{count} floors down', { count: inWords(Math.abs(d)).replace(/^./, (c) => c.toUpperCase()), n: Math.abs(d) })
 }
 
 export default async function ResidencePage({ params }: Props) {
@@ -114,18 +127,17 @@ export default async function ResidencePage({ params }: Props) {
     ['Layout', l.name],
     ['Price', h.status !== 'sold' && !(h.showPrice && h.price) ? t('Contact us') : priceText(h)],
   ]
-  const sim = similar(h)
+  const sim = neighbours(h)
   const inside = (p.renders ?? []).filter((r) => r.kind === 'interior' && (!r.layout || r.layout === l.key))
   const lead = inside[0]
   const msg = t("I'd like to view residence No. {code} at {name}.", { code: h.code, name: p.name })
   return (
     <>
       <Ld data={homeLd(h)} />
-      <section className="phero g rz-head" data-bg="light">
+      <section className="phero g rz-head" data-bg="door">
         <Crumb items={[['Cavo Sol', '/'], [t('Residences'), '/residences/'], [t('No. {code}', { code: h.code })]]} />
         <div className="rz-hgrid">
           <div className="rz-title">
-            <HomeDoor door={h.door} className="rz-door" />
             <p className="cap">
               <a href={u(`/projects/${p.slug}/`)}>{p.name}</a> <i className="odot" aria-hidden="true" /> {p.location}
             </p>
@@ -142,6 +154,23 @@ export default async function ResidencePage({ params }: Props) {
                 {lead.caption}. {CGI}.
               </p>
             </div>
+          ) : h.door ? (
+            // until there are pictures of the rooms, the home shows its front door: it opens when the page does
+            <div className="rz-pic rz-front dr-go">
+              {/* a lemon lantern would not show its own light */}
+              <Lamp tone={h.door.frame === 'lemon' ? 'sun' : h.door.frame} />
+              <DoorWay code={h.code} door={h.door} sizes="(max-width: 900px) 90vw, 44vw" />
+              {/* the mat says "come in", the way it is said in Cyprus */}
+              <span className="mat" data-tone={h.door.leaf} style={{ ['--mat' as string]: `var(--d-${h.door.leaf})` }} aria-hidden="true">
+                Kopiaste
+              </span>
+              <div className="rz-wall">
+                <NamePlate guest />
+                <Prefill className="bell" project={p.name} residence={h.code} msg={msg}>
+                  <span className="sr">{t('Ring the bell of No. {code}', { code: h.code })}</span>
+                </Prefill>
+              </div>
+            </div>
           ) : l.mood ? (
             <div className="rz-pic" data-px-w="">
               <Ph className="arch" src={l.mood} alt="" />
@@ -149,6 +178,10 @@ export default async function ResidencePage({ params }: Props) {
             </div>
           ) : null}
         </div>
+        {!lead && h.door ? (
+          // the landing's mosaic floor
+          <span className="mosaic rz-floor" aria-hidden="true" />
+        ) : null}
       </section>
 
       <section className="rz g" data-bg="light">
@@ -180,14 +213,12 @@ export default async function ResidencePage({ params }: Props) {
               <Door name="calendar" />
             </Prefill>
             <SaveButton id={h.id} label={t('residence {code}', { code: h.code })} big />
-            <button
-              type="button"
-              className="sharebtn"
-              data-share=""
-              data-share-title={t('Residence {code}, {name}', { code: h.code, name: p.name })}
-              data-share-text={t('Residence {code} at {name} by Cavo Sol', { code: h.code, name: p.name })}
-            >
-              <Icon name="share" />{t('Send this home to someone')}</button>
+            <SendHome
+              code={h.code}
+              url={SITE + u(`/residences/${h.id}/`)}
+              title={t('Residence {code}, {name}', { code: h.code, name: p.name })}
+              address={[`${floorName(h.floor)}, ${t('No. {code}', { code: h.code })}`, p.name, p.location]}
+            />
           </div>
           {p.twin?.enabled && stegaTwin(p.slug) ? (
             <p className="rz-3d">
@@ -202,9 +233,9 @@ export default async function ResidencePage({ params }: Props) {
           <StegaServices compact />
         </aside>
 
-        <div className="rz-main">
+        <div className="rz-main" style={h.door ? { ['--rw' as string]: `var(--d-${h.door.window})` } : undefined}>
           {shots.length ? (
-            <PlanViewer shots={shots} download={l.plan} />
+            <PlanViewer shots={shots} download={l.plan} rooms={l.rooms} walk={l.walk} />
           ) : (
             <Ph className="flat" caption={t('Plan coming soon')} style={{ aspectRatio: '4/5' }} />
           )}
@@ -227,7 +258,10 @@ export default async function ResidencePage({ params }: Props) {
                 <tbody>
                   {l.rooms.map(([r, a], i) => (
                     <tr key={r + i}>
-                      <th scope="row">{r}</th>
+                      <th scope="row">
+                        {l.walk ? <span className="rw-no">{i + 1}</span> : null}
+                        {r}
+                      </th>
                       <td>{sqm(a)}</td>
                     </tr>
                   ))}
@@ -251,9 +285,16 @@ export default async function ResidencePage({ params }: Props) {
         <section className="rz-sim sandb" data-bg="sand" aria-labelledby="sim-t">
           <div className="rz-sim-in g">
             <h2 className="bigt bigt-s" id="sim-t"><Italic text={t('More homes *like this*')} /></h2>
-            <ul className="rgrid rgrid-s">
-              {sim.map((x, i) => (
-                <ResidenceCard h={x} i={i} key={x.id} save />
+            <ul className="nb">
+              {sim.map((x) => (
+                <li key={x.id} data-st={x.status} data-home={`${x.project}:${x.code}`}>
+                  <a href={u(`/residences/${x.id}/`)}>
+                    <DoorWay code={x.code} door={x.door} sizes="(max-width: 700px) 34vw, 18vw" />
+                    <span className="nb-x">{whereTo(h, x)}</span>
+                    <span className="nb-n">{x.code}</span>
+                    <span className="nb-m">{bedsArea(x.l.beds, x.l.area)}</span>
+                  </a>
+                </li>
               ))}
             </ul>
           </div>

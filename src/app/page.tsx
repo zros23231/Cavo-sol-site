@@ -3,6 +3,7 @@ import { Arrow, CircleLink, Note, Ph, Ticks, TypeSlider } from '@/components/bit
 import { Cutout } from '@/components/Cutout'
 import { Giant, Lockup, Mark } from '@/components/marks'
 import { ResidenceCard } from '@/components/ResidenceCard'
+import { PostStamp } from '@/components/Seen'
 import { CATEGORY, CGI, STAGE, featuredProject as p, homes, homesOf, inWords, livePosts as posts, monthYear, pages } from '@/lib/content'
 import { Italic, WithSun } from '@/lib/text'
 import { HousePick } from '@/components/HousePick'
@@ -10,6 +11,7 @@ import { Ar, Door, Icon } from '@/components/icons'
 import { seo } from '@/lib/seo'
 import { ArchOpen, Chapters, Dapple, Pack, type Chapter } from '@/components/Layers'
 import { RTL, t, u } from '@/lib/i18n'
+import { Wall } from '@/components/Wall'
 
 export const metadata = seo({ path: '/', title: t('Property developer in Cyprus, new homes in Limassol'), description: pages.home.intro })
 
@@ -225,6 +227,10 @@ export default function Home() {
         <Arrow href={h.pack.link.href}>{h.pack.link.label}</Arrow>
       </Pack>
 
+      <Wall title={<Italic text={h.wall.title} />} words={<Italic text={h.wall.words} />} line={h.wall.line} home={homes.find((x) => x.code === '202')}>
+        <Arrow href={h.wall.link.href}>{h.wall.link.label}</Arrow>
+      </Wall>
+
       <section className="sec g sandb" data-bg="sand">
         <Dapple at="nums" flip />
         <Cutout art="bougainvillea" at="nums" flip="xy" sway={7.5} delay={4.5} depth={0} />
@@ -251,9 +257,10 @@ export default function Home() {
           <h2 className="bigt bigt-s"><Italic text={t('The *journal*')} /></h2>
           <Arrow href={u('/journal/')}>{t('All entries')}</Arrow>
         </div>
-        <div className="idx" data-dim="">
+        <div className="idx idx--st" data-dim="">
           {posts.slice(0, 3).map((j) => (
             <a href={u(`/journal/${j.slug}/`)} key={j.slug} data-hov={j.cover ?? ''} data-dim-item="">
+              <PostStamp slug={j.slug} cover={j.cover} />
               <span className="cap d">{monthYear(j.date)}</span>
               <span className="t">{j.title}</span>
               <span className="cap k">{CATEGORY[j.category]}</span>

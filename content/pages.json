@@ -46,7 +46,7 @@
       },
       {
         "image": "/media/mood/13-gallery-linen.webp",
-        "caption": "A beach towel, folded for once"
+        "caption": "A beach towel on the rocks"
       },
       {
         "image": "/media/mood/14-gallery-promenade.webp",
@@ -54,7 +54,7 @@
       },
       {
         "image": "/media/mood/15-gallery-terrace.webp",
-        "caption": "An olive tree that asks for very little"
+        "caption": "An olive tree in a pot"
       },
       {
         "image": "/media/mood/16-gallery-harbour.webp",
@@ -125,16 +125,16 @@
     ],
     "pack": {
       "title": "Pack *light*",
-      "line": "And an orange for the road. The island has the rest.",
+      "line": "And an orange for the road. You can buy the rest here.",
       "link": {
         "href": "/residences/",
-        "label": "Choose where to unpack"
+        "label": "See the homes"
       },
       "items": [
         {
           "art": "surfboard",
           "name": "Surfboard",
-          "note": "Wind permitting."
+          "note": "For the windy days."
         },
         {
           "art": "sunglasses",
@@ -144,7 +144,7 @@
         {
           "art": "fig",
           "name": "A fig",
-          "note": "Best in August, off the tree."
+          "note": "Ripe in July and August."
         },
         {
           "art": "flipflops",
@@ -152,6 +152,15 @@
           "note": "The sea is about 1.2 km from Sol Marina."
         }
       ]
+    },
+    "wall": {
+      "title": "Life in *Limassol*",
+      "words": "Warning: Cyprus *may cause you to stay.*",
+      "line": "The balcony is about 15 m², so there is room for a surfboard.",
+      "link": {
+        "href": "/residences/",
+        "label": "See the plans"
+      }
     }
   },
   "projects": {
@@ -269,10 +278,24 @@
     },
     "arches": {
       "label": "Why the arch",
-      "title": "The island drew it *first.*",
-      "text": "Chapels, mosques, doorways, courtyards: Cyprus has built arches for centuries. We draw every project inside one because a home starts at the front door.",
+      "title": "Cyprus is full of *arches.*",
+      "text": "You see them on chapels, mosques and old houses. We draw every project inside one because it has the shape of a front door.",
       "left": "A whitewashed chapel",
       "right": "An old stone mosque"
+    },
+    "turns": {
+      "label": "Our pattern",
+      "words": [
+        "It spells",
+        "Cavo."
+      ],
+      "c": "The arch on its side",
+      "a": "The arch standing up",
+      "v": "The arch upside down",
+      "o": "The sun from our logo",
+      "end": "The same pattern is *inside our envelopes.*",
+      "note": "Write to us and you will see one open.",
+      "link": "Write to us"
     }
   },
   "limassol": {

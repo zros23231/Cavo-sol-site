@@ -227,7 +227,8 @@
     "/media/journal/agios-ioannis-1280.webp",
     1280
    ]
-  ]
+  ],
+  "s": "/media/stamps/agios-ioannis.webp"
  },
  "/media/journal/buying.webp": {
   "w": 2000,
@@ -240,7 +241,8 @@
     "/media/journal/buying-1280.webp",
     1280
    ]
-  ]
+  ],
+  "s": "/media/stamps/buying.webp"
  },
  "/media/journal/costs.webp": {
   "w": 2000,
@@ -253,7 +255,8 @@
     "/media/journal/costs-1280.webp",
     1280
    ]
-  ]
+  ],
+  "s": "/media/stamps/costs.webp"
  },
  "/media/journal/residency.webp": {
   "w": 2000,
@@ -266,7 +269,8 @@
     "/media/journal/residency-1280.webp",
     1280
    ]
-  ]
+  ],
+  "s": "/media/stamps/residency.webp"
  },
  "/media/journal/swim.webp": {
   "w": 2000,
@@ -279,7 +283,8 @@
     "/media/journal/swim-1280.webp",
     1280
    ]
-  ]
+  ],
+  "s": "/media/stamps/swim.webp"
  },
  "/media/journal/title-deeds.webp": {
   "w": 2000,
@@ -292,7 +297,8 @@
     "/media/journal/title-deeds-1280.webp",
     1280
    ]
-  ]
+  ],
+  "s": "/media/stamps/title-deeds.webp"
  },
  "/media/journal/towns.webp": {
   "w": 2000,
@@ -305,7 +311,8 @@
     "/media/journal/towns-1280.webp",
     1280
    ]
-  ]
+  ],
+  "s": "/media/stamps/towns.webp"
  },
  "/media/renders/sol-marina/01-exterior.webp": {
   "w": 2560,

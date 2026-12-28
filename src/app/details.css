@@ -22,7 +22,7 @@ input,textarea{caret-color:var(--sun)}
 
 /* ---------- scrollbars: slim and warm instead of the grey default (mostly seen on Windows) ---------- */
 html{scrollbar-color:#cdbfae transparent;scrollbar-gutter:stable}
-.emod-card,.snd-panel ol,.xlist,.xdet,.xsel ul{scrollbar-width:thin;scrollbar-color:var(--hair) transparent}
+.snd-panel ol,.xlist,.xdet,.xsel ul{scrollbar-width:thin;scrollbar-color:var(--hair) transparent}
 
 /* ---------- the menu's Close button: plain words like Menu, not the browser's grey button ---------- */
 .menu .mclose{border:0;background:none;cursor:pointer;min-height:44px;padding:0;font-size:15px;font-weight:400;color:var(--ink)}
@@ -44,7 +44,7 @@ a,button,summary,label,[role=tab]{-webkit-tap-highlight-color:transparent}
 .savebig:active{border-color:var(--ink);background:var(--warm2)}
 .rc-save:active .heart,.savebig:active .heart,.rf-saved:active .heart{transform:scale(.82)}
 .rf-c button:active,.pv-tabs button:active,.filt button:active,.chs-b:active{color:var(--ink)}
-.lb-x:active,.lb-foot button:active,.pv-fig:active .pv-z{transform:scale(.92)}
+.lb-x:active,.lb-foot button:active,.pv-open:active .pv-z{transform:scale(.92)}
 .lb-x,.lb-foot button{transition:border-color var(--dur-s) var(--out),transform var(--dur-s) var(--out)}
 .seal:active .seal-up{transform:translateY(-2px) scale(.94)}
 .snd-btn:active{transform:scale(.92)}
@@ -64,9 +64,9 @@ a,button,summary,label,[role=tab]{-webkit-tap-highlight-color:transparent}
 
 /* ---------- pictures arrive softly once they have loaded (the sand behind them shows until then) ---------- */
 @keyframes img-in{from{opacity:0}}
-.js .ph img.img.wait,.js .rc-arch .rc-pl.wait,.js .rs-pic img.wait{opacity:0}
-.ph img.img.in,.rc-arch .rc-pl.in,.rs-pic img.in{animation:img-in .9s var(--out) both}
-.rm .ph img.img.in,.rm .rc-arch .rc-pl.in,.rm .rs-pic img.in{animation:none}
+.js .ph img.img.wait,.js .rc-arch .rc-pl.wait,.js .rs-win img.wait{opacity:0}
+.ph img.img.in,.rc-arch .rc-pl.in,.rs-win img.in{animation:img-in .9s var(--out) both}
+.rm .ph img.img.in,.rm .rc-arch .rc-pl.in,.rm .rs-win img.in{animation:none}
 
 /* ---------- small messages: saved, copied ---------- */
 .toasts{position:fixed;left:50%;bottom:28px;z-index:76;translate:-50% 0;display:grid;gap:8px;justify-items:center;width:max-content;max-width:calc(100vw - 24px);pointer-events:none}
@@ -282,82 +282,14 @@ html.lift-up .seal-up{animation:lift-ride 1.5s var(--out,ease)}
 .l-dfly{position:fixed;z-index:51;margin:0}
 @media(max-width:700px){.loader .l-door{left:-9%;width:118%}}
 
-/* a front door to the brand's measures (Door.tsx): bold frame, ONE line inside with a dot at each foot, a
-   five-spoke fanlight, flat orange leaves that open, a dot for a knob; white, ink, orange and sand only */
-.door-d{display:block;width:100%;height:auto;overflow:visible;color:var(--ink)}
-.door-d .dd-f,.door-d .dd-e{fill:currentColor}
-.door-d .dd-i,.door-d .dd-sp{fill:none;stroke:var(--sun);stroke-width:1.2}
-.door-d .dd-sp{stroke:currentColor}
-.door-d .dd-k,.door-d .dd-in,.door-d .dd-o{fill:var(--sun)}
-.door-d .dd-w,.door-d .dd-n{fill:#fbf6f0}
-.door-d .dd-p{fill:none;stroke:currentColor;stroke-width:.66;opacity:.5}
-.door-d .dd-s1{fill:#efe7da}.door-d .dd-s2{fill:#e4dacb}
-.door-d .dd-leaf{transition:transform .9s var(--w)}
-.door-d .dd-l{transform-origin:50px 115px}
-.door-d .dd-r{transform-origin:100px 115px}
-.door-d .dd-b{transform-origin:50px 138px}
-.door-d .dd-in{transition:transform 1.1s var(--w)}
-.door-d .dd-plate rect{fill:#fff;stroke:currentColor;stroke-width:1.2}
-.door-d .dd-plate text{font:500 13.5px/1 var(--f-serif),serif;fill:currentColor;letter-spacing:.04em;font-variant-numeric:lining-nums}
-.door-d .dd-c1{fill:var(--sun)}.door-d .dd-c2{fill:currentColor}.door-d .dd-c3{fill:#dccfba}
-/* the door is ajar, and opens when the pointer comes near; the sun inside comes up */
-.door-d .dd-l{transform:skewY(4deg) scaleX(.88)}
-.door-h .dd-in{transform:translateY(-9px)}
-@media(hover:hover){
-  .lost:hover .dd-l,.rempty:hover .dd-l{transform:skewY(9deg) scaleX(.4)}
-  .lost:hover .dd-r,.rempty:hover .dd-r{transform:skewY(-9deg) scaleX(.4)}
-  .lost:hover .dd-in{transform:translateY(-30px)}
-  .rempty:hover .door-h .dd-in{transform:translateY(-34px)}
-  .rempty:hover .dd-b{transform:skewY(-3deg) scaleX(.94)}
-}
-.rm .door-d .dd-leaf,.rm .door-d .dd-in{transition:none}
-/*rtl:begin:ignore*/
-.door-d{direction:ltr}
-/*rtl:end:ignore*/
-.lostd{display:block;width:clamp(170px,18vw,240px);margin:0 0 clamp(22px,3vw,40px)}
-.rempty-d{display:block;width:clamp(130px,12vw,170px);margin:0 0 clamp(18px,2.4vw,30px)}
+/* no home fits the filters, or nothing is saved yet: a half door, with nobody at it */
+.rempty-d{display:block;width:clamp(130px,12vw,170px);aspect-ratio:100/155;margin:0 0 clamp(18px,2.4vw,30px)}
 /* the orange dot between two labels */
 .odot{display:inline-block;width:.42em;height:.42em;border-radius:50%;background:var(--sun);margin:0 .5em;vertical-align:.14em}
 
 /* ---------- round 4: more of the design system ---------- */
-/* the home's colours: used only on that home's own door (HomeDoor.tsx) */
+/* the homes' colours, on their front doors (FrontDoor.tsx) */
 :root{--d-pink:#efa3c4;--d-pine:#29452f;--d-lemon:#f4c552;--d-leaf:#5f8f4e;--d-sun:#ef7f3e;--d-shell:#fbf6f0;--d-white:#fff}
-.hd{position:relative;display:block;width:var(--hdw,44px);aspect-ratio:100/150;flex:none}
-.hd svg{display:block;width:100%;height:100%;overflow:visible}
-.hd-f{fill:var(--hf)}
-.hd-i{fill:none;stroke:var(--hl);stroke-width:1.2}
-.hd-k{fill:var(--hl)}
-.hd-w{fill:var(--hw)}
-/* small doors: the line needs a little more weight to hold */
-.rc .hd-i{stroke-width:2}.rc .hd-k{r:3.4px}
-.hd-t{position:absolute;left:50%;bottom:0;translate:-50% 0;width:var(--tw,40%);height:auto;max-width:none;transition:transform .6s var(--out);transform-origin:50% 100%;pointer-events:none}
-.hd[data-thing=taxi] .hd-t{--tw:112%;bottom:-1%}
-.hd[data-thing=cat] .hd-t{--tw:100%;bottom:-2%}
-.hd[data-thing=chair] .hd-t{--tw:37%}
-.hd[data-thing=flamingo] .hd-t{--tw:44%;left:52%}
-.hd[data-thing=turtle] .hd-t{--tw:84%;left:42%;bottom:-1%}
-.hd[data-thing=surfboard] .hd-t{--tw:25%}
-.hd[data-thing=orange] .hd-t{--tw:36%;left:60%;bottom:2%}
-.hd[data-thing=judas] .hd-t{--tw:86%;left:26%;bottom:auto;top:-4%;transform-origin:20% 0}
-@media(hover:hover){
-  .rc:hover .hd-t,.rz-door:hover .hd-t{transform:translateY(-7%) rotate(-3deg)}
-  .rc:hover .hd[data-thing=judas] .hd-t,.rz-door[data-thing=judas]:hover .hd-t{transform:rotate(4deg)}
-  .rc:hover .hd[data-thing=taxi] .hd-t,.rz-door[data-thing=taxi]:hover .hd-t{transform:translateX(9%)}
-  .rc:hover .hd[data-thing=turtle] .hd-t,.rz-door[data-thing=turtle]:hover .hd-t{transform:translateX(-7%)}
-}
-.rm .hd-t{transition:none}
-/* on a card the door stands beside its number, as the plate does by the real door */
-.rc-top--d{grid-template-columns:auto minmax(0,1fr);column-gap:clamp(12px,1.2vw,18px);align-items:end}
-.rc-top--d .hd{grid-row:1/3;--hdw:clamp(44px,3.9vw,56px)}
-.rc-top--d .rc-st{align-self:start}
-/* on the home's own page it opens the page */
-.rz-door{--hdw:clamp(78px,8.4vw,124px);margin:0 0 clamp(20px,2.6vw,36px)}
-.rz-door .hd-w{animation:hd-w .9s var(--out) .5s both}
-.rz-door .hd-t{animation:hd-t .8s var(--out) 1.1s both}
-@keyframes hd-w{from{clip-path:inset(100% 0 0)}to{clip-path:inset(0)}}
-@keyframes hd-t{from{opacity:0;transform:translateY(10%)}to{opacity:1;transform:none}}
-.rm .rz-door .hd-w,.rm .rz-door .hd-t{animation:none}
-@media print{.hd-t{display:none}}
 
 /* the footer is light: the pale pattern on shell (scripts/pattern.mjs draws the tile). One turn is --turn wide.
    The top row is kept clear of words, so the doors that light up after sunset in Cyprus never sit under text */

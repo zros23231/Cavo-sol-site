@@ -1,4 +1,4 @@
-import { announcedProjects, homes, livePosts, playable, settings } from '@/lib/content'
+import { announcedProjects, homes, livePosts, playable, settings, pages } from '@/lib/content'
 
 import { Badge, Emblem, Giant, Seal } from './marks'
 import { Sound } from './Sound'
@@ -7,6 +7,7 @@ import { Icon } from './icons'
 import { small } from '@/lib/img'
 import { HeartMark } from './Details'
 import { CyprusNow } from './CyprusNow'
+import { constructionOf } from '@/lib/construction'
 import { LanguagePick, LanguageRow } from './Language'
 import { RTL, t, u } from '@/lib/i18n'
 
@@ -143,6 +144,9 @@ export function Header() {
           <div className="m-pic" aria-hidden="true">
             <div className="m-frame">
               <div className="m-win">
+                {/* the lining: it fills the arch until a page is pointed at */}
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img className="m-lin" data-src="/media/pattern/menu.webp" width={840} height={1050} alt="" decoding="async" />
                 {nav().map((n, i) =>
                   n.pic ? (
                     // eslint-disable-next-line @next/next/no-img-element
@@ -158,7 +162,7 @@ export function Header() {
                 )}
               </div>
             </div>
-            <span className="m-cap" id="mcap" />
+            <span className="m-cap" id="mcap" data-rest={pages.about.turns.label} />
           </div>
         </div>
         {langs.length > 1 ? <LanguageRow languages={langs} /> : null}
@@ -331,6 +335,9 @@ export function Footer() {
                 {main.name}
               </a>
             )}
+            {main && constructionOf(main.slug) ? (
+              <a href={u(`/projects/${main.slug}/construction/`)} data-dim-item="">{t('Construction')}</a>
+            ) : null}
             <a href={u('/projects/')} data-dim-item="">{t('Projects')}</a>
           </div>
           <div>

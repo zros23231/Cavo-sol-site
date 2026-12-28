@@ -158,17 +158,13 @@ export function Motion({ places = {} }: { places?: Record<string, string> }) {
         else st.lenis.start()
       }
       if (o) {
-        // the menu's arch: load its pictures once, mark this page's link and show its picture
-        const links = [...menu.querySelectorAll<HTMLAnchorElement>('nav a')]
-        for (const im of menu.querySelectorAll<HTMLImageElement>('.m-img[data-src]')) {
-          im.src = im.dataset.src!
-          im.removeAttribute('data-src')
+        // the menu's arch opens on its lining, the pattern; load the pictures once and mark this page's link
+        loadPics()
+        for (const a of menu.querySelectorAll<HTMLAnchorElement>('nav a')) {
+          if (norm(a.getAttribute('href')!) === norm(location.pathname)) a.setAttribute('aria-current', 'page')
+          else a.removeAttribute('aria-current')
         }
-        let here = links.findIndex((a) => norm(a.getAttribute('href')!) === norm(location.pathname))
-        links.forEach((a, i) => (i === here ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current')))
-        if (here < 0) here = 0
-        mcur = -1
-        showPic(here, true)
+        showLining(true)
         if (G) {
           G.fromTo('#menu .m-win', { clipPath: 'inset(34% 22% 0% 22% round 50vw 50vw 0 0)' }, { clipPath: 'inset(0% 0% 0% 0% round 50vw 50vw 0 0)', duration: 1.2, ease: 'csInOut', delay: 0.15 })
           G.fromTo('#menu .m-frame', { '--fo': 0 }, { '--fo': 1, duration: 1, ease: 'csOut', delay: 0.7 })
@@ -179,7 +175,16 @@ export function Motion({ places = {} }: { places?: Record<string, string> }) {
         setTimeout(() => mclose.focus(), 50)
       } else if (refocus) mopen.focus()
     }
-    // menu picture: each link brings its own picture up into the arch, over the last one
+    function loadPics(which = '.m-win [data-src]') {
+      for (const im of menu.querySelectorAll<HTMLImageElement>(which)) {
+        im.src = im.dataset.src!
+        im.removeAttribute('data-src')
+      }
+    }
+    // a hand on its way to the button is enough notice to have the lining there when the arch opens
+    mopen.addEventListener('pointerenter', () => loadPics('.m-lin[data-src]'), { once: true })
+    // menu picture: each link brings its own picture up into the arch, over the last one; away from the links the
+    // pictures go down again and the lining is back
     const mwin = menu.querySelector<HTMLElement>('.m-win')
     const mcap = $('mcap')
     let mz = 1,
@@ -195,6 +200,22 @@ export function Motion({ places = {} }: { places?: Record<string, string> }) {
       if (!G || instant) gsap.set(im, { clipPath: 'inset(0% 0% 0% 0%)', scale: 1 })
       else G.fromTo(im, { clipPath: 'inset(100% 0% 0% 0%)', scale: 1.25 }, { clipPath: 'inset(0% 0% 0% 0%)', scale: 1, duration: 0.8, ease: 'csInOut', overwrite: true })
     }
+    function showLining(instant = false) {
+      if (!mwin) return
+      mcur = -1
+      if (mcap) mcap.textContent = mcap.dataset.rest ?? ''
+      const up = [...mwin.querySelectorAll<HTMLImageElement>('.m-img')]
+      if (!G || instant) gsap.set(up, { clipPath: 'inset(100% 0% 0% 0%)' })
+      else G.to(up, { clipPath: 'inset(100% 0% 0% 0%)', duration: 0.7, ease: 'csInOut', overwrite: true })
+    }
+    const mnav = menu.querySelector('nav')!
+    let rest: ReturnType<typeof setTimeout> | undefined
+    const leave = () => {
+      clearTimeout(rest)
+      rest = setTimeout(() => menu.classList.contains('on') && !mnav.matches(':hover, :focus-within') && showLining(), 160)
+    }
+    mnav.addEventListener('pointerleave', leave)
+    mnav.addEventListener('focusout', leave)
     menu.querySelectorAll<HTMLElement>('nav a').forEach((a, i) => {
       a.addEventListener('pointerenter', () => showPic(i))
       a.addEventListener('focus', () => showPic(i))
@@ -916,9 +937,6 @@ export function Motion({ places = {} }: { places?: Record<string, string> }) {
         bs.forEach((b, j) => b.addEventListener('click', () => slide(j ? 1 : -1)))
       }
       for (const f of root.querySelectorAll('.strip:not(#pin .strip) figure')) G.from(f, { y: 40, opacity: 0, duration: 1, ease: EO, scrollTrigger: { trigger: f, start: 'top 92%' } })
-      // buying steps: the sun travels along the track
-      const stp = root.querySelector('#steps')
-      if (stp) G.fromTo(stp, { '--sp': 0 }, { '--sp': 1, ease: 'none', scrollTrigger: { trigger: stp, start: 'top 75%', end: 'bottom 45%', scrub: 0.6 } })
       for (const g of root.querySelectorAll('.chap>div')) G.from(g.children, { y: 50, opacity: 0, duration: 1, ease: EO, stagger: 0.12, scrollTrigger: { trigger: g, start: 'top 85%' } })
       // fromTo + clearProps: these rows also dim on hover (CSS opacity), so the tween must end at 1 and hand back to CSS
       for (const g of root.querySelectorAll('.team,.fam,.princ,.plist,.faq,.cgrid,.jgrid')) G.fromTo(g.children, { y: 30, opacity: 0 }, { y: 0, opacity: 1, duration: 0.8, ease: EO, stagger: 0.07, clearProps: 'opacity,transform', scrollTrigger: { trigger: g, start: 'top 88%' } })

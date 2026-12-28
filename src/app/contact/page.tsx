@@ -19,7 +19,14 @@ export default function Contact() {
   const s = settings
   return (
     <>
-      <PageHead crumb={t('Contact')} title={<Italic text={C.title} />}>
+      <PageHead crumb={t('Contact')} title={<Italic text={C.title} />} art={null}>
+        {/* the coffee stands on the line over the office's address; it books the visit */}
+        <div className="cof">
+          <Prefill className="cof-a" msg={t("I'd like to visit your office for a coffee.")} label={t('Book a visit to our office')}>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src="/media/things/coffee.webp" alt="" width={925} height={640} draggable={false} />
+          </Prefill>
+        </div>
         <div className="cgrid" data-dim="">
           <div data-dim-item="">
             <p className="cap">{t('Sales')}</p>

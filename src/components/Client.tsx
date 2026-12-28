@@ -133,9 +133,9 @@ export function JournalFilter({ cats }: { cats: [string, string][] }) {
 }
 
 /** Opens the enquiry pop-up with the project, residence and message filled in. */
-export function Prefill({ children, project, residence, msg, className = 'lnk' }: { children: ReactNode; project?: string; residence?: string; msg?: string; className?: string }) {
+export function Prefill({ children, project, residence, msg, label, className = 'lnk' }: { children: ReactNode; project?: string; residence?: string; msg?: string; label?: string; className?: string }) {
   return (
-    <a className={className} href="#enquire" onClick={() => dispatchEvent(new CustomEvent('cs:prefill', { detail: { project, residence, msg } }))}>
+    <a className={className} href="#enquire" aria-label={label} onClick={() => dispatchEvent(new CustomEvent('cs:prefill', { detail: { project, residence, msg } }))}>
       {children}
     </a>
   )

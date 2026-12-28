@@ -1,7 +1,7 @@
 [
   {
     "code": "101",
-    "door": { "window": "pink", "frame": "pine", "line": "leaf", "thing": "taxi" },
+    "door": { "window": "pink", "frame": "pine", "line": "leaf", "leaf": "sun", "thing": "taxi" },
     "project": "sol-marina",
     "floor": 1,
     "layout": "A",
@@ -11,7 +11,7 @@
   },
   {
     "code": "102",
-    "door": { "window": "pine", "frame": "leaf", "line": "pine", "thing": "cat" },
+    "door": { "window": "pine", "frame": "leaf", "line": "pine", "leaf": "sun", "stand": "half", "thing": "cat" },
     "project": "sol-marina",
     "floor": 1,
     "layout": "B",
@@ -21,7 +21,7 @@
   },
   {
     "code": "201",
-    "door": { "window": "lemon", "frame": "sun", "line": "shell", "thing": "chair" },
+    "door": { "window": "lemon", "frame": "sun", "line": "shell", "leaf": "pine", "thing": "chair" },
     "project": "sol-marina",
     "floor": 2,
     "layout": "A",
@@ -31,7 +31,7 @@
   },
   {
     "code": "202",
-    "door": { "window": "leaf", "frame": "pink", "line": "white", "thing": "flamingo" },
+    "door": { "window": "leaf", "frame": "pink", "line": "white", "leaf": "lemon", "thing": "flamingo" },
     "project": "sol-marina",
     "floor": 2,
     "layout": "B",
@@ -41,7 +41,7 @@
   },
   {
     "code": "301",
-    "door": { "window": "sun", "frame": "pine", "line": "leaf", "thing": "turtle" },
+    "door": { "window": "sun", "frame": "pine", "line": "leaf", "leaf": "pink", "thing": "turtle" },
     "project": "sol-marina",
     "floor": 3,
     "layout": "A",
@@ -51,7 +51,7 @@
   },
   {
     "code": "302",
-    "door": { "window": "pink", "frame": "sun", "line": "shell", "thing": "surfboard" },
+    "door": { "window": "pink", "frame": "sun", "line": "shell", "leaf": "lemon", "stand": "ajar", "thing": "surfboard" },
     "project": "sol-marina",
     "floor": 3,
     "layout": "B",
@@ -61,7 +61,7 @@
   },
   {
     "code": "401",
-    "door": { "window": "lemon", "frame": "leaf", "line": "pine", "thing": "judas" },
+    "door": { "window": "lemon", "frame": "leaf", "line": "pine", "leaf": "pink", "thing": "judas" },
     "project": "sol-marina",
     "floor": 4,
     "layout": "A",
@@ -71,7 +71,7 @@
   },
   {
     "code": "402",
-    "door": { "window": "pine", "frame": "lemon", "line": "white", "thing": "orange" },
+    "door": { "window": "pine", "frame": "lemon", "line": "white", "leaf": "sun", "stand": "ajar", "thing": "orange" },
     "project": "sol-marina",
     "floor": 4,
     "layout": "B",

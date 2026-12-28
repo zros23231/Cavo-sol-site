@@ -1,0 +1,64 @@
+/* The enquiry as a letter: the paper (EnvelopeParts.tsx), the letter over the page (Envelope.tsx) and the envelope beside the
+   form at the foot of a page (EnvelopeBeside.tsx). Measured in the envelope's own units: 220 wide, 110 high, its flap 70.4.
+   The pattern is the lining: it is seen only when the envelope opens, on the back wall and on the inside of the flap. */
+.ev{--ew:min(800px,92vw);--eh:calc(var(--ew)/2);--k:calc(var(--ew)/220);--fold:#ddd5ca;position:fixed;inset:0;z-index:70;overflow:hidden auto;overscroll-behavior:contain;background:var(--warm2);color:var(--ink);scrollbar-width:thin;scrollbar-color:var(--hair) transparent}
+.ev [hidden],.ev[hidden]{display:none}
+.ev-x{position:fixed;z-index:9;inset-inline-end:max(2vw,8px);top:8px;min-height:44px;padding:0 14px;border:0;background:none;color:inherit;font:400 15px/1 var(--f-sans),sans-serif;cursor:pointer}
+/*rtl:begin:ignore*/
+.ev-scene{position:relative;width:var(--ew);margin:auto}
+.ev-env{position:absolute;left:0;width:100%;height:var(--eh);perspective:1400px}
+.ev-env>*{position:absolute}
+.ev-env>svg{display:block;width:100%;overflow:visible}
+.ev-back,.ev-fin::before{background:var(--d-pine) no-repeat;background-size:calc(var(--k)*293.4) auto}
+.lined .ev-back,.lined .ev-fin::before{background-image:url(/media/envelope/lining.webp)}
+.ev-back{inset:0 1px 2px;background-position:calc(var(--k)*-53) calc(var(--k)*-106.4);box-shadow:inset 0 0 0 999px rgba(31,26,23,.1),0 30px 50px -30px rgba(70,40,20,.5)}
+.ev-fin{left:0;bottom:100%;width:100%;height:64%;z-index:1;transform-origin:50% 100%;background:#fff;clip-path:polygon(0 100%,46.8% 5%,48.4% 2.6%,50% 1.8%,51.6% 2.6%,53.2% 5%,100% 100%)}
+.ev-fin::before{content:"";position:absolute;inset:0;background-position:calc(var(--k)*-53) calc(var(--k)*-36);clip-path:polygon(3.2% 100%,47.5% 12%,48.7% 10.2%,50% 9.6%,51.3% 10.2%,52.5% 12%,96.8% 100%)}
+/* the letter is cut off by the envelope's floor, never by its sides */
+.ev-slot{inset:0;z-index:2;clip-path:inset(-9999px -40px 2px -40px);pointer-events:none}
+.ev-pocket{inset:0;height:100%;z-index:3;pointer-events:none;filter:drop-shadow(0 -2px 5px rgba(70,40,20,.13))}
+.ev-fout{left:0;top:0;height:64%;z-index:4;pointer-events:none;transform-origin:50% 0;filter:drop-shadow(0 3px 4px rgba(70,40,20,.16))}
+.ev-pocket .p,.ev-fout .p{fill:#fff}
+.ev-pocket .f{fill:none;stroke:var(--fold);stroke-width:.5}
+.ev-seal{z-index:5;left:50%;top:62%;width:18%;translate:-50% -50%;pointer-events:none}
+.ev-seal img{display:block;width:100%;filter:drop-shadow(0 2px 3px rgba(70,40,20,.22))}
+.ev-seal--home img{filter:none}
+.ev-let{position:absolute;left:6%;width:88%;bottom:calc(var(--eh)*.08);padding:clamp(24px,5vw,44px) clamp(18px,5vw,48px) calc(var(--eh)*.92 + 26px);background:#fff;box-shadow:0 0 0 1px var(--hair),0 18px 40px -24px rgba(70,40,20,.4);pointer-events:auto}
+/* the door at the foot of the letter shows in the notch of the envelope */
+.ev-foot{position:absolute;left:50%;bottom:calc(var(--eh)*.52);width:calc(var(--eh)*.12);translate:-50% 0;overflow:visible}
+.ev-foot path{fill:none;stroke:var(--sun)}
+.ev-foot circle{fill:var(--sun)}
+/* the front, once it is on its way */
+.ev-front{inset:0;z-index:6;background:#fff;box-shadow:0 30px 50px -30px rgba(70,40,20,.5),0 0 0 1px var(--hair)}
+.ev-from{position:absolute;left:6%;top:11%;max-width:52%;margin:0;color:var(--soft);font-size:max(11px,calc(var(--k)*4.1));line-height:1.4;overflow-wrap:anywhere}
+.ev-to{position:absolute;left:38%;top:49%;font:400 max(18px,calc(var(--k)*10.4))/1.2 var(--f-serif),serif}
+.ev-to span{display:block;margin-bottom:6px;padding:0 26px 4px 0;border-bottom:1px solid var(--fold)}
+.ev-ps{position:absolute;right:4%;top:7%;width:16%}
+.ev-pm{position:absolute;right:13%;top:12%;width:21%;mix-blend-mode:multiply}
+.ev-ty{position:absolute;left:0;right:0}
+/*rtl:end:ignore*/
+.ev-own{position:absolute;inset-inline-end:clamp(12px,4vw,36px);top:clamp(12px,3vw,28px);width:clamp(74px,12vw,96px)}
+.ev h2{margin:0 0 10px;padding-inline-end:100px;font:400 clamp(38px,5vw,66px)/1 var(--f-display),serif}
+.ev h2 em{font-family:var(--f-serif),serif}
+.ev-let>.soft{margin:0 0 22px;padding-inline-end:104px;text-wrap:balance}
+.ev-ty h3{margin:0;font:400 clamp(28px,4.4vw,50px)/1.05 var(--f-display),serif}
+.ev-ty .ty-next li{animation:none}
+.ev-done{border:0;background:none;padding:0;color:inherit;font:inherit;cursor:pointer;min-height:44px}
+@media print{.ev{display:none!important}}
+
+/* ---------- the envelope beside the form: a board of the wall, and the letter lies on it ---------- */
+.eb{--ew:min(410px,70cqw);--eh:calc(var(--ew)/2);--k:calc(var(--ew)/220);--fold:#ddd5ca;position:relative;height:clamp(236px,26vw,392px);margin-top:clamp(30px,4vw,56px);container-type:inline-size;overflow:clip;background:var(--gc);color:var(--ink);cursor:pointer;transition:background-color .8s var(--e)}
+.eb [hidden]{display:none}
+/*rtl:begin:ignore*/
+.eb .ev-env{left:50%;top:calc(50% - var(--eh)*.18);width:var(--ew);margin-left:calc(var(--ew)/-2);transform:translateY(-32%);transition:translate .6s var(--e)}
+.eb .ev-fin{visibility:hidden}
+.eb.lined .ev-back,.eb.lined .ev-fin::before{background-image:url(/media/envelope/lining-s.webp)}
+.eb-let{position:absolute;left:22%;width:56%;height:calc(var(--eh)*1.24);bottom:calc(var(--eh)*.1);background:#fff;box-shadow:0 0 0 1px var(--hair),0 8px 20px -10px rgba(70,40,20,.4);transform:translateY(36%)}
+.eb-door{position:absolute;left:50%;top:calc(var(--k)*9);height:calc(var(--k)*42);translate:-50% 0;overflow:visible}
+.eb-door path{fill:none;stroke:var(--sun);stroke-width:1.2}
+.eb-door circle{fill:var(--sun)}
+.eb-np{position:absolute;left:50%;top:calc(var(--k)*57);display:grid;place-items:center;width:calc(var(--k)*94);height:calc(var(--k)*18);translate:-50% 0;border:1px solid var(--ink);border-radius:99px;color:var(--ink);font:400 min(calc(var(--k)*10.6),calc(var(--k)*82/var(--n)/.52))/1 var(--f-serif),serif;white-space:nowrap}
+/*rtl:end:ignore*/
+@media(hover:hover){.eb:hover .ev-env{translate:0 -4px}}
+@media(max-width:700px){.enq{gap:36px}.enq .thanks .ty-mark{display:none}}
+@media(min-width:701px) and (min-height:760px){.enq-l{position:sticky;top:104px;align-self:start}}

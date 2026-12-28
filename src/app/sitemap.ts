@@ -1,6 +1,7 @@
 import type { MetadataRoute } from 'next'
 
 import { announcedProjects, homes, posts } from '@/lib/content'
+import { constructionOf } from '@/lib/construction'
 import { SITE, alternates } from '@/lib/seo'
 import { stegaTwin } from '@/lib/stega'
 
@@ -17,6 +18,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     u('/', 1, 'weekly'),
     u('/projects/', 0.8),
     ...announcedProjects.map((p) => u(`/projects/${p.slug}/`, 0.9, 'weekly')),
+    ...announcedProjects.filter((p) => constructionOf(p.slug)).map((p) => u(`/projects/${p.slug}/construction/`, 0.7, 'weekly')),
     ...announcedProjects.filter((p) => stegaTwin(p.slug)).map((p) => u(`/projects/${p.slug}/explore/`, 0.7)),
     ...(homes.length ? [u('/residences/', 0.9, 'weekly')] : []),
     ...homes.map((h) => u(`/residences/${h.id}/`, 0.7, 'weekly')),

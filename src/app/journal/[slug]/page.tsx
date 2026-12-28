@@ -4,6 +4,7 @@ import { notFound } from 'next/navigation'
 import { Crumb, Note, Ph } from '@/components/bits'
 import { Prefill } from '@/components/Client'
 import { Ld, postLd } from '@/components/Ld'
+import { MarkSeen, PostStamp } from '@/components/Seen'
 import { CATEGORY, getPost, longDate, posts, type PostBlock } from '@/lib/content'
 import { Ar } from '@/components/icons'
 import { seo } from '@/lib/seo'
@@ -76,6 +77,7 @@ export default async function Post({ params }: { params: Promise<{ slug: string 
   return (
     <>
       {!p.sample && <Ld data={postLd(p)} />}
+      <MarkSeen id={p.slug} list="cs-read" />
       <article className="phero g post" data-bg="light">
         <Crumb items={[['Cavo Sol', '/'], [t('Journal'), '/journal/'], [p.title]]} />
         <p className="cap post-meta">
@@ -134,7 +136,8 @@ export default async function Post({ params }: { params: Promise<{ slug: string 
       {next && next.slug !== p.slug && (
         <section className="g sec" style={{ paddingTop: 0 }} data-bg="light">
           <div className="big2 nextpost">
-            <a href={u(`/journal/${next.slug}/`)}>
+            <a className="nextpost-a" href={u(`/journal/${next.slug}/`)}>
+              <PostStamp slug={next.slug} cover={next.cover} />
               <span className="cap">{t('Next entry')}</span>
               <h3 {...EN}>{next.title}</h3>
               <span className="lnk">{t('Read')}{' '}<Ar />

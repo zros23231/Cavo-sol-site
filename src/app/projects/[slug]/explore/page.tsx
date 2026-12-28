@@ -1,5 +1,5 @@
 import type { Metadata } from 'next'
-import { notFound } from 'next/navigation'
+import { notFound, redirect } from 'next/navigation'
 
 import Explorer from '@/components/Explorer'
 import { PageHead } from '@/components/bits'
@@ -10,7 +10,8 @@ import { seo } from '@/lib/seo'
 import { t, u } from '@/lib/i18n'
 
 export const dynamicParams = false
-export const generateStaticParams = () => announcedProjects.filter((p) => p.twin?.enabled).map((p) => ({ slug: p.slug }))
+// a project whose 3D is switched off keeps its address, which leads to the project page
+export const generateStaticParams = () => announcedProjects.filter((p) => p.twin).map((p) => ({ slug: p.slug }))
 
 type Props = { params: Promise<{ slug: string }> }
 
@@ -23,7 +24,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 export default async function ExplorePage({ params }: Props) {
   const p = getProject((await params).slug)
-  if (!p?.twin?.enabled) notFound()
+  if (!p?.twin) notFound()
+  if (!p.twin.enabled) redirect(`/projects/${p.slug}/`) // Next puts the language in front itself
   // Stega's real twin once the owner clears the model and Stega switches its embed on; the stand-in until then
   if (stegaTwin(p.slug)) {
     const homes = homesOf(p.slug)

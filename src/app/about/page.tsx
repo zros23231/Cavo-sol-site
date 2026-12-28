@@ -3,6 +3,7 @@ import type { Metadata } from 'next'
 import { Note, PageHead, Ph } from '@/components/bits'
 import { Icon, type IconName } from '@/components/icons'
 import { ArchOpen, Arches, Dapple } from '@/components/Layers'
+import { Turns } from '@/components/Turns'
 import { pages } from '@/lib/content'
 import { Italic } from '@/lib/text'
 import { seo } from '@/lib/seo'
@@ -34,6 +35,7 @@ export default function About() {
         </div>
       </section>
       <Arches label={a.arches.label} title={<Italic text={a.arches.title} />} text={a.arches.text} left={a.arches.left} right={a.arches.right} />
+      <Turns words={a.turns} end={<Italic text={a.turns.end} />} />
       {a.archOpen ? <ArchOpen words={a.archOpen.words} image={a.archOpen.image} place={a.archOpen.place} line={a.archOpen.line} /> : null}
       <section className="sec g dark" style={{ paddingTop: 'clamp(56px,8vw,120px)' }} data-bg="dark">
         <h2 className="cap" style={{ margin: '0 0 20px' }}>{t('What you can expect')}</h2>

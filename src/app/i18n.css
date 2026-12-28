@@ -38,9 +38,11 @@ html:is([lang=el],[lang=ru]) :is(.cap,.t5s,.hr-sub,.cm-t){letter-spacing:.14em}
 html[lang=ar] body :is(*,*::before,*::after){letter-spacing:0!important;font-style:normal!important}
 html[lang=ar] :is(h1,h2,h3,h4,.ptitle,.hbig,.lede,.statement){line-height:1.35}
 html[lang=ar] body{line-height:1.8}
-html[lang=ar] svg{direction:ltr}
+html[lang=ar] svg{/*rtl:ignore*/direction:ltr}
+/* a phone number reads left to right, but stands on the right like the other answers, clear of the tick */
+html[lang=ar] input[type=tel]{/*rtl:ignore*/text-align:right}
 /* a Latin name set as separate words still reads left to right */
-html[lang=ar] .pdr-name{direction:ltr}
+html[lang=ar] .pdr-name{/*rtl:ignore*/direction:ltr}
 
 /* ---------- headlines set to the width of the page: sized for each language's words ---------- */
 html[lang=el] .pk-t{font-size:clamp(48px,10vw,200px)}

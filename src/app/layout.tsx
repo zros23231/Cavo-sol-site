@@ -5,7 +5,9 @@ import { fonts } from '@fonts'
 import { Footer, Header, Rail, Tips } from '@/components/Chrome'
 import { Icon } from '@/components/icons'
 import { Details } from '@/components/Details'
-import { EnquireModal, EnquireSection } from '@/components/Enquire'
+import { EnquireSection } from '@/components/Enquire'
+import { EnquireModal } from '@/components/Envelope'
+import { Knocker } from '@/components/Knocker'
 import { LiveHomes } from '@/components/LiveHomes'
 import { Motion } from '@/components/Motion'
 import { Emblem, Seal, Sprite, Wordmark } from '@/components/marks'
@@ -16,6 +18,15 @@ import './site.css'
 import './more.css'
 import './details.css'
 import './i18n.css'
+import './joined.css'
+import './doors.css'
+import './envelope.css'
+import './rooms.css'
+import './pattern.css'
+import './steps.css'
+import './things.css'
+import './construction.css'
+import './postcard.css'
 import { Ld, siteLd } from '@/components/Ld'
 import { LANGUAGE, LOCALE, RTL, t } from '@/lib/i18n'
 
@@ -58,7 +69,8 @@ const places: Record<string, string> = {
   ...Object.fromEntries(
     announcedProjects.flatMap((p) => [
       [`/projects/${p.slug}`, p.name],
-      [`/projects/${p.slug}/explore`, t('{name} in 3D', { name: p.name })],
+      ...(p.twin?.enabled ? [[`/projects/${p.slug}/explore`, t('{name} in 3D', { name: p.name })]] : []),
+      [`/projects/${p.slug}/construction`, t('Construction')],
     ]),
   ),
   ...Object.fromEntries(
@@ -140,11 +152,11 @@ export default function RootLayout({ children }: { children: ReactNode }) {
             tabIndex={-1}
           >
             <span className="bvp-dot" aria-hidden="true">
-              <Icon name="calendar" />
+              <Knocker />
             </span>
             <span className="bvp-t">
               <b>{t('Book a viewing')}</b>
-              <small>{t('Looking is free. {replyTime}', { replyTime: settings.replyTime })}</small>
+              <small>{t('Viewings are free. {replyTime}', { replyTime: settings.replyTime })}</small>
             </span>
           </a>
           <div className="mbar">

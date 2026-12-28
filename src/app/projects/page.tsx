@@ -18,7 +18,13 @@ export default function Projects() {
   const p = pages.projects
   return (
     <>
-      <PageHead crumb={t('Projects')} title={<Italic text={p.title} />} lede={p.lede} />
+      <PageHead crumb={t('Projects')} title={<Italic text={p.title} />} lede={p.lede} art={null}>
+        {/* the mason's oldest tool: it hangs true wherever it is put up */}
+        <span className="plumb" aria-hidden="true">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src="/media/things/plumb.webp" alt="" width={249} height={560} draggable={false} />
+        </span>
+      </PageHead>
       {announcedProjects
         .filter((x) => x.announced && MARKS_INLINE[x.emblem])
         .map((x) => {
