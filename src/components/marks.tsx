@@ -2,6 +2,7 @@ import type React from 'react'
 
 import { EMB_VB, EMBLEM, SEAL_R, SEAL_TEXT, WORD, WORD_VB } from './brand'
 import { MARK_VB, SPRITE } from './sprite'
+import { t, u } from '@/lib/i18n'
 
 export const markId = (emblem: string) => (emblem === 'cs' || emblem === 'sm' ? `emb-${emblem}` : `fam-${emblem}`)
 
@@ -69,9 +70,7 @@ export function Badge({ uid = 'bcirc', children }: { uid?: string; children?: Re
           <path id={uid} d="M50 50 m-40 0 a40 40 0 1 1 80 0 a40 40 0 1 1 -80 0" />
         </defs>
         <text>
-          <textPath href={`#${uid}`} textLength="248" lengthAdjust="spacing">
-            CAVO SOL · DEVELOPMENTS · CYPRUS ·
-          </textPath>
+          <textPath href={`#${uid}`} textLength="248" lengthAdjust="spacing">{t('CAVO SOL · DEVELOPMENTS · CYPRUS ·')}</textPath>
         </text>
       </svg>
       {children ?? <Emblem uid={`${uid}e`} className="badge-mark" />}
@@ -79,7 +78,7 @@ export function Badge({ uid = 'bcirc', children }: { uid?: string; children?: Re
   )
 }
 
-export function Brand({ href = '/', label = 'Cavo Sol home' }: { href?: string | null; label?: string }) {
+export function Brand({ href = '/', label = t('Cavo Sol home') }: { href?: string | null; label?: string }) {
   const inner = (
     <>
       <Emblem uid="qbr" />
@@ -87,7 +86,7 @@ export function Brand({ href = '/', label = 'Cavo Sol home' }: { href?: string |
     </>
   )
   return href ? (
-    <a className="brand" href={href} aria-label={label}>
+    <a className="brand" href={u(href)} aria-label={label}>
       {inner}
     </a>
   ) : (

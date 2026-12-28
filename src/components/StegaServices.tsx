@@ -9,6 +9,8 @@ import { useEffect, useState } from 'react'
 
 import { Icon, type IconName } from './icons'
 import { StegaLogo } from './StegaMark'
+import { longDate } from '@/lib/content'
+import { t } from '@/lib/i18n'
 
 type Link = { key: string; label: string; url: string }
 
@@ -38,9 +40,9 @@ export function StegaServices({ compact = false }: { compact?: boolean }) {
   }, [])
   if (!links.length) return null
   return (
-    <aside className={`ssv${compact ? ' ssv--c' : ''}`} aria-label="Buyer services with Stega">
+    <aside className={`ssv${compact ? ' ssv--c' : ''}`} aria-label={t('Buyer services with Stega')}>
       <p className="cap ssv-h">
-        <span>Buyer services with our technology partner</span>
+        <span>{t('Buyer services with our technology partner')}</span>
         <StegaLogo height={13} />
       </p>
       <ul>
@@ -48,9 +50,9 @@ export function StegaServices({ compact = false }: { compact?: boolean }) {
           <li key={l.key}>
             <a href={l.url} target="_blank" rel="noopener">
               <Icon name={ICON[l.key] ?? 'arch'} />
-              <span>{l.label}</span>
+              <span>{t(l.label)}</span>
               <Icon name="arrow-up-right" className="ext" />
-              <span className="sr">(opens Stega in a new tab)</span>
+              <span className="sr">{t('(opens Stega in a new tab)')}</span>
             </a>
           </li>
         ))}
@@ -75,11 +77,11 @@ export function StegaVerified({ project }: { project: string }) {
   }, [project])
   if (asOf === null) return null
   const d = asOf ? new Date(asOf) : null
-  const when = d && !Number.isNaN(d.getTime()) ? d.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' }) : ''
+  const when = d && !Number.isNaN(d.getTime()) ? longDate(d.toISOString()) : ''
   return (
     <p className="ssv-ver">
       <Icon name="shield" />
-      <span>Verified by</span>
+      <span>{t('Verified by')}</span>
       <StegaLogo height={12} />
       {when ? <span className="soft">· {when}</span> : null}
     </p>

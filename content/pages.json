@@ -1,8 +1,8 @@
 {
   "home": {
     "kicker": "Residential developer in Cyprus",
-    "heading": "Homes that face *the sun.*",
-    "intro": "Cavo Sol designs and builds a small number of residences in Cyprus, each planned around where the light falls. The first, Sol Marina, is in Limassol.",
+    "heading": "Your name on a door *in Cyprus.*",
+    "intro": "Cavo Sol designs and builds homes in Cyprus. Our first building, Sol Marina, has eight two-bedroom homes in Limassol, about 1.2 km from the sea.",
     "introImages": [
       "/media/mood/intro/ladder.webp",
       "/media/mood/intro/olive.webp",
@@ -12,61 +12,61 @@
       "/media/mood/intro/table.webp"
     ],
     "heroCaption": "Film goes here: the same view by day and at dusk, muted and looping",
-    "statementLabel": "Our approach",
-    "statement": "We start every plan with the path of the {sun} sun, then shape rooms, terraces and shade around it.",
+    "statementLabel": "How we work",
+    "statement": "Buying a home in another country raises a lot of questions. {sun} Cavo Sol answers the big ones here, before you call: the plans, the sizes, the payments and the paperwork.",
     "collage": {
-      "label": "Where we begin",
-      "title": "Limassol, *by the sea.*",
-      "text": "Our first project, Sol Marina, is here: a working port, a marina, a long seafront and an old town, with the Troodos mountains an hour inland.",
+      "label": "Where Sol Marina is",
+      "title": "Limassol, *in January.*",
+      "text": "Resort towns go quiet in winter. This is a city with offices, schools, hospitals and a working port, so it stays open. Sol Marina is in Agios Ioannis, west of the old town.",
       "link": "Living in Limassol",
       "items": [
         {
           "image": "/media/mood/03-collage-olive.webp",
-          "caption": "Olive shadow on limestone"
+          "caption": "An olive tree on a stone wall"
         },
         {
           "image": "/media/mood/04-collage-masts.webp",
-          "caption": "Masts at golden hour"
+          "caption": "Masts at the marina"
         },
         {
           "image": "/media/mood/05-collage-ladder.webp",
-          "caption": "A ladder into the sea"
+          "caption": "The way into the water"
         },
         {
           "image": "/media/mood/06-collage-linen.webp",
-          "caption": "Linen in the sea breeze"
+          "caption": "A curtain by the sea"
         }
       ]
     },
-    "galleryLabel": "Cyprus, in pictures",
+    "galleryLabel": "Around the island",
     "gallery": [
       {
         "image": "/media/mood/12-gallery-marina.webp",
-        "caption": "The marina at seven in the evening"
+        "caption": "Boats in for the evening"
       },
       {
         "image": "/media/mood/13-gallery-linen.webp",
-        "caption": "Limestone, linen and shade"
+        "caption": "A beach towel on the rocks"
       },
       {
         "image": "/media/mood/14-gallery-promenade.webp",
-        "caption": "Morning on the promenade"
+        "caption": "A walk before work"
       },
       {
         "image": "/media/mood/15-gallery-terrace.webp",
-        "caption": "Terrace light, late afternoon"
+        "caption": "An olive tree in a pot"
       },
       {
         "image": "/media/mood/16-gallery-harbour.webp",
-        "caption": "The old harbour"
+        "caption": "Fishing boats in the harbour"
       }
     ],
-    "numbersLabel": "Why *Cyprus*",
+    "numbersLabel": "Good to *know*",
     "numbers": [
       {
-        "value": 300,
-        "suffix": "+",
-        "text": "Sunny days a year in Cyprus, on average."
+        "value": 1200,
+        "suffix": "m",
+        "text": "Roughly, from Sol Marina to the sea."
       },
       {
         "value": 50,
@@ -76,35 +76,35 @@
       {
         "value": 2004,
         "suffix": "",
-        "text": "EU member since then, with the euro since 2008."
+        "text": "The year Cyprus joined the EU. It has used the euro since 2008."
       }
     ],
-    "numbersNote": "Rounded public figures: sunshine from the Cyprus government, drive times by road outside rush hour.",
-    "journalNote": "Sample entries to show the layout.",
+    "numbersNote": "Distances and drive times are approximate. Drive times are by road, outside rush hour.",
+    "journalNote": null,
     "heroDay": "/media/mood/01-hero-day.webp",
     "heroDusk": "/media/mood/02-hero-dusk.webp",
     "archOpen": {
       "words": [
-        "Where",
-        "the light",
-        "falls"
+        "Yours",
+        "to come",
+        "back to"
       ],
       "image": "/media/mood/17-limassol-sea.webp",
       "place": "Cyprus",
-      "line": "An island of long light, sea air and shade."
+      "line": "Two airports, each under an hour by road from Sol Marina."
     },
     "chaptersLabel": "Buying at Sol Marina",
     "chapters": [
       {
-        "name": "The light",
-        "title": "Planned around where the light falls.",
-        "text": "Two homes to a floor, each with two bedrooms, two bathrooms and a front balcony of about 15 m².",
+        "name": "The home",
+        "title": "Two bedrooms, two bathrooms, one neighbour on your floor.",
+        "text": "About 89 m² inside, plus a front balcony of about 15 m² along the living room, big enough to have dinner on.",
         "image": "/media/mood/15-gallery-terrace.webp"
       },
       {
         "name": "The plans",
         "title": "See every plan before you call.",
-        "text": "Each of the {count} homes has its own page with its floor plan, rooms and floor, so you can choose from anywhere.",
+        "text": "Each of the {count} homes has its own page with the floor plan, the room sizes and the floor it is on. Compare them in your own time, from wherever you live.",
         "image": "/media/plans/sol-marina/flat-a.webp",
         "plan": true,
         "link": {
@@ -115,7 +115,7 @@
       {
         "name": "The payment",
         "title": "{Deposit} percent to reserve, the rest over {months} months.",
-        "text": "Reserve your home with {deposit}%, then pay the balance over {monthsN} months. Each step is explained on Buying in Cyprus.",
+        "text": "{deposit}% takes the home off the market. The balance is spread over {monthsN} months. The schedule is not set yet. Contact us and we will send it when it is.",
         "image": "/media/mood/07-sol-marina-table.webp",
         "link": {
           "href": "/buying-in-cyprus/",
@@ -125,16 +125,16 @@
     ],
     "pack": {
       "title": "Pack *light*",
-      "line": "And an orange for the road. The island has the rest.",
+      "line": "And an orange for the road. You can buy the rest here.",
       "link": {
         "href": "/residences/",
-        "label": "Choose where to unpack"
+        "label": "See the homes"
       },
       "items": [
         {
           "art": "surfboard",
           "name": "Surfboard",
-          "note": "Wind permitting."
+          "note": "For the windy days."
         },
         {
           "art": "sunglasses",
@@ -144,7 +144,7 @@
         {
           "art": "fig",
           "name": "A fig",
-          "note": "Best in August, off the tree."
+          "note": "Ripe in July and August."
         },
         {
           "art": "flipflops",
@@ -152,13 +152,22 @@
           "note": "The sea is about 1.2 km from Sol Marina."
         }
       ]
+    },
+    "wall": {
+      "title": "Life in *Limassol*",
+      "words": "Warning: Cyprus *may cause you to stay.*",
+      "line": "The balcony is about 15 m², so there is room for a surfboard.",
+      "link": {
+        "href": "/residences/",
+        "label": "See the plans"
+      }
     }
   },
   "projects": {
     "title": "Projects",
-    "lede": "A small number of residences, each named for its place and drawn inside the same arch.",
+    "lede": "What we are building, where it is, and which homes are still available.",
     "familyLabel": "One family",
-    "familyStatement": "Every project gets its own scene inside the same *arch*, so each one is distinct and clearly ours.",
+    "familyStatement": "Every project is named and drawn for *its place.*",
     "family": [
       {
         "emblem": "sm",
@@ -197,34 +206,34 @@
         "name": "Nicosia suburbs"
       }
     ],
-    "familyNote": "Our arch with a scene drawn for each place across Cyprus. A place appears among our projects only once a project there is real.",
+    "familyNote": "These are drawings for places across Cyprus, not a list of sites. A place joins our projects when there is a real building to show you.",
     "listNote": null,
     "familyPublic": true
   },
   "about": {
-    "title": "Built around *the light.*",
+    "title": "Who you are *buying from.*",
     "heroImage": "/media/mood/06-collage-linen.webp",
-    "heroCaption": "Linen in the sea breeze",
-    "statement": "Cavo Sol is a Cyprus developer making a few homes at a time, each designed around sun, sea and shade.",
+    "heroCaption": "A curtain by the sea",
+    "statement": "Cavo Sol is a Cyprus company that designs and builds homes, and answers its messages.",
     "story": [
-      "Cavo Sol Developments is a Cyprus company that builds a small number of homes at a time, each planned around sun, sea and shade. Our office is in Nicosia; our first project is in Limassol.",
-      "Our first project is Sol Marina: eight two-bedroom residences in Agios Ioannis, Limassol, about 1.2 km from the sea, two homes to a floor. Every plan, floor and room is on this site, so you can choose a home from wherever you live.",
-      "Our listings, enquiries and building data run on Stega, our technology partner, so what you see here is what we work from."
+      "Cavo Sol Developments has its office in Nicosia. We take on a small number of homes at a time, so when you write to us, you hear from someone who knows the building you are asking about.",
+      "Sol Marina is our first project: eight two-bedroom homes in Agios Ioannis, Limassol, about 1.2 km from the sea, two to a floor. Every home has its own page here with its plan and room sizes, so you can choose one before you book a flight.",
+      "Our listings, enquiries and building data run on Stega, our technology partner. What you see here is the same information we work from."
     ],
     "principles": [
       {
-        "title": "Light first",
-        "text": "Plans start from where the sun rises and sets, then rooms, terraces and shade are shaped around it.",
-        "icon": "sun"
+        "title": "Facts first",
+        "text": "Plans, room sizes and floors are here for anyone to check, before any conversation about buying.",
+        "icon": "area"
       },
       {
         "title": "Clear terms",
-        "text": "Each payment plan is set out before you reserve. At Sol Marina: 10% to reserve, the balance over 18 months.",
+        "text": "At Sol Marina, 10% reserves a home and the balance is paid over 18 months. The payment schedule is not set yet. Contact us for the details.",
         "icon": "payment"
       },
       {
         "title": "Easy from abroad",
-        "text": "Plans, rooms and floors online, viewings when you visit, and a reply within one working day.",
+        "text": "Viewings by video call, signing through your lawyer, and a reply within one working day.",
         "icon": "key"
       }
     ],
@@ -259,53 +268,67 @@
     "teamPublic": false,
     "archOpen": {
       "words": [
-        "Sun",
-        "sea",
-        "shade"
+        "Ask",
+        "us",
+        "anything"
       ],
       "image": "/media/mood/14-gallery-promenade.webp",
       "place": "Cyprus",
-      "line": "A few homes at a time, each one drawn around the light."
+      "line": "At our office in Nicosia, on the phone or by video call."
     },
     "arches": {
       "label": "Why the arch",
-      "title": "The island drew it *first.*",
-      "text": "Chapels, mosques, doorways, courtyards: in Cyprus the arch has long marked the way in. Every Cavo Sol project is drawn inside one.",
+      "title": "Cyprus is full of *arches.*",
+      "text": "You see them on chapels, mosques and old houses. We draw every project inside one because it has the shape of a front door.",
       "left": "A whitewashed chapel",
       "right": "An old stone mosque"
+    },
+    "turns": {
+      "label": "Our pattern",
+      "words": [
+        "It spells",
+        "Cavo."
+      ],
+      "c": "The arch on its side",
+      "a": "The arch standing up",
+      "v": "The arch upside down",
+      "o": "The sun from our logo",
+      "end": "The same pattern is *inside our envelopes.*",
+      "note": "Write to us and you will see one open.",
+      "link": "Write to us"
     }
   },
   "limassol": {
     "title": "Living in *Limassol*",
-    "lede": "A working port, a marina, a long seafront and an old town, with the Troodos mountains an hour inland.",
+    "lede": "A port city that works all year, with a long seafront, an old town, and the mountains an hour away.",
     "chapters": [
       {
         "title": "The *sea*",
-        "text": "A long, walkable seafront with swimming spots along the whole bay.",
+        "text": "A long seafront you can walk or run, with places to swim along the whole bay.",
         "image": "/media/mood/17-limassol-sea.webp",
-        "caption": "The seafront at sunset"
+        "caption": "The beach at the end of the day"
       },
       {
         "title": "The *marina*",
-        "text": "Yachts, restaurants and evening walks, a short drive from Sol Marina.",
+        "text": "Boats, restaurants and an evening walk, a short drive from Sol Marina.",
         "image": "/media/mood/18-limassol-marina.webp",
         "caption": "Limassol Marina"
       },
       {
         "title": "The *old town*",
-        "text": "The castle, the old port and narrow streets of cafés and wine bars.",
+        "text": "The castle, the old port, and narrow streets of cafés and wine bars. Go hungry.",
         "image": "/media/mood/19-limassol-old-town.webp",
-        "caption": "The old town at night"
+        "caption": "A table in the old town"
       },
       {
         "title": "*Schools* and daily life",
         "text": "International schools, hospitals and supermarkets within a short drive.",
         "image": "/media/mood/20-limassol-market.webp",
-        "caption": "A morning in the city"
+        "caption": "Oranges, figs and halloumi"
       },
       {
         "title": "The *mountains*",
-        "text": "Troodos villages, vineyards and winter snow, about an hour inland.",
+        "text": "Troodos is about an hour inland: villages, vineyards and, in winter, snow.",
         "image": "/media/mood/21-limassol-mountains.webp",
         "caption": "Troodos in winter"
       }
@@ -363,63 +386,63 @@
     },
     "wall": {
       "label": "Everyday Limassol",
-      "title": "Days *by the sea*",
+      "title": "An ordinary *week*",
       "items": [
         {
           "image": "/media/mood/12-gallery-marina.webp",
-          "caption": "The marina at seven in the evening"
+          "caption": "Monday: a walk by the marina"
         },
         {
           "image": "/media/mood/05-collage-ladder.webp",
-          "caption": "A ladder into the sea"
+          "caption": "Tuesday: a swim before work"
         },
         {
           "image": "/media/mood/16-gallery-harbour.webp",
-          "caption": "The old harbour"
+          "caption": "Wednesday: fish for dinner"
         },
         {
           "image": "/media/mood/03-collage-olive.webp",
-          "caption": "Olive shade on limestone"
+          "caption": "Thursday: nothing planned"
         },
         {
           "image": "/media/mood/13-gallery-linen.webp",
-          "caption": "Limestone, linen and shade"
+          "caption": "Friday: straight to the beach"
         }
       ]
     }
   },
   "buying": {
-    "title": "From reservation *to keys.*",
-    "lede": "What happens, in order, when you buy a Cavo Sol residence.",
+    "title": "How buying *works.*",
+    "lede": "Five steps, in order, from choosing a home to opening the door.",
     "steps": [
       {
         "mark": "10%",
         "title": "Reserve",
-        "text": "Choose your residence and pay 10% to take it off the market.",
+        "text": "Choose your home and pay 10%. It comes off the market.",
         "icon": "payment"
       },
       {
         "mark": "Contract",
         "title": "Sign with your lawyer",
-        "text": "Your lawyer checks the title and contract before you sign.",
+        "text": "Your own lawyer checks the title and the contract before you sign.",
         "icon": "legal"
       },
       {
         "mark": "18",
         "title": "Pay over 18 months",
-        "text": "The balance in instalments over eighteen months.",
+        "text": "The balance in instalments. We send you the schedule as soon as it is set.",
         "icon": "calendar"
       },
       {
         "mark": "Keys",
         "title": "Handover",
-        "text": "A walk-through, a snag list, and your keys.",
+        "text": "We walk through the home together, list anything that needs fixing, and hand you the keys.",
         "icon": "key"
       },
       {
         "mark": "After",
         "title": "Settle in",
-        "text": "Residency, furnishing and property care, if you want them.",
+        "text": "Help with residency, furnishing and looking after the home, if you want it.",
         "icon": "home"
       }
     ],
@@ -430,23 +453,23 @@
         "€300,000 or more, plus VAT, in new residential property bought from the developer",
         "Paid with money from abroad",
         "A secure income from abroad of €50,000 a year, plus €15,000 for a spouse and €10,000 for each dependent child",
-        "Covers your spouse and unmarried dependent children under 25",
-        "Kept by visiting Cyprus at least once every two years"
+        "Covers your spouse and children under 18. Unmarried students aged 18 to 25 who depend on you apply separately",
+        "If you live abroad, take up residence within a year of approval and never stay away for two years in a row"
       ],
       "text": "Category 6(2) of the Aliens and Immigration Regulations, as at December 2026. Rules change, so your lawyer confirms them for you before you apply."
     },
     "faq": [
       {
-        "q": "Can foreign buyers purchase property in Cyprus?",
-        "a": "Yes. EU citizens buy on the same terms as Cypriots; non-EU buyers need a permit from the Council of Ministers, which your lawyer handles. Details to be confirmed by your lawyer."
+        "q": "Can I buy in Cyprus if I am not a citizen?",
+        "a": "Yes. EU citizens buy on the same terms as Cypriots. Buyers from outside the EU need a permit from the Council of Ministers, which your lawyer handles. Your lawyer confirms the details for you."
       },
       {
-        "q": "What does the 10% reservation cover?",
-        "a": "It takes your chosen residence off the market. The balance is spread over 18 months, on a schedule we will confirm."
+        "q": "What does the 10% cover?",
+        "a": "It takes the home you chose off the market. The balance is spread over 18 months. The schedule is not set yet. Contact us and we will send it when it is."
       },
       {
         "q": "Do I need to be in Cyprus to buy?",
-        "a": "No. Viewings can be by video call and contracts signed by power of attorney through your lawyer."
+        "a": "No. We can show you the home by video call, and your lawyer can sign for you with a power of attorney."
       },
       {
         "q": "Is VAT charged on new homes?",
@@ -458,12 +481,12 @@
       },
       {
         "q": "Can you help after I move in?",
-        "a": "Yes: furnishing, rental management and property care are planned as optional services."
+        "a": "Yes. We plan to offer furnishing, rental management and property care as optional services."
       }
     ],
     "costs": {
       "title": "What you pay *on top*",
-      "lede": "For a new home, the price and VAT are most of it. Move the sliders to see yours.",
+      "lede": "On a new home, it is mostly VAT. Move the sliders to see your total. The starting price is an example, not the price of a Cavo Sol home.",
       "rules": {
         "vat": 0.19,
         "reduced": 0.05,
@@ -481,12 +504,12 @@
       "points": [
         {
           "title": "See it on a video call",
-          "text": "A live walk-through of the plans, the site and the neighbourhood, at a time that suits you.",
+          "text": "We go through the plans, the site and the neighbourhood with you live, at a time that suits you.",
           "icon": "video"
         },
         {
           "title": "Sign through your lawyer",
-          "text": "With a power of attorney, your independent lawyer in Cyprus checks the title and signs for you.",
+          "text": "Give your own lawyer in Cyprus a power of attorney. They check the title and sign for you.",
           "icon": "legal"
         },
         {
@@ -498,7 +521,7 @@
     }
   },
   "contact": {
-    "title": "Come and *see the light.*",
+    "title": "Come for *a coffee.*",
     "mapCaption": "Map of the office and the Sol Marina site"
   },
   "privacy": {

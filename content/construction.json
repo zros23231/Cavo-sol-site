@@ -1,0 +1,18 @@
+[
+  {
+    "project": "sol-marina",
+    "title": "How it is *built*",
+    "text": "There are six stages, from the empty plot to handing over the keys. When a stage is finished, its door on this page opens.",
+    "datesNote": "The dates are not set yet. Contact us and we will send them when they are.",
+    "drawingNote": "This is a drawing, not a photo of the site today.",
+    "stages": [
+      { "key": "plot", "name": "The plot", "text": "The plot is cleared and fenced, and the corners of the building are marked on the ground.", "status": "planned", "date": null },
+      { "key": "groundworks", "name": "Groundworks", "text": "The ground is dug, and the foundations are made with steel and concrete.", "status": "planned", "date": null },
+      { "key": "frame", "name": "Frame", "text": "The columns, floors and stairs are built, one floor at a time.", "status": "planned", "date": null },
+      { "key": "walls", "name": "Walls and windows", "text": "The walls are built, the pipes and cables go in, and the windows are fitted.", "status": "planned", "date": null },
+      { "key": "finishes", "name": "Finishes", "text": "The floors are laid, the walls are painted, and the kitchens, wardrobes and doors are fitted.", "status": "planned", "date": null },
+      { "key": "keys", "name": "Keys", "text": "Everything is checked, and you get your keys.", "status": "planned", "date": null }
+    ],
+    "updates": []
+  }
+]

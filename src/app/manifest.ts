@@ -1,13 +1,17 @@
 import type { MetadataRoute } from 'next'
 
+import { LOCALE, RTL, t, u } from '@/lib/i18n'
+
 export const dynamic = 'force-static'
 
 /** /manifest.webmanifest: name, colours and icons when the site is saved to a phone's home screen. */
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: 'Cavo Sol · Residential developer in Cyprus',
+    name: t('Cavo Sol · Residential developer in Cyprus'),
     short_name: 'Cavo Sol',
-    start_url: '/',
+    start_url: u('/'),
+    lang: LOCALE,
+    dir: RTL ? 'rtl' : 'ltr',
     display: 'browser',
     background_color: '#ffffff',
     theme_color: '#ffffff',

@@ -2,11 +2,14 @@
 // shields are arches), one 1.25 hairline, round ends; a small sun dot (.s) is the only fill.
 // Generated from the design sheet; keep new icons in the same grammar.
 
+import { RTL } from '@/lib/i18n'
+
 export const ICONS = {
   arch: '<path d="M6 21V11a6 6 0 0 1 12 0v10"/><path d="M3.5 21h17"/>',
   home: '<path d="M5 21V10a7 7 0 0 1 14 0v11"/><path d="M5 15.5h14"/><circle class="s" cx="14.5" cy="13.6" r="1.6"/><path d="M3 21h18"/>',
   arrow: '<path d="M4 12h15.5"/><path d="M14.5 7a5 5 0 0 0 5 5 5 5 0 0 0-5 5"/>',
   'arrow-up-right': '<path d="M7 17L17.5 6.5"/><path d="M9.5 6.5h8v8"/>',
+  globe: '<circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17"/><path d="M12 3.5c-5 4.6-5 12.4 0 17 5-4.6 5-12.4 0-17z"/>',
   download: '<path d="M12 4v11"/><path d="M7.5 11a4.5 4.5 0 0 0 4.5 4.5 4.5 4.5 0 0 0 4.5-4.5"/><path d="M4.5 19.5h15"/>',
   close: '<path d="M6 6l12 12M18 6L6 18"/>',
   menu: '<path d="M4 9h16M8 15h12"/>',
@@ -58,6 +61,9 @@ export const ICONS = {
 
 export type IconName = keyof typeof ICONS
 
+// arrows point the way the page reads
+const body = (name: IconName) => (RTL && (name === 'arrow' || name === 'arrow-up-right') ? `<g transform="matrix(-1 0 0 1 24 0)">${ICONS[name]}</g>` : ICONS[name])
+
 /** An arch icon. Decorative by default; pass a label when it stands alone. */
 export function Icon({
   name,
@@ -75,7 +81,7 @@ export function Icon({
       aria-hidden={label ? undefined : true}
       role={label ? 'img' : undefined}
       aria-label={label}
-      dangerouslySetInnerHTML={{ __html: ICONS[name] }}
+      dangerouslySetInnerHTML={{ __html: body(name) }}
     />
   )
 }

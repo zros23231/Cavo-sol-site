@@ -5,6 +5,7 @@
 // abroad, how far ahead or behind Cyprus is. Nothing is fetched: the sun is worked out from the date.
 
 import { useEffect, useState } from 'react'
+import { t } from '@/lib/i18n'
 
 const TZ = 'Asia/Nicosia'
 // Limassol's seafront, where the first homes are
@@ -32,7 +33,7 @@ function sun(d: Date) {
 }
 
 type Hello = { morning: string; evening: string; night: string }
-type Now = { time: string; hello: string; sun: string; sunFull: string; gap: string }
+type Now = { time: string; hello: string; sun: string; sunFull: string; gap: string; dark: boolean }
 
 function read(g: Hello): Now {
   const now = new Date()
@@ -40,22 +41,34 @@ function read(g: Hello): Now {
   const hello = p.hour >= 5 && p.hour < 12 ? g.morning : p.hour >= 12 && p.hour < 22 ? g.evening : g.night
   // today's sunset while the sun is up, otherwise the next sunrise
   const today = sun(now)
-  let label = 'Sunset'
+  let set = true
   let when = today.set
   if (now < today.rise) {
-    label = 'Sunrise'
+    set = false
     when = today.rise
   } else if (now > today.set) {
-    label = 'Sunrise'
+    set = false
     when = sun(new Date(now.getTime() + 86400000)).rise
   }
   // how far Cyprus is from the visitor's own clock
   const ahead = Math.round((Date.UTC(p.year, p.month - 1, p.day, p.hour, p.minute) - now.getTime()) / 60000) + now.getTimezoneOffset()
   const half = Math.round(Math.abs(ahead) / 30) / 2
-  const hours = `${Math.floor(half) || ''}${half % 1 ? '½' : ''} ${half === 1 ? 'hour' : 'hours'}`
-  const gap = half === 0 ? 'the same time as you' : `${hours} ${ahead > 0 ? 'ahead of' : 'behind'} you`
-  const t = clock.format(when)
-  return { time: clock.format(now), hello, sun: `${label} ${t}`, sunFull: `${label} in Limassol ${label === 'Sunset' ? 'today' : ''} at ${t}`.replace('  ', ' '), gap }
+  const hrs = { hours: `${Math.floor(half) || ''}${half % 1 ? '½' : ''}`, n: Math.ceil(half) }
+  const gap =
+    half === 0
+      ? t('the same time as you')
+      : ahead > 0
+        ? t(half === 1 ? '{hours} hour ahead of you' : '{hours} hours ahead of you', hrs)
+        : t(half === 1 ? '{hours} hour behind you' : '{hours} hours behind you', hrs)
+  const time = clock.format(when)
+  return {
+    time: clock.format(now),
+    hello,
+    sun: set ? t('Sunset {time}', { time }) : t('Sunrise {time}', { time }),
+    sunFull: set ? t('Sunset in Limassol today at {time}', { time }) : t('Sunrise in Limassol at {time}', { time }),
+    gap,
+    dark: !set,
+  }
 }
 
 /**
@@ -67,28 +80,37 @@ export function CyprusNow({ mode, city, greetings }: { mode: 'footer' | 'menu' |
   const [n, setN] = useState<Now | null>(null)
   const { morning = 'Kalimera', evening = 'Kalispera', night = 'Kalinixta' } = greetings ?? {}
   useEffect(() => {
-    const tick = () => setN(read({ morning, evening, night }))
+    const tick = () => {
+      const now = read({ morning, evening, night })
+      setN(now)
+      // the footer's pattern lights a few doors once the sun is down over Limassol
+      if (mode === 'footer') document.documentElement.toggleAttribute('data-night', now.dark)
+    }
     const first = setTimeout(tick, 0)
     const id = setInterval(tick, 15000)
     return () => {
       clearTimeout(first)
       clearInterval(id)
     }
-  }, [morning, evening, night])
+  }, [morning, evening, night, mode])
 
-  if (mode === 'line')
+  if (mode === 'line') {
+    const [before, after] = t('It is {time} here now, {gap}.', { gap: n?.gap ?? '' }).split('{time}')
     return (
       <p className="cnow soft">
         {n ? (
           <>
             <i aria-hidden="true" />
-            It is <time>{n.time}</time> here now, {n.gap}.
+            {before}
+            <time>{n.time}</time>
+            {after}
           </>
         ) : (
           '\u00a0'
         )}
       </p>
     )
+  }
   if (mode === 'menu')
     return (
       <span className="mnow">
@@ -97,10 +119,10 @@ export function CyprusNow({ mode, city, greetings }: { mode: 'footer' | 'menu' |
       </span>
     )
   return (
-    <span className="fb-now" title={n ? `The time in Cyprus now. ${n.sunFull}.` : undefined}>
+    <span className="fb-now" title={n ? t('The time in Cyprus now. {sun}.', { sun: n.sunFull }) : undefined}>
       <i aria-hidden="true" />
-      {n ? `${n.hello} from ${city}` : city}
-      <span className="sr"> time now</span>
+      {n ? t('{hello} from {city}', { hello: n.hello, city }) : city}
+      <span className="sr">{' '}{t('time now')}</span>
       <time>{n ? n.time : '--:--'}</time>
       {n ? <span className="fb-sun">{n.sun}</span> : null}
     </span>

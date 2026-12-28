@@ -9,6 +9,8 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { SplitText } from 'gsap/SplitText'
 import type Lenis from 'lenis'
 
+import { DIR, RTL } from '@/lib/i18n'
+
 gsap.registerPlugin(ScrollTrigger, SplitText, CustomEase)
 // reveals often get an empty set (a heading with no italic word); that is expected
 gsap.config({ nullTargetWarn: false })
@@ -29,8 +31,41 @@ CustomEase.create(
 )
 
 const desk = () => innerWidth >= 992
+
+/* ---------- languages ----------
+   Arabic letters join, so a word must never be cut into letters: where other languages move letter by letter, Arabic
+   moves word by word. Sideways movement is multiplied by DIR (-1 where the page reads right to left). */
+const BIT = RTL ? 'words' : 'chars'
+/** Latin names inside Arabic ("Cavo Sol") stay in one piece: set apart, their words would line up right to left. */
+const space = () => {
+  try {
+    return new RegExp('(?<![A-Za-z]) | (?![A-Za-z])')
+  } catch {
+    return / (?![A-Za-z])/ // browsers without lookbehind
+  }
+}
+export const WORDS: Pick<SplitText.Vars, 'wordDelimiter'> = RTL ? { wordDelimiter: { delimiter: space(), replaceWith: ' ' } } : {}
+/** Split into the smallest pieces this language allows, each with the class `cls`. */
+const bits = (el: Element, cls: string, vars: Omit<SplitText.Vars, 'type'> = {}) =>
+  SplitText.create(el, RTL ? { ...vars, ...WORDS, type: 'words', wordsClass: `sw ${cls}` } : { ...vars, type: 'words,chars', wordsClass: 'sw', charsClass: cls })
+/** A clip shape, mirrored where the page reads right to left. */
+const poly = (...pts: [number, number][]) => `polygon(${pts.map(([x, y]) => `${RTL ? 100 - x : x}% ${y}%`).join(', ')})`
+/** Runs once when `el` comes into a track that moves sideways. */
+function whenSeen(el: Element, track: gsap.core.Tween, start: string, fn: () => void) {
+  if (!RTL) return void ScrollTrigger.create({ trigger: el, containerAnimation: track, start, once: true, onEnter: fn })
+  // ScrollTrigger only measures tracks that travel to the left
+  const io = new IntersectionObserver(
+    (es) => {
+      if (!es.some((e) => e.isIntersecting)) return
+      io.disconnect()
+      fn()
+    },
+    { rootMargin: '0px 0px 0px -12%' },
+  )
+  io.observe(el)
+}
 /** A cached split is stale once its page context reverted it (its pieces are no longer inside). */
-const live = (e: Element, sp: SplitText | undefined, k: 'chars' | 'lines') => !!sp && (sp[k].length === 0 || e.contains(sp[k][0] as Element))
+const live = (e: Element, sp: SplitText | undefined, k: 'chars' | 'words' | 'lines') => !!sp && (sp[k].length === 0 || e.contains(sp[k][0] as Element))
 type Mode = 'reveal' | 'hide' | 'initial'
 type El = Element & { _sp?: SplitText }
 
@@ -45,25 +80,25 @@ export const ariaFor = (el: Element): 'auto' | 'none' => (/^(H[1-6]|A|BUTTON|LAB
 export function chars(els: Element[] | NodeListOf<Element>, mode: Mode, delay = DELAY) {
   ;[...els].forEach((e: El, i) => {
     if (!e.textContent?.trim()) return
-    if (!live(e, e._sp, 'chars')) e._sp = SplitText.create(e, { type: 'words,chars', wordsClass: 'sw', charsClass: 'sc', smartWrap: true, aria: ariaFor(e) })
+    if (!live(e, e._sp, BIT)) e._sp = bits(e, 'sc', { smartWrap: true, aria: ariaFor(e) })
     if (!e._sp) return
-    const all = e._sp.chars as HTMLElement[]
+    const all = e._sp[BIT] as HTMLElement[]
     const acc = all.filter((c) => c.closest('em'))
     const reg = all.filter((c) => !c.closest('em'))
     const d = delay + i * STAG
     if (mode === 'initial') {
       gsap.set(reg, { opacity: 0, yPercent: 50, rotateY: 90 })
-      gsap.set(acc, { opacity: 0, rotateX: 90, x: '6vw', transformOrigin: 'center bottom' })
+      gsap.set(acc, { opacity: 0, rotateX: 90, x: `${6 * DIR}vw`, transformOrigin: 'center bottom' })
     } else if (mode === 'reveal') {
       gsap.fromTo(reg, { opacity: 0, yPercent: 50, rotateY: 90 }, { opacity: 1, yPercent: 0, rotateY: 0, duration: D.l, delay: d, stagger: STAG / 2, ease: 'csOut', overwrite: true })
       gsap.fromTo(
         acc,
-        { opacity: 0, rotateX: 90, x: '6vw', transformOrigin: 'center bottom' },
+        { opacity: 0, rotateX: 90, x: `${6 * DIR}vw`, transformOrigin: 'center bottom' },
         { opacity: 1, rotateX: 0, x: 0, duration: D.l, delay: d + reg.length * STAG * 0.25, stagger: STAG, ease: 'csOut', overwrite: true },
       )
     } else {
       gsap.to(reg, { opacity: 0, yPercent: -50, rotateY: -90, duration: D.s, delay, stagger: STAG / 4, ease: 'csIn', overwrite: true })
-      gsap.to(acc, { opacity: 0, rotateX: -90, x: '-6vw', transformOrigin: 'center top', duration: D.s, delay, stagger: STAG / 2, ease: 'csIn', overwrite: true })
+      gsap.to(acc, { opacity: 0, rotateX: -90, x: `${-6 * DIR}vw`, transformOrigin: 'center top', duration: D.s, delay, stagger: STAG / 2, ease: 'csIn', overwrite: true })
     }
   })
 }
@@ -205,7 +240,7 @@ export function blocks(els: Element[] | NodeListOf<Element>, mode: Mode, delay =
 export function rules(els: Element[] | NodeListOf<Element>, mode: Mode, delay = DELAY) {
   const a = [...els] as HTMLElement[]
   if (!a.length) return
-  const from = (e: HTMLElement) => (e.offsetWidth > e.offsetHeight ? 'inset(0% 100% 0% 0%)' : 'inset(0% 0% 100% 0%)')
+  const from = (e: HTMLElement) => (e.offsetWidth > e.offsetHeight ? (RTL ? 'inset(0% 0% 0% 100%)' : 'inset(0% 100% 0% 0%)') : 'inset(0% 0% 100% 0%)')
   if (mode === 'initial') a.forEach((e) => gsap.set(e, { clipPath: from(e) }))
   else if (mode === 'reveal') a.forEach((e, i) => gsap.fromTo(e, { clipPath: from(e) }, { clipPath: 'inset(0% 0% 0% 0%)', duration: D.l, delay: delay + i * STAG, ease: 'csOut', overwrite: true }))
   else gsap.to(a, { clipPath: 'inset(100% 0% 0% 0%)', duration: D.s, delay, ease: 'csIn', overwrite: true })
@@ -217,14 +252,14 @@ export function slides(els: Element[] | NodeListOf<Element>, mode: Mode, delay =
   if (!a.length) return
   const inner = a.map((e) => e.querySelector('.img') ?? e.firstElementChild).filter(Boolean) as Element[]
   if (mode === 'initial') {
-    gsap.set(a, { clipPath: 'polygon(100% 0%, 100% 0%, 101% 100%, 125% 100%)' })
-    gsap.set(inner, { scale: 1.5, xPercent: 25 })
+    gsap.set(a, { clipPath: poly([100, 0], [100, 0], [101, 100], [125, 100]) })
+    gsap.set(inner, { scale: 1.5, xPercent: 25 * DIR })
   } else if (mode === 'reveal') {
-    gsap.fromTo(a, { clipPath: 'polygon(100% 0%, 100% 0%, 101% 100%, 125% 100%)' }, { clipPath: 'polygon(0% 0%, 100% 0%, 100% 100%, 0% 100%)', duration: D.l, delay, ease: 'csInOut', overwrite: true })
-    gsap.fromTo(inner, { scale: 1.5, xPercent: 25 }, { scale: 1, xPercent: 0, duration: D.l, delay, ease: 'csInOut', overwrite: true })
+    gsap.fromTo(a, { clipPath: poly([100, 0], [100, 0], [101, 100], [125, 100]) }, { clipPath: poly([0, 0], [100, 0], [100, 100], [0, 100]), duration: D.l, delay, ease: 'csInOut', overwrite: true })
+    gsap.fromTo(inner, { scale: 1.5, xPercent: 25 * DIR }, { scale: 1, xPercent: 0, duration: D.l, delay, ease: 'csInOut', overwrite: true })
   } else {
-    gsap.fromTo(a, { clipPath: 'polygon(0% 0%, 100% 0%, 125% 100%, 0% 100%)' }, { clipPath: 'polygon(0% 0%, 0% 0%, 0% 100%, 0% 100%)', duration: D.l, delay, ease: 'csInOut', overwrite: true })
-    gsap.to(inner, { scale: 1.5, xPercent: -25, duration: D.l, delay, ease: 'csInOut', overwrite: true })
+    gsap.fromTo(a, { clipPath: poly([0, 0], [100, 0], [125, 100], [0, 100]) }, { clipPath: poly([0, 0], [0, 0], [0, 100], [0, 100]), duration: D.l, delay, ease: 'csInOut', overwrite: true })
+    gsap.to(inner, { scale: 1.5, xPercent: -25 * DIR, duration: D.l, delay, ease: 'csInOut', overwrite: true })
   }
 }
 
@@ -267,13 +302,8 @@ export function page(root: HTMLElement, lenis: Lenis | null) {
       const fn = KIND[k]
       if (!fn) return
       fn(list, 'initial')
-      ScrollTrigger.create({
-        trigger: w,
-        containerAnimation: hs?._tw,
-        start: hs?._tw ? 'left right' : 'top bottom-=8%',
-        once: true,
-        onEnter: () => fn(list, 'reveal'),
-      })
+      if (hs?._tw) whenSeen(w, hs._tw, 'left right', () => fn(list, 'reveal'))
+      else ScrollTrigger.create({ trigger: w, start: 'top bottom-=8%', once: true, onEnter: () => fn(list, 'reveal') })
     })
   })
 
@@ -328,27 +358,21 @@ export function page(root: HTMLElement, lenis: Lenis | null) {
     hs.classList.add('hs--on')
     const dist = () => track.scrollWidth - innerWidth
     const tw = gsap.to(track, {
-      x: () => -dist(),
+      x: () => -DIR * dist(),
       ease: 'csHor',
       scrollTrigger: { trigger: hs, start: 'top top', end: () => '+=' + dist(), pin: true, scrub: 0.25, invalidateOnRefresh: true, anticipatePin: 1 },
     })
     hs._tw = tw
     const tl = hs.querySelectorAll('.hs-line')
-    gsap.fromTo(tl, { xPercent: gsap.utils.wrap([0, 24, 6]) }, { xPercent: gsap.utils.wrap([10, -4, 34]), ease: 'none', scrollTrigger: { trigger: hs, start: 'top top', end: () => '+=' + dist(), scrub: 0.25 } })
+    gsap.fromTo(tl, { xPercent: gsap.utils.wrap([0, 24 * DIR, 6 * DIR]) }, { xPercent: gsap.utils.wrap([10 * DIR, -4 * DIR, 34 * DIR]), ease: 'none', scrollTrigger: { trigger: hs, start: 'top top', end: () => '+=' + dist(), scrub: 0.25 } })
     for (const c of hs.querySelectorAll('.hs-card')) {
       const h = c.querySelectorAll('h2')
       const ph = c.querySelectorAll('.ph')
       chars(h, 'initial')
       slides(ph, 'initial')
-      ScrollTrigger.create({
-        trigger: c,
-        containerAnimation: tw,
-        start: 'left 85%',
-        once: true,
-        onEnter: () => {
-          slides(ph, 'reveal', 0)
-          chars(h, 'reveal', 0.2)
-        },
+      whenSeen(c, tw, 'left 85%', () => {
+        slides(ph, 'reveal', 0)
+        chars(h, 'reveal', 0.2)
       })
     }
   }
@@ -370,8 +394,8 @@ export function page(root: HTMLElement, lenis: Lenis | null) {
       pic = a.querySelector('.arw-pic'),
       t = a.querySelectorAll('.arw-t')
     const tl = gsap.timeline({ scrollTrigger: { trigger: a, start: 'top bottom', end: 'bottom bottom', scrub: true } })
-    tl.fromTo(l, { xPercent: 0 }, { xPercent: -101, ease: 'csInOut' }, 0)
-      .fromTo(r, { xPercent: 0 }, { xPercent: 101, ease: 'csInOut' }, 0)
+    tl.fromTo(l, { xPercent: 0 }, { xPercent: -101 * DIR, ease: 'csInOut' }, 0)
+      .fromTo(r, { xPercent: 0 }, { xPercent: 101 * DIR, ease: 'csInOut' }, 0)
       .fromTo(pic, { scale: 0.75, borderRadius: '50vw 50vw 0 0' }, { scale: 1, borderRadius: '0vw 0vw 0 0', ease: 'csInOut' }, 0)
     void t
   }
@@ -481,7 +505,10 @@ export function page(root: HTMLElement, lenis: Lenis | null) {
   glance(root)
   archWall(root)
   pack(root)
+  wall(root, lenis)
+  cutOpen(root)
   arches(root)
+  turns(root, lenis)
   family(root)
   projectDoors(root)
 }
@@ -625,7 +652,8 @@ function archOpen(root: HTMLElement) {
         const ws = w.map((s) => s.offsetWidth)
         const total = ws.reduce((x, y) => x + y, 0) + gap() * (w.length - 1)
         let x = (h.clientWidth - total) / 2
-        for (let j = 0; j < i; j++) x += ws[j] + gap()
+        // the words before this one on the line (after it, where the line runs right to left)
+        ws.forEach((wj, j) => (RTL ? j > i : j < i) && (x += wj + gap()))
         return x - w[i].offsetLeft
       }
       w.forEach((s, i) => {
@@ -715,8 +743,11 @@ function pack(root: HTMLElement) {
   })
   const o = s.querySelector<HTMLElement>('.pk-o')
   if (o) {
-    // it really rolls: one full turn for each circumference travelled
-    const far = () => innerWidth - o.getBoundingClientRect().left + Number(gsap.getProperty(o, 'x')) + o.offsetWidth
+    // it really rolls: one full turn for each circumference travelled, in from the side the line runs towards
+    const far = () => {
+      const left = o.getBoundingClientRect().left - Number(gsap.getProperty(o, 'x'))
+      return RTL ? -(left + o.offsetWidth * 2) : innerWidth - left + o.offsetWidth
+    }
     tl.fromTo(o, { x: far, rotate: () => (far() / (Math.PI * o.offsetWidth)) * 360 }, { x: 0, rotate: 0, ease: 'csOut', duration: 0.9 }, 0.1)
   }
   if (!matchMedia('(hover:hover) and (pointer:fine)').matches) return
@@ -737,6 +768,65 @@ function pack(root: HTMLElement) {
   offPack = () => s.removeEventListener('pointermove', mv)
 }
 
+/* ---------- the wall: the boards go up one after the other, the title stands up behind them and the cat settles on top;
+   then the wall passes as you scroll while the taxi drives along the kerb, its wheels turning by the distance covered ---------- */
+let offWall: (() => void) | null = null
+function wall(root: HTMLElement, lenis: Lenis | null) {
+  offWall?.()
+  offWall = null
+  const s = root.querySelector<HTMLElement>('.wl'),
+    row = s?.querySelector<HTMLElement>('.wl-row'),
+    title = s?.querySelector<HTMLElement>('.wl-t'),
+    car = s?.querySelector<HTMLElement>('.wl-car')
+  if (!s || !row || !title || !car) return
+  const boards = [...s.querySelectorAll<HTMLElement>('.wl-p')],
+    wheels = [...s.querySelectorAll<HTMLElement>('.wl-wh')],
+    cat = s.querySelector<HTMLElement>('.wl-cat')
+  // how far the wall has to travel, and how much scrolling that takes
+  const far = () => Math.max(0, row.offsetWidth - innerWidth)
+  const measure = () => s.style.setProperty('--d', `${Math.round(far() * (desk() ? 0.8 : 0.72))}px`)
+  measure()
+  ScrollTrigger.addEventListener('refreshInit', measure)
+  offWall = () => ScrollTrigger.removeEventListener('refreshInit', measure)
+
+  const up = gsap.timeline({ scrollTrigger: { trigger: s, start: 'top 62%', end: 'top top', scrub: 0.8, invalidateOnRefresh: true } })
+  up.fromTo(boards.slice(0, 5), { yPercent: 112 }, { yPercent: 0, ease: 'csOut', duration: 0.5, stagger: 0.09 }, 0)
+  up.fromTo(title, { yPercent: 116 }, { yPercent: 0, ease: 'csOut', duration: 0.5 }, 0.36)
+  if (cat) up.fromTo(cat, { autoAlpha: 0, y: () => -cat.offsetHeight * 0.5 }, { autoAlpha: 1, y: 0, ease: 'csOut', duration: 0.26 }, 0.7)
+
+  const go = gsap.timeline({
+    defaults: { ease: 'none' },
+    scrollTrigger: { trigger: s, start: 'top top', end: 'bottom bottom', scrub: 0.5, invalidateOnRefresh: true },
+    onUpdate: () => {
+      // in Arabic the wall passes the other way and the taxi is turned round by its own scale, so its x stays as it is
+      const along = Number(gsap.getProperty(car, 'x')) - DIR * Number(gsap.getProperty(row, 'x'))
+      // a tyre is 0.13 of the car's length across
+      gsap.set(wheels, { rotate: (along / (Math.PI * car.offsetWidth * 0.13)) * 360 })
+    },
+  })
+  go.fromTo(row, { x: 0 }, { x: () => -DIR * far(), duration: 1 }, 0)
+  // the title moves so much slower than the wall that "slowly" is still there at the end
+  const last = title.querySelector<HTMLElement>('em')
+  const lead = () => (!last || !desk() ? 0 : RTL ? title.offsetWidth - last.offsetLeft - last.offsetWidth : -last.offsetLeft)
+  go.fromTo(title, { x: 0 }, { x: lead, duration: 1 }, 0)
+  // the taxi keeps you company as far as the warning, then leaves without you
+  go.fromTo(car, { x: () => -car.offsetWidth * 1.1 }, { x: () => innerWidth * 0.05, duration: 0.16, ease: 'csOut' }, 0)
+  go.to(car, { x: () => innerWidth * 0.16, duration: 0.38, ease: 'sine.in' }, 0.16)
+  go.to(car, { x: () => innerWidth + car.offsetWidth * 0.1, duration: 0.2, ease: 'sine.in' }, 0.54)
+
+  // the words and the link hang at the far end
+  const end = s.querySelector<HTMLElement>('.wl-end')
+  if (end) onFocus(end, s, lenis)
+}
+
+/* ---------- the building cut open: on a phone the drawing is wider than the screen, so it opens on the building
+   and the street is there to swipe to on both sides ---------- */
+function cutOpen(root: HTMLElement) {
+  const view = root.querySelector<HTMLElement>('.cop-view'),
+    pic = view?.querySelector<HTMLElement>('.cop-pic')
+  if (view && pic && pic.offsetWidth > view.clientWidth) view.scrollLeft = pic.offsetWidth * 0.158
+}
+
 /* ---------- two old arches: the ground line draws, each building rises from it, then its doorway is traced ---------- */
 function arches(root: HTMLElement) {
   for (const a of root.querySelectorAll<HTMLElement>('.acs')) {
@@ -754,6 +844,115 @@ function arches(root: HTMLElement) {
   }
 }
 
+/* ---------- one arch, turned: a door stands on the ground line. Its arch tips over a corner and is a C, stands and is
+   an A, somersaults and is a V, and the sun comes up as the O. The cloth goes up behind them, laid so that its own
+   four turns lie exactly under the letters; it draws back, and the door they came from grows and opens. ---------- */
+function turns(root: HTMLElement, lenis: Lenis | null) {
+  const s = root.querySelector<HTMLElement>('.tn'),
+    row = s?.querySelector<HTMLElement>('.tn-row'),
+    win = s?.querySelector<HTMLElement>('.tn-win'),
+    cloth = s?.querySelector<HTMLElement>('.tn-cloth'),
+    door = s?.querySelector<HTMLElement>('.tn-door'),
+    say = s?.querySelector<HTMLElement>('.tn-say')
+  if (!s || !row || !win || !cloth || !door || !say) return
+  const css = getComputedStyle(s),
+    num = (name: string) => parseFloat(css.getPropertyValue(name))
+  const part = (letter: string) => s.querySelector<HTMLElement>(`.tn-l--${letter} .tn-a`),
+    caps = s.querySelectorAll('.tn-cap'),
+    words = [...s.querySelectorAll<HTMLElement>('.tn-w')]
+  const turn = () => row.offsetWidth / 4,
+    ground = () => row.offsetTop + row.offsetHeight,
+    H = () => win.offsetHeight
+
+  // it arrives: the line is drawn, the door rises from it and the words with it
+  const up = gsap.timeline({ scrollTrigger: { trigger: s, start: 'top 55%', end: 'top top', scrub: 0.6 } })
+  up.fromTo(s.querySelector('.tn-g'), { scaleX: 0 }, { scaleX: 1, ease: 'csInOut', duration: 0.5 }, 0)
+  up.fromTo(part('a'), { '--up': '101%' }, { '--up': '0%', ease: 'csOut', duration: 0.5 }, 0.3)
+  up.fromTo(s.querySelectorAll('.tn-w > span'), { yPercent: 112 }, { yPercent: 0, ease: 'csOut', duration: 0.5, stagger: 0.1 }, 0.35)
+
+  // the C rolls over its lower corner, so it always touches the ground; the V leaves it and turns in the air
+  const c = { k: 0 },
+    v = { k: 0 },
+    cEl = part('c'),
+    vEl = part('v')
+  const place = () => {
+    const t = turn(),
+      a = (c.k * Math.PI) / 2
+    gsap.set(cEl, { autoAlpha: c.k > 0 ? 1 : 0, x: (t / 2) * (1 + Math.cos(a) - Math.sin(a)), y: (-t / 2) * (Math.sin(a) + Math.cos(a) - 1), rotation: 90 * (1 - c.k) })
+    gsap.set(vEl, { autoAlpha: v.k > 0 ? 1 : 0, x: -t * (1 - v.k), y: -4.4 * t * v.k * (1 - v.k), rotation: -180 * (1 - v.k) })
+  }
+  // the window the cloth is seen through: a strip on the ground line that grows into an arch
+  const w = { k: 0 }
+  const clip = () => {
+    const side = Math.max(16, innerWidth * 0.04),
+      r = win.offsetWidth / 2 - side,
+      roof = desk() ? H() * 0.055 : parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--hh')) || 84,
+      top = ground() + (roof - ground()) * w.k,
+      foot = (H() - ground()) * (1 - w.k)
+    win.style.clipPath = `inset(${top.toFixed(1)}px ${side.toFixed(1)}px ${foot.toFixed(1)}px ${side.toFixed(1)}px round ${r.toFixed(1)}px ${r.toFixed(1)}px 0px 0px)`
+  }
+  // the leaves swing in, and the words behind them are uncovered exactly as far as the gap between them
+  const leaves = { a: 0 },
+    lA = door.querySelector('.dr-l--a'),
+    lB = door.querySelector('.dr-l--b')
+  const swing = () => {
+    const a = (leaves.a * Math.PI) / 180,
+      // 190 is how far away the eye stands and 25 a leaf's width, both in the door's own hundredths (doors.css)
+      rest = 50 - (50 * (1 - Math.cos(a)) * 190) / (190 + 25 * Math.sin(a))
+    gsap.set(lA, { rotateY: leaves.a })
+    gsap.set(lB, { rotateY: -leaves.a })
+    say.style.clipPath = `inset(0 ${rest.toFixed(2)}%)`
+  }
+  const tl = gsap.timeline({
+    defaults: { ease: 'none' },
+    scrollTrigger: { trigger: s, start: 'top top', end: 'bottom bottom', scrub: 0.6, invalidateOnRefresh: true },
+    onUpdate: () => {
+      place()
+      clip()
+      swing()
+    },
+  })
+  const wide = desk()
+  tl.fromTo(row, { scale: () => num('--k'), x: () => turn() / 2 }, { scale: 1, x: 0, ease: 'sine.inOut', duration: 0.24 }, 0.07)
+  if (wide) tl.to(words, { x: (i: number) => (i ? 1 : -1) * DIR * innerWidth * 0.6, ease: 'csIn', duration: 0.16 }, 0.06)
+  else tl.to(words, { y: () => -words[0].offsetHeight * 2, autoAlpha: 0, ease: 'csIn', duration: 0.12, stagger: 0.02 }, 0.07)
+  tl.to(s.querySelector('.tn-lb'), { autoAlpha: 0, duration: 0.05 }, 0.07)
+  tl.fromTo(c, { k: 0 }, { k: 1, ease: 'power1.in', duration: 0.14 }, 0.11)
+  tl.fromTo(v, { k: 0 }, { k: 1, ease: 'sine.inOut', duration: 0.16 }, 0.18)
+  tl.fromTo(part('o')!.firstElementChild, { yPercent: 102 }, { yPercent: 0, ease: 'csOut', duration: 0.13 }, 0.31)
+  ;[0.25, 0.29, 0.34, 0.41].forEach((at, i) => tl.fromTo(caps[i], { autoAlpha: 0, y: 10 }, { autoAlpha: 1, y: 0, duration: 0.03 }, at))
+  tl.to(caps, { autoAlpha: 0, duration: 0.03 }, 0.5)
+  tl.fromTo(w, { k: 0 }, { k: 1, ease: 'sine.inOut', duration: 0.17 }, 0.5)
+  tl.set(row, { autoAlpha: 0 }, 0.67)
+  tl.fromTo(cloth, { scale: 1 }, { scale: () => num('--z'), ease: 'sine.inOut', duration: 0.14 }, 0.66)
+  // the same door, first at the size and place it has in the pattern
+  tl.set(door, { autoAlpha: 1 }, 0.8)
+  tl.fromTo(
+    door,
+    { scale: () => (turn() * num('--z')) / door.offsetWidth, x: () => (-turn() * num('--z')) / 2, y: () => ground() - turn() / 2 + (turn() * num('--z')) / 2 - H() },
+    { scale: 1, x: 0, y: 0, ease: 'power2.inOut', duration: 0.12 },
+    0.8,
+  )
+  tl.fromTo(leaves, { a: 0 }, { a: 84, ease: 'csInOut', duration: 0.08 }, 0.9)
+  tl.set({}, {}, 1)
+  gsap.set(door, { autoAlpha: 0 })
+  place()
+  clip()
+  swing()
+
+  onFocus(say, s, lenis)
+}
+
+/** Words that a pinned scene only shows at its end: tabbing to them brings that end into view. */
+function onFocus(el: HTMLElement, s: HTMLElement, lenis: Lenis | null) {
+  el.addEventListener('focusin', () => {
+    const y = s.getBoundingClientRect().bottom + scrollY - innerHeight
+    if (Math.abs(scrollY - y) < innerHeight * 0.2) return
+    if (lenis) lenis.scrollTo(y, { duration: 1.2 })
+    else scrollTo({ top: y })
+  })
+}
+
 /* ---------- chapters: pinned; one chapter at a time, its line lights letter by letter, the bar fills ---------- */
 function chapters(root: HTMLElement, lenis: Lenis | null) {
   for (const c of root.querySelectorAll<HTMLElement>('.chs')) {
@@ -768,7 +967,7 @@ function chapters(root: HTMLElement, lenis: Lenis | null) {
     const R = ['I', 'II', 'III', 'IV', 'V', 'VI']
     const sets = items.map((it) => {
       const t = it.querySelector('.chs-t')!
-      return SplitText.create(t, { type: 'words,chars', charsClass: 'chc', aria: ariaFor(t) }).chars as HTMLElement[]
+      return bits(t, 'chc', { aria: ariaFor(t) })[BIT] as HTMLElement[]
     })
     let cur = -1
     const show = (k: number) => {
@@ -922,7 +1121,7 @@ function slider(root: HTMLElement) {
       .set(a, { display: 'none', zIndex: 'auto' })
   }
   const bump = () => {
-    if (bar) gsap.fromTo(bar, { scaleX: 0 }, { scaleX: 1, duration: AUTO, ease: 'none', transformOrigin: 'left center' })
+    if (bar) gsap.fromTo(bar, { scaleX: 0 }, { scaleX: 1, duration: AUTO, ease: 'none', transformOrigin: RTL ? 'right center' : 'left center' })
   }
   const stop = () => {
     clearInterval(timer)
@@ -1052,15 +1251,16 @@ function linkHovers(root: ParentNode) {
   if (!matchMedia('(hover:hover) and (pointer:fine)').matches) return
   for (const a of root.querySelectorAll<HTMLElement & { _sp?: SplitText }>('.lnk .lt, [data-roll] .lt')) {
     const host = a.closest<HTMLElement>('.lnk, [data-roll]')!
-    if ((a as HTMLElement & { _lh?: boolean })._lh && live(a, a._sp, 'chars')) continue
-    a._sp = SplitText.create(a, { type: 'chars', charsClass: 'lc' })
+    if ((a as HTMLElement & { _lh?: boolean })._lh && live(a, a._sp, BIT)) continue
+    // words too, so a link that runs onto a second line never breaks in the middle of a word
+    a._sp = SplitText.create(a, RTL ? { ...WORDS, type: 'words', wordsClass: 'lc' } : { type: 'words,chars', charsClass: 'lc' })
     ;(a as HTMLElement & { _lh?: boolean })._lh = true
-    const ch = a._sp.chars
+    const ch = a._sp[BIT]
     host.addEventListener('pointerenter', () => {
       gsap
         .timeline({ overwrite: true })
-        .to(ch, { opacity: 0, x: '0.3em', yPercent: -25, rotateY: -90, duration: D.s, ease: 'csIn', stagger: STAG / 4 })
-        .fromTo(ch, { opacity: 0, x: '-0.3em', yPercent: 25, rotateY: 90 }, { opacity: 1, x: 0, yPercent: 0, rotateY: 0, duration: D.m, ease: 'csOut', stagger: STAG / 4 }, D.s * 0.6)
+        .to(ch, { opacity: 0, x: `${0.3 * DIR}em`, yPercent: -25, rotateY: -90, duration: D.s, ease: 'csIn', stagger: STAG / 4 })
+        .fromTo(ch, { opacity: 0, x: `${-0.3 * DIR}em`, yPercent: 25, rotateY: 90 }, { opacity: 1, x: 0, yPercent: 0, rotateY: 0, duration: D.m, ease: 'csOut', stagger: STAG / 4 }, D.s * 0.6)
     })
   }
 }
@@ -1222,8 +1422,8 @@ export function once(lenis: Lenis | null) {
         b = ml.querySelector<HTMLElement>('.r2')
       if (!a || !b || ml.dataset.rolled) continue
       ml.dataset.rolled = '1'
-      const c1 = SplitText.create(a, { type: 'chars', charsClass: 'rc1' }).chars
-      const c2 = SplitText.create(b, { type: 'chars', charsClass: 'rc2' }).chars
+      const c1 = SplitText.create(a, { ...WORDS, type: BIT, [`${BIT}Class`]: 'rc1' })[BIT]
+      const c2 = SplitText.create(b, { ...WORDS, type: BIT, [`${BIT}Class`]: 'rc2' })[BIT]
       gsap.set(c2, { yPercent: 115 })
       b.style.visibility = 'visible'
       const host = ml.closest('a')!

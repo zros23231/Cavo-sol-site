@@ -1,0 +1,225 @@
+/* ---------- a home's front door (FrontDoor.tsx) ----------
+   Everything is measured from the door's own width: 25cqw is one band. Flat colour only, no shading. */
+/*rtl:begin:ignore*/
+.dr{position:relative;display:block;container-type:inline-size;width:100%;height:100%;--lw:max(1px,.8cqw)}
+.dr>*{position:absolute}
+.dr-in{left:24.4cqw;right:24.4cqw;top:24.4cqw;bottom:0;border-radius:26cqw 26cqw 0 0;background:var(--hw);overflow:hidden}
+.dr-f{inset:0;border:25cqw solid var(--hf);border-bottom:0;border-radius:50cqw 50cqw 0 0;pointer-events:none}
+.dr-ln{inset:calc(12.5cqw - var(--lw)/2) calc(12.5cqw - var(--lw)/2) 10.5cqw;border:var(--lw) solid var(--hl);border-bottom:0;border-radius:38cqw 38cqw 0 0;pointer-events:none}
+.dr-ln::before,.dr-ln::after{content:"";position:absolute;bottom:calc(var(--lw)*-2.2);width:calc(var(--lw)*4.4);height:calc(var(--lw)*4.4);border-radius:50%;background:var(--hl)}
+.dr-ln::before{left:calc(var(--lw)*-2.7)}.dr-ln::after{right:calc(var(--lw)*-2.7)}
+.dr-fan{left:24.7cqw;top:24.7cqw;width:50.6cqw;height:26.3cqw;overflow:visible}
+.dr-gl{fill:var(--hw);transition:fill .8s var(--e)}
+.dr-sp{fill:none;stroke:var(--hf);stroke-width:4.4}
+.dr-hub{fill:var(--hf)}
+.dr-ls{left:24.6cqw;right:24.6cqw;top:50cqw;bottom:0;perspective:190cqw}
+.dr-l{position:absolute;top:0;bottom:0;width:50%;background:var(--hd);transition:transform 1.1s var(--w)}
+.dr-l--a{left:0;transform-origin:0 50%;box-shadow:inset max(-1px,-.6cqw) 0 var(--hf)}
+.dr-l--b{right:0;transform-origin:100% 50%;box-shadow:inset max(1px,.6cqw) 0 var(--hf)}
+.dr-l i{position:absolute;left:20%;right:20%;top:9%;height:39%;border:max(1px,.7cqw) solid var(--hf)}
+.dr-l i+i{top:57%;height:34%}
+.dr-l b{position:absolute;top:50%;width:4.2cqw;height:4.2cqw;border-radius:50%;background:var(--hk);translate:0 -50%}
+.dr-l--a b{right:1.6cqw}.dr-l--b b{left:1.6cqw}
+/* the brass hand in the upper panel: its plates stay, the hand swings out from the hinge and falls back twice */
+.kn{display:block;aspect-ratio:224/505}
+.kn img{position:absolute;inset:0;width:100%;height:100%}
+.kn .kn-h{transform-origin:50% 19%}
+.dr-kn{position:absolute;left:50%;top:11.5%;width:43%;translate:-50% 0;perspective:34cqw;filter:drop-shadow(0 .6cqw .5cqw rgba(40,20,10,.38))}
+@keyframes knock{
+  0%,34%,48%,82%,100%{transform:none}
+  18%{transform:rotateX(34deg);animation-timing-function:cubic-bezier(.7,0,1,.6)}
+  66%{transform:rotateX(26deg);animation-timing-function:cubic-bezier(.7,0,1,.6)}
+}
+/* the half door: the lower leaf is shut, the upper half stands open */
+.dr-l--h{left:0;width:100%;top:auto;height:62cqw;border-top:max(1px,.9cqw) solid var(--hf)}
+.dr-l--h i{left:16%;right:16%;top:18%;height:62%}
+.dr-l--h b{right:2.4cqw;top:50%}
+/*rtl:end:ignore*/
+
+/* the door with its thing: --dw is its width, --rise how tall it is against that */
+/*rtl:begin:ignore*/
+.dw{position:relative;display:block;width:var(--dw);height:calc(var(--dw)*var(--rise,1.55))}
+.dw-th{position:absolute;z-index:2;pointer-events:none;width:calc(var(--dw)*var(--k));left:calc(50% + var(--dw)*(var(--x,0) - var(--k)/2));bottom:calc(var(--dw)*var(--y,-.03));transition:translate .9s var(--e),rotate .9s var(--e),opacity .5s}
+.dw-th img{display:block;width:100%;height:auto;filter:drop-shadow(0 calc(var(--dw)*.03) calc(var(--dw)*.026) rgba(40,20,10,.26))}
+.dw-th--taxi{--k:1.44;--x:-.05;--y:-.05}
+.dw-th--cat{--k:.7;--y:.43}
+.dw-th--chair{--k:.42;--x:.03;--y:-.05}
+.dw-th--flamingo{--k:.6;--x:.05;--y:-.04}
+.dw-th--turtle{--k:1.02;--x:.08;--y:-.06}
+.dw-th--surfboard{--k:.325;--x:.2;--y:-.05;rotate:7deg}
+.dw-th--judas{--k:.98;--x:.3;bottom:auto;top:calc(var(--dw)*-.1)}.dw-th--judas img{scale:-1 1}
+.dw-th--orange{--k:.46;--x:.24;--y:-.06}
+/*rtl:end:ignore*/
+
+/* ---------- on a card: the plan is what one sees through the open door ---------- */
+.rc[data-ground] .rc-plan{min-height:320px}
+.rc-door{position:absolute;inset:2% 9% 0;width:auto;height:auto}
+.rc-door.rc-arch{background:none;overflow:visible;border-radius:0}
+.rc-door.rc-arch::after{content:none}
+.rc-door .rc-pl{inset:9% 7% 5%;width:86%;height:86%}
+.rc[data-ground=pine] .rc-door .rc-pl{filter:invert(1);mix-blend-mode:screen}
+.rc-door .rc-mood{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+
+/* ---------- the floor doors stand on ---------- */
+.mosaic{position:relative;display:block;height:clamp(34px,3.6vw,56px);background:#efe5d8 url(/media/pattern/mosaic.svg) 50% 0/auto 100% repeat-x}
+.mat{position:absolute;display:grid;place-items:center;padding:0 2.2em;background:var(--mat);color:#fff;font:500 clamp(9px,.8vw,12px)/1 var(--f-sans),sans-serif;letter-spacing:.3em;text-indent:.3em;text-transform:uppercase;white-space:nowrap}
+.mat[data-tone=lemon],.mat[data-tone=pink]{color:#1f1a17}
+
+/* ---------- a home's page: its number stands on the landing beside its front door ---------- */
+.rz-head{padding-bottom:0;--floor:clamp(34px,3.6vw,56px)}
+.call-l{transition:opacity .4s var(--e)}
+/* the floor of doors runs to the edge of the screen: the lift keeps its buttons there and drops its words */
+.sdown[data-on=door] .call-l{opacity:0}
+.rz-floor{height:var(--floor);margin-inline:calc(max(4vw,16px)*-1)}
+.rz-front{--dh:clamp(360px,min(69vh,43vw),760px);--dw:calc(var(--dh)/1.55);--dl:clamp(30px,8cqw,60px);position:relative;z-index:1;height:var(--dh);width:100%}
+/*rtl:begin:ignore*/
+.rz-front .dw{position:absolute;left:var(--dl);bottom:0}
+.rz-front .mat{left:calc(var(--dl) + var(--dw)/2);translate:-50% 0;top:auto;bottom:calc(var(--floor)*-.8);height:calc(var(--floor)*.56);clip-path:polygon(5% 0,95% 0,100% 100%,0 100%)}
+/* the branch grows in from the edge of the page */
+.rz-front{container-type:inline-size}
+.rz-front .dw-th--judas{left:calc(var(--dw)*.3);width:calc(100cqw - var(--dl) + max(4vw,16px) - var(--dw)*.3)}
+/* the branch hangs over the wall as far down as .7 of its own width: this home's plate sits just under the last leaf */
+.rz-front:has(.dw-th--judas) .rz-wall{--bw:calc(100cqw - var(--dl) + max(4vw,16px) - var(--dw)*.3);top:min(calc(var(--bw)*.7 - var(--dw)*.1 + 8px),calc(100% - 104px))}
+/* the lamp is lit after sunset in Limassol, and a click switches it the other way (Lamp.tsx) */
+.lamp{position:absolute;z-index:1;left:calc(var(--dl) - var(--dw)*.03);top:calc(var(--dw)*.36);width:calc(var(--dw)*.12);height:auto;translate:-100% 0;padding:0;border:0;background:none;cursor:pointer}
+.lamp::before{content:"";position:absolute;inset:-8px -4px -14px -10px}
+.lamp svg{display:block;width:100%;height:auto;overflow:visible;fill:currentColor}
+.lamp .lamp-b{fill:#efe5d8;transition:fill .5s var(--e),filter .5s var(--e)}
+.lamp:active .lamp-b{fill:#f6d8c2}
+[data-night] .lamp .lamp-b,.rz-front[data-lamp=on] .lamp .lamp-b{fill:var(--lit);filter:drop-shadow(0 0 4px rgba(244,197,82,.9)) drop-shadow(0 0 14px rgba(244,197,82,.8))}
+.rz-front[data-lamp=off] .lamp .lamp-b{fill:#efe5d8;filter:none}
+[data-night] .dr-gl,.rz-front[data-lamp=on] .dr-gl{fill:var(--hn,var(--lemon))}
+.rz-front[data-lamp=off] .dr-gl{fill:var(--hw)}
+/* the plate and the bell hang on the wall beside the door */
+.rz-wall{position:absolute;left:calc(var(--dl) + var(--dw)*1.065);top:43%;display:grid;gap:14px;justify-items:center;width:clamp(88px,calc(var(--dw)*.33),138px)}
+@media(max-width:700px){
+  /* on a phone the door takes what the lantern and the plate leave free */
+  .rz-front{--dl:30px;--dh:min(520px,calc((100vw - 2*max(4vw,16px) - 130px)*1.55))}
+  .rz-wall{left:calc(var(--dl) + var(--dw) + 8px);width:min(138px,calc(100% - var(--dl) - var(--dw) - 8px))}
+}
+/*rtl:end:ignore*/
+.np{position:relative;display:block;container-type:inline-size;width:100%;height:44px}
+.np input{display:block;width:100%;height:100%;min-height:0;border:1px solid var(--ink);border-radius:999px;background:#fff;color:var(--ink);text-align:center;padding:0 .2em;font:400 min(20px,calc(86cqw/var(--n)/.54))/1 var(--f-serif),serif;box-shadow:inset 0 0 0 4px #fff,inset 0 0 0 5px var(--hair);cursor:text;transition:border-color .3s}
+.np input::placeholder{font-style:italic;color:var(--soft);opacity:1}
+.np input:focus{outline:0;border-color:var(--sun)}
+/* a phone zooms into a field whose letters are smaller than 16px */
+@media(pointer:coarse){.np input:focus{font-size:max(16px,min(20px,calc(86cqw/var(--n)/.54)))}}
+.np input:focus-visible{outline:2px solid var(--sun);outline-offset:3px}
+.bell{position:relative;display:grid;place-items:center;width:46px;height:46px;border:1px solid var(--ink);border-radius:50%;background:#fff;transition:scale .3s var(--e)}
+.bell::before{content:"";width:18px;height:18px;border-radius:50%;background:var(--sun);transition:scale .3s var(--e)}
+.bell:active{scale:.94}
+@media(hover:hover){.bell:hover::before{scale:1.35}}
+
+/* it opens when the page does: the leaves swing in, then the thing comes out */
+/* a door opens the same way in every language, so its turns are never mirrored */
+/*rtl:begin:ignore*/
+@keyframes dr-a{from{transform:none}to{transform:rotateY(74deg)}}
+@keyframes dr-b{from{transform:none}to{transform:rotateY(-74deg)}}
+.dr-go .dr-l--a{transform:rotateY(74deg)}.dr-go .dr-l--b{transform:rotateY(-74deg)}
+.dr-go .dr--ajar .dr-l--b{transform:none}
+/*rtl:end:ignore*/
+.js:not(.rm) .dr-go .dr-l--a{animation:dr-a 1.4s var(--w) 1.15s both}
+.js:not(.rm) .dr-go .dr--two .dr-l--b{animation:dr-b 1.4s var(--w) 1.15s both}
+.js:not(.rm) .dr-go .kn-h{animation:knock .8s .4s both}
+@keyframes dw-in{from{opacity:0;transform:translate(var(--fx,0),var(--fy,0)) scale(var(--fs,1))}}
+.js:not(.rm) .dr-go .dw-th{animation:dw-in 1.3s var(--e) 1.8s both}
+.dr-go .dw-th--taxi{--fx:-46%}.dr-go .dw-th--cat{--fy:14%}.dr-go .dw-th--chair,.dr-go .dw-th--flamingo,.dr-go .dw-th--turtle{--fs:.72;transform-origin:40% 100%}.dr-go .dw-th--orange{--fx:-70%}.dr-go .dw-th--judas{--fx:14%}.dr-go .dw-th--surfboard{--fx:-30%}
+
+/* ---------- the neighbours' doors: shut, and they open to whoever stands in front ---------- */
+.nb{--dw:clamp(84px,15.5vw,218px);--floor:clamp(26px,3vw,48px);position:relative;list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,4vw,72px);width:min(100%,1080px);margin-inline:auto}
+.nb a{display:grid;justify-items:center;gap:0;text-align:center}
+.nb::before{content:"";position:absolute;left:50%;top:calc(var(--dw)*1.55);width:100vw;height:var(--floor);translate:-50% 0;background:#fff url(/media/pattern/mosaic.svg) 50% 0/auto 100% repeat-x;mix-blend-mode:multiply}
+.nb-x{display:block;font:500 10.5px/1.4 var(--f-sans),sans-serif;letter-spacing:.24em;text-transform:uppercase;margin-top:calc(var(--floor) + clamp(16px,1.8vw,26px))}
+.nb-n{display:block;font:400 clamp(34px,4.6vw,72px)/1 var(--f-display),serif;margin-top:6px;transition:color .3s}
+.nb-m{display:block;color:var(--soft);font-size:15px;margin-top:8px}
+.nb .dw-th{opacity:0;scale:.8;transform-origin:50% 100%;transition:opacity .4s,scale .9s var(--e)}
+.nb .dw-th--cat,.nb .dw-th--judas,.nb .dw-th--surfboard{opacity:1;scale:1}
+/*rtl:begin:ignore*/
+@media(hover:hover){
+  .nb a:hover .dr-l--a{transform:rotateY(74deg)}.nb a:hover .dr--two .dr-l--b{transform:rotateY(-74deg)}
+  .nb a:hover .dr-l{transition-delay:.3s}
+  html:not(.rm) .nb a:hover .kn-h{animation:knock .8s both}
+  .nb a:hover .dw-th{opacity:1;scale:1;transition-delay:.65s}
+  .nb a:hover .nb-n{color:var(--sun)}
+}
+.nb a:focus-visible .dr-l--a{transform:rotateY(74deg)}.nb a:focus-visible .dr--two .dr-l--b{transform:rotateY(-74deg)}.nb a:focus-visible .dw-th{opacity:1;scale:1}
+/*rtl:end:ignore*/
+
+/* on a wide screen the number is the largest thing on the page, so it stands on the floor too */
+@media(min-width:901px){
+  .rz-head:has(.rz-front) .rz-hgrid{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(12px,2vw,40px)}
+  .rz-head:has(.rz-front) .rz-title{display:flex;flex-direction:column;position:relative;z-index:1}
+  .rz-head:has(.rz-front) .rz-sub{margin:clamp(12px,1.2vw,18px) 0 clamp(26px,3.6vh,60px)}
+  .rz-head:has(.rz-front) .rz-no{order:3;margin:0}
+  .rz-head:has(.rz-front) .rz-num{margin-bottom:-.047em}
+}
+@media(max-width:900px){
+  .rz-front{--dh:min(90vw,560px);--dl:10.5cqw;margin-top:26px}
+}
+.rm .dr-l,.rm .dw-th{transition:none}
+@media(prefers-reduced-motion:reduce){.dr-l,.dw-th,.kn-h{transition:none!important;animation:none!important}}
+@media print{.rz-front,.mosaic{display:none}}
+
+/* ---------- the landing (Landing.tsx): the bells, and the two front doors of the floor that was rung ---------- */
+.lan{--floor:clamp(34px,3.6vw,56px);display:grid;grid-template-columns:minmax(300px,5fr) minmax(0,8fr);grid-template-areas:"h h" "a b" "c b" "f f";column-gap:clamp(28px,5vw,90px);padding-top:clamp(72px,10vw,150px);overflow:hidden}
+.lan .bigt{grid-area:h;margin-bottom:clamp(26px,3.4vw,54px)}
+.lan-a{grid-area:a}
+.lan-a>.soft{margin:0 0 clamp(18px,2vw,28px);max-width:36ch}
+/* a plate on the street side of a real building: the left bell is the left home seen from the street, in every language */
+/*rtl:begin:ignore*/
+.bells{direction:ltr;border:1px solid var(--ink);border-radius:26px;padding:10px 18px 10px 0;background:var(--bg);box-shadow:inset 0 0 0 5px var(--bg),inset 0 0 0 6px var(--hair)}
+.bells-r{display:grid;grid-template-columns:44px minmax(0,1fr) minmax(0,1fr);align-items:center;column-gap:clamp(12px,1.7vw,24px)}
+.bells-r+.bells-r button{border-top:1px solid var(--hair)}
+.bells-f{justify-self:center;font:400 13px/1 var(--f-sans),sans-serif;color:var(--soft);transition:color .3s}
+.bells-r[data-on] .bells-f{color:var(--ink)}
+.bells button{display:grid;grid-template-columns:auto minmax(0,1fr) 30px;align-items:center;gap:10px;width:100%;min-height:54px;padding:0;border:0;border-radius:0;background:none;color:inherit;text-align:start;cursor:pointer}
+.bells b{font:400 22px/1 var(--f-serif),serif;font-variant-numeric:lining-nums}
+/* the line a name is written on */
+.bells-n{align-self:end;height:27px;margin-bottom:13px;border-bottom:1px solid var(--hair);overflow:hidden;white-space:nowrap;text-overflow:ellipsis;font:italic 400 15px/24px var(--f-serif),serif;color:var(--soft)}
+.bells i{display:grid;place-items:center;width:30px;height:30px;border:1px solid var(--ink);border-radius:50%;background:#fff;transition:scale .25s var(--e)}
+.bells i::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--ink);transition:scale .3s var(--e),background .3s}
+.bells button:active i{scale:.88}
+.bells button[aria-pressed=true] i::before{background:var(--sun);scale:1.5}
+@keyframes bell-r{0%{box-shadow:0 0 0 0 rgba(239,127,62,.55)}100%{box-shadow:0 0 0 16px rgba(239,127,62,0)}}
+.bells .rung{animation:bell-r .9s ease-out}
+@media(hover:hover){.bells button:hover i::before{scale:1.5}}
+/*rtl:end:ignore*/
+.lan-b{grid-area:b;position:relative;z-index:1;display:grid;align-items:end;container-type:inline-size;min-height:0}
+.lan-f{--dw:min(31cqw,300px);grid-area:1/1;/*rtl:ignore*/direction:ltr;position:relative;display:flex;justify-content:space-between;visibility:hidden;opacity:0;transition:opacity .3s,translate .5s var(--e),visibility 0s .3s}
+.lan-f[data-from=up]{translate:0 -26px}.lan-f[data-from=down]{translate:0 26px}
+.lan-f[data-on]{visibility:visible;opacity:1;translate:0 0;transition:opacity .45s .12s,translate .7s var(--e) .12s}
+/* the number of the floor, painted on the wall between the doors */
+.lan-no{position:absolute;left:50%;bottom:.08em;translate:-50% 0;font:400 calc(var(--dw)*1.3)/.74 var(--f-display),serif;color:var(--hair)}
+.lan-d{position:relative;display:block;color:inherit}
+/*rtl:begin:ignore*/
+.lan-p{position:absolute;top:44%;left:calc(100% + clamp(6px,1.4cqw,16px));padding:.42em .8em .36em;border:1px solid var(--ink);border-radius:99px;background:var(--bg);font:400 clamp(14px,2.5cqw,22px)/1 var(--f-serif),serif;font-variant-numeric:lining-nums}
+.lan-d:last-child .lan-p{left:auto;right:calc(100% + clamp(6px,1.4cqw,16px))}
+/*rtl:end:ignore*/
+.lan .dw-th{opacity:0;scale:.8;transform-origin:50% 100%;transition:opacity .3s,scale .9s var(--e),translate .9s var(--e)}
+.lan .dw-th--cat,.lan .dw-th--judas,.lan .dw-th--surfboard{opacity:1;scale:1}
+.lan .dw-th--taxi{scale:1;translate:-40% 0}
+.lan [data-open] .dw-th{opacity:1;scale:1;translate:0 0;transition-delay:.55s}
+/*rtl:begin:ignore*/
+.lan [data-open] .dr-l--a{transform:rotateY(74deg)}.lan [data-open] .dr--two .dr-l--b{transform:rotateY(-74deg)}
+/*rtl:end:ignore*/
+.lan .dr-l{transition-delay:.12s}
+.lan-floor{grid-area:f;height:var(--floor);margin-inline:calc(max(4vw,16px)*-1)}
+.lan-c{grid-area:c;display:grid;grid-template-columns:minmax(0,1fr) 150px auto;align-items:center;gap:18px;min-height:60px;margin:clamp(18px,2vw,30px) 0 clamp(24px,3vw,44px)}
+.lan-c p{margin:0;font-size:15px;line-height:1.35}.lan-c p b{display:block;font:400 24px/1.15 var(--f-serif),serif;font-variant-numeric:lining-nums}
+@media(max-width:900px){
+  .lan{grid-template-columns:minmax(0,1fr);grid-template-areas:"h" "a" "b" "f" "c"}
+  .lan-b{margin-top:34px}
+  .lan-f{--dw:min(33cqw,240px)}
+  .bells{padding-inline:0 12px}.bells-r{grid-template-columns:30px minmax(0,1fr) minmax(0,1fr)}
+  .lan-p{top:27%}.lan-no{font-size:calc(var(--dw)*1.05)}
+  .lan-c{grid-template-columns:minmax(0,1fr) auto;margin-block:20px 0}
+  .lan-c .np{grid-column:1/-1;order:3}
+}
+.rm .lan-f,.rm .bells i{transition:none;animation:none}
+@media(prefers-reduced-motion:reduce){.lan-f,.bells i{transition:none;animation:none}}
+
+/* ---------- the card that brings up the envelope: one knocks before one writes ---------- */
+.bvp .bvp-dot{background:var(--d-pink)}
+.bvp .bvp-dot::after{border-color:var(--d-pink)}
+.bvp-dot .kn{position:absolute;left:50%;top:5px;width:21px;translate:-50% 0;perspective:60px;filter:drop-shadow(0 2px 2px rgba(40,20,10,.35))}
+@media(hover:hover){html:not(.rm) .bvp:hover .kn-h{animation:knock .8s both}}

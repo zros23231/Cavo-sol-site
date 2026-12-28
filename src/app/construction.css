@@ -1,0 +1,94 @@
+/* The construction page: six stages as six doors over one drawing, then photos and films from the site.
+   A door is shut until its stage is finished; the dot is where the work is now. */
+.bs-hero{padding-bottom:0}
+.bs-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(260px,420px);align-items:end;gap:clamp(16px,4vw,64px);margin-top:clamp(20px,3vw,40px)}
+.bs-head h1,.bs-head p{margin:0}
+/* beside the drawing: the doors one under the other, then what the chosen one says. All of it fits one screen */
+.bs{display:grid;grid-template-columns:minmax(240px,300px) minmax(0,1fr);gap:clamp(20px,4vw,72px);align-items:center;margin-top:clamp(20px,3vw,40px)}
+.bs-doors{list-style:none;margin:0;padding:0}
+.bs-doors li+li{border-top:1px solid var(--hair)}
+.bs-doors button{display:grid;grid-template-columns:auto 26px minmax(0,1fr);align-items:center;gap:14px;width:100%;min-height:44px;padding:8px 4px;border:0;background:none;color:inherit;font:400 17px/1.2 var(--f-sans),sans-serif;cursor:pointer;text-align:start}
+.bs-doors b{display:grid;place-items:center;width:26px;height:26px;border:1px solid transparent;border-radius:50%;font:400 16px/1 var(--f-serif),serif;font-variant-numeric:lining-nums}
+.bs-doors [aria-current] b{border-color:currentColor}
+.bs-name{color:var(--soft);transition:color .25s}
+.bs-doors [aria-current] .bs-name,.bs-doors button:hover .bs-name{color:var(--ink)}
+.bs-d{position:relative;display:block;width:34px;aspect-ratio:36/50;border:1px solid #cfc6ba;border-bottom:0;border-radius:99px 99px 0 0;padding:3px 3px 0;background:var(--dc) content-box;perspective:200px;transition:border-color .3s}
+.bs-d i{position:absolute;inset:3px 3px 0;border-radius:99px 99px 0 0;background:var(--dc);transform-origin:0 50%;transition:transform .6s var(--w)}
+.bs-d i::after{content:"";position:absolute;right:14%;top:56%;width:3px;height:3px;border-radius:50%;background:#1a1411}
+.bs-doors li{--dc:#ef7f3e}
+.bs-doors li:nth-child(2){--dc:#eea3c5}
+.bs-doors li:nth-child(3){--dc:#f5c451}
+.bs-doors li:nth-child(4){--dc:#5e9150}
+.bs-doors li:nth-child(5){--dc:#eea3c5}
+.bs-doors li:nth-child(6){--dc:#28432f}
+.bs-doors li:nth-child(6) i::after{background:#f5c451}
+.bs-doors [aria-current] .bs-d{border-color:var(--ink);box-shadow:0 0 0 1px var(--ink)}
+.bs-doors button:hover .bs-d i{transform:rotateY(-20deg)}
+.bs-doors [data-st=done] .bs-d{background:#fbf6f0 content-box}
+.bs-doors [data-st=done] .bs-d i,.bs-doors [data-st=done]:hover .bs-d i{transform:rotateY(-66deg)}
+.bs-doors [data-st=now] .bs-d::after{content:"";position:absolute;right:-5px;bottom:-5px;width:12px;height:12px;border-radius:50%;background:var(--sun);border:2px solid var(--bg);box-shadow:0 0 0 1px var(--sun)}
+.bs-say{margin-top:24px}
+.bs-say>div{min-height:158px;margin-bottom:16px}
+.bs-say h3{margin:0;font:400 clamp(26px,2.2vw,34px)/1.1 var(--f-display),serif}
+.bs-say p{margin:8px 0 0;max-width:34ch}
+.bs-play{flex:none;min-height:44px;padding:0 20px;border:1px solid var(--ink);border-radius:99px;background:none;color:inherit;font:400 15px/1 var(--f-sans),sans-serif;cursor:pointer;transition:background .25s,color .25s}
+.bs-play:hover{background:var(--ink);color:var(--bg)}
+.bs-stack{position:relative;width:min(100%,calc((100svh - 40px)*1.19));min-width:min(100%,620px);margin:0 auto;aspect-ratio:3400/2860}
+.bs-pic{position:absolute;inset:0;display:block;opacity:0;transition:opacity .5s var(--e)}
+.bs-pic[data-on]{opacity:1}
+.bs-pic>img:first-child{display:block;width:100%;height:auto}
+/*rtl:begin:ignore*/
+.bs-load{position:absolute;left:var(--x);top:var(--y);width:var(--w);height:auto;transform-origin:50% 0;animation:bs-sway 7s ease-in-out infinite alternate}
+/*rtl:end:ignore*/
+@keyframes bs-sway{from{transform:rotate(-.9deg)}to{transform:rotate(.9deg)}}
+.bs-note{margin:10px 0 clamp(48px,7vw,110px);max-width:none;text-align:end}
+
+/* photos and films */
+.su{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:clamp(32px,4vw,56px) clamp(16px,2.4vw,36px)}
+.su li:first-child{grid-column:1/-1}
+.su-m{position:relative;aspect-ratio:4/3;overflow:hidden;background:var(--stone)}
+.su li:first-child .su-m{aspect-ratio:16/9}
+.su-m img,.su-m video,.su-m iframe,.su-m button{position:absolute;inset:0;width:100%;height:100%;border:0;padding:0;object-fit:cover;background:none}
+.su-m video{object-fit:contain;background:#1a1411}
+.su-m button{cursor:pointer}
+.su-play{position:absolute;inset:0;margin:auto;display:grid;place-items:center;width:76px;height:76px;border-radius:50%;background:var(--sun);transition:scale .3s var(--e)}
+/*rtl:ignore*/
+.su-play svg{width:30px;height:30px;fill:#1a1411;translate:2px 0}
+.su-m button:hover .su-play{scale:1.08}
+.su .cap{display:flex;gap:16px;margin:14px 0 0}
+.su h3{margin:4px 0 0;font:400 clamp(22px,2vw,30px)/1.2 var(--f-display),serif}
+.su h3+p{margin:6px 0 0;max-width:56ch}
+.su-none{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,80px);align-items:end}
+.su-none h2{margin:0 0 clamp(20px,3vw,40px)}
+.su-none p{max-width:40ch;margin:0 0 12px}
+.su-none img{display:block;width:min(100%,460px);margin-inline:auto;height:auto;margin-bottom:calc(-1*clamp(72px,12vw,180px))}
+
+/* the way in, on the project's page */
+.bt{display:grid;grid-template-columns:minmax(260px,1fr) minmax(0,1.5fr);gap:clamp(24px,5vw,80px);align-items:center}
+.bt h2{margin:0}
+.bt .soft{max-width:36ch;margin:clamp(28px,3vw,44px) 0 14px}
+.bt-pic{position:relative;margin:0}
+.bt-pic .bs-pic{position:relative;inset:auto}
+.bt-pic .cap{margin-top:8px}
+
+/* narrow: the drawing first and wider than the screen, the doors in a row right under it */
+@media(max-width:900px){
+  .bs-head,.bt,.su-none{grid-template-columns:minmax(0,1fr)}
+  .bs{grid-template-columns:minmax(0,1fr);gap:14px}
+  .bs-view{order:-1;overflow-x:auto;scrollbar-width:none;margin-inline:calc(-1*max(4vw,16px))}
+  .bs-view::-webkit-scrollbar{display:none}
+  .bs-stack{width:150vw;min-width:0;margin:0}
+  .bs-doors{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:2px}
+  .bs-doors li+li{border:0}
+  .bs-doors button{grid-template-columns:minmax(0,1fr);justify-items:center;gap:6px;padding:4px 0}
+  .bs-d{width:40px}
+  .bs-name{display:none}
+  .bs-say{margin-top:12px}
+  .bs-say>div{min-height:140px}
+  .su-none img{max-width:300px}
+  .bs-note{text-align:start}
+}
+@media(prefers-reduced-motion:reduce){.bs-load{animation:none}.bs-pic,.bs-d i,.su-play{transition:none}}
+@media print{.bs-play{display:none}}
+/* these captions are sentences, not capitals: Greek and Russian keep their own spacing */
+html:is([lang=el],[lang=ru]) :is(.bs-note,.bs-state,.bt-pic .cap){letter-spacing:.02em}

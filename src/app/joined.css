@@ -1,0 +1,171 @@
+/* What the website, the posts and the street share: one flat colour, one real thing on it at the size of a
+   building, and the website's own letters. The colours are the posts'. */
+:root{--pine:#29452f;--leaf:#5f8f4e;--pink:#efa3c4;--lemon:#f4c552;--pole:#2a2520}
+
+/* one name for a ground, wherever it is used */
+[data-ground=orange]{--gc:var(--sun)}
+[data-ground=pink]{--gc:var(--pink)}
+[data-ground=lemon]{--gc:var(--lemon)}
+[data-ground=leaf]{--gc:var(--leaf)}
+[data-ground=pine]{--gc:var(--pine)}
+
+/* the lift on the left edge steps aside while the wall goes by */
+.rail,.sdown{transition:opacity .4s var(--e),visibility .4s}
+.rail[data-on=wall],.sdown[data-on=wall]{opacity:0;visibility:hidden}
+
+/* ---------- the wall (Home, after "Pack light") ----------
+   --H is the height of a board and everything is measured from it: a board is 3 by 4 like a post, --u is one unit
+   of the post's 1080, the feet stand --foot above the kerb. */
+.wl{--H:57svh;--top:32svh;--F:min(14.4vw,21svh);--pw:calc(var(--H)*.75);--u:calc(var(--pw)/1080);--foot:calc(var(--H)*.05);--pl:max(4px,calc(var(--H)*.011));--in:max(4vw,16px);position:relative;background:var(--bg)}
+.js:not(.rm) .wl{height:calc(100svh + var(--d,260vh))}
+.wl-st{position:relative;height:100svh;min-height:540px;overflow:clip}
+.js:not(.rm) .wl-st{position:sticky;top:0}
+/* the letters stand behind the boards: their feet are hidden, so they are cut a little below the top edge */
+.wl-sky{position:absolute;inset:0 0 auto;height:calc(var(--top) + var(--F)*.3);overflow:hidden;z-index:1}
+.wl-t{position:absolute;left:var(--in);top:calc(var(--top) - var(--F)*.925);font:400 var(--F)/1 var(--f-display),serif;letter-spacing:-.02em;white-space:nowrap}
+.wl-t em{font-family:var(--f-serif),serif;font-style:italic;letter-spacing:-.03em}
+/* longer in Greek, Russian and Arabic: the whole title still stands on the wall, on its baseline */
+html:is([lang=el],[lang=ru]) .wl{--F:min(11vw,21svh)}
+html[lang=ar] .wl{--F:min(9.8vw,21svh)}
+html[lang=ar] .wl-t{line-height:1.35;top:calc(var(--top) - var(--F)*1.28)} /* a little higher: the dots under its letters stay in sight */
+.wl-view{position:absolute;inset:0;z-index:2;overflow-x:auto;overflow-y:hidden;scrollbar-width:none}
+.js:not(.rm) .wl-view{overflow:visible}
+.wl-row{position:absolute;left:0;top:var(--top);height:var(--H);display:flex;width:max-content;padding-left:var(--in);clip-path:inset(-60svh 0 calc(var(--foot)*-1) 0)}
+.js:not(.rm) .wl-row{will-change:transform}
+.wl-pp{display:contents}
+.wl-p{position:relative;flex:none;width:var(--pw);height:100%}
+.wl-p--pat{width:var(--H)}
+.wl-p--pat .wl-in{background:var(--pine)}
+.wl-p--pat img{display:block;width:100%;height:100%}
+.wl-in{position:absolute;inset:0;margin:0;display:block;overflow:hidden;background:var(--gc,var(--warm2))}
+.wl-p::before,.wl-p:has(+.wl-end)::after{content:"";position:absolute;top:calc(var(--H)*-.04);bottom:calc(var(--foot)*-1);left:calc(var(--pl)/-2);width:var(--pl);background:var(--pole);z-index:2}
+.wl-p:has(+.wl-end)::after{left:auto;right:calc(var(--pl)/-2)}
+.wl-i{position:absolute;left:calc(var(--x)*var(--u));top:calc(var(--y)*var(--u));width:calc(var(--w)*var(--u));max-width:none;height:auto;rotate:var(--r);transition:rotate .9s var(--e),translate .9s var(--e),scale .9s var(--e)}
+.wl-i--sh{filter:drop-shadow(calc(14*var(--u)) calc(22*var(--u)) calc(16*var(--u)) rgba(40,20,10,.28))}
+.wl-p>.wl-i{z-index:3}
+@media(hover:hover){
+  .wl-p--orange:hover .wl-i{rotate:22deg}
+  .wl-p--flipflops:hover .wl-i{rotate:-3deg;translate:0 -2%}
+  .wl-p--fig .wl-i{transform-origin:62% 0}.wl-p--fig:hover .wl-i{rotate:5deg}
+  .wl-p--surfboard:hover .wl-i{rotate:19deg}
+  .wl-p--sunglasses:hover .wl-i--sh{rotate:3deg}
+  .wl-p--door:hover .dw-th{translate:0 -2%}
+  html:not(.rm) .wl-p--knock:hover .kn-h{animation:knock .8s both}
+}
+/* a front door stands open on its board, and the brass hand is taller than the board it hangs on */
+.wl-p .wl-dw{--dw:calc(830*var(--u));position:absolute;left:calc(125*var(--u));bottom:0;z-index:3}
+/*rtl:begin:ignore*/
+.wl-dw .dr-l--a{transform:rotateY(74deg)}.wl-dw .dr-l--b{transform:rotateY(-74deg)}
+/*rtl:end:ignore*/
+.wl-kn{position:absolute;left:calc(195*var(--u));top:calc(-57*var(--u));width:calc(690*var(--u));z-index:3;perspective:calc(1900*var(--u));filter:drop-shadow(calc(14*var(--u)) calc(24*var(--u)) calc(18*var(--u)) rgba(40,20,10,.34))}
+/* the words end above the taxi's roof, which passes in front */
+.wl-p--words .wl-in{display:grid;align-content:center;max-width:none;padding:0 10% calc(var(--H)*.13);font:400 calc(var(--pw)*.165)/1.02 var(--f-display),serif;letter-spacing:-.01em;color:var(--ink)}
+.wl-p--words em{font-family:var(--f-serif),serif;font-style:italic;letter-spacing:-.03em}
+.wl-end{flex:none;align-self:center;width:clamp(250px,27vw,420px);margin-left:clamp(36px,5vw,90px);margin-right:var(--in)}
+.wl-line{margin:0 0 10px;font:400 clamp(30px,3.1vw,52px)/1.08 var(--f-serif),serif;max-width:none}
+/* it lies 42 percent down its own picture; the offset is in top, because GSAP owns the transform */
+.wl-cat{position:absolute;z-index:4;width:calc(var(--H)*.5);left:calc(var(--in) + var(--H) + var(--pw)*1.9);top:calc(var(--H)*-.094)}
+.wl-cat img{display:block;width:100%;height:auto;transform-origin:50% 42%;filter:drop-shadow(0 8px 7px rgba(40,20,10,.3))}
+.js:not(.rm) .wl-cat img{animation:wl-sleep 4.4s ease-in-out infinite}
+@keyframes wl-sleep{0%,100%{transform:none}50%{transform:scaleY(1.018)}}
+.wl-kerb{position:absolute;left:0;right:0;top:calc(var(--top) + var(--H) + var(--foot));height:1px;background:var(--ink);z-index:1}
+.wl-car{position:absolute;left:0;bottom:calc(100% - var(--top) - var(--H)*1.074);width:calc(var(--H)*.98);z-index:5}
+/* in Arabic the wall passes from left to right, so the taxi is turned round as one piece */
+html[lang=ar] .wl-car{scale:-1 1}
+/*rtl:begin:ignore*/
+.wl-car::before{content:"";position:absolute;left:3%;right:1%;bottom:-3%;height:12%;border-radius:50%;background:radial-gradient(closest-side,rgba(40,20,10,.42),rgba(40,20,10,0))}
+.wl-car img{position:relative;display:block;width:100%;height:auto}
+.wl-wh{position:absolute;width:8.72%;aspect-ratio:1;border-radius:50%;background:url(/media/objects/taxi.webp) no-repeat;background-size:1146.8% auto}
+.wl-wh--b{left:20.87%;top:68.9%;background-position:22.87% 91.84%}
+.wl-wh--f{left:81.45%;top:68.6%;background-position:89.23% 91.49%}
+/*rtl:end:ignore*/
+@media(max-width:700px){
+  .wl{--H:51svh;--top:36svh;--F:min(24vw,13svh)}
+  .wl-t{white-space:normal;top:calc(var(--top) - var(--F)*1.745);line-height:.88}
+  .wl-t em{display:block}
+  html[lang=el] .wl{--F:min(19.4vw,13svh)}
+  html[lang=ru] .wl{--F:min(18.4vw,13svh)}
+  html[lang=ar] .wl{--F:min(17.8vw,13svh)}
+  html[lang=ar] .wl-t{line-height:1.15;top:calc(var(--top) - var(--F)*2.33)}
+  .wl-cat{width:calc(var(--H)*.36);left:calc(var(--in) + var(--F)*2.5);top:calc(var(--H)*-.0677)}
+  .wl-car{width:calc(var(--H)*.72)}
+  .wl-end{width:74vw;margin-left:8vw}
+}
+
+/* ---------- a home's card is its stamp (Home, similar homes) ----------
+   the paper is a layer of its own, so the thing can climb out over the holes and the focus ring stays whole */
+.rc[data-ground]{border:0;background:none;filter:drop-shadow(0 1px 1px rgba(70,40,20,.14)) drop-shadow(0 20px 26px rgba(70,40,20,.13));transition:translate .7s var(--e)}
+.rc[data-ground] .rc-a{position:relative;isolation:isolate}
+.rc[data-ground] .rc-a::before{--r:5.5px;--t:17px;content:"";position:absolute;inset:0;z-index:-1;background:#fff;
+  -webkit-mask:linear-gradient(#000 0 0) center/calc(100% - 2*var(--r) - 2px) calc(100% - 2*var(--r) - 2px) no-repeat,radial-gradient(circle var(--r),#0000 94%,#000) calc(var(--t)/-2) calc(var(--t)/-2)/var(--t) var(--t) round;
+  mask:linear-gradient(#000 0 0) center/calc(100% - 2*var(--r) - 2px) calc(100% - 2*var(--r) - 2px) no-repeat,radial-gradient(circle var(--r),#0000 94%,#000) calc(var(--t)/-2) calc(var(--t)/-2)/var(--t) var(--t) round}
+.rc[data-ground] .rc-arch{background:var(--gc)}
+.rc[data-ground] .rc-arch::after{border-color:rgba(255,255,255,.6)}
+/* on the dark green the plan is drawn in white */
+.rc[data-ground=pine] .rc-pl{filter:invert(1);mix-blend-mode:screen}
+.rc-th{position:absolute;z-index:3;pointer-events:none;width:var(--tw);transition:translate .9s var(--e),rotate .9s var(--e)}
+.rc-th img{display:block;width:100%;height:auto;filter:drop-shadow(0 12px 10px rgba(40,20,10,.26))}
+.rc-th--judas{--tw:66%;top:-13%;right:-15%}
+.rc-th--judas img{scale:-1 1}
+.rc-th--orange{--tw:45%;left:-3%;bottom:-5%}
+.rc-th--turtle{--tw:66%;right:-9%;bottom:-6%}
+.rc-th--surfboard{--tw:25%;right:3%;bottom:-5%;rotate:5deg}
+.rc-th--chair{--tw:42%;right:-2%;bottom:-6%}
+.rc-th--flamingo{--tw:50%;right:-4%;bottom:-6%}
+.rc-th--taxi{--tw:84%;left:-8%;bottom:-6%}
+.rc-th--cat{--tw:80%;left:15%;bottom:-16%}
+@media(hover:hover){
+  .rc[data-ground]:hover{translate:0 -6px}
+  .rc:hover .rc-th--turtle{translate:-14% 0}.rc:hover .rc-th--taxi{translate:12% 0}.rc:hover .rc-th--orange{rotate:-60deg}.rc:hover .rc-th--judas{rotate:-4deg}.rc:hover .rc-th--surfboard{rotate:-3deg}
+}
+
+/* ---------- the building picker: every window has its home's colour and thing ---------- */
+.bpk-w[data-ground]{background:var(--gc)}
+.bpk-w[data-ground=pine]{color:#fff;border-color:#1f1a17}
+.bpk-th{position:absolute;left:0;right:0;bottom:29px;display:grid;justify-items:center;transition:translate .6s var(--e),scale .6s var(--e);transform-origin:50% 100%}
+.bpk-th img{display:block;width:auto;height:auto;max-width:84%;max-height:clamp(52px,4.7vw,72px);filter:drop-shadow(0 3px 3px rgba(40,20,10,.25))}
+.bpk-th--judas{bottom:auto;top:-5px;left:auto;right:-6px;width:76%}.bpk-th--judas img{max-width:none;width:100%;max-height:none;scale:-1 1}
+@media(hover:hover){.bpk-w:hover .bpk-th{scale:1.12}.bpk-w[data-ground=pine]:hover{color:#1f1a17}}
+.bpk-w[data-ground=pine]:focus-visible{color:#1f1a17}
+
+/* ---------- a home's page opens with its stamp at full size: the colour, the arch, the thing climbing out ---------- */
+.rz-pic--own{position:relative;aspect-ratio:4/5;max-height:72vh;width:100%;margin-left:auto}
+.rz-arch{position:absolute;inset:0;border-radius:999px 999px 0 0;background:var(--gc);animation:rz-up 1.1s var(--out,ease) both}
+.rz-arch::after{content:"";position:absolute;inset:clamp(10px,1.2vw,18px) clamp(10px,1.2vw,18px) 0;border:1px solid rgba(255,255,255,.65);border-bottom:0;border-radius:inherit}
+@keyframes rz-up{from{clip-path:inset(100% 0 0 0)}to{clip-path:inset(0)}}
+.rz-th{position:absolute;width:var(--tw);animation:rz-in 1.4s var(--out,ease) .45s both}
+.rz-th img{display:block;width:100%;height:auto;filter:drop-shadow(0 22px 20px rgba(40,20,10,.26))}
+@keyframes rz-in{from{opacity:0;transform:translate(var(--fx,0),var(--fy,0))}}
+.rz-th--taxi{--tw:122%;left:-15%;bottom:-4%;--fx:-26%}
+.rz-th--cat{--tw:92%;left:4%;bottom:-11%;--fy:-10%}
+.rz-th--chair{--tw:54%;left:23%;bottom:-4%;--fy:-8%}
+.rz-th--flamingo{--tw:64%;left:16%;bottom:-3%;--fy:10%}
+.rz-th--turtle{--tw:104%;left:10%;bottom:-4%;--fx:22%}
+.rz-th--surfboard{--tw:29.5%;left:37%;bottom:-4%;rotate:5deg;--fy:12%}
+.rz-th--judas{--tw:96%;right:-16%;top:-5%;--fx:16%}.rz-th--judas img{scale:-1 1}
+.rz-th--orange{--tw:78%;left:11%;bottom:-6%;--fx:-30%}
+.rm .rz-arch,.rm .rz-th{animation:none}
+@media(prefers-reduced-motion:reduce){.rz-arch,.rz-th{animation:none}}
+@media(max-width:900px){.rz-pic--own{aspect-ratio:1/1;max-height:none;width:86%;margin-inline:auto}}
+
+/* ---------- the building cut open (Sol Marina) ---------- */
+.cop{padding-block:clamp(72px,12vw,180px) clamp(20px,3vw,48px);background:var(--bg)}
+.cop-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(260px,420px);align-items:end;gap:clamp(20px,4vw,64px)}
+.cop-head p{margin:0}
+.cop-pic{position:relative;width:min(92vw,1320px);margin:0 auto}
+.cop-pic img{display:block;width:100%;height:auto;mix-blend-mode:multiply}
+.cop-f{position:absolute;left:17.2%;width:67%;top:var(--y);height:var(--h);transition:background-color .5s var(--e)}
+.cop-n{position:absolute;right:15.6%;top:0;font:400 clamp(20px,3.5vw,50px)/1 var(--f-display),serif;color:var(--ink);transition:translate .5s var(--e)}
+@media(hover:hover){.cop-pic:has(.cop-f:hover) .cop-f:not(:hover){background:rgba(255,255,255,.62)}.cop-f:hover .cop-n{translate:0 -4px}}
+.cop-note{margin-top:6px}
+@media(max-width:700px){
+  .cop-head{grid-template-columns:minmax(0,1fr)}
+  .cop-view{overflow-x:auto;scrollbar-width:none;margin-top:10px}
+  /* the building fills the screen; the street goes on to both sides (era.ts opens it on the building) */
+  .cop-pic{width:145vw;margin:0}
+  .cop-n{font-size:5.4vw}
+}
+
+/* ---------- the footer is light ---------- */
+footer[data-bg=warm]{--bg:var(--warm2);--ink:#1f1a17;--soft:#6f6a64;--hair:#e2d9ce;background:var(--bg);color:var(--ink)}
+#enquire{background:var(--warm2)}

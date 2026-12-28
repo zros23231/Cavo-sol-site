@@ -3,14 +3,17 @@ import { Arrow, CircleLink, Note, Ph, Ticks, TypeSlider } from '@/components/bit
 import { Cutout } from '@/components/Cutout'
 import { Giant, Lockup, Mark } from '@/components/marks'
 import { ResidenceCard } from '@/components/ResidenceCard'
+import { PostStamp } from '@/components/Seen'
 import { CATEGORY, CGI, STAGE, featuredProject as p, homes, homesOf, inWords, livePosts as posts, monthYear, pages } from '@/lib/content'
 import { Italic, WithSun } from '@/lib/text'
 import { HousePick } from '@/components/HousePick'
 import { Ar, Door, Icon } from '@/components/icons'
 import { seo } from '@/lib/seo'
 import { ArchOpen, Chapters, Dapple, Pack, type Chapter } from '@/components/Layers'
+import { RTL, t, u } from '@/lib/i18n'
+import { Wall } from '@/components/Wall'
 
-export const metadata = seo({ path: '/', description: pages.home.intro })
+export const metadata = seo({ path: '/', title: t('Property developer in Cyprus, new homes in Limassol'), description: pages.home.intro })
 
 /** How fast each collage picture travels past the pinned title (1 = a third of the screen either way). */
 const SPEEDS = [0.9, -0.35, 1.3, 0.5]
@@ -48,8 +51,8 @@ export default function Home() {
       <section className="hero g" data-hzoom="" data-bg="light">
         <div className="meta cap">
           <span>{h.kicker}</span>
-          <a href={`/projects/${p.slug}/`}>
-            N°{p.number} {p.name}, {STAGE[p.stage].toLowerCase()} <Icon name="arrow" />
+          <a href={u(`/projects/${p.slug}/`)}>
+            N°{p.number} {p.name}{RTL ? '،' : ','} {STAGE[p.stage].toLowerCase()} <Icon name="arrow" />
           </a>
         </div>
         <Giant />
@@ -63,7 +66,7 @@ export default function Home() {
           </h1>
           <div>
             <p className="soft">{h.intro}</p>
-            <Arrow href={`/projects/${p.slug}/`}>Discover {p.name}</Arrow>
+            <Arrow href={u(`/projects/${p.slug}/`)}>{t('Discover {name}', { name: p.name })}</Arrow>
           </div>
         </div>
       </section>
@@ -78,15 +81,13 @@ export default function Home() {
               <path id="carc" d="M90 500 A410 410 0 0 1 910 500" />
             </defs>
             <text data-circle-text="">
-              <textPath href="#carc" startOffset="50%" textAnchor="middle">
-                Homes that face the sun
-              </textPath>
+              <textPath href="#carc" startOffset="50%" textAnchor="middle">{t('Your name on the door')}</textPath>
             </text>
           </svg>
           <div className="archsec-mid">
-            <span className="cap">Developments</span>
+            <span className="cap">{t('Developments')}</span>
             <Mark emblem="cs" />
-            <span className="cap">Cyprus</span>
+            <span className="cap">{t('Cyprus')}</span>
           </div>
           <span className="vline" data-r="l" aria-hidden="true" />
           <div className="statement-wrap">
@@ -107,7 +108,7 @@ export default function Home() {
           <p className="col-p" data-r="p">
             {c.text}
           </p>
-          <Arrow href="/living-in-limassol/">{c.link}</Arrow>
+          <Arrow href={u('/living-in-limassol/')}>{c.link}</Arrow>
         </div>
         <div className="col-imgs">
           {c.items.map((it, i) => (
@@ -122,8 +123,8 @@ export default function Home() {
 
       <section className="sec g featsec" data-bg="light" data-snap="">
         <div className="feat">
-          <a href={`/projects/${p.slug}/`} aria-label={`${p.name} project page`} className="imgcard" data-cur="View">
-            <Ph className={`archs${p.heroImage ? ' cgi-card' : ''}`} src={p.heroImage ?? p.cardImage} caption="Photograph to come">
+          <a href={u(`/projects/${p.slug}/`)} aria-label={t('{name} project page', { name: p.name })} className="imgcard" data-cur={t('View')}>
+            <Ph className={`archs${p.heroImage ? ' cgi-card' : ''}`} src={p.heroImage ?? p.cardImage} caption={t('Photograph coming soon')}>
               {p.heroImage ? <figcaption className="mood-cap">{CGI}</figcaption> : null}
             </Ph>
           </a>
@@ -139,36 +140,36 @@ export default function Home() {
             </p>
             <dl className="rows">
               <div>
-                <dt>Location</dt>
+                <dt>{t('Location')}</dt>
                 <dd>{p.location}</dd>
               </div>
               <div>
-                <dt>Residences</dt>
-                <dd className={p.residencesCount ? '' : 'it soft'}>{p.residencesCount ?? 'to confirm'}</dd>
+                <dt>{t('Residences')}</dt>
+                <dd className={p.residencesCount ? '' : 'it soft'}>{p.residencesCount ?? t('to be announced')}</dd>
               </div>
               <div>
-                <dt>Delivery</dt>
-                <dd className={p.delivery ? '' : 'it soft'}>{p.delivery ?? 'to confirm'}</dd>
+                <dt>{p.delivery ? t('Completion') : t('Price and completion')}</dt>
+                <dd>{p.delivery ?? <a href={u('/contact/')}>{t('Contact us')}</a>}</dd>
               </div>
             </dl>
             {pay && (
               <div className="pay">
                 <b data-pct={pay.deposit}>{pay.deposit}%</b>
                 <div>
-                  <p style={{ margin: '0 0 10px' }}>to reserve, then the balance over {inWords(pay.months)} months.</p>
+                  <p style={{ margin: '0 0 10px' }}>{t('to reserve, then the balance over {months} months.', { months: inWords(pay.months), n: pay.months })}</p>
                   <Ticks months={pay.months} />
                 </div>
                 <span />
                 <div className="tl">
-                  <span>Reservation</span>
-                  <span>Month {pay.months}</span>
+                  <span>{t('Reservation')}</span>
+                  <span>{t('Month {months}', { months: pay.months })}</span>
                 </div>
               </div>
             )}
             <div className="links">
-              <Arrow href={`/projects/${p.slug}/`}>View the project</Arrow>
-              {p.twin?.enabled && <Arrow href={`/projects/${p.slug}/explore/`}>Explore in 3D</Arrow>}
-              <Arrow href={`/projects/${p.slug}/#viewing`}>Book a viewing</Arrow>
+              <Arrow href={u(`/projects/${p.slug}/`)}>{t('View the project')}</Arrow>
+              {p.twin?.enabled && <Arrow href={u(`/projects/${p.slug}/explore/`)}>{t('Explore in 3D')}</Arrow>}
+              <Arrow href={u(`/projects/${p.slug}/#viewing`)}>{t('Book a viewing')}</Arrow>
             </div>
           </div>
         </div>
@@ -177,14 +178,14 @@ export default function Home() {
       {p.types?.length ? (
         <section className="sec g sldr peachb" data-bg="peach">
           <TypeSlider
-            label={`Residences at ${p.name}`}
+            label={t('Residences at {name}', { name: p.name })}
             items={p.types}
             action={(name, href) =>
               href ? (
-                <Arrow href={href}>See the homes</Arrow>
+                <Arrow href={href}>{t('See the homes')}</Arrow>
               ) : (
-                <Prefill project={p.name} msg={`I'd like to know more about ${name} at ${p.name}.`}>
-                  <span className="lt">Ask about {name}</span> <Ar />
+                <Prefill project={p.name} msg={t("I'd like to know more about {home} at {name}.", { home: name, name: p.name })}>
+                  <span className="lt">{t('Ask about {name}', { name })}</span> <Ar />
                 </Prefill>
               )
             }
@@ -196,14 +197,10 @@ export default function Home() {
         <section className="sec g hres" data-bg="light" aria-labelledby="hres-t">
           <Cutout art="judas-long" at="hres" flip="x" tilt={-6} sway={6.5} delay={3.5} depth={1.3} />
           <div className="hres-head">
-            <h2 className="bigt bigt-s" id="hres-t">
-              Choose a <em>residence</em>
-            </h2>
+            <h2 className="bigt bigt-s" id="hres-t"><Italic text={t('Choose a *residence*')} /></h2>
             <div className="hres-side">
-              <p className="soft" data-r="p">
-                {inWords(homes.length).replace(/^./, (c) => c.toUpperCase())} homes at {p.name}, each with its plan, floor and rooms. Save the ones you like and book a viewing.
-              </p>
-              <CircleLink href="/residences/">View all residences</CircleLink>
+              <p className="soft" data-r="p">{t('{count} homes at {name}, each with its plan, floor and rooms. Save the ones you like and book a viewing.', { count: cap1(inWords(homes.length)), name: p.name, n: homes.length })}</p>
+              <CircleLink href={u('/residences/')}>{t('View all residences')}</CircleLink>
             </div>
           </div>
           <ul className="rgrid hres-row">
@@ -223,12 +220,16 @@ export default function Home() {
         <span className="count" aria-hidden="true">
           01 / {String(h.gallery.length).padStart(2, '0')}
         </span>
-        <Strip items={h.gallery} label="Photographs" />
+        <Strip items={h.gallery} label={t('Photographs')} />
       </section>
 
       <Pack title={<Italic text={h.pack.title} />} line={h.pack.line} items={h.pack.items}>
         <Arrow href={h.pack.link.href}>{h.pack.link.label}</Arrow>
       </Pack>
+
+      <Wall title={<Italic text={h.wall.title} />} words={<Italic text={h.wall.words} />} line={h.wall.line} home={homes.find((x) => x.code === '202')}>
+        <Arrow href={h.wall.link.href}>{h.wall.link.label}</Arrow>
+      </Wall>
 
       <section className="sec g sandb" data-bg="sand">
         <Dapple at="nums" flip />
@@ -253,14 +254,13 @@ export default function Home() {
       {posts.length ? (
       <section className="sec g" data-bg="light">
         <div className="sechead bighead">
-          <h2 className="bigt bigt-s">
-            The <em>journal</em>
-          </h2>
-          <Arrow href="/journal/">All entries</Arrow>
+          <h2 className="bigt bigt-s"><Italic text={t('The *journal*')} /></h2>
+          <Arrow href={u('/journal/')}>{t('All entries')}</Arrow>
         </div>
-        <div className="idx" data-dim="">
+        <div className="idx idx--st" data-dim="">
           {posts.slice(0, 3).map((j) => (
-            <a href={`/journal/${j.slug}/`} key={j.slug} data-hov={j.cover ?? ''} data-dim-item="">
+            <a href={u(`/journal/${j.slug}/`)} key={j.slug} data-hov={j.cover ?? ''} data-dim-item="">
+              <PostStamp slug={j.slug} cover={j.cover} />
               <span className="cap d">{monthYear(j.date)}</span>
               <span className="t">{j.title}</span>
               <span className="cap k">{CATEGORY[j.category]}</span>
@@ -277,19 +277,17 @@ export default function Home() {
           <Cutout art="almond" at="ctab" tilt={4} sway={8} delay={5} depth={0.9} />
           <div className="g ctab-in">
             <p className="cap">{p.name}</p>
-            <h2>
-              Two homes to a floor. <em>Choose yours.</em>
-            </h2>
-            <p data-r="p">See every plan, save the ones you like, and book a viewing from the residence page.</p>
-            <a className="ab ab--line" href="/residences/">
+            <h2><Italic text={t('Two homes to a floor. *Choose yours.*')} /></h2>
+            <p data-r="p">{t('See every plan, save the ones you like, and book a viewing when you are ready.')}</p>
+            <a className="ab ab--line" href={u('/residences/')}>
               <span className="ab-fill" aria-hidden="true" />
-              <span className="ab-t">View all residences</span>
+              <span className="ab-t">{t('View all residences')}</span>
               <Door />
             </a>
             {p.building ? (
               <div className="ctab-pk">
-                <HousePick homes={homesOf(p.slug)} floors={p.building.floors} perFloor={p.building.perFloor} label={`Choose a residence at ${p.name}`} />
-                <p className="cap">Pick a window to open that home.</p>
+                <HousePick homes={homesOf(p.slug)} floors={p.building.floors} perFloor={p.building.perFloor} label={t('Choose a residence at {name}', { name: p.name })} />
+                <p className="cap">{t('Pick a window to open that home.')}</p>
               </div>
             ) : null}
           </div>

@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
 """Smaller copies of the mood pictures, so phones and small frames load less.
 
-For every picture in public/media/mood/ and public/media/renders/ (any folder below it) wider than 900 px it writes <name>-720.webp, and for
+For every picture in public/media/mood/, public/media/journal/ and public/media/renders/ (any folder below it) wider than 900 px it writes <name>-720.webp, and for
 those wider than 1600 px also <name>-1280.webp, then lists them in src/lib/img-sizes.json,
-which the site reads to build each picture's srcset. Run it after adding or replacing a picture:
+which the site reads to build each picture's srcset. A journal cover that has a stamp (scripts/journal-covers.py) is
+listed with it. Run it after adding or replacing a picture:
 
     python3 scripts/img-variants.py
 """
@@ -14,7 +15,7 @@ from PIL import Image
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 MEDIA = os.path.join(ROOT, 'public')
-DIRS = [os.path.join(ROOT, 'public', 'media', 'mood')] + [
+DIRS = [os.path.join(ROOT, 'public', 'media', d) for d in ('mood', 'journal')] + [
     d for d, _, _ in os.walk(os.path.join(ROOT, 'public', 'media', 'renders'))
 ]
 OUT = os.path.join(ROOT, 'src', 'lib', 'img-sizes.json')
@@ -42,6 +43,8 @@ for DIR in DIRS:
             variants.append([f'{web}/{name}', vw])
         if variants:
             manifest[f'{web}/{f}'] = {'w': w, 'v': variants}
+            if web == '/media/journal' and os.path.exists(os.path.join(MEDIA, 'media', 'stamps', f)):
+                manifest[f'{web}/{f}']['s'] = f'/media/stamps/{f}'
 
 with open(OUT, 'w') as fh:
     json.dump(manifest, fh, indent=1)

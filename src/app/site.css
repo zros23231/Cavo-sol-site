@@ -196,7 +196,9 @@ html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!
 .pin .count{position:absolute;right:max(4vw,16px);top:0;font-size:14px;color:var(--soft)}
 /* on a phone the pinned gallery fills the screen while it slides, so nothing of the next section shows below it */
 @media(max-width:991px){.pin.pin--on{min-height:100vh;min-height:100svh;display:flex;flex-direction:column;justify-content:center}.pin--on .strip figure{flex-basis:74vw}.pin--on .count{position:static;order:-1;align-self:flex-end;height:0;overflow:visible}}
+/*rtl:begin:ignore*/
 .cur{position:fixed;left:0;top:0;z-index:60;width:96px;height:96px;margin:-48px 0 0 -48px;border-radius:50%;background:var(--ink);color:var(--bg);display:grid;place-items:center;font-size:14px;font-weight:400;pointer-events:none;transform:scale(0);opacity:0}
+/*rtl:end:ignore*/
 @media(pointer:coarse){.cur{display:none}}
 .wipe{position:fixed;inset:0;z-index:45;pointer-events:none;background:var(--ink);clip-path:inset(100% 0% 0% 0% round 50vw 50vw 0vw 0vw)}
 .wipe .wm{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);color:var(--bg);font-size:clamp(40px,7vw,90px)}
@@ -234,7 +236,9 @@ a.prow:hover{padding-left:16px}
 .lockup.sm .t5{font-size:clamp(22px,3vw,44px)}
 .arr{font-size:24px;justify-self:end}
 @media(max-width:700px){.prow{grid-template-columns:minmax(0,1fr) 24px}.prow>.cap{display:none}}
+/*rtl:begin:ignore*/
 .hov{position:fixed;left:0;top:0;z-index:14;width:clamp(200px,20vw,300px);aspect-ratio:3/4;pointer-events:none;opacity:0;transform:translate(-50%,-50%) scale(.8)}
+/*rtl:end:ignore*/
 .fam{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(28px,4vw,56px) clamp(16px,3vw,40px);margin-top:clamp(28px,4vw,48px)}
 .fam figure{margin:0;text-align:center}
 .fam svg{width:100%;max-width:140px;aspect-ratio:104/154;display:block;margin:0 auto 14px}
@@ -257,13 +261,10 @@ a.prow:hover{padding-left:16px}
 .dist>div{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px;align-items:baseline;padding:20px 0;border-bottom:1px solid var(--hair)}
 .dist b{font:400 clamp(28px,3vw,44px)/1 var(--f-serif),serif}
 .steps{position:relative}
-.track{position:relative;height:2px;background:var(--hair);margin:0 0 40px}
-.track .fill{position:absolute;left:0;top:0;height:2px;width:100%;background:var(--ink);transform-origin:left;transform:scaleX(var(--sp,1))}
-.ssun{position:absolute;top:-9px;left:calc(var(--sp,1)*100% - 10px);width:20px;height:20px;border-radius:50%;background:var(--sun)}
 .steps ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(14px,2vw,28px)}
 .steps li b{display:block;font:400 clamp(30px,3vw,46px)/1 var(--f-serif),serif;margin-bottom:12px}
 .steps li h3{font:400 18px/1.3 var(--f-sans),sans-serif;margin-bottom:8px}
-@media(max-width:900px){.steps ol{grid-template-columns:1fr}.track{display:none}.steps li{border-top:1px solid var(--hair);padding-top:18px}}
+@media(max-width:900px){.steps ol{grid-template-columns:1fr}.steps li{border-top:1px solid var(--hair);padding-top:18px}}
 .faq details{border-bottom:1px solid var(--hair)}.faq{border-top:1px solid var(--ink)}
 .faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:20px;padding:22px 0;font:400 clamp(20px,2vw,28px)/1.25 var(--f-serif),serif;min-height:44px}
 .faq summary::-webkit-details-marker{display:none}
@@ -278,8 +279,6 @@ a.prow:hover{padding-left:16px}
 .cbig{font:400 clamp(26px,2.8vw,40px)/1.1 var(--f-serif),serif;margin:6px 0 10px}
 @media(max-width:760px){.cgrid{grid-template-columns:1fr}}
 .legal{max-width:68ch;margin-top:36px}.legal h3{font:400 24px var(--f-serif),serif;margin:32px 0 8px}
-.lost{min-height:86vh;display:grid;align-content:center;justify-items:start}
-.lostm{width:clamp(120px,16vw,180px);height:auto;--lw:1.2px}
 
 /* ===== 3D explorer ===== */
 .xp{display:grid;grid-template-columns:minmax(0,1fr) clamp(340px,30vw,460px);height:100svh;padding-top:80px;box-sizing:border-box;border-bottom:1px solid var(--hair);transition:grid-template-columns .8s var(--w)}

@@ -1,0 +1,71 @@
+/* A home sent to someone as a postcard (Postcard.tsx). The card is the printed one, measured in its own units: its back is
+   1480 wide and 1050 high, its picture 1050 wide and 1480 high. A wide window shows the back on its side, as one writes on
+   it, so the card makes a quarter turn while it goes over. On a phone both sides stand upright. */
+.pc{--pw:max(460px,min(820px,92vw,calc((100svh - 250px)*1.4095),calc(100svh - 40px)));position:fixed;inset:0;z-index:77;display:flex;flex-direction:column;overflow:hidden auto;overscroll-behavior:contain;background:var(--warm2);color:var(--ink);scrollbar-width:thin;scrollbar-color:var(--hair) transparent}
+.pc-top{position:sticky;top:0;z-index:3;display:flex;justify-content:space-between;padding:8px max(2vw,8px) 0;pointer-events:none}
+.pc-x{pointer-events:auto;min-height:44px;padding:0 14px;border:0;border-radius:99px;background:var(--warm2);color:inherit;font:400 15px/1 var(--f-sans),sans-serif;cursor:pointer}
+.pc-place{flex:none;width:var(--pw);aspect-ratio:1480/1050;margin:auto auto 0;perspective:1900px;container-type:inline-size}
+.pc-card{--u:calc(100cqw/1480);--quarter:-90deg;position:relative;width:100%;height:100%;transform-style:preserve-3d}
+.pc-back,.pc-front{position:absolute;backface-visibility:hidden;-webkit-backface-visibility:hidden;background:#fff;box-shadow:0 0 0 1px var(--hair),0 30px 50px -30px rgba(70,40,20,.5)}
+/*rtl:begin:ignore*/
+.pc-back{inset:0}
+.pc-front{left:50%;top:50%;width:calc(var(--u)*1050);height:calc(var(--u)*1480);translate:-50% -50%;transform:rotateY(180deg) rotateZ(calc(var(--quarter)*-1));cursor:pointer}
+.pc-front img{display:block;width:100%;height:100%;object-fit:cover}
+.pc-back>*{position:absolute}
+.pc-logo{left:calc(var(--u)*100);top:calc(var(--u)*92);width:calc(var(--u)*330);height:auto}
+.pc-words{left:calc(var(--u)*100);top:calc(var(--u)*270);width:calc(var(--u)*600);height:calc(var(--u)*600);margin:0;padding:0;border:0;background:none;resize:none;color:inherit;font:italic 400 max(14.5px,calc(var(--u)*40))/1.42 var(--f-serif),serif;scrollbar-width:none}
+@media(pointer:coarse){.pc-words{font-size:max(16px,calc(var(--u)*40))}} /* smaller letters make a phone zoom in */
+.pc-rule{left:calc(var(--u)*745);top:calc(var(--u)*110);width:1px;height:calc(var(--u)*760);background:#dacbb8}
+.pc-ps{right:calc(var(--u)*92);top:calc(var(--u)*76);width:calc(var(--u)*240)}
+.pc-pm{right:calc(var(--u)*222);top:calc(var(--u)*166);width:calc(var(--u)*264);opacity:0;mix-blend-mode:multiply}
+.pc-to{left:calc(var(--u)*820);top:calc(var(--u)*404);width:calc(var(--u)*560)}
+.pc-web{left:calc(var(--u)*100);bottom:calc(var(--u)*90);color:var(--sun-ink,var(--sun));font:500 max(12px,calc(var(--u)*26))/1 var(--f-sans),sans-serif}
+/*rtl:end:ignore*/
+.pc-to>*{--row:calc(var(--u)*118);display:block;width:100%;height:var(--row);min-height:0;margin:0;padding:calc(var(--row) - 1.3em - var(--u)*12) 0 0;border:0;border-bottom:1px solid #dacbb8;border-radius:0;background:none;color:inherit;font:400 max(16px,calc(var(--u)*40))/1.3 var(--f-serif),serif;white-space:nowrap}
+.pc-to input{padding-bottom:calc(var(--u)*12)}
+.pc-to input::placeholder{font-style:italic;color:var(--soft);opacity:1}
+.pc-to input:placeholder-shown{border-color:var(--sun)}
+.pc-to input:focus{outline:0;border-color:var(--sun);box-shadow:0 1px 0 var(--sun)}
+.pc-words:focus{outline:1px solid var(--hair);outline-offset:calc(var(--u)*24)}
+/* a name in Latin letters stands at the same edge as the Arabic lines under it, and Arabic has no slanted letters */
+/*rtl:begin:ignore*/
+html[dir=rtl] .pc-to input{text-align:right}
+/*rtl:end:ignore*/
+html[lang=ar] :is(.pc-words,.pc-to input)::placeholder,html[lang=ar] .pc-words{font-style:normal}
+/* what one does with it, under the card */
+.pc-foot{flex:none;display:flex;flex-wrap:wrap;gap:12px 32px;align-items:center;width:var(--pw);margin:clamp(20px,3.4vh,34px) auto auto;padding-bottom:24px;transition:opacity .5s var(--e)}
+.pc--up .pc-foot{opacity:0;transition-duration:.2s}
+.pc-foot h2{flex:1 1 calc(var(--pw)*.44);margin:0;font:400 clamp(20px,calc(var(--pw)*.0366),30px)/1.12 var(--f-display),serif;text-wrap:balance}
+.pc-foot h2 em{display:inline-block;font-family:var(--f-serif),serif}
+.pc-acts{display:flex;flex-wrap:wrap;align-items:center;gap:6px 26px;white-space:nowrap}
+.pc .lnk{border:0;background:none;padding:0;color:inherit;font:400 17px/1.2 var(--f-sans),sans-serif;cursor:pointer;min-height:44px}
+.pc-sent{flex:1 0 100%;display:flex;flex-wrap:wrap;align-items:center;gap:0 22px;min-height:44px;margin-top:-6px}
+.pc-sent p{margin:0;color:var(--soft)}
+.pc-link{color:var(--ink);overflow-wrap:anywhere;user-select:all;-webkit-user-select:all}
+.pc-sent>*{animation:pc-in .6s var(--e) .35s both}
+@keyframes pc-in{from{opacity:0;transform:translateY(10px)}}
+.rm .pc-sent>*{animation:none}
+@media(max-width:700px){
+  .pc{--pw:min(88vw,max(270px,calc((100svh - 262px)*.7095)))}
+  .pc-place{aspect-ratio:1050/1480}
+  .pc-card{--u:calc(100cqw/1050);--quarter:0deg}
+  /*rtl:begin:ignore*/
+  .pc-logo{left:calc(var(--u)*76);top:calc(var(--u)*84);width:calc(var(--u)*400)}
+  .pc-words{left:calc(var(--u)*76);top:calc(var(--u)*430);width:calc(var(--u)*898);height:calc(var(--u)*380);font-size:max(16px,calc(var(--u)*56))}
+  .pc-rule{left:calc(var(--u)*76);top:calc(var(--u)*838);width:calc(var(--u)*898);height:1px}
+  .pc-ps{right:calc(var(--u)*66);top:calc(var(--u)*62);width:calc(var(--u)*254)}
+  .pc-pm{right:calc(var(--u)*200);top:calc(var(--u)*130);width:calc(var(--u)*280)}
+  .pc-to{left:calc(var(--u)*76);top:calc(var(--u)*840);width:calc(var(--u)*898)}
+  .pc-web{left:calc(var(--u)*76);bottom:calc(var(--u)*62)}
+  /*rtl:end:ignore*/
+  .pc-to>*{--row:calc(var(--u)*112);font-size:max(16px,calc(var(--u)*52))}
+  .pc-to input{--row:max(44px,calc(var(--u)*136))}
+  .pc-foot{display:grid;width:min(88vw,420px);margin-top:18px;gap:12px}
+  .pc-foot h2{font-size:clamp(20px,calc(var(--pw)*.067),24px)}
+  .pc-foot h2 em{display:block}
+  .pc-acts{justify-content:space-between;gap:6px 14px}
+  .pc-acts .ab{width:100%}
+}
+@media print{.pc{display:none!important}}
+/* a first visit opens with the seal over the whole page: the front door waits until it is gone */
+html:has(#loader) .dr-go :is(.dr-l,.kn-h,.dw-th){animation-play-state:paused}

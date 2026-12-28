@@ -9,6 +9,7 @@
 
 import { useEffect, useRef } from 'react'
 
+import { bare, t, u } from '@/lib/i18n'
 import { ICONS, type IconName } from './icons'
 
 export type ToastDetail = {
@@ -31,7 +32,7 @@ const HOMES = 'cs-homes'
 // the section colours the header follows (data-bg values), as the browser bar should show them
 const BAR: Record<string, string> = { light: '#ffffff', warm: '#fbf6f0', sand: '#efe5d8', peach: '#f6d8c2', sun: '#ef7f3e', dark: '#1a1411' }
 
-async function copyText(text: string) {
+export async function copyText(text: string) {
   try {
     await navigator.clipboard.writeText(text)
     return true
@@ -58,10 +59,18 @@ export function Details({ away }: { away?: string }) {
   useEffect(() => {
     const root = document.documentElement
     const offs: (() => void)[] = []
-    const on = (t: EventTarget, ev: string, fn: EventListener, o?: AddEventListenerOptions | boolean) => {
-      t.addEventListener(ev, fn, o)
-      offs.push(() => t.removeEventListener(ev, fn, o))
+    const on = (el: EventTarget, ev: string, fn: EventListener, o?: AddEventListenerOptions | boolean) => {
+      el.addEventListener(ev, fn, o)
+      offs.push(() => el.removeEventListener(ev, fn, o))
     }
+
+    /* ---------- the footer's lit doors come on as the footer arrives ---------- */
+    const fpat = document.querySelector('footer .fpat')
+    if (fpat && 'IntersectionObserver' in window) {
+      const io = new IntersectionObserver((es) => es.forEach((e) => fpat.classList.toggle('on', e.isIntersecting)), { threshold: 0.2 })
+      io.observe(fpat)
+      offs.push(() => io.disconnect())
+    } else fpat?.classList.add('on')
 
     /* ---------- short messages ---------- */
     const box = region.current!
@@ -88,6 +97,7 @@ export function Details({ away }: { away?: string }) {
       ic.innerHTML = `<svg class="ic" viewBox="0 0 24 24">${ICONS[d.icon ?? 'check'].replace(/<path /g, '<path pathLength="1" ')}</svg>`
       const tx = document.createElement('span')
       tx.textContent = d.text
+      tx.dir = 'auto'
       el.append(ic, tx)
       if (d.href && d.link) {
         const a = document.createElement('a')
@@ -127,7 +137,7 @@ export function Details({ away }: { away?: string }) {
         el.hidden = n === 0
         const b = el.querySelector('[data-saved-n]')
         if (b) b.textContent = String(n)
-        el.setAttribute('aria-label', `Your saved residences (${n})`)
+        el.setAttribute('aria-label', t('Your saved residences ({n})', { n }))
         if (known >= 0 && n > known) {
           el.classList.remove('bump')
           void el.offsetWidth
@@ -154,19 +164,19 @@ export function Details({ away }: { away?: string }) {
 
     /* ---------- copy, share, and the saved list when you are already on Residences ---------- */
     on(document, 'click', ((e: MouseEvent) => {
-      const t = e.target as Element
-      const c = t.closest<HTMLElement>('[data-copy]')
+      const at = e.target as Element
+      const c = at.closest<HTMLElement>('[data-copy]')
       if (c) {
         e.preventDefault()
         void copyText(c.dataset.copy!).then((ok) => {
-          if (!ok) return toast({ text: 'Copying is blocked in this browser. Select the text instead.', icon: 'info', key: 'copy' })
+          if (!ok) return toast({ text: t('Your browser blocked the copy. Select the text and copy it by hand.'), icon: 'info', key: 'copy' })
           c.classList.add('done')
           setTimeout(() => c.classList.remove('done'), 1600)
-          toast({ text: c.dataset.copied || 'Copied', key: 'copy' })
+          toast({ text: c.dataset.copied || t('Copied'), key: 'copy' })
         })
         return
       }
-      const s = t.closest<HTMLElement>('[data-share]')
+      const s = at.closest<HTMLElement>('[data-share]')
       if (s) {
         e.preventDefault()
         const url = new URL(s.dataset.share || location.pathname, location.origin).href
@@ -175,12 +185,12 @@ export function Details({ away }: { away?: string }) {
         if (navigator.share && matchMedia('(pointer:coarse)').matches) {
           navigator.share({ title, text: s.dataset.shareText, url }).catch(() => {})
         } else {
-          void copyText(url).then((ok) => toast(ok ? { text: 'Link copied. Paste it to share this home.', key: 'copy' } : { text: url, icon: 'info', key: 'copy' }))
+          void copyText(url).then((ok) => toast(ok ? { text: t('Link copied. Paste it wherever you like.'), key: 'copy' } : { text: url, icon: 'info', key: 'copy' }))
         }
         return
       }
       // back to the top: the seal's button rides up first, like a lift leaving the ground floor
-      if (t.closest('a[href="#top"]')) {
+      if (at.closest('a[href="#top"]')) {
         const h = document.documentElement
         h.classList.remove('lift-up')
         void h.offsetWidth
@@ -188,8 +198,8 @@ export function Details({ away }: { away?: string }) {
         setTimeout(() => h.classList.remove('lift-up'), 1600)
         return
       }
-      const sv = t.closest<HTMLAnchorElement>('a[href="/residences/?saved=1"]')
-      if (sv && /^\/residences\/?$/.test(location.pathname)) {
+      const sv = at.closest<HTMLAnchorElement>(`a[href="${u('/residences/?saved=1')}"]`)
+      if (sv && /^\/residences\/?$/.test(bare(location.pathname))) {
         // already on the list of homes: switch its Saved filter on, no reload
         e.preventDefault()
         ;(window as unknown as { __closeMenu?: () => void }).__closeMenu?.()
@@ -215,7 +225,7 @@ export function Details({ away }: { away?: string }) {
     }
 
     /* ---------- pictures arrive softly: hidden until loaded, then they fade onto the sand ---------- */
-    const PICS = '.ph img.img, .rc-arch .rc-pl, .rs-pic img'
+    const PICS = '.ph img.img, .rc-arch .rc-pl, .rs-win img'
     const fades = (im: HTMLImageElement) => !im.closest('.heroimg, .loader, .l-fly')
     const sweep = () => {
       for (const im of document.querySelectorAll<HTMLImageElement>(PICS)) {
