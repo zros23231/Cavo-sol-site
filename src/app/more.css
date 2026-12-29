@@ -664,6 +664,7 @@ header.solid:not(.down) .hr-main{background:var(--bg);border-radius:20px;box-sha
 .rz-no{display:flex;align-items:flex-start;gap:clamp(10px,1.4vw,22px);margin:clamp(6px,1vw,14px) 0 0}
 .rz-nol{font:500 clamp(12px,1vw,15px) var(--f-sans),sans-serif;letter-spacing:.32em;text-transform:uppercase;margin-top:clamp(14px,2.2vw,40px)}
 .rz-num{font:400 clamp(150px,25vw,400px)/.78 var(--f-display),serif;letter-spacing:-.03em}
+.rz-nol,.rz-num{white-space:nowrap}
 .rz-sub{font:400 clamp(19px,1.7vw,26px)/1.35 var(--f-serif),serif;max-width:34ch;margin-top:clamp(18px,2vw,30px)}
 .rz{display:grid;grid-template-columns:minmax(250px,330px) minmax(0,1fr);gap:clamp(32px,6vw,120px);align-items:start;padding-top:clamp(40px,6vw,96px);padding-bottom:clamp(72px,10vw,140px)}
 @media(max-width:900px){.rz{grid-template-columns:minmax(0,1fr)}}
@@ -765,7 +766,8 @@ header[data-on=sand],.rail[data-on=sand]{--bg:#efe5d8;--ink:#1b140f;--soft:#6e5f
 
 /* ---------- music on the seal: hover the mark (or tap the small button) to choose a Cypriot track ---------- */
 .snd{position:relative;flex:none}
-.snd-btn{position:absolute;right:-2px;bottom:-2px;width:30px;height:30px;border-radius:50%;border:1px solid var(--hair);background:var(--bg);color:var(--ink);display:grid;place-items:center;cursor:pointer;padding:0;transition:transform var(--dur-s) var(--out),border-color var(--dur-s) var(--out),background-color var(--dur-s) var(--out)}
+/* on the edge of the ring, clear of its letters, at both sizes of the ring */
+.snd-btn{position:absolute;right:calc(18.6% - 27px);bottom:calc(18.6% - 27px);width:30px;height:30px;border-radius:50%;border:1px solid var(--hair);background:var(--bg);color:var(--ink);display:grid;place-items:center;cursor:pointer;padding:0;transition:transform var(--dur-s) var(--out),border-color var(--dur-s) var(--out),background-color var(--dur-s) var(--out)}
 .snd-btn:hover,.snd.open .snd-btn{border-color:var(--ink);transform:scale(1.08)}
 .snd.on .snd-btn{background:var(--sun);border-color:var(--sun);color:#1b120b}
 @media(max-width:991px){.snd-btn{width:44px;height:44px;right:-48px;bottom:auto;top:50%;margin-top:-22px;border-color:transparent;background:none}.snd.on .snd-btn{background:none;border-color:transparent;color:var(--sun)}}
@@ -992,7 +994,7 @@ body.menu-on .bvp,.locked .bvp,body:has(.xp) .bvp{opacity:0;pointer-events:none}
   .mbar a:first-child{background:var(--sun);color:#1f1a17}
   .mbar a:first-child .bvp-dot{width:10px;height:10px;background:#1f1a17}
   .mbar a:first-child .bvp-dot::after{border-color:#1f1a17;inset:-4px}
-  body{padding-bottom:76px}
+  footer{padding-bottom:76px}
   body.menu-on .mbar{transform:translateY(140%);opacity:0}
 }
 

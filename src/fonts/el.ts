@@ -1,9 +1,11 @@
 // Greek: Noto Serif Display has Bodoni's contrast in Greek, upright and italic, with a μ that stays
 // readable small (GFS Didot's loses its tail); Commissioner carries the text.
 // The Latin faces stay in front for the names, codes and numbers they were chosen for.
-// (adjustFontFallback is off for the faces in front: their stand-in would otherwise catch the letters meant for the next face)
+// (adjustFontFallback is off for the faces in front: their stand-in would otherwise catch the letters meant for the next face; see alone.ts)
 import { Bodoni_Moda, Commissioner, Jost } from 'next/font/google'
 import localFont from 'next/font/local'
+
+import { alone } from './alone'
 
 const serif = Bodoni_Moda({ subsets: ['latin'], style: ['normal', 'italic'], axes: ['opsz'], variable: '--f-bodoni', display: 'swap', adjustFontFallback: false })
 // (kept as files, Greek letters only, so it can stand in front of Bodoni: Bodoni has a μ, a Δ and a Ω of its own that don't match)
@@ -21,3 +23,4 @@ const latin = Jost({ weight: ['300', '400', '500'], subsets: ['latin'], variable
 const sans = Commissioner({ weight: ['300', '400', '500'], subsets: ['greek'], variable: '--f-comm', display: 'swap' })
 
 export const fonts = `${serif.variable} ${greek.variable} ${latin.variable} ${sans.variable}`
+export const faces = alone({ '--f-bodoni': serif, '--f-jost': latin })

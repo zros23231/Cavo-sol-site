@@ -51,6 +51,8 @@ html[lang=el] .ctext text{font-size:38px;letter-spacing:.03em}
 @media(max-width:700px){html[lang=el] .pk-t{font-size:10vw}html[lang=ru] .pk-t{font-size:14.5vw}html[lang=el] .ctext text{font-size:40px}}
 /* the Greek mu and rho hang lower than any Latin letter */
 html[lang=el] :is(.bigt,.ptitle){line-height:1.1}
+/* the numbers are Bodoni here, wider than Italiana: a little smaller, so that they end before the lantern */
+html[lang=el] .rz-num{font-size:clamp(150px,21vw,340px)}
 /* one long word on a line of its own: small enough to stay whole */
 html:is([lang=el],[lang=ru]) .arw-t{font-size:clamp(44px,6.4vw,112px);line-height:1.04}
 html[lang=ru] .ptitle{font-size:clamp(40px,8vw,136px)}

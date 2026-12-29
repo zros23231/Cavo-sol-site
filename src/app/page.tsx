@@ -122,7 +122,7 @@ export default function Home() {
 
       <ArchOpen words={ao.words} image={ao.image} place={ao.place} line={ao.line} />
 
-      <section className="sec g featsec" data-bg="light" data-snap="">
+      <section className="sec g featsec" data-bg="light">
         <div className="feat">
           <a href={u(`/projects/${p.slug}/`)} aria-label={t('{name} project page', { name: p.name })} className="imgcard" data-cur={t('View')}>
             <Ph className={`archs${p.heroImage ? ' cgi-card' : ''}`} src={p.heroImage ?? p.cardImage} caption={t('Photograph coming soon')}>
