@@ -182,6 +182,70 @@ body:has(.tour3d) .toasts{top:calc(88px + env(safe-area-inset-top,0px));bottom:a
 .cs-pt[aria-current]{background:var(--sun);box-shadow:0 0 0 1px var(--sun),0 0 0 4px #fff}
 .cs-veil{position:absolute;inset:0;z-index:5;background:rgba(251,246,240,.74);animation:cs-fade .5s both}
 @keyframes cs-fade{from{opacity:0}}
+@keyframes cs-gin{from{opacity:0;translate:-50% -47%}}
+
+/* ---------- the parking under the building: choose a home, see its space, the way in and the way out ---------- */
+.cs-gveil{z-index:6}
+.cs-gsheet{position:absolute;z-index:7;left:0;right:0;bottom:0;max-height:94%;overflow:auto;overscroll-behavior:contain;background:#fff;
+  padding:22px 20px calc(20px + env(safe-area-inset-bottom,0px));box-shadow:0 -30px 60px -30px rgba(40,22,10,.45);animation:cs-sheet .7s var(--e) both}
+.cs-ghead>.cs-lab{padding-inline-end:34px}
+.cs-gsheet .cs-h{margin-top:6px;font-size:44px}
+.cs-gsheet .cs-h small{font:500 12px/1 var(--f-sans),sans-serif;letter-spacing:.3em;text-transform:uppercase;vertical-align:1.55em;margin-inline-end:.6em}
+.cs-gfact{margin-top:4px!important;font-size:15px}
+/* coming in or going out: two words, the chosen one in an ink ring, as the chosen home below */
+.cs-way{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.cs .cs-way button{min-height:40px;padding:0 16px;border-radius:999px;font:400 14px/1 var(--f-sans),sans-serif;color:var(--soft);box-shadow:0 0 0 1px var(--hair);transition:box-shadow .4s var(--e),color .4s var(--e)}
+.cs .cs-way [aria-pressed=true]{color:var(--ink);box-shadow:0 0 0 1.2px var(--ink)}
+@media(hover:hover){.cs .cs-way button:hover{color:var(--ink)}}
+.cs-gdraw{margin:14px -8px 0}
+.cs-gr{display:block;direction:ltr;width:auto;max-width:100%;height:auto;max-height:calc(var(--csh,100vh)*.6);margin:0 auto;overflow:hidden}
+.g-out{fill:var(--shell)}
+.g-pave{fill:#fff;stroke:var(--hair);stroke-width:.8}
+.g-plot{fill:#fff}
+.g-above{fill:none;stroke:#cdbfae;stroke-width:.8;stroke-dasharray:2.6 2.2}
+.g-svc{fill:var(--stone);stroke:var(--ink);stroke-width:.9;stroke-linejoin:round}
+.g-binbay{fill:none;stroke:var(--ink);stroke-width:1.1;stroke-linejoin:round}
+.g-bin{fill:#fff;stroke:#8c8176;stroke-width:.7}
+/* the turning circles: the band a car needs, its two edges, the dashed cars of the architect's plan */
+.g-sweep{fill:var(--ink);fill-opacity:.045;animation:cs-fade .6s var(--e) both}
+.g-turn{fill:none;stroke:var(--ink);stroke-width:.75;stroke-opacity:.62;animation:cs-fade .6s var(--e) both}
+.g-turn.ours{stroke-dasharray:3.2 2.4}
+.g-pose{fill:none;stroke:var(--ink);stroke-width:.65;stroke-opacity:.5;stroke-dasharray:1.9 1.6;stroke-linejoin:round;animation:cs-fade .6s .15s var(--e) both}
+.g-r{font:500 calc(var(--gt,7.2px)*.92)/1 var(--f-sans),sans-serif;letter-spacing:.06em;fill:var(--ink);text-anchor:middle;dominant-baseline:central;paint-order:stroke;stroke:#fff;stroke-width:2.6px;stroke-linejoin:round}
+.g-bay{fill:#fff;stroke:#cdbfae;stroke-width:.9}
+.g-bay.on{fill:var(--hw);stroke:var(--hf);stroke-width:1.7;animation:cs-fade .7s var(--e) both}
+.g-col,.g-core,.g-end{fill:var(--ink)}
+.g-low{fill:none;stroke:#b5a896;stroke-width:1.1}
+.g-wall{fill:none;stroke:var(--ink);stroke-width:1.5;stroke-linejoin:round}
+.g-t{font:500 var(--gt,7.2px)/1 var(--f-sans),sans-serif;letter-spacing:.14em;text-transform:uppercase;fill:var(--soft);text-anchor:middle}
+.g-n{font:400 var(--gn,11.6px)/1 var(--f-serif),serif;fill:var(--soft);text-anchor:middle}
+.g-n.on{fill:var(--ink)}
+.g-plate{fill:#fff;stroke:var(--ink);stroke-width:.9}
+.g-drive{fill:none;stroke:var(--ink);stroke-width:2.7;stroke-dasharray:.1 6.6;stroke-linecap:round;animation:cs-march 1.15s linear infinite}
+@keyframes cs-march{to{stroke-dashoffset:-6.7}}
+.g-leave{fill:none;stroke:var(--ink);stroke-width:1.7;stroke-dasharray:4.6 4.4;stroke-linecap:round;animation:cs-leave 1.15s linear infinite}
+.g-back{fill:none;stroke:var(--ink);stroke-width:1.7;stroke-opacity:.5;stroke-dasharray:4.6 4.4;stroke-linecap:round}
+@keyframes cs-leave{to{stroke-dashoffset:-9}}
+.g-arrow{fill:var(--ink);stroke:var(--ink);stroke-width:.8;stroke-linejoin:round}
+.g-car{fill:var(--hi,var(--ink));animation:cs-fade .5s .2s var(--e) both}
+/* the row of front doors: one for each home, in its own colours */
+.cs-gpick{margin-top:16px}
+.cs .cs-homes{display:grid;grid-template-columns:repeat(8,1fr);margin-top:10px}
+.cs .cs-homes button{display:grid;justify-items:center;gap:7px;width:100%;padding:4px 0 2px;transition:translate .5s var(--e)}
+.cs-homes svg{display:block;width:24px;height:36px}
+.cs-homes b{font:400 13px/1 var(--f-serif),serif;letter-spacing:.02em;color:var(--ink);padding:3px 6px 4px;border-radius:999px;box-shadow:0 0 0 1.2px transparent;transition:box-shadow .4s var(--e)}
+@media(hover:hover){.cs-homes button:hover{translate:0 -2px}}
+.cs-homes [aria-pressed=true]{translate:0 -3px}
+.cs-homes [aria-pressed=true] b{box-shadow:0 0 0 1.2px var(--ink)}
+.cs-key{display:flex;flex-wrap:wrap;gap:7px 20px;margin:16px 0 0;padding:0;list-style:none;font-size:13.5px;line-height:1.3;color:#4c4540}
+.cs-key li{display:flex;align-items:center;gap:9px}
+.cs-key i{flex:none;display:block;width:27px;height:8px}
+.k-drive{background:radial-gradient(circle,var(--ink) 1.7px,transparent 2px) 0 50%/9px 8px repeat-x}
+.k-leave{background:linear-gradient(90deg,var(--ink) 0 8px,transparent 8px 13px,var(--ink) 13px 21px,transparent 21px) 0 50%/27px 2px no-repeat}
+.cs-key .k-turn{width:15px;height:15px;margin:0 6px;border:solid var(--ink);border-width:1.1px 1.1px 0 0;border-radius:0 15px 0 0;opacity:.75}
+/* the key names only the line that is showing */
+.cs-gsheet[data-show=in] .k-out,.cs-gsheet[data-show=out] .k-in{display:none}
+.cs-gfine{margin-top:12px!important;font-size:13px;line-height:1.4;color:var(--soft)}
 
 /* ---------- the wall with a door in it: arriving, and walking from room to room ---------- */
 /* while the wall is up the controls leave, so only the room shows through the door */
@@ -250,11 +314,40 @@ body:has(.tour3d) .toasts{top:calc(88px + env(safe-area-inset-top,0px));bottom:a
   .cs-plan:has(.cs-floors) .cs-map{--h:min(calc(var(--csh,100vh) - 338px),640px)}
   .cs-plan:has(.cs-credit) .cs-map{--h:min(calc(var(--csh,100vh) - 386px),640px)}
   .cs-floors{margin-top:14px}.cs .cs-floors button{min-height:34px;padding:0 13px;font-size:13px}
-  .cs-veil{display:none}
+  .cs-veil{display:none}.cs-gveil{display:block}
+  /* the drawing on the left, everything else beside it */
+  .cs-gsheet{left:50%;right:auto;top:50%;bottom:auto;translate:-50% -50%;width:max-content;max-width:calc(100% - 64px);max-height:calc(100% - 56px);
+    display:grid;grid-template-columns:auto 330px;grid-template-rows:auto auto auto 1fr;column-gap:36px;padding:30px 34px 28px 30px;
+    box-shadow:0 0 0 1px var(--hair),0 40px 80px -40px rgba(40,22,10,.5);animation:cs-gin .6s var(--e) both}
+  .cs-gdraw{grid-column:1;grid-row:1 / span 4;margin:0;align-self:center}
+  .cs-gr{height:min(calc(var(--csh,100vh) - 132px),680px,calc((100vw - 474px)*1.086));max-height:none;max-width:none;--gt:5.7px;--gn:10.4px}
+  .cs-ghead,.cs-gpick,.cs-key,.cs-gfine{grid-column:2}
+  .cs-ghead{padding-top:8px}
+  .cs-gsheet .cs-h{font-size:54px}
+  .cs-gpick{margin-top:24px}
+  /* the doors stand as in the building: two on each floor */
+  .cs .cs-homes{direction:ltr;grid-template-columns:repeat(2,44px);gap:4px 10px;width:max-content;margin-top:12px}
+  .cs-homes li{position:relative;grid-row:calc(5 - var(--f));grid-column:var(--s)}
+  .cs-homes svg{width:26px;height:39px}
+  .cs-homes li::after{position:absolute;top:16px;font:300 13.5px/1 var(--f-sans),sans-serif;color:var(--soft);white-space:nowrap}
+  html:not([dir=rtl]) .cs-homes li:nth-child(even)::after{content:attr(data-fl);left:calc(100% + 18px)}
+  [dir=rtl] .cs-homes li:nth-child(odd)::after{content:attr(data-fl);right:calc(100% + 18px)}
+  .cs-key{align-self:start;display:grid;gap:11px;margin-top:20px}
+  .cs-gfine{align-self:end}
   .cs-note{left:auto;right:32px;top:118px;bottom:auto;width:384px}
   .cs-say .cs-h{font-size:54px}
 }
 @media(min-width:900px) and (min-height:800px){.cs .cs-doors button{min-width:48px}.cs-win{width:48px}}
+@media(min-width:900px) and (min-height:560px) and (max-height:779px){
+  .cs-gsheet .cs-h{font-size:44px}
+  .cs-gpick{margin-top:18px}
+  .cs .cs-homes{grid-template-columns:repeat(8,1fr);gap:0;width:auto}
+  .cs-homes li{grid-row:auto;grid-column:auto}
+  .cs .cs-homes li::after{display:none}
+  .cs-homes svg{width:22px;height:33px}
+  .cs-homes b{font-size:12.5px;padding:3px 4px 4px}
+  .cs-key{margin-top:18px;gap:8px}
+}
 /* a dozen views: a wider plate, so that every door fits in it */
 @media(min-width:900px) and (min-height:560px){
   .cs-many .cs-dock{width:700px;margin-left:-350px}
@@ -281,7 +374,7 @@ body:has(.tour3d) .toasts{top:calc(88px + env(safe-area-inset-top,0px));bottom:a
   .cs-fine{margin-top:8px}
 }
 /* on a phone two fingers bring the picture closer, so the bar keeps to the plan, the full screen and the way out */
-@media(max-width:559px){.cs .cs-zoom{display:none}}
+@media(max-width:559px){.cs .cs-zoom,.cs-park span{display:none}.cs .cs-pill.cs-park{width:44px;padding:0;justify-content:center}}
 @media(max-width:379px){.cs-pill:not(.cs-ico){padding:0 14px;gap:8px}.cs-pills{gap:6px}}
 @media(max-width:349px){.cs-pill span{display:none}.cs-pill:not(.cs-ico){width:44px;padding:0;justify-content:center}}
 @media(prefers-reduced-motion:reduce){.cs *,.cs ::before,.cs ::after{animation-duration:.01s!important;animation-delay:0s!important;animation-iteration-count:1!important;transition-duration:.01s!important;transition-delay:0s!important}}
@@ -306,6 +399,9 @@ html[lang=ar] .cs-fine2{line-height:19.5px}
 html[lang=ar] .cs-lab i{margin-inline:.8em}
 html[lang=ar] .cs-h{line-height:1.3}
 html[lang=ar] .cs-dn{font-size:11px}
+html[lang=ar] .g-t{letter-spacing:0;font-size:calc(var(--gt,7.2px)*1.2)}
+html[lang=ar] :is(.cs-gsheet,.cs-plan) .cs-h small{letter-spacing:0;font-size:15px}
+html:is([lang=el],[lang=ru]) :is(.g-t,.cs-gsheet .cs-h small){letter-spacing:.08em}
 html[lang=ar] :is(.cs-about,.cs-note>span){line-height:1.65}
 /* back and on point the way one reads */
 [dir=rtl] .cs-call svg{scale:-1 1}

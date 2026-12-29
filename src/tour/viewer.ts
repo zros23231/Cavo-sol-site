@@ -16,6 +16,8 @@ export type LayerConfig = {
   book: { href: string; text: string }
   home: { no: string; floor: string; facts: string; about: string; frame: string; win: string; line: string; thing?: string; thingAt?: number[] }
   words: Record<string, string | string[]>
+  /** the parking card: every home with its door's colours. The drawing's data comes in with Tour.tsx */
+  parking?: { data?: object; homes: { no: string; name: string; floor: string; win: string; frame: string; line: string; ink: string; fact: string; alt: string }[] }
 }
 
 type Layer = {
@@ -338,7 +340,7 @@ export function startTour(o: { root: HTMLElement; layer: Layer; cfg: LayerConfig
         x = w / 2 + Math.atan2(a, b) * sc
         y = h / 2 - (Math.atan2(dz, Math.hypot(a, b)) - pit) * sc
       }
-      const walk = s.kind === 'walk'
+      const walk = s.kind !== 'info'
       const half = s.half
       let ok = v > 0.1 && x > half + 8 && x < w - half - 8 && !(plan && x - half < plan.right + 8 && y > plan.top - 26)
       // a near doorway lies below the edge of the view: its button waits just above the plate, in the right direction

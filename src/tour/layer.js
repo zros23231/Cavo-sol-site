@@ -7,8 +7,11 @@
 // if it still arrives while that screen is up, the door opens by itself. The viewer must drop a picture that arrives for a
 // room the visitor has already left (count the calls of swap and show only the newest).
 // Every word comes in through cfg.words (Tour.tsx), so that the page can be in any language.
+import { drawParking } from './parking'
+
 export const createLayer = () => {
   let root, cfg, cur = '', lastYaw = 0, wall, hole, rim, feet, say, plate, thing, note, noteFor = '', tieEl, plan, veil, cone, busy = false
+  let park = null, parkVeil = null, parkFrom = null, parkNo = '', parkWay = 'in'
   let walks = 0, turn = 0, nudge = null, nbox = null, nudged = false, shown = null
   const pos = new Map(), off = new Map(), over = new Set(), FAR = 240
   const T = (k) => cfg.words[k]
@@ -22,6 +25,12 @@ export const createLayer = () => {
   // A room without a picture yet shows a shut door.
   const win = (r) => '<span class="cs-win">' + (r.thumb ? '<img src="' + r.thumb + '" alt="" draggable="false">' : '<i></i>') +
     '<svg viewBox="0 0 48 66" aria-hidden="true"><path d="M.6 63V24A23.4 23.4 0 0 1 47.4 24V63"/><circle cx=".6" cy="63" r="2.3"/><circle cx="47.4" cy="63" r="2.3"/></svg></span>'
+
+  // A home's own front door in its three colours: the window, the frame, and the one line with a dot at each foot.
+  const homeDoor = (h) => '<svg viewBox="0 0 100 150" aria-hidden="true"><path fill="' + h.win + '" d="M24 150V50A26 26 0 0 1 76 50V150Z"/>' +
+    '<path fill="' + h.frame + '" d="M0 150V50A50 50 0 0 1 100 50V150H75V50A25 25 0 0 0 25 50V150Z"/>' +
+    '<path fill="none" stroke="' + h.line + '" stroke-width="3.2" d="M12.5 139.5V50A37.5 37.5 0 0 1 87.5 50V139.5"/>' +
+    '<circle fill="' + h.line + '" cx="12.5" cy="139.5" r="5.6"/><circle fill="' + h.line + '" cx="87.5" cy="139.5" r="5.6"/></svg>'
 
   // A door outline for a foot at (cx, by): width w, height h, half-circle top. Left open at the foot unless closed.
   const arch = (cx, by, w, h, closed) => {
@@ -117,6 +126,7 @@ export const createLayer = () => {
       el('<div class="cs-spots"></div>'),
       el('<div class="cs-top"><a class="cs-seal" href="' + c.back + '" aria-label="' + T('leave') + '">' + c.emblem + '</a>' +
         '<div class="cs-pills">' + book('cs-sm') +
+        (c.parking ? '<button class="cs-pill cs-park" data-a="park" aria-label="' + T('parking') + '"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M3.5 16V7.5a5.5 5.5 0 0 1 11 0V16M7.3 13V6.6h2.2a2 2 0 0 1 0 4H7.3"/></svg><span>' + T('parking') + '</span></button>' : '') +
         '<button class="cs-pill" data-a="plan"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M2 2h14v14H2zM2 8h6M8 2v9M8 14v2M12 8h4"/></svg><span>' + T('plan') + '</span></button>' +
         '<button class="cs-pill cs-ico" data-a="full" aria-label="' + T('full') + '"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M2 7V2h5M11 2h5v5M16 11v5h-5M7 16H2v-5"/></svg></button>' +
         '<a class="cs-pill cs-ico" href="' + c.back + '" aria-label="' + T('leave') + '"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M4 4l10 10M14 4L4 14"/></svg></a></div></div>'),
@@ -135,18 +145,22 @@ export const createLayer = () => {
     // a room picture that fails leaves a shut door, not a broken picture
     for (const im of root.querySelectorAll('.cs-win img')) im.onerror = () => im.replaceWith(document.createElement('i'))
     root.addEventListener('click', (e) => {
-      const b = e.target.closest('[data-go],[data-a],[data-f]'); if (!b || busy) return
+      const b = e.target.closest('[data-go],[data-a],[data-f],[data-home],[data-way]'); if (!b || busy) return
       if (b.dataset.go) return cfg.go(b.dataset.go)
       if (b.dataset.f) { sheet(cfg.floors[b.dataset.f]); return plan.querySelector('[aria-pressed=true]').focus({ preventScroll: true }) }
+      if (b.dataset.home) return pick(b.dataset.home)
+      if (b.dataset.way) { parkWay = b.dataset.way; return pick(parkNo) }
       const a = b.dataset.a, i = cfg.rooms.findIndex((r) => r.id === cur), n = cfg.rooms.length
       if (a === 'prev') cfg.go(cfg.rooms[(i + n - 1) % n].id)
       if (a === 'next') cfg.go(cfg.rooms[(i + 1) % n].id)
       if (a === 'plan') { if (plan) shut(); else open() }
       if (a === 'shut') shut()
+      if (a === 'park') parking()
+      if (a === 'unpark') unpark()
       if (a === 'full') { if (document.fullscreenElement) document.exitFullscreen(); else root.requestFullscreen().catch(() => {}) }
       if (a === 'unnote') unnote()
     })
-    addEventListener('keydown', (e) => { if (e.key === 'Escape') { unnote(); if (!wide()) shut() } }, { signal: c.signal })
+    addEventListener('keydown', (e) => { if (e.key === 'Escape') { if (park) return unpark(); unnote(); if (!wide()) shut() } }, { signal: c.signal })
     const size = () => root.style.setProperty('--csh', root.clientHeight + 'px')
     const again = () => { size(); rowfit(); fit(); if (wall.classList.contains('on')) draw(1); tuck(); off.clear(); reach(); pill(); if (plan && !veil && !wide()) shut() }
     addEventListener('resize', again, { signal: c.signal })
@@ -215,13 +229,15 @@ export const createLayer = () => {
     if (!wall.classList.contains('on')) hintDrag()
   }
 
-  // list: {id, kind: 'walk', to, label} or {id, kind: 'info', lab: [..], title, text}
+  // list: {id, kind: 'walk', to, label}, {id, kind: 'info', lab: [..], title, text} or {id, kind: 'park', label}, which opens the parking card
   function spots(list) {
     const box = root.querySelector('.cs-spots'); box.replaceChildren(); pos.clear(); off.clear(); over.clear(); if (nudge) nudge.classList.remove('shy')
     for (const s of list) {
       const b = s.kind === 'walk'
         ? el('<button class="cs-walk" data-go="' + s.to + '"><span>' + s.label + '</span><i class="cs-d"></i></button>')
-        : el('<button class="cs-info" aria-expanded="false" aria-label="' + s.title + '"><i></i></button>')
+        : s.kind === 'park'
+          ? el('<button class="cs-walk" data-a="park"><span>' + s.label + '</span><i class="cs-d"></i></button>')
+          : el('<button class="cs-info" aria-expanded="false" aria-label="' + s.title + '"><i></i></button>')
       b.dataset.s = s.id; b.style.display = 'none'
       if (s.kind === 'info') b.onclick = () => (b.getAttribute('aria-expanded') === 'true' ? unnote() : tell(b, s))
       box.append(b)
@@ -313,6 +329,45 @@ export const createLayer = () => {
   function shut() { if (plan) plan.remove(); if (veil) veil.remove(); plan = veil = cone = shown = null; if (root) reach() }
   function yaw(rad) { lastYaw = rad; if (cone) cone.style.transform = 'rotate(' + rad + 'rad)' }
 
+  // The parking under the building: the space of one home, the way in and the way out with the turning circles a car needs.
+  // cfg.parking = { data (content/parking.json), homes: [{ no, name, floor, win, frame, line, ink, fact, alt }] }. It opens on the home of this tour.
+  function parking() {
+    if (park || busy) return
+    unnote(); if (!wide()) shut()
+    parkFrom = document.activeElement
+    parkVeil = el('<div class="cs-veil cs-gveil" data-a="unpark"></div>')
+    park = el('<section class="cs-gsheet" role="dialog" aria-modal="true" aria-label="' + T('parking') + '">' +
+      '<div class="cs-ghead"><p class="cs-lab cs-soft">' + lab([cfg.project, T('ground')]) + '</p><h2 class="cs-h" aria-live="polite"></h2><p class="cs-soft cs-gfact"></p>' +
+      '<div class="cs-way"><button data-way="in">' + T('wayIn') + '</button><button data-way="out">' + T('wayOut') + '</button></div></div>' +
+      '<div class="cs-gdraw"></div>' +
+      '<div class="cs-gpick"><p class="cs-lab cs-soft">' + T('choose') + '</p><ol class="cs-homes">' +
+      cfg.parking.homes.map((h) => '<li style="--f:' + h.no[0] + ';--s:' + (+h.no % 100) + '" data-fl="' + h.floor + '"><button data-home="' + h.no + '" aria-label="' + h.name + ', ' + h.floor + '">' + homeDoor(h) + '<b>' + h.no + '</b></button></li>').join('') + '</ol></div>' +
+      '<ul class="cs-key"><li class="k-in"><i class="k-drive"></i>' + T('drive') + '</li><li class="k-out"><i class="k-leave"></i>' + T('backOut') + '</li><li><i class="k-turn"></i>' + T('circle') + '</li></ul>' +
+      '<p class="cs-gfine">' + T('planned') + '</p>' +
+      '<button class="cs-x" data-a="unpark" aria-label="' + T('close') + '">' + X + '</button></section>')
+    for (const n of root.children) n.inert = true
+    root.append(parkVeil, park); pick(cfg.home.no); fit()
+    park.querySelector('[data-home][aria-pressed=true]').focus({ preventScroll: true })
+  }
+  function pick(no) {
+    const g = cfg.parking, h = g.homes.find((x) => x.no === no)
+    parkNo = no
+    park.style.setProperty('--hw', h.win); park.style.setProperty('--hf', h.frame); park.style.setProperty('--hi', h.ink)
+    park.querySelector('.cs-h').innerHTML = '<small>' + T('parking') + '</small>' + no
+    park.querySelector('.cs-gfact').textContent = h.fact
+    park.querySelector('.cs-gdraw').innerHTML = drawParking(g.data, no, parkWay, { alt: h.alt, stairs: T('stairs'), bins: T('bins'), radii: T('radii') })
+    park.dataset.show = parkWay
+    for (const b of park.querySelectorAll('[data-home]')) b.setAttribute('aria-pressed', b.dataset.home === no)
+    for (const b of park.querySelectorAll('[data-way]')) b.setAttribute('aria-pressed', b.dataset.way === parkWay)
+  }
+  function unpark() {
+    if (!park) return
+    park.remove(); parkVeil.remove(); park = parkVeil = null
+    for (const n of root.children) n.inert = false
+    if (parkFrom && parkFrom.isConnected) parkFrom.focus({ preventScroll: true })
+    parkFrom = null
+  }
+
   // Walking: the view draws back into a door in a white wall, the room changes behind it, the door opens again.
   // The first walk takes its time; later ones take about a second.
   // A slow picture: after cfg.slow the wall says so and offers the way back, and the wait goes on. A failed picture, or one
@@ -325,7 +380,7 @@ export const createLayer = () => {
   const wayBack = (id, from) => (from && from !== id ? '<button class="cs-back" data-a="back">' + T('back') + '</button>' : '')
   const goBack = (from) => { const b = say.querySelector('[data-a=back]'); if (b) b.onclick = () => { turn++; busy = false; cfg.go(from) } }
   async function wipe(swap, id) {
-    if (busy) return; busy = true; unnote(); if (cur) unnudge(); if (!wide()) shut(); hush(true); root.classList.add('behind')
+    if (busy) return; unpark(); busy = true; unnote(); if (cur) unnudge(); if (!wide()) shut(); hush(true); root.classList.add('behind')
     const my = ++turn, from = cur, up = wall.classList.contains('held'), quick = walks++ > 0 && !up
     plate.hidden = thing.hidden = true
     say.innerHTML = naming(id)

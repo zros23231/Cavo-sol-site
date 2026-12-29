@@ -872,5 +872,17 @@
   "The *parking*": "Η *στάθμευση*",
   "Ground floor": "Ισόγειο",
   "Parking under the homes": "Στάθμευση κάτω από τις κατοικίες",
-  "Agios Ioannis": "Άγιος Ιωάννης"
+  "Agios Ioannis": "Άγιος Ιωάννης",
+  "The space of No. {code}. In and out by the side gate.": "Η θέση της αρ. {code}, από την πλαϊνή πύλη.",
+  "The space of No. {code}. In and out by the front gate.": "Η θέση της αρ. {code}, από την μπροστινή πύλη.",
+  "Plan of the ground floor. The space of No. {code} is marked.": "Κάτοψη του ισογείου. Σημειώνεται η θέση της αρ. {code}.",
+  "Coming in": "Είσοδος",
+  "Going out": "Έξοδος",
+  "The way in": "Η διαδρομή της εισόδου",
+  "Backing out first, then driving off": "Πρώτα με όπισθεν, μετά προς την πύλη",
+  "Turning circle, {outer} m outside and {inner} m inside": "Κύκλος στροφής, {outer} μ. έξω και {inner} μ. μέσα",
+  "From the architect's drawings. It may change in the final design.": "Από τα σχέδια του αρχιτέκτονα. Μπορεί να αλλάξει στον τελικό σχεδιασμό.",
+  "Stairs": "Σκάλα",
+  "Bins": "Κάδοι",
+  "Space of No. 401": "Θέση της αρ. 401"
 }
