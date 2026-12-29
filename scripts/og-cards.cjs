@@ -68,6 +68,10 @@ for (const p of projects) {
   }
 }
 
+for (const x of read('tours.json')) {
+  if (x.enabled) cards.push({ f: `tour-${x.project}`, b: 'open', t: `Walk through<br>*No. ${x.home}*`, home: `${x.project}-${x.home}`, no: x.home })
+}
+
 for (const j of read('posts.json')) {
   if (j.sample) continue
   cards.push({ f: `journal-${j.slug}`, k: 'Journal', t: j.title, s: j.excerpt, img: j.cover, stamp: stampOf(j.cover), long: j.title.length > 34 })
@@ -93,6 +97,12 @@ const BOARDS = {
     <div class="dw" style="--dw:336px;position:absolute;left:652px;bottom:${FLOOR_H}px">${doors.house}</div>
     <div class="pl" style="left:1012px;top:262px;width:138px;height:50px;font-size:23px"><em>Your name</em></div>
     ${img('things/geranium.webp', `left:1016px;bottom:${FLOOR_H - 14}px;width:128px;filter:drop-shadow(0 8px 7px rgba(40,20,10,.28))`)}` },
+  // the door of the home that can be walked through, open, with its living room behind it
+  open: { g: 'sun', c: '#fff', size: 96, html: (c, doors) => `
+    <span class="mosaic" style="position:absolute;inset:auto 0 0;height:${FLOOR_H}px"></span>
+    <div class="dr-go" style="position:absolute;left:706px;bottom:${FLOOR_H}px;width:330px"><div class="dw" style="--dw:330px">${doors.open[c.home]}</div></div>
+    <div class="pl" style="left:1064px;top:300px;width:96px;height:48px;font-size:25px">${c.no}</div>
+    <div class="pl" style="left:768px;bottom:7px;width:408px;height:34px;border-color:transparent;font:400 17px var(--f-sans),sans-serif">Computer-generated image. Not the real view.</div>` },
   // a door that is only a line so far, and what a builder checks it with
   plumb: { g: 'leaf', c: '#fff', html: () => `
     <svg viewBox="0 0 404 640" style="position:absolute;left:560px;top:78px;width:348px;overflow:visible" fill="none" stroke="#fff" stroke-width="4">
@@ -161,6 +171,7 @@ html{overflow:hidden!important;scrollbar-gutter:auto!important}
 #og.board .dr img{height:100%}
 #og.board .dw-th img{position:static}
 #og .pl{position:absolute;display:grid;place-items:center;border:1.5px solid #1f1a17;border-radius:99px;background:#fff;color:#1f1a17;font-family:var(--f-serif),serif;box-shadow:inset 0 0 0 4px #fff,inset 0 0 0 5px #e4e0da}
+#og .dr-go *{animation:none!important}
 #og .string{position:absolute;width:5px;background:repeating-linear-gradient(-32deg,#f4ece0 0 5px,#d9cbb6 5px 7px);box-shadow:26px 6px 5px rgba(20,30,10,.2)}
 #og .eight{position:absolute;inset:0 0 0 600px;display:grid;grid-template:repeat(2,1fr)/repeat(4,1fr)}
 #og .eight>div{position:relative;overflow:hidden}
@@ -188,15 +199,17 @@ html{overflow:hidden!important;scrollbar-gutter:auto!important}
   await p.addStyleTag({ content: CSS })
   // the doors, as the pages show them: the house's own without its keys, and the eight homes' with their things
   const homes = residences.filter((r) => r.door && WALLS[r.code]).sort((a, b) => b.floor - a.floor || a.code.localeCompare(b.code))
-  const doors = await p.evaluate(async (homes) => {
+  const doors = await p.evaluate(async ([homes, walk]) => {
     const from = async (page, sel) => {
       const d = new DOMParser().parseFromString(await (await fetch(page)).text(), 'text/html').querySelector(sel)
       d.querySelectorAll('img').forEach((i) => i.removeAttribute('loading'))
       d.querySelectorAll('.bd-keys').forEach((k) => k.remove())
       return d.outerHTML
     }
-    return { house: await from('/buying-in-cyprus/', '.bd-door .dr'), homes: await Promise.all(homes.map(async (h) => [h.wall, await from(`/residences/${h.slug}/`, '.rz-front .dw')])) }
-  }, homes.map((r) => ({ slug: `${r.project}-${r.code}`, wall: WALLS[r.code] })))
+    const open = {}
+    for (const id of walk) open[id] = await from(`/residences/${id}/`, '.rz-front .dr')
+    return { open, house: await from('/buying-in-cyprus/', '.bd-door .dr'), homes: await Promise.all(homes.map(async (h) => [h.wall, await from(`/residences/${h.slug}/`, '.rz-front .dw')])) }
+  }, [homes.map((r) => ({ slug: `${r.project}-${r.code}`, wall: WALLS[r.code] })), cards.filter((c) => c.b === 'open').map((c) => c.home)])
   const only = process.argv.slice(2)
   for (const c of cards) {
     if (only.length && !only.some((o) => c.f.startsWith(o))) continue
