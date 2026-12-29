@@ -1,7 +1,7 @@
 import type { Metadata, Viewport } from 'next'
 import type { ReactNode } from 'react'
 
-import { fonts } from '@fonts'
+import { faces, fonts } from '@fonts'
 import { Footer, Header, Rail, Tips } from '@/components/Chrome'
 import { Icon } from '@/components/icons'
 import { Details } from '@/components/Details'
@@ -85,6 +85,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
       lang={LOCALE}
       dir={RTL ? 'rtl' : undefined}
       className={fonts}
+      style={faces}
       suppressHydrationWarning
     >
       <head>

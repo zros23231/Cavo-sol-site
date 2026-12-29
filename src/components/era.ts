@@ -465,40 +465,16 @@ export function page(root: HTMLElement, lenis: Lenis | null) {
     ScrollTrigger.create({ trigger: v, start: 'top bottom', end: 'bottom top', onToggle: (s) => (s.isActive ? v.play().catch(() => {}) : v.pause()) })
   }
 
-  // 12. snap to near-full-screen sections when scrolling stops (desktop)
-  const snaps = [...root.querySelectorAll<HTMLElement>('[data-snap]')]
-  if (snaps.length && lenis && isDesk) {
-    let t: ReturnType<typeof setTimeout>
-    const onS = () => {
-      clearTimeout(t)
-      t = setTimeout(() => {
-        let best: HTMLElement | null = null,
-          bv = 0
-        for (const e of snaps) {
-          const r = e.getBoundingClientRect()
-          const v = (Math.min(r.bottom, innerHeight) - Math.max(r.top, 0)) / Math.min(e.offsetHeight, innerHeight)
-          if (v > 0.6 && v < 0.98 && v > bv) {
-            bv = v
-            best = e
-          }
-        }
-        if (best) lenis.scrollTo(best, { duration: D.l, easing: gsap.parseEase('csEase') })
-      }, 120)
-    }
-    lenis.on('scroll', onS)
-    ScrollTrigger.create({ onKill: () => lenis.off('scroll', onS) } as ScrollTrigger.Vars)
-  }
-
-  // 13. sliders, tips and pins are wired per page
+  // 12. sliders, tips and pins are wired per page
   for (const s of root.querySelectorAll<HTMLElement>('[data-slider]')) slider(s)
   pins(root)
   accordions(root)
   linkHovers(root)
 
-  // 14. branches hanging into the page
+  // 13. branches hanging into the page
   cutouts(root)
 
-  // 15. layers from the studio's other property sites: light through leaves, the arch that opens, chapters
+  // 14. layers from the studio's other property sites: light through leaves, the arch that opens, chapters
   dapples(root)
   archOpen(root)
   chapters(root, lenis)
