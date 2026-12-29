@@ -2,6 +2,8 @@
 
 import { useEffect, useRef } from 'react'
 
+import parking from '../../content/parking.json'
+
 import { createLayer } from '@/tour/layer'
 import { startTour, type LayerConfig } from '@/tour/viewer'
 import { EMB_VB, EMBLEM } from './brand'
@@ -18,7 +20,7 @@ export function Tour({ cfg, ask }: { cfg: Omit<LayerConfig, 'emblem'>; ask: Ask 
     const stop = startTour({
       root,
       layer: createLayer(),
-      cfg: { ...cfg, emblem },
+      cfg: { ...cfg, emblem, parking: cfg.parking && { ...cfg.parking, data: parking } },
       first: location.hash.slice(1) || new URLSearchParams(location.search).get('room') || '',
       // the address names the room, so that a link can lead straight to it
       onRoom: (id) => {

@@ -4,8 +4,8 @@ import toursJson from '../../content/tours.json'
 import { homes, type Home } from './content'
 import { localize, t } from './i18n'
 
-/** ours: written here and not delivered, so scripts/tour.py leaves it alone */
-type Note = { at: number[]; title: string; text: string; pic?: string; small?: string; ours?: boolean }
+/** ours: written here and not delivered, so scripts/tour.py leaves it alone. parking: a tag that opens the parking card, no note */
+type Note = { at: number[]; title: string; text?: string; pic?: string; small?: string; ours?: boolean; parking?: boolean }
 type RoomData = {
   id: string
   /** the room's name in the site's own words, as in its list of rooms */
@@ -40,12 +40,15 @@ type TourData = {
   floors: Record<string, { title?: string; text?: string; ratio: number }>
   /** whose maps the surroundings are modelled from; their licence asks for this line */
   credit?: string
+  /** the parking card (content/parking.json) can be opened in this tour */
+  parking?: boolean
   rooms: RoomData[]
 }
 
 export type TourSpot =
   | { kind: 'walk'; to: string; label: string; at: number[] }
   | { kind: 'info'; at: number[]; lab: string[]; title: string; text: string }
+  | { kind: 'park'; at: number[]; label: string }
 
 /** A room as the viewer and the layer around it take it (src/tour). */
 export type TourRoom = {
@@ -77,6 +80,7 @@ export type Tour = {
   /** from the ground up; the home's own has no id and no title */
   floors: TourFloor[]
   credit?: string
+  parking?: boolean
   /** what one sees through the home's front door while it stands open */
   inside: string
   thingAt?: number[]
@@ -88,7 +92,7 @@ const split = (name: string): [string, string] => {
   return [a, b]
 }
 const note = (folder: string, n: Note) =>
-  n.text +
+  (n.text ?? '') +
   (n.pic ? `<img src="${folder}/${n.pic}.webp" alt="${n.title}">` : '') +
   (n.small ? `<small>${n.small}</small>` : '')
 
@@ -105,6 +109,7 @@ const tours: Tour[] = (localize(toursJson) as TourData[]).flatMap((d) => {
       home,
       floors: Object.entries(d.floors).map(([id, f]): TourFloor => (id === 'home' ? { ...f, src: `${d.folder}/plan.png` } : { ...f, id, src: `${d.folder}/plan-${id}.png` })),
       credit: d.credit,
+      parking: d.parking,
       inside: `${d.folder}/inside.webp`,
       thingAt: d.thingAt,
       rooms: [...d.rooms].sort((a, b) => place(a) - place(b)).map((r) => ({
@@ -127,7 +132,10 @@ const tours: Tour[] = (localize(toursJson) as TourData[]).flatMap((d) => {
         fine: r.fine,
         spots: [
           ...r.walks.map(([to, ...at]): TourSpot => ({ kind: 'walk', to: String(to), label: called.get(String(to)) ?? '', at: at.map(Number) })),
-          ...r.notes.map((n): TourSpot => ({ kind: 'info', at: n.at, lab: [r.room], title: n.title, text: note(d.folder, n) })),
+          ...r.notes.flatMap((n): TourSpot[] => {
+            if (n.parking) return d.parking ? [{ kind: 'park', at: n.at, label: n.title }] : []
+            return [{ kind: 'info', at: n.at, lab: [r.room], title: n.title, text: note(d.folder, n) }]
+          }),
         ],
       })),
     },

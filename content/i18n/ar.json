@@ -915,5 +915,17 @@
   "The *parking*": "*موقف السيارات*",
   "Ground floor": "الطابق الأرضي",
   "Parking under the homes": "مواقف السيارات تحت المنازل",
-  "Agios Ioannis": "آيوس يوانيس"
+  "Agios Ioannis": "آيوس يوانيس",
+  "The space of No. {code}. In and out by the side gate.": "موقف الشقة رقم {code}، عبر البوابة الجانبية.",
+  "The space of No. {code}. In and out by the front gate.": "موقف الشقة رقم {code}، عبر البوابة الأمامية.",
+  "Plan of the ground floor. The space of No. {code} is marked.": "مخطط الطابق الأرضي. موقف الشقة رقم {code} محدد عليه.",
+  "Coming in": "الدخول",
+  "Going out": "الخروج",
+  "The way in": "مسار الدخول",
+  "Backing out first, then driving off": "الرجوع إلى الخلف أولاً، ثم نحو البوابة",
+  "Turning circle, {outer} m outside and {inner} m inside": "دائرة الدوران: {outer} م من الخارج و{inner} م من الداخل",
+  "From the architect's drawings. It may change in the final design.": "من رسومات المهندس المعماري. وقد يتغير في التصميم النهائي.",
+  "Stairs": "الدرج",
+  "Bins": "الحاويات",
+  "Space of No. 401": "موقف الشقة رقم 401"
 }

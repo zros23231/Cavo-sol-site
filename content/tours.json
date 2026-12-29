@@ -324,8 +324,8 @@
         "at": [-17.4, 14.0],
         "eye": 1.6,
         "yaw": 1.72,
-        "tall": [1.5, -0.22, 1.7],
-        "wide": [1.45, -0.18, 1.8],
+        "tall": [2.3, -0.22, 1.7],
+        "wide": [2.15, -0.18, 1.8],
         "on": "ground",
         "plan": [0.2222, 0.3036],
         "lab": [
@@ -335,7 +335,14 @@
         "walks": [
           ["street", -2.04, -0.1, 1.6]
         ],
-        "notes": []
+        "notes": [
+          {
+            "at": [-11.7, 6.9, 0.0],
+            "title": "Space of No. 401",
+            "parking": true,
+            "ours": true
+          }
+        ]
       }
     ],
     "floors": {
@@ -353,6 +360,7 @@
         "ratio": 1.304
       }
     },
-    "credit": "Map data © OpenStreetMap contributors, Overture Maps Foundation. Terrain: NASA SRTM."
+    "credit": "Map data © OpenStreetMap contributors, Overture Maps Foundation. Terrain: NASA SRTM.",
+    "parking": true
   }
 ]

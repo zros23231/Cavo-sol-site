@@ -889,5 +889,17 @@
   "The *parking*": "*Парковка*",
   "Ground floor": "Первый уровень",
   "Parking under the homes": "Парковка под квартирами",
-  "Agios Ioannis": "Айос-Иоаннис"
+  "Agios Ioannis": "Айос-Иоаннис",
+  "The space of No. {code}. In and out by the side gate.": "Место квартиры № {code}, через боковые ворота.",
+  "The space of No. {code}. In and out by the front gate.": "Место квартиры № {code}, через передние ворота.",
+  "Plan of the ground floor. The space of No. {code} is marked.": "План первого уровня. Отмечено место квартиры № {code}.",
+  "Coming in": "Въезд",
+  "Going out": "Выезд",
+  "The way in": "Путь въезда",
+  "Backing out first, then driving off": "Сначала задним ходом, затем к воротам",
+  "Turning circle, {outer} m outside and {inner} m inside": "Радиус поворота: {outer} м снаружи и {inner} м внутри",
+  "From the architect's drawings. It may change in the final design.": "По чертежам архитектора. В окончательном проекте возможны изменения.",
+  "Stairs": "Лестница",
+  "Bins": "Мусор",
+  "Space of No. 401": "Место кв. № 401"
 }

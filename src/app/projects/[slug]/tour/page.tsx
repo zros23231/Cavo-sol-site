@@ -1,11 +1,13 @@
 import type { Metadata } from 'next'
 import { notFound, redirect } from 'next/navigation'
 
+import parking from '../../../../../content/parking.json'
+
 import { Tour } from '@/components/Tour'
 import { Arrow, PageHead } from '@/components/bits'
 import { HOUSE_DOOR } from '@/components/FrontDoor'
-import { announcedProjects, bedsArea, floorName, getProject, inWords, onFloor, sqm } from '@/lib/content'
-import { t, u } from '@/lib/i18n'
+import { announcedProjects, bedsArea, floorName, getProject, homesOf, inWords, onFloor, sqm, type Home } from '@/lib/content'
+import { LOCALE, t, u } from '@/lib/i18n'
 import { seo } from '@/lib/seo'
 import { tourOf } from '@/lib/tour'
 
@@ -30,6 +32,28 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 }
 
 const colour = (name: string) => `var(--d-${name})`
+/** "6.00", or "6,00" where one writes it so */
+const metres = (n: number) => n.toFixed(2).replace('.', LOCALE === 'el' || LOCALE === 'ru' ? ',' : '.')
+const gates = parking.homes as Record<string, { gate: string }>
+/** A home as the parking card takes it: its door's three colours and one sentence. */
+const parkingOf = (h: Home) => {
+  const { code } = h
+  const door = h.door ?? HOUSE_DOOR
+  return {
+    no: code,
+    name: t('No. {code}', { code }),
+    floor: floorName(h.floor),
+    win: colour(door.window),
+    frame: colour(door.frame),
+    line: colour(door.line),
+    ink: door.window === 'pine' ? colour('shell') : 'var(--ink)',
+    fact:
+      gates[code].gate === 'side'
+        ? t('The space of No. {code}. In and out by the side gate.', { code })
+        : t('The space of No. {code}. In and out by the front gate.', { code }),
+    alt: t('Plan of the ground floor. The space of No. {code} is marked.', { code }),
+  }
+}
 
 export default async function TourPage({ params }: Props) {
   const p = getProject((await params).slug)
@@ -79,6 +103,7 @@ export default async function TourPage({ params }: Props) {
           back,
           fine,
           book: { href: '#enquire', text: t('Book a viewing') },
+          parking: x.parking ? { homes: homesOf(p.slug).map(parkingOf) } : undefined,
           home: {
             no: code,
             floor: floorName(h.floor),
@@ -112,6 +137,18 @@ export default async function TourPage({ params }: Props) {
             lostWhy: t('Check your connection, then try again.'),
             again: t('Try again'),
             back: t('Go back'),
+            parking: t('Parking'),
+            ground: t('Ground floor'),
+            choose: t('Choose a home'),
+            wayIn: t('Coming in'),
+            wayOut: t('Going out'),
+            drive: t('The way in'),
+            backOut: t('Backing out first, then driving off'),
+            circle: t('Turning circle, {outer} m outside and {inner} m inside', { outer: metres(parking.radii[0]), inner: metres(parking.radii[1]) }),
+            radii: parking.radii.map(metres),
+            planned: t("From the architect's drawings. It may change in the final design."),
+            stairs: t('Stairs'),
+            bins: t('Bins'),
           },
         }}
       />
