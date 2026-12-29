@@ -25,7 +25,7 @@ header.solid .lang-b{background:var(--bg);border-radius:999px;padding:8px 14px;b
 
 /* ---------- typefaces: Latin names and codes keep the site's own faces, the rest falls to the language's ---------- */
 html[lang=el]{--f-display:var(--f-notod),var(--f-bodoni);--f-serif:var(--f-notod),var(--f-bodoni);--f-sans:var(--f-jost),var(--f-comm)}
-html[lang=ru]{--f-display:var(--f-forum);--f-serif:var(--f-bodoni),var(--f-playfair);--f-sans:var(--f-jost)}
+html[lang=ru]{--f-display:var(--f-forum);--f-serif:var(--f-bodoni),var(--f-playfair);--f-sans:var(--f-number),var(--f-jost)}
 html[lang=ar]{--f-display:var(--f-bodoni),var(--f-messiri);--f-serif:var(--f-bodoni),var(--f-messiri);--f-sans:var(--f-jost),var(--f-alex)}
 /* a language named in its own letters, on a page in another */
 .lang-l a,.lang-row a,.toast{font-family:var(--f-sans),system-ui,sans-serif}
@@ -58,7 +58,11 @@ html:is([lang=el],[lang=ru]) .arw-t{font-size:clamp(44px,6.4vw,112px);line-heigh
 html[lang=ru] .ptitle{font-size:clamp(40px,8vw,136px)}
 @media(max-width:700px){html:is([lang=el],[lang=ru]) .arw-t{font-size:13vw}html[lang=ru] .ptitle--long{font-size:8.2vw}}
 @media(min-width:701px){html[lang=ru] .ptitle--long{font-size:clamp(52px,7vw,120px)}}
+/* the booking bar of a phone: the Russian words need the room of the two icons */
+@media(max-width:429px){html[lang=ru] .mbar .ic{display:none}html[lang=ru] .mbar a{font-size:clamp(12.5px,3.9vw,15px)}}
 /* longer headlines turn onto a second line before they reach the branch in the corner */
 @media(min-width:701px){html:is([lang=el],[lang=ru]) .phero .ptitle:not(.ptitle--long,.post-t){max-width:min(11.5em,72vw)}}
 /* the introduction keeps clear of the branch on a phone; its lines are longer in Greek and Russian */
 @media(max-width:700px){html:is([lang=el],[lang=ru]) .phero:has(.cut) .lede{max-width:calc(100% - 64px)}}
+/* "строится" stays whole beside the drawing */
+@media(min-width:701px){html[lang=ru] .bt-t .bigt-s{font-size:clamp(46px,7.3vw,140px)}}

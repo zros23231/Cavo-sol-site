@@ -35,7 +35,7 @@ const words = (v, key = '') => {
     if (/\p{L}{2}/u.test(v) && !/^(\/|https?:|#)/.test(v)) keys.add(v)
   } else if (v && typeof v === 'object') for (const [k, x] of Object.entries(v)) words(x, Array.isArray(v) ? key : k)
 }
-for (const f of ['pages', 'projects', 'residences', 'settings', 'construction']) words(json(`content/${f}.json`))
+for (const f of ['pages', 'projects', 'residences', 'settings', 'construction', 'tours']) words(json(`content/${f}.json`))
 
 // 3. the journal, with the same rules as src/lib/journal.ts
 const journal = new Set()

@@ -997,6 +997,16 @@ body.menu-on .bvp,.locked .bvp,body:has(.xp) .bvp{opacity:0;pointer-events:none}
   footer{padding-bottom:76px}
   body.menu-on .mbar{transform:translateY(140%);opacity:0}
 }
+/* The opening arch and its day and dusk switch never end half behind that bar. On a tall phone the whole arch stands above it and the
+   headline starts below the screen; on a lower one the arch itself runs on below the screen, switch and all.
+   (305px + 12.4vw is what stands above and below the arch, --on is how much longer it gets) */
+@media(max-width:500px){
+  .hero{--on:clamp(0px,(268px + 127.4vw - 100svh)*999,153px)}
+  .heroframe .heroimg{height:calc(100svh - 305px - 12.4vw + var(--on))}
+  .hero .heroline{margin-top:calc(88px - var(--on)*.39)}
+}
+/* the opening stands still while the next part comes up over it: its last line, the way to the project, has to stand above the bar by then */
+@media(max-width:700px){.hero{padding-bottom:104px}}
 
 /* consent tick: big enough to hit, ink so it reads on white */
 form input[type=checkbox]{width:18px;height:18px;accent-color:#1f1a17;flex:none}
@@ -1391,7 +1401,7 @@ i.ar{display:inline-flex;font-style:normal;vertical-align:-.22em}
 .tws-list li[data-st=available] .tws-st i{background:var(--sun)}
 .tws-list li.on b{color:var(--sun)}
 .tws-list a{display:grid;place-items:center;height:44px}
-.rz-3d{margin:16px 0 0}
+.rz-3d{margin:16px 0 0}.rz-3d p{margin:6px 0 0}
 @media(max-width:991px){.tws{grid-template-columns:1fr}}
 /* Stega twin cover: drawn by the site, so nothing reaches Stega before the press and the box is never blank */
 .stega-twin__cover{min-height:min(var(--twh,640px),78vh);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:clamp(28px,5vw,64px) clamp(20px,4vw,48px);text-align:center;background:radial-gradient(120% 80% at 50% 0%,rgba(255,255,255,.55),transparent 60%),var(--stone)}
