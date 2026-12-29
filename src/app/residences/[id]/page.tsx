@@ -30,6 +30,7 @@ import { StegaServices } from '@/components/StegaServices'
 import { StegaLinks } from '@/components/StegaLinks'
 import { stegaHomeLinks } from '@/lib/stegaPaths'
 import { stegaTwin } from '@/lib/stega'
+import { tourNote, tourOf } from '@/lib/tour'
 import { Strip } from '@/components/Client'
 import { SITE, seo } from '@/lib/seo'
 import { Ld, homeLd } from '@/components/Ld'
@@ -131,6 +132,8 @@ export default async function ResidencePage({ params }: Props) {
   const inside = (p.renders ?? []).filter((r) => r.kind === 'interior' && (!r.layout || r.layout === l.key))
   const lead = inside[0]
   const msg = t("I'd like to view residence No. {code} at {name}.", { code: h.code, name: p.name })
+  const tour = tourOf(p.slug)
+  const inTour = tour?.home.id === h.id // the 3D tour goes through this very home
   return (
     <>
       <Ld data={homeLd(h)} />
@@ -159,7 +162,19 @@ export default async function ResidencePage({ params }: Props) {
             <div className="rz-pic rz-front dr-go">
               {/* a lemon lantern would not show its own light */}
               <Lamp tone={h.door.frame === 'lemon' ? 'sun' : h.door.frame} />
-              <DoorWay code={h.code} door={h.door} sizes="(max-width: 900px) 90vw, 44vw" />
+              <DoorWay code={h.code} door={h.door} sizes="(max-width: 900px) 90vw, 44vw">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                {tour && inTour ? <img src={tour.inside} alt="" /> : null}
+              </DoorWay>
+              {tour && inTour ? (
+                // through the open door one sees the living room, and walks in
+                <a className="rz-in" href={`${u(tour.path)}?room=${tour.rooms[0].id}`} aria-label={t('See the rooms in 3D')}>
+                  <span>
+                    {t('3D tour')}
+                    <i />
+                  </span>
+                </a>
+              ) : null}
               {/* the mat says "come in", the way it is said in Cyprus */}
               <span className="mat" data-tone={h.door.leaf} style={{ ['--mat' as string]: `var(--d-${h.door.leaf})` }} aria-hidden="true">
                 Kopiaste
@@ -224,6 +239,12 @@ export default async function ResidencePage({ params }: Props) {
             <p className="rz-3d">
               <Arrow href={u(`/projects/${p.slug}/explore/?r=${encodeURIComponent(h.code)}`)}>{t('See No. {code} in the 3D building', { code: h.code })}</Arrow>
             </p>
+          ) : null}
+          {tour ? (
+            <div className="rz-3d">
+              <Arrow href={u(tour.path)}>{t('See the rooms in 3D')}</Arrow>
+              {inTour ? null : <p className="soft">{tourNote(tour, h)}</p>}
+            </div>
           ) : null}
           {pay ? (
             <p className="rz-pay">
