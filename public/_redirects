@@ -1,0 +1,5 @@
+# The 3D page of Sol Marina is switched off until the tour of the real building is ready
+# (content/projects.json, twin.enabled). Take these lines away when it comes back.
+/projects/sol-marina/explore /projects/sol-marina/ 302
+/projects/sol-marina/explore/ /projects/sol-marina/ 302
+/:lang/projects/sol-marina/explore/ /:lang/projects/sol-marina/ 302

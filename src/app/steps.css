@@ -1,0 +1,51 @@
+/* The five steps of buying (BuySteps.tsx). --st is the number of steps taken, 0 to 5, and everything below is worked out
+   from it. .bd-in is the floor, and all the rest is placed from its top edge. Wide: the floor is laid under the row, step
+   by step, up to the door at its end. Narrow: the door on its piece of floor stays beside the step being read. */
+.steps{--st:5;--g:clamp(14px,2vw,28px);container-type:inline-size}
+.js:not(.rm) .steps{--st:0}
+.steps{--s1:clamp(0,var(--st) - 1,1);--s2:clamp(0,var(--st) - 2,1);--s3:clamp(0,var(--st) - 3,1);--s4:clamp(0,var(--st) - 4,1)}
+.bd{--way:calc((100cqw + var(--g))/5);--col:calc(var(--way) - var(--g));--dw:min(calc(var(--col)*.88),250px);--dh:calc(var(--dw)*1.55);--fl:28px;--go:1.1s}
+.bd-in{position:relative;height:var(--fl);margin-bottom:38px}
+.bd-in>*{position:absolute}
+/* the floor: a hairline from the first step to the door, and the mosaic that is laid along it */
+.bd-rail{left:0;right:0;top:0;height:1px;background:var(--hair)}
+.bd-lay{left:0;top:0;bottom:0;width:min(100%,calc((var(--st) - 1)*var(--way) + 30px + var(--s4)*var(--col)));overflow:hidden;transition:width var(--go) var(--w)}
+.bd-lay .mosaic{width:100cqw;height:100%;background-position:0 0}
+.bd-foot{right:calc(var(--dw)*-.23);top:0;height:100%;width:calc(var(--dw)*1.23 + 16px);background-position:0 0}
+.bd-lay::after,.bd-foot::after{content:"";position:absolute;inset:0 0 auto;height:2px;background:var(--ink)}
+/* one tile for every month */
+.bd-tiles{left:calc(2*var(--way) + 30px);width:calc(var(--way) - 30px);top:2px;bottom:0;display:flex;justify-content:space-between;align-items:center;padding:0 10px;background:#efe5d8;opacity:var(--s2);transition:opacity .4s}
+.bd-tiles i{width:9px;height:15px;background:var(--sun);clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%);scale:var(--s2);transition:scale .35s var(--e) calc(var(--s2)*(.3s + var(--i)*55ms))}
+.bd-dot{left:calc((max(var(--st),1) - 1)*var(--way) + 17px + var(--s4)*(var(--col) - var(--dw)/2 - 17px));top:0;width:20px;height:20px;border-radius:50%;background:var(--sun);box-shadow:0 0 0 3px #fff;translate:-50% -50%;transition:left var(--go) var(--w)}
+/* the door */
+.bd-door{right:0;bottom:100%;width:var(--dw);height:var(--dh)}
+.bd-pat{position:absolute;inset:0;background:var(--d-pine) url(/media/envelope/lining-s.webp) 50% 0/268% auto}
+/*rtl:begin:ignore*/
+.bd{--open:calc(var(--s3)*.17 + var(--s4)*.83)}
+.bd .dr-l--a{transform:rotateY(calc(var(--open)*74deg))}
+.bd .dr-l--b{transform:rotateY(calc(var(--open)*-74deg))}
+.bd-keys{position:absolute;right:-24%;top:50%;width:124%;height:auto;max-width:none;opacity:var(--s3);transform-origin:52% 4%;filter:drop-shadow(0 2px 2px rgba(40,20,10,.35));transition:opacity .35s}
+/*rtl:end:ignore*/
+.steps[data-at="1"] .kn-h{animation:knock .8s .15s both}
+.steps[data-at="4"] .bd-keys{animation:bd-keys 1.5s .1s both}
+@keyframes bd-keys{0%{rotate:18deg}30%{rotate:-11deg}55%{rotate:7deg}78%{rotate:-3deg}100%{rotate:0deg}}
+/* the plate hangs on the wall beside it, empty until the contract */
+.bd-np.np{position:absolute;right:calc(var(--dw) + 18px);bottom:calc(100% + var(--dw)*.26);width:clamp(86px,calc(var(--dw)*.56),132px);height:38px}
+.bd-np input::placeholder{opacity:var(--s1);transition:opacity .7s .2s}
+/* somebody lives here now */
+.bd-pot{right:calc(var(--dw)*-.2);bottom:calc(100% - 7px);width:calc(var(--dw)*.36);height:auto;opacity:var(--s4);translate:0 calc((1 - var(--s4))*8%);filter:drop-shadow(0 5px 5px rgba(40,20,10,.24));transition:opacity .4s calc(var(--s4)*.7s),translate .8s var(--e) calc(var(--s4)*.7s)}
+
+@media(max-width:900px){
+  .steps{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:clamp(20px,6cqw,44px)}
+  .steps ol{grid-area:1/1}
+  .bd{grid-area:1/2;--dw:clamp(100px,28cqw,190px);--fl:22px;width:var(--dw)}
+  .bd-in{position:sticky;top:calc(max(84px,45svh - var(--dh)*.7) + var(--dh));margin:var(--dh) 0 60px}
+  .bd-rail,.bd-lay{display:none}
+  .bd-foot{right:-4vw;left:-10px;width:auto}
+  .bd-tiles{z-index:1;left:-10px;right:-4vw;width:auto;padding:0 6px}
+  .bd-tiles i{width:5px;height:11px}
+  .bd-dot{z-index:1;left:50%;width:15px;height:15px;box-shadow:0 0 0 2px #fff;scale:var(--s4);transition:scale .5s var(--e) .5s}
+  .bd-keys{width:165%;right:-46%}
+  .bd-np.np{right:0;width:100%;bottom:auto;top:calc(100% + 12px)}
+  .bd-pot{z-index:1;right:-8px;width:calc(var(--dw)*.38)}
+}

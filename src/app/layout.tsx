@@ -1,52 +1,46 @@
 import type { Metadata, Viewport } from 'next'
-import { Bodoni_Moda, Italiana, Jost } from 'next/font/google'
 import type { ReactNode } from 'react'
 
+import { faces, fonts } from '@fonts'
 import { Footer, Header, Rail, Tips } from '@/components/Chrome'
 import { Icon } from '@/components/icons'
 import { Details } from '@/components/Details'
-import { EnquireModal, EnquireSection } from '@/components/Enquire'
+import { EnquireSection } from '@/components/Enquire'
+import { EnquireModal } from '@/components/Envelope'
+import { Knocker } from '@/components/Knocker'
 import { LiveHomes } from '@/components/LiveHomes'
 import { Motion } from '@/components/Motion'
 import { Emblem, Seal, Sprite, Wordmark } from '@/components/marks'
 import { announcedProjects, homes, pages, posts, settings } from '@/lib/content'
+import { tourOf } from '@/lib/tour'
 import { indexing } from '@/lib/seo'
 
 import './site.css'
 import './more.css'
 import './details.css'
+import './i18n.css'
+import './joined.css'
+import './doors.css'
+import './envelope.css'
+import './rooms.css'
+import './pattern.css'
+import './steps.css'
+import './things.css'
+import './construction.css'
+import './postcard.css'
 import { Ld, siteLd } from '@/components/Ld'
-
-const display = Italiana({
-  weight: '400',
-  subsets: ['latin'],
-  variable: '--f-display',
-  display: 'swap',
-})
-const serif = Bodoni_Moda({
-  subsets: ['latin'],
-  style: ['normal', 'italic'],
-  axes: ['opsz'],
-  variable: '--f-serif',
-  display: 'swap',
-})
-const sans = Jost({
-  weight: ['300', '400', '500'],
-  subsets: ['latin', 'cyrillic'],
-  variable: '--f-sans',
-  display: 'swap',
-})
+import { LANGUAGE, LOCALE, RTL, t } from '@/lib/i18n'
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://cavosol.com.cy'),
-  title: { default: 'Cavo Sol · Residential developer in Cyprus', template: '%s · Cavo Sol' },
+  title: { default: t('Cavo Sol · Residential developer in Cyprus'), template: '%s · Cavo Sol' },
   description:
-    'Cavo Sol designs and builds a small number of residences in Cyprus, each planned around where the light falls. The first, Sol Marina, is in Limassol.',
+    t('Cavo Sol designs and builds homes in Cyprus. Our first building, Sol Marina, has eight two-bedroom homes in Limassol, about 1.2 km from the sea.'),
   openGraph: {
     siteName: 'Cavo Sol',
     type: 'website',
-    locale: 'en_GB',
-    images: [{ url: '/og/home.jpg', width: 1200, height: 630, alt: 'Cavo Sol, Cyprus' }],
+    locale: LANGUAGE[LOCALE].og,
+    images: [{ url: '/og/home.jpg', width: 1200, height: 630, alt: t('Cavo Sol, Cyprus') }],
   },
   twitter: { card: 'summary_large_image', images: ['/og/home.jpg'] },
   // Preview: pages say noindex until settings.indexing is switched on at launch.
@@ -65,22 +59,24 @@ const boot = `try{var d=document.documentElement;d.classList.add('js');if(matchM
 
 // Names the page wipe shows on its way to each page
 const places: Record<string, string> = {
-  '/projects': 'Projects',
-  '/residences': 'Residences',
-  '/about': 'About',
-  '/living-in-limassol': 'Living in Limassol',
-  '/buying-in-cyprus': 'Buying in Cyprus',
-  '/journal': 'Journal',
-  '/contact': 'Contact',
-  '/privacy': 'Privacy and cookies',
+  '/projects': t('Projects'),
+  '/residences': t('Residences'),
+  '/about': t('About'),
+  '/living-in-limassol': t('Living in Limassol'),
+  '/buying-in-cyprus': t('Buying in Cyprus'),
+  '/journal': t('Journal'),
+  '/contact': t('Contact'),
+  '/privacy': t('Privacy and cookies'),
   ...Object.fromEntries(
     announcedProjects.flatMap((p) => [
       [`/projects/${p.slug}`, p.name],
-      [`/projects/${p.slug}/explore`, `${p.name} in 3D`],
+      ...(p.twin?.enabled ? [[`/projects/${p.slug}/explore`, t('{name} in 3D', { name: p.name })]] : []),
+      [`/projects/${p.slug}/construction`, t('Construction')],
+      ...(tourOf(p.slug) ? [[`/projects/${p.slug}/tour`, t('3D tour')]] : []),
     ]),
   ),
   ...Object.fromEntries(
-    homes.map((h) => [`/residences/${h.id}`, `${h.p.name}, residence ${h.code}`]),
+    homes.map((h) => [`/residences/${h.id}`, t('{name}, residence {code}', { name: h.p.name, code: h.code })]),
   ),
   ...Object.fromEntries(posts.map((p) => [`/journal/${p.slug}`, p.title])),
 }
@@ -88,8 +84,10 @@ const places: Record<string, string> = {
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html
-      lang="en"
-      className={`${display.variable} ${serif.variable} ${sans.variable}`}
+      lang={LOCALE}
+      dir={RTL ? 'rtl' : undefined}
+      className={fonts}
+      style={faces}
       suppressHydrationWarning
     >
       <head>
@@ -103,6 +101,12 @@ export default function RootLayout({ children }: { children: ReactNode }) {
             into the hero's arch while the wordmark lands as the hero's and the emblem settles into the header seal */}
         <div className="loader" id="loader" aria-hidden="true">
           <div className="l-c">
+            {/* the door the name goes on: one line and a dot at each foot, drawn by the intro, then it opens into the hero's arch */}
+            <svg className="l-door" id="ldoor" aria-hidden="true">
+              <path />
+              <circle r="2.6" />
+              <circle r="2.6" />
+            </svg>
             <div className="l-mk">
               <div className="l-win" id="lwin">
                 {(pages.home.introImages ?? []).map((src) => (
@@ -114,22 +118,14 @@ export default function RootLayout({ children }: { children: ReactNode }) {
             </div>
             <Wordmark id="lword" className="l-word" label={null} />
             <i className="l-rule" id="lrule" />
-            <span className="t5s l-s" id="lsub">
-              Residences facing the sun
-            </span>
+            <span className="t5s l-s" id="lsub">{t('Your name on a door in Cyprus')}</span>
           </div>
-          <span className="l-side l-l" id="lk1">
-            Developments
-          </span>
-          <span className="l-side l-r" id="lk2">
-            Cyprus
-          </span>
+          <span className="l-side l-l" id="lk1">{t('Developments')}</span>
+          <span className="l-side l-r" id="lk2">{t('Cyprus')}</span>
           <span className="num" id="lnum">
             0
           </span>
-          <span className="l-skip" id="lskip">
-            Skip intro
-          </span>
+          <span className="l-skip" id="lskip">{t('Skip intro')}</span>
         </div>
         <div className="wipe" id="wipe" aria-hidden="true">
           <span className="brand wm">
@@ -138,15 +134,11 @@ export default function RootLayout({ children }: { children: ReactNode }) {
             <span className="w-to" id="wto" />
           </span>
         </div>
-        <div className="cur" id="cur" aria-hidden="true">
-          View
-        </div>
+        <div className="cur" id="cur" aria-hidden="true">{t('View')}</div>
         <Rail />
         <div className="hov ph archs" id="hov" aria-hidden="true" />
         <span id="top" />
-        <a className="skip" href="#main">
-          Skip to content
-        </a>
+        <a className="skip" href="#main">{t('Skip to content')}</a>
         <Header />
         <main id="main">{children}</main>
         <EnquireSection email={settings.email} replyTime={settings.replyTime} />
@@ -154,37 +146,31 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         <EnquireModal email={settings.email} replyTime={settings.replyTime} />
         <Tips />
         {/* once the first screen is passed, booking stays one click away (desktop); hides by the form and footer */}
-        <aside aria-label="Quick contact">
+        <aside aria-label={t('Quick contact')}>
           <a
             className="bvp"
             id="bvp"
             href="#enquire"
-            data-ask="I would like to book a viewing."
+            data-ask={t('I would like to book a viewing.')}
             tabIndex={-1}
           >
             <span className="bvp-dot" aria-hidden="true">
-              <Icon name="calendar" />
+              <Knocker />
             </span>
             <span className="bvp-t">
-              <b>Book a viewing</b>
-              <small>No obligation. {settings.replyTime}</small>
+              <b>{t('Book a viewing')}</b>
+              <small>{t('Viewings are free. {replyTime}', { replyTime: settings.replyTime })}</small>
             </span>
           </a>
           <div className="mbar">
-            <a href="#enquire" data-ask="I would like to book a viewing.">
-              <Icon name="calendar" />
-              Book a viewing
-            </a>
+            <a href="#enquire" data-ask={t('I would like to book a viewing.')}>
+              <Icon name="calendar" />{t('Book a viewing')}</a>
             {settings.whatsapp ? (
               <a href="#enquire" data-wa="">
-                <Icon name="chat" />
-                WhatsApp
-              </a>
+                <Icon name="chat" />{t('WhatsApp')}</a>
             ) : (
-              <a href="#enquire" data-ask="Please call me back." data-via="Phone">
-                <Icon name="phone" />
-                Call back
-              </a>
+              <a href="#enquire" data-ask={t('Please call me back.')} data-via="Phone">
+                <Icon name="phone" />{t('Call me back')}</a>
             )}
           </div>
         </aside>

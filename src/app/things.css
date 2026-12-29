@@ -1,0 +1,139 @@
+/* One real thing to a page: it says in a picture what the title says in words. */
+
+/* ---------- the lost page: an empty home, number 404 ---------- */
+.lost{--floor:clamp(34px,3.6vw,56px);--dh:min(64svh,600px,58vw);--dw:calc(var(--dh)/1.55);min-height:max(92svh,560px);display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:1fr auto;align-items:end;column-gap:clamp(24px,8vw,150px);padding-bottom:clamp(40px,7vw,100px);overflow-x:clip}
+.lost-t{align-self:center;padding-bottom:clamp(20px,5vh,60px)}
+.lost-t .ptitle{margin-bottom:clamp(18px,2vw,28px)}
+.lost-t .soft{max-width:30em;margin-bottom:26px}
+@media(min-width:901px){html[lang=ar] .lost-t .ptitle{font-size:clamp(52px,6.4vw,108px)}}
+.lost-d{position:relative;z-index:1;width:var(--dw);height:var(--dh);margin-inline-end:calc(var(--dw)*.3)}
+.lost-f{grid-column:1/-1;height:var(--floor);margin-inline:calc(max(4vw,16px)*-1)}
+/*rtl:begin:ignore*/
+.lost-n{position:absolute;right:calc(100% + 14px);top:44%;display:grid;place-items:center;width:clamp(76px,calc(var(--dw)*.3),104px);height:40px;border:1px solid var(--ink);border-radius:999px;background:#fff;box-shadow:inset 0 0 0 4px #fff,inset 0 0 0 5px var(--hair);font:400 21px/1 var(--f-serif),serif;font-variant-numeric:lining-nums}
+.lost-ff{position:absolute;left:87%;bottom:calc(var(--dw)*-.055);width:calc(var(--dw)*.23);height:auto;rotate:9deg;transform-origin:50% 100%;filter:drop-shadow(0 6px 5px rgba(40,20,10,.24))}
+/* what is left inside: a bulb, and the wall a little lighter where the pictures hung */
+.lost-r{position:absolute;inset:0}
+.lost-r i{position:absolute;background:#f9dd97}
+.lost-r i::before{content:"";position:absolute;left:50%;top:-.7cqw;width:.9cqw;height:.9cqw;border-radius:50%;background:var(--ink);translate:-50% 0}
+.lost-r i:nth-child(1){left:25%;top:53%;width:20%;height:13%}
+.lost-r i:nth-child(2){left:50%;top:57%;width:12%;height:13%;border-radius:99px 99px 0 0}
+.lost-r b{position:absolute;left:43%;top:0;width:1px;height:38%;background:var(--ink);transform-origin:50% 0}
+.lost-r b::before{content:"";position:absolute;left:50%;top:100%;width:5cqw;height:7cqw;border-radius:50% 50% 46% 46%;translate:-50% -1px;background:#fffdf6;box-shadow:0 0 0 1px rgba(31,26,23,.55),0 0 22px 8px rgba(255,253,246,.75)}
+.lost .dr-l--a{transform:rotateY(74deg)}
+.lost .dr-l--b{transform:rotateY(-66deg)}
+.js:not(.rm) .lost .dr-l--a{animation:lost-a 1.5s var(--w) .9s both}
+.js:not(.rm) .lost .dr-l--b{animation:lost-b 1.5s var(--w) .9s both,lost-air 7s ease-in-out 2.4s infinite alternate}
+.js:not(.rm) .lost-r b{animation:lost-bulb 5.4s ease-in-out infinite alternate}
+.js:not(.rm) .lost-ff{animation:lost-ff .9s var(--e) 1.9s both}
+@keyframes lost-a{from{transform:none}}
+@keyframes lost-b{from{transform:none}}
+@keyframes lost-air{to{transform:rotateY(-50deg)}}
+@keyframes lost-bulb{from{rotate:-2.5deg}to{rotate:3deg}}
+@keyframes lost-ff{from{opacity:0;translate:-60% 0;rotate:-24deg}}
+/*rtl:end:ignore*/
+@media(max-width:900px){
+  /* the words first, and the door on the floor under them, above the bar at the foot of the screen */
+  .lost{--dh:clamp(220px,37svh,560px);min-height:calc(100svh - 92px);grid-template-columns:minmax(0,1fr);grid-template-rows:auto 1fr auto;padding-bottom:0}
+  .lost-t{align-self:start;padding-bottom:30px}
+  .lost-d{align-self:end;justify-self:center;margin:0;left:calc(var(--dw)*-.14)}
+}
+@media(max-width:700px){.lost{--dh:clamp(190px,30svh,420px);min-height:calc(100svh - 176px)}}
+/*rtl:begin:ignore*/
+@media(max-width:900px){.lost-n{right:auto;left:calc(100% + 12px);top:34%}}
+/*rtl:end:ignore*/
+
+/* ---------- contact: the coffee is on the table ----------
+   The line over the three columns is the edge of it, and the cup stands above the office's address. */
+.cof{position:relative;height:0}
+.cof-a{position:absolute;z-index:2;display:block;inset-inline-end:0;bottom:calc(clamp(32px,4vw,56px)*-1 - 3px);width:min(20vw,370px);transform-origin:50% 100%;transition:rotate .5s var(--e)}
+.cof-a img{display:block;width:100%;height:auto;filter:drop-shadow(0 7px 6px rgba(40,20,10,.2))}
+@media(max-width:1000px){.cof-a{width:17.5vw}}
+@media(max-width:700px){.cof-a{width:30vw}}
+/* the title breaks into even lines, and in every language it leaves the cup its place */
+.phero:has(.cof,.steps) .ptitle{text-wrap:balance}
+@media(min-width:701px){html[lang=ar] .cof-a{width:min(14.4vw,276px)}}
+@media(max-width:700px){html[lang=ru] .phero:has(.cof) .ptitle{max-width:62vw}}
+@media(hover:hover){.cof-a:hover{rotate:-3deg}}
+.js:not(.rm) .cof-a img{animation:set-down .8s cubic-bezier(.5,0,.7,.4) 1s both}
+@keyframes set-down{from{opacity:0;translate:0 -34px;rotate:-5deg}40%{opacity:1}82%{translate:0 0;rotate:0deg}91%{translate:0 -3px}}
+
+/* ---------- projects: a plumb bob on its nail ---------- */
+.phero:has(>.plumb){position:relative;z-index:1}
+.plumb{--pw:clamp(54px,6.6vw,112px);--ln:clamp(60px,11vw,190px);position:absolute;top:clamp(92px,8.6vw,150px);inset-inline-end:max(9vw,34px);width:var(--pw);padding-top:var(--ln);transform-origin:50% 0;pointer-events:none}
+.plumb::before{content:"";position:absolute;left:50%;top:0;height:calc(var(--ln) + 6px);width:1.5px;background:var(--ink);translate:-50% 0}
+.plumb::after{content:"";position:absolute;left:50%;top:-4px;width:8px;height:8px;border-radius:50%;background:var(--ink);translate:-50% 0}
+.plumb img{position:relative;display:block;width:100%;height:auto;filter:drop-shadow(0 6px 6px rgba(40,20,10,.22))}
+@media(max-width:700px){.phero:has(>.plumb) .lede{max-width:calc(100% - 96px)}}
+/* it swings until it is true, and then it is still */
+.js:not(.rm) .plumb{animation:plumb 6.5s linear .7s both}
+@keyframes plumb{0%{rotate:15deg;animation-timing-function:cubic-bezier(.4,0,.6,1)}12%{rotate:-11deg;animation-timing-function:cubic-bezier(.4,0,.6,1)}26%{rotate:7.5deg;animation-timing-function:cubic-bezier(.4,0,.6,1)}40%{rotate:-4.6deg;animation-timing-function:cubic-bezier(.4,0,.6,1)}54%{rotate:2.6deg;animation-timing-function:cubic-bezier(.4,0,.6,1)}68%{rotate:-1.3deg;animation-timing-function:cubic-bezier(.4,0,.6,1)}82%{rotate:.5deg;animation-timing-function:cubic-bezier(.4,0,.6,1)}100%{rotate:0deg}}
+
+/* ---------- journal: every article has its stamp, and a postmark once it has been read ---------- */
+.jst{position:relative;display:block}
+.jst-s{display:block;width:100%;height:auto;filter:drop-shadow(0 0 .6px rgba(31,26,23,.5)) drop-shadow(0 2px 3px rgba(40,20,10,.16));transition:rotate .5s var(--e),translate .5s var(--e)}
+.jst-s--plain{aspect-ratio:10/13;object-fit:cover;border:5px solid #fff}
+.jst-r{position:absolute;width:74%;height:auto;inset-inline-end:-32%;bottom:-11%;mix-blend-mode:multiply}
+.js:not(.rm) .jst-r{animation:jst-r .32s cubic-bezier(.5,0,.75,0) .5s both}
+@keyframes jst-r{from{opacity:0;scale:1.7;rotate:-14deg}}
+.idx--st>a{grid-template-columns:clamp(58px,5.4vw,80px) minmax(0,1fr) 150px 120px 30px;column-gap:clamp(18px,2.6vw,44px);align-items:center;padding-block:15px}
+.idx--st>a>.t{grid-row:1;grid-column:2;text-wrap:balance}
+.idx--st>a>.k{grid-row:1;grid-column:3}
+.idx--st>a>.d{grid-row:1;grid-column:4}
+/* stuck on by hand */
+.idx--st>a:nth-child(3n+1) .jst-s{rotate:-1.6deg}
+.idx--st>a:nth-child(3n+2) .jst-s{rotate:1.2deg}
+.idx--st>a:nth-child(3n) .jst-s{rotate:-.5deg}
+@media(hover:hover){.idx--st>a:hover .jst-s,.nextpost-a:hover .jst-s{rotate:3deg;translate:0 -4px}}
+@media(max-width:700px){.idx--st>a{grid-template-columns:62px minmax(0,1fr) 24px;column-gap:26px}}
+.nextpost-a{position:relative}
+.nextpost-a>.jst{float:inline-end;width:clamp(74px,8vw,124px);margin-inline:20px 26px}
+@media(max-width:700px){.nextpost-a>.jst{margin-inline-end:4px}}
+
+/* ---------- residences: the cards between the homes ---------- */
+/* ten per cent is the knock on the door: the hand knocks twice when one points at the card */
+.rs-sun a{position:relative}
+.rs-kn{position:absolute;inset-inline-end:clamp(20px,2.2vw,36px);bottom:clamp(20px,2vw,32px);height:clamp(236px,19vw,330px);perspective:1100px;filter:drop-shadow(10px 18px 14px rgba(60,24,6,.3))}
+.rs-sun .rs-l{max-width:calc(100% - clamp(118px,9.2vw,160px))}
+@media(hover:hover){html:not(.rm) .rs-sun a:hover .kn-h{animation:knock .8s both}}
+/* the sea in its window */
+.rs-pic a{background:var(--lemon);color:#1b120b}
+.rs-pic .rs-x{opacity:.8}
+/* who buys from abroad arrives like the swallows, and flies towards the homes; the card takes what is left of the last row */
+.rs-line{container-type:inline-size}
+.rs-line a{position:relative;background:var(--pink);color:#1b120b}
+.rs-line .rs-x{opacity:.8}
+.rs-art{flex:none;align-self:flex-end;height:clamp(230px,20vw,330px);width:auto;margin:auto;margin-inline-end:calc(clamp(20px,2vw,32px)*-1 - 16px);scale:-1 1;pointer-events:none;filter:drop-shadow(0 16px 12px rgba(40,20,10,.22));transition:translate .9s var(--e),rotate .9s var(--e)}
+.rs-art+.rs-l{margin-top:0;padding-top:12px}
+html[lang=ar] .rs-art{scale:1 1}
+@media(hover:hover){.rs-line a:hover .rs-art{translate:-9% -5%;rotate:-5deg}html[lang=ar] .rs-line a:hover .rs-art{translate:9% -5%;rotate:5deg}}
+@media(max-width:700px){.rs-art{margin-inline-end:-30px}}
+@media(min-width:1101px){.rs-line:nth-child(3n+1){grid-column:1/-1}.rs-line:nth-child(3n+2){grid-column:span 2}}
+@media(min-width:641px) and (max-width:1100px){.rs-line:nth-child(odd){grid-column:1/-1}}
+@container(min-width:600px){
+  .rs-art{position:absolute;inset-inline-end:6cqw;top:50%;margin:0;height:min(82%,56cqw);translate:0 -50%}
+  .rs-art+.rs-l{margin-top:auto;padding-top:24px}
+}
+@media(hover:hover){@container(min-width:600px){.rs-line a:hover .rs-art{translate:-9% -55%}html[lang=ar] .rs-line a:hover .rs-art{translate:9% -55%}}}
+
+/* ---------- every residence: its own front door stands on the line, and opens to whoever points at it ---------- */
+.hl .hl-r{grid-template-columns:158px repeat(5,minmax(0,1fr)) 30px}
+.hl a.hl-r{align-items:center;min-height:84px;padding-block:0}
+.hl a.hl-r .hl-no{display:grid;grid-template-columns:42px 1fr;align-items:center;column-gap:22px;align-self:stretch}
+.hl-d{align-self:end;height:65px}
+.hl-d .dr-kn{display:none}
+.hl-d .dr-ln::before,.hl-d .dr-ln::after{width:3px;height:3px;bottom:-2px}
+.hl-d .dr-ln::before{left:-2px}.hl-d .dr-ln::after{right:-2px}
+@media(max-width:700px){
+  .hl .hl-r{grid-template-columns:96px minmax(0,1fr) minmax(0,1.15fr) 18px;column-gap:10px}
+  .hl a.hl-r{min-height:74px}
+  .hl a.hl-r .hl-no{grid-template-columns:32px 1fr;column-gap:12px}
+  .hl-d{height:50px}
+  html[lang=ar] .hl .hl-r{grid-template-columns:92px minmax(0,.62fr) minmax(0,1.5fr) 18px}
+}
+/*rtl:begin:ignore*/
+@media(hover:hover){.hl-r:hover .hl-d .dr-l--a{transform:rotateY(74deg)}.hl-r:hover .hl-d .dr--two .dr-l--b{transform:rotateY(-74deg)}}
+.hl-r:focus-visible .hl-d .dr-l--a{transform:rotateY(74deg)}.hl-r:focus-visible .hl-d .dr--two .dr-l--b{transform:rotateY(-74deg)}
+/*rtl:end:ignore*/
+
+/* the price on a home's card stays on one line, and the home gives way */
+.rc-foot>span:last-child{flex:none;white-space:nowrap}

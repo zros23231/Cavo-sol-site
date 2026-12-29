@@ -1,0 +1,50 @@
+/* The plan you walk through (RoomWalk.tsx), with the parts of the 3D tour: numbered rooms, a plate, a row of doors.
+   Everything on the figure is measured in its width (cqw), so the drawing and the numbers on it always lie together. */
+.pv-fig--walk{container-type:inline-size;--pl-h:94cqw;--pl-y:4cqw;--pl-x:4.6cqw}
+.pv-fig--walk .pv-open img:first-child,.rw-plan{position:absolute;inset:auto;top:var(--pl-y);right:var(--pl-x);height:var(--pl-h);width:auto;aspect-ratio:935/2030}
+.rw-plan{container-type:size;pointer-events:none}
+.rw-plan svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.rw-plan polyline{fill:none;stroke:var(--sun);stroke-width:7;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;opacity:0}
+.rw-in polyline{opacity:1}
+/*rtl:begin:ignore*/
+.rw-dot{position:absolute;left:0;top:0;width:34px;height:34px;margin:-17px;border-radius:50%;background:var(--sun);border:3px solid #fff;box-shadow:0 2px 8px rgba(70,40,20,.28);opacity:0}
+/*rtl:end:ignore*/
+.rw-in .rw-dot{opacity:1}
+.rw-pin{position:absolute;display:grid;place-items:center;width:26px;height:26px;margin:-13px;padding:0 0 1px;border:1px solid #1f1a17;border-radius:50%;background:#fff;color:#1f1a17;font:400 14px/1 var(--f-serif),serif;font-variant-numeric:lining-nums;cursor:pointer;pointer-events:auto;transition:background .25s,border-color .25s}
+.rw-pin::after{content:"";position:absolute;inset:-9px;border-radius:50%}
+.rw-pin:hover{background:var(--d-lemon)}
+.rw-in .rw-pin[data-on]{background:var(--sun);border-color:var(--sun);transition-delay:var(--walk,0s)}
+.rw-plate{position:absolute;left:4cqw;bottom:13cqw;width:45cqw;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:start;gap:0 12px;padding:clamp(16px,3cqw,28px);background:var(--bg);color:var(--ink)}
+.rw-n{margin:0;font:400 clamp(28px,4.7cqw,46px)/1.05 var(--f-display),serif;text-wrap:balance}
+.rw-n em{font-family:var(--f-serif),serif;letter-spacing:-.02em}
+.rw-t .cap{margin:8px 0 0}
+.rw-go{display:flex;border:1px solid var(--hair);border-radius:99px}
+.rw-go button{display:grid;place-items:center;width:44px;height:44px;border:0;background:none;color:inherit;cursor:pointer}
+.rw-go svg{width:10px;height:10px;fill:currentColor;transition:translate .3s var(--e)}
+.rw-go button:first-child:hover svg{translate:-3px 0}
+.rw-go button:last-child:hover svg{translate:3px 0}
+.rw-doors{grid-column:1/-1;list-style:none;margin:clamp(14px,2.4cqw,24px) 0 0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(8px,1.6cqw,16px) 4px}
+.rw-doors button{display:grid;justify-items:center;gap:6px;width:100%;padding:2px 0;border:0;background:none;color:inherit;cursor:pointer}
+.rw-doors b{display:grid;place-items:center;width:24px;height:24px;border:1px solid transparent;border-radius:50%;font:400 15px/1 var(--f-serif),serif;font-variant-numeric:lining-nums}
+/* a room door: shut until it is chosen, then the leaf turns and the home's own colour shows */
+.rw-d{position:relative;display:block;width:36px;height:50px;border:1px solid #cfc6ba;border-radius:18px 18px 0 0;border-bottom:0;padding:2px 2px 0;background:var(--rw,var(--sun)) content-box;perspective:160px;transition:border-color .3s}
+.rw-d i{position:absolute;inset:2px 2px 0;border-radius:16px 16px 0 0;background:var(--stone);transform-origin:0 50%;transition:transform .6s var(--w)}
+.rw-d i::after{content:"";position:absolute;right:4px;top:56%;width:3px;height:3px;border-radius:50%;background:#8d8378}
+.rw-doors button:hover .rw-d i{transform:rotateY(-26deg)}
+.rw-doors [aria-current] .rw-d{border-color:var(--sun);box-shadow:0 0 0 1px var(--sun)}
+.rw-doors [aria-current] .rw-d i,.rw-doors [aria-current]:hover .rw-d i{transform:rotateY(-68deg)}
+.rw-doors [aria-current] b{border-color:currentColor}
+/* the same numbers in the table of rooms */
+.rw-no{display:inline-block;min-width:1.9em;color:var(--soft);font:400 15px/1 var(--f-serif),serif;font-variant-numeric:lining-nums}
+.pv-stage{position:absolute;inset:0}
+.pv-open{position:absolute;inset:0;width:100%;border:0;padding:0;background:none;cursor:zoom-in}
+@media(max-width:700px){
+  .pv-fig--walk{aspect-ratio:auto;--pl-h:138cqw;--pl-y:6cqw;--pl-x:18.2cqw}
+  .pv-fig--walk .pv-stage{position:relative;inset:auto;aspect-ratio:1/1.5}
+  .pv-fig--walk:not(:has(.rw-plan)) .pv-stage{aspect-ratio:1/1.02}
+  .rw-plate{position:relative;left:auto;bottom:auto;width:auto;margin:0 3cqw;translate:0 0;border-top:1px solid var(--sun)}
+  .pv-fig--walk{padding-bottom:3cqw}
+  .rw-pin{width:24px;height:24px;margin:-12px;font-size:13px}
+}
+@media(prefers-reduced-motion:reduce){.rw-d i,.rw-pin,.rw-go svg{transition:none}}
+@media print{.rw-plate,.rw-dot,.rw-plan svg{display:none}}

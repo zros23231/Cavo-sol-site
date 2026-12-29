@@ -7,6 +7,7 @@ import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { duskNow } from '@/lib/dusk'
 import { Icon } from './icons'
 import { srcSet } from '@/lib/img'
+import { DIR, t } from '@/lib/i18n'
 
 /** Hero arch with the day / dusk switch. Opens at dusk after 17:00 Limassol time. */
 export function DayDusk({ caption, children, day, dusk: duskImg }: { caption?: string; children?: ReactNode; day?: string | null; dusk?: string | null }) {
@@ -30,14 +31,10 @@ export function DayDusk({ caption, children, day, dusk: duskImg }: { caption?: s
           {caption ? <figcaption>{caption}</figcaption> : null}
         </>
       )}
-      <div className="dn" role="group" aria-label="Time of day">
-        <button type="button" aria-pressed={!dusk} onClick={() => setDusk(false)}>
-          By day
-        </button>
+      <div className="dn" role="group" aria-label={t('Time of day')}>
+        <button type="button" aria-pressed={!dusk} onClick={() => setDusk(false)}>{t('By day')}</button>
         <span className={`dn-div${dusk ? ' is-dusk' : ''}`} aria-hidden="true" />
-        <button type="button" aria-pressed={dusk} onClick={() => setDusk(true)}>
-          At dusk
-        </button>
+        <button type="button" aria-pressed={dusk} onClick={() => setDusk(true)}>{t('At dusk')}</button>
       </div>
     </figure>
   )
@@ -46,7 +43,7 @@ export function DayDusk({ caption, children, day, dusk: duskImg }: { caption?: s
 /** Sideways gallery: a native scroller with arrow keys and previous / next buttons. */
 export function Strip({ items, label, id }: { items: { image: string | null; caption: string }[]; label: string; id?: string }) {
   const ref = useRef<HTMLDivElement>(null)
-  const by = (d: number) => ref.current?.scrollBy({ left: d * ref.current.clientWidth * 0.7, behavior: 'smooth' })
+  const by = (d: number) => ref.current?.scrollBy({ left: d * DIR * ref.current.clientWidth * 0.7, behavior: 'smooth' })
   return (
     <>
       <div
@@ -55,10 +52,10 @@ export function Strip({ items, label, id }: { items: { image: string | null; cap
         ref={ref}
         tabIndex={0}
         aria-label={label}
-        data-cur="Drag"
+        data-cur={t('Drag')}
         onKeyDown={(e) => {
-          if (e.key === 'ArrowRight') by(1)
-          if (e.key === 'ArrowLeft') by(-1)
+          if (e.key === 'ArrowRight') by(DIR)
+          if (e.key === 'ArrowLeft') by(-DIR)
         }}
       >
         {items.map((c, i) => (
@@ -74,11 +71,9 @@ export function Strip({ items, label, id }: { items: { image: string | null; cap
         ))}
       </div>
       <div className="snav">
-        <button type="button" onClick={() => by(-1)} aria-label="Previous pictures">
-          <Icon name="arrow" className="flip" /> Previous
-        </button>
-        <button type="button" onClick={() => by(1)} aria-label="Next pictures">
-          Next <Icon name="arrow" />
+        <button type="button" onClick={() => by(-1)} aria-label={t('Previous pictures')}>
+          <Icon name="arrow" className="flip" />{' '}{t('Previous')}</button>
+        <button type="button" onClick={() => by(1)} aria-label={t('Next pictures')}>{t('Next')}{' '}<Icon name="arrow" />
         </button>
       </div>
     </>
@@ -127,8 +122,8 @@ export function JournalFilter({ cats }: { cats: [string, string][] }) {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])
   return (
-    <div className="filt" role="group" aria-label="Filter entries">
-      {[['all', 'All'] as [string, string], ...cats].map(([v, l]) => (
+    <div className="filt" role="group" aria-label={t('Filter entries')}>
+      {[['all', t('All')] as [string, string], ...cats].map(([v, l]) => (
         <button type="button" key={v} aria-pressed={k === v} onClick={() => apply(v)}>
           {l}
         </button>
@@ -138,9 +133,9 @@ export function JournalFilter({ cats }: { cats: [string, string][] }) {
 }
 
 /** Opens the enquiry pop-up with the project, residence and message filled in. */
-export function Prefill({ children, project, residence, msg, className = 'lnk' }: { children: ReactNode; project?: string; residence?: string; msg?: string; className?: string }) {
+export function Prefill({ children, project, residence, msg, label, className = 'lnk' }: { children: ReactNode; project?: string; residence?: string; msg?: string; label?: string; className?: string }) {
   return (
-    <a className={className} href="#enquire" onClick={() => dispatchEvent(new CustomEvent('cs:prefill', { detail: { project, residence, msg } }))}>
+    <a className={className} href="#enquire" aria-label={label} onClick={() => dispatchEvent(new CustomEvent('cs:prefill', { detail: { project, residence, msg } }))}>
       {children}
     </a>
   )

@@ -10,55 +10,58 @@ import { featuredProject as fp, pages, settings } from '@/lib/content'
 import { Italic } from '@/lib/text'
 import { Ar, Icon } from '@/components/icons'
 import { seo } from '@/lib/seo'
+import { t } from '@/lib/i18n'
 
 const C = pages.contact
-export const metadata: Metadata = seo({ path: '/contact/', title: 'Contact', description: `Talk to Cavo Sol in ${settings.city}. Book a viewing or ask us anything.`, card: 'contact' })
+export const metadata: Metadata = seo({ path: '/contact/', title: t('Contact and office in Nicosia'), description: t('Talk to Cavo Sol, property developer in Cyprus. Visit our Nicosia office, book a viewing in Limassol or ask us anything.'), card: 'contact' })
 
 export default function Contact() {
   const s = settings
   return (
     <>
-      <PageHead crumb="Contact" title={<Italic text={C.title} />}>
+      <PageHead crumb={t('Contact')} title={<Italic text={C.title} />} art={null}>
+        {/* the coffee stands on the line over the office's address; it books the visit */}
+        <div className="cof">
+          <Prefill className="cof-a" msg={t("I'd like to visit your office for a coffee.")} label={t('Book a visit to our office')}>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src="/media/things/coffee.webp" alt="" width={925} height={640} draggable={false} />
+          </Prefill>
+        </div>
         <div className="cgrid" data-dim="">
           <div data-dim-item="">
-            <p className="cap">Sales</p>
-            <p className="cbig">{s.phone ? <a href={`tel:${s.phone}`}>{s.phone}</a> : 'Phone to come'}</p>
+            <p className="cap">{t('Sales')}</p>
+            <p className={s.phone ? 'cbig ctel' : 'cbig'}>{s.phone ? <a href={`tel:${s.phone.replace(/[^+\d]/g, '')}`}><bdi dir="ltr">{s.phone}</bdi></a> : t('We call you')}</p>
             {s.whatsapp ? (
-              <a className="lnk" href={`https://wa.me/${s.whatsapp.replace(/\D/g, '')}`} target="_blank" rel="noopener">
-                WhatsApp us <Ar />
+              <a className="lnk" href={`https://wa.me/${s.whatsapp.replace(/\D/g, '')}`} target="_blank" rel="noopener">{t('WhatsApp us')}{' '}<Ar />
               </a>
             ) : (
-              <Prefill msg="" className="lnk">
-                Ask for a call back <Ar />
+              <Prefill msg="" className="lnk">{t('Ask for a call back')}{' '}<Ar />
               </Prefill>
             )}
           </div>
           <div data-dim-item="">
-            <p className="cap">Email</p>
+            <p className="cap">{t('Email')}</p>
             <p className="cbig cmail">
               <a href={`mailto:${s.email}`} style={{ overflowWrap: 'anywhere' }}>
                 {s.email}
               </a>
             </p>
             <p className="cmail-row">
-              <button type="button" className="copybtn" data-copy={s.email} data-copied="Email address copied">
-                <Icon name="copy" />
-                Copy address
-              </button>
-              <Prefill className="lnk">
-                Or use the form <Ar />
+              <button type="button" className="copybtn" data-copy={s.email} data-copied={t('Email address copied')}>
+                <Icon name="copy" />{t('Copy address')}</button>
+              <Prefill className="lnk">{t('Or use the form')}{' '}<Ar />
               </Prefill>
             </p>
             {(s.socials ?? []).map((x) => (
               <p key={x.url} className="csoc">
                 <a className="lnk" href={x.url} target="_blank" rel="noopener me">
-                  {x.label} {handle(x.url, x.label)} <Ar />
+                  {x.label} <bdi>{handle(x.url, x.label)}</bdi> <Ar />
                 </a>
               </p>
             ))}
           </div>
           <div data-dim-item="">
-            <p className="cap">Office</p>
+            <p className="cap">{t('Office')}</p>
             {s.address ? (
               <address className="cbig caddr">
                 {s.address.split('\n').map((l) => (
@@ -69,11 +72,10 @@ export default function Contact() {
               <p className="cbig">{s.city}</p>
             )}
             {s.mapLink ? (
-              <a className="lnk" href={s.mapLink} target="_blank" rel="noopener">
-                Open in Google Maps <Ar />
+              <a className="lnk" href={s.mapLink} target="_blank" rel="noopener">{t('Open in Google Maps')}{' '}<Ar />
               </a>
             ) : null}
-            <p className="soft">{s.hours ?? 'Please book your visit, so we are there to welcome you.'}</p>
+            <p className="soft">{s.hours ?? t('Please book your visit, so we are there to welcome you.')}</p>
             <CyprusNow mode="line" city={s.city} greetings={s.greetings} />
           </div>
         </div>
@@ -82,7 +84,7 @@ export default function Contact() {
             <CoastMap
               home={{ label: fp.name, sub: fp.location, ...fp.geo }}
               stops={pages.limassol.distances as MapStop[]}
-              title={`By car from ${fp.name}`}
+              title={t('By car from {name}', { name: fp.name })}
               note={pages.limassol.distancesNote}
             />
           </div>
@@ -93,8 +95,8 @@ export default function Contact() {
               <span className="mpin-c">
                 <Mark emblem="cs" />
                 <span>
-                  <b>Cavo Sol</b>
-                  <span>{s.address?.split('\n')[1] ?? 'Office'}</span>
+                  <b>{t('Cavo Sol')}</b>
+                  <span>{s.address?.split('\n')[1] ?? t('Office')}</span>
                 </span>
               </span>
             </div>

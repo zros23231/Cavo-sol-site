@@ -7,8 +7,10 @@
 import { usePathname } from 'next/navigation'
 import { useEffect } from 'react'
 
+import { t } from '@/lib/i18n'
+
 type Live = Record<string, { status: 'available' | 'reserved' | 'sold' }>
-const LABEL: Record<string, string> = { available: 'Available', reserved: 'Reserved', sold: 'Sold' }
+const LABEL: Record<string, string> = { available: t('Available'), reserved: t('Reserved'), sold: t('Sold') }
 const cache = new Map<string, Promise<Live | null>>()
 
 export function fetchHomes(project: string) {
@@ -45,8 +47,8 @@ export function LiveHomes() {
           const st = proj === p ? homes[code]?.status : undefined
           if (!st || !LABEL[st]) continue
           el.dataset.st = st
-          const t = el.querySelector('[data-st-text]')
-          if (t) t.textContent = LABEL[st]
+          const tx = el.querySelector('[data-st-text]')
+          if (tx) tx.textContent = LABEL[st]
         }
         dispatchEvent(new CustomEvent('cs:homes', { detail: { project: p, homes } }))
       })

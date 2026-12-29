@@ -10,6 +10,7 @@
 // never picks a song. Spotify plays full songs to signed-in listeners and a preview to
 // everyone else. A track with src plays a licensed file of our own instead.
 import gsap from 'gsap'
+import { t } from '@/lib/i18n'
 import { useCallback, useEffect, useRef, useState, type PointerEvent as RPE, type ReactNode } from 'react'
 
 import type { Track } from '@/lib/content'
@@ -74,7 +75,7 @@ export function Sound({ label, note, tracks, children }: { label: string; note?:
   const wait = useRef<ReturnType<typeof setTimeout>>(undefined)
   const last = useRef<number | null>(null) // the song chosen on an earlier visit
   const wrap = useRef<HTMLDivElement>(null)
-  const t = useRef<ReturnType<typeof setTimeout>>(undefined)
+  const shut = useRef<ReturnType<typeof setTimeout>>(undefined)
   const playing = st === 'playing' || st === 'loading'
   const anySp = tracks.some((x) => x.spotify && !x.src)
 
@@ -264,26 +265,26 @@ export function Sound({ label, note, tracks, children }: { label: string; note?:
   // hover opens and closes the list for a mouse only; touch uses the button
   const hoverOpen = (e: RPE) => {
     if (e.pointerType !== 'mouse') return
-    clearTimeout(t.current)
+    clearTimeout(shut.current)
     setOpen(true)
   }
   const hoverClose = (e: RPE) => {
     if (e.pointerType !== 'mouse') return
-    clearTimeout(t.current)
+    clearTimeout(shut.current)
     // the pointer may only have moved onto the Spotify player, which is still inside
-    t.current = setTimeout(() => !wrap.current?.matches(':hover') && setOpen(false), 380)
+    shut.current = setTimeout(() => !wrap.current?.matches(':hover') && setOpen(false), 380)
   }
 
   const now = cur !== null ? tracks[cur] : null
-  const status = st === 'loading' ? 'Loading' : st === 'playing' ? 'Playing' : st === 'paused' && now ? 'Paused' : null
+  const status = st === 'loading' ? t('Loading') : st === 'playing' ? t('Playing') : st === 'paused' && now ? t('Paused') : null
   const foot =
     st === 'blocked'
-      ? 'Your browser held the song back. Press play on the player above.'
+      ? t('Your browser held the song back. Press play on the player above.')
       : st === 'error'
-        ? 'Spotify could not be reached just now. Please try again in a moment.'
+        ? t("Spotify isn't answering. Try again in a moment.")
         : anySp
-          ? 'Plays through Spotify once you choose a song, then carries on through the list until you pause it. Full songs if you are signed in to Spotify, previews otherwise. Spotify may set its own cookies.'
-          : 'Plays once you choose a song, then carries on through the list until you pause it.'
+          ? t('Pick a song and Spotify plays the list until you pause it. You get full songs if you are signed in to Spotify, and short previews if not. Spotify may set its own cookies.')
+          : t('Pick a song and the list plays until you pause it.')
 
   return (
     <div className={`snd${open ? ' open' : ''}${playing ? ' on' : ''}`} ref={wrap} onPointerEnter={hoverOpen} onPointerLeave={hoverClose}>
@@ -293,7 +294,7 @@ export function Sound({ label, note, tracks, children }: { label: string; note?:
         className="snd-btn"
         aria-expanded={open}
         aria-controls="snd-list"
-        aria-label={playing && now ? `Pause ${now.title}` : `${label}: choose a song`}
+        aria-label={playing && now ? t('Pause {title}', { title: now.title }) : t('{label}: choose a song', { label })}
         onPointerDown={(e) => (ptr.current = e.pointerType)}
         onClick={quick}
         onKeyDown={(e) => {

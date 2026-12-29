@@ -5,6 +5,8 @@ const eslintConfig = [
   ...nextVitals,
   ...nextTs,
   {
+    // the same files as Next's own rules, which bring the plugins named below
+    files: ['**/*.{js,jsx,mjs,ts,tsx,mts,cts}'],
     rules: {
       // Links are plain <a>: Motion.tsx catches clicks and runs the arch wipe before router.push.
       '@next/next/no-html-link-for-pages': 'off',

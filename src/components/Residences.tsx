@@ -2,11 +2,19 @@
 
 // Residences: the filterable grid (with story cards between the homes), the save
 // button, and the plan viewer that opens a full-screen picture viewer with zoom.
+import { FrontDoor, HOUSE_DOOR } from './FrontDoor'
+import { Knocker } from './Knocker'
 import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
 import { toast } from './Details'
 import { SeenMark } from './Seen'
 import { Ar, Icon } from './icons'
 import { srcSet } from '@/lib/img'
+import { bedsArea } from '@/lib/content'
+import { DIR, RTL, source, t, u } from '@/lib/i18n'
+import { HOME_THINGS } from '@/lib/homeThings'
+import type { Walk } from '@/lib/content'
+import { RoomWalk } from './RoomWalk'
+import { HomeThing } from './HomeThing'
 
 export type Card = {
   id: string
@@ -25,6 +33,7 @@ export type Card = {
   price: string
   plan: string | null
   mood?: string | null
+  door?: { window: string; frame: string; line: string; thing?: string } | null
 }
 
 export type Story = {
@@ -35,14 +44,16 @@ export type Story = {
   href: string
   link: string
   image?: string | null
+  /** a real thing, cut out, that stands in the card and out of its edge */
+  art?: { src: string; w: number; h: number }
   caption?: string
 }
 
 const KEY = 'cs-homes'
 const STATUS: Record<Card['status'], string> = {
-  available: 'Available',
-  reserved: 'Reserved',
-  sold: 'Sold',
+  available: t('Available'),
+  reserved: t('Reserved'),
+  sold: t('Sold'),
 }
 type Sort = 'floor' | 'floor-desc' | 'code'
 type F = {
@@ -96,10 +107,10 @@ export function SaveButton({ id, label, big }: { id: string; label: string; big?
   const press = () => {
     toggle(id)
     if (on) {
-      toast({ text: `${name} removed from your list`, action: 'Undo', onAction: () => toggle(id), key: 'saved' })
+      toast({ text: t('{name} removed from your list', { name }), action: t('Undo'), onAction: () => toggle(id), key: 'saved' })
     } else {
       setPop(true)
-      toast({ text: `${name} saved`, href: '/residences/?saved=1', link: 'View your list', key: 'saved' })
+      toast({ text: t('{name} saved', { name }), href: u('/residences/?saved=1'), link: t('See your list'), key: 'saved' })
     }
   }
   return (
@@ -109,11 +120,11 @@ export function SaveButton({ id, label, big }: { id: string; label: string; big?
       aria-pressed={on}
       onClick={press}
       onAnimationEnd={() => setPop(false)}
-      aria-label={big ? undefined : `${on ? 'Remove' : 'Save'} ${label}`}
-      data-tip={big ? undefined : on ? 'Saved' : 'Save'}
+      aria-label={big ? undefined : on ? t('Remove {name}', { name: label }) : t('Save {name}', { name: label })}
+      data-tip={big ? undefined : on ? t('Saved') : t('Save')}
     >
       <Heart on={on} pop={pop} />
-      {big ? <span>{on ? 'Saved to your list' : 'Save to your list'}</span> : null}
+      {big ? <span>{on ? t('Saved to your list') : t('Save to your list')}</span> : null}
     </button>
   )
 }
@@ -182,7 +193,7 @@ export function ResidenceGrid({
     () =>
       base.map((c) =>
         live[c.id] && live[c.id] !== c.status
-          ? { ...c, status: live[c.id], price: live[c.id] === 'sold' ? 'Sold' : c.price }
+          ? { ...c, status: live[c.id], price: live[c.id] === 'sold' ? t('Sold') : c.price }
           : c,
       ),
     [base, live],
@@ -286,27 +297,27 @@ export function ResidenceGrid({
       <div className="rf g" data-r="c">
         {projects.length > 1 && (
           <Chips
-            label="Project"
+            label={t('Project')}
             value={f.project}
             opts={projects.map(([v, l]) => ({ v, l }))}
             set={(v) => set({ project: v, layout: '' })}
           />
         )}
         <Chips
-          label="Layout"
+          label={t('Layout')}
           value={f.layout}
-          opts={layouts.map(([v, l]) => ({ v, l: l.replace(/^Residence /, '') }))}
+          opts={layouts.map(([v, l]) => ({ v, l: source(l).replace(/^Residence /, '') }))}
           set={(v) => set({ layout: v })}
         />
         <Chips
-          label="Floor"
+          label={t('Floor')}
           value={f.floor}
           opts={floors.map((v) => ({ v, l: String(v) }))}
           set={(v) => set({ floor: v })}
         />
         {statuses.length > 1 && (
           <Chips
-            label="Status"
+            label={t('Status')}
             value={f.status}
             opts={statuses.map((v) => ({ v, l: STATUS[v] }))}
             set={(v) => set({ status: v })}
@@ -319,29 +330,25 @@ export function ResidenceGrid({
             aria-pressed={f.saved}
             onClick={() => set({ saved: !f.saved })}
           >
-            <Heart on={f.saved} /> Saved{' '}
+            <Heart on={f.saved} />{' '}{t('Saved')}{' '}
             <span className="rf-n">
               {saved.filter((s) => cards.some((c) => c.id === s)).length}
             </span>
           </button>
           <label className="rf-sort">
-            <span className="rf-l">Sort</span>
+            <span className="rf-l">{t('Sort')}</span>
             <select value={f.sort} onChange={(e) => set({ sort: e.target.value as Sort })}>
-              <option value="floor">Lowest floor first</option>
-              <option value="floor-desc">Highest floor first</option>
-              <option value="code">By number</option>
+              <option value="floor">{t('Lowest floor first')}</option>
+              <option value="floor-desc">{t('Highest floor first')}</option>
+              <option value="code">{t('By number')}</option>
             </select>
           </label>
         </div>
       </div>
       <div className="rf-sum g">
-        <p className="cap" aria-live="polite">
-          {shown.length} of {cards.length} residence{cards.length === 1 ? '' : 's'}
-        </p>
+        <p className="cap" aria-live="polite">{t(cards.length === 1 ? '{shown} of {n} residence' : '{shown} of {n} residences', { shown: shown.length, n: cards.length })}</p>
         {!blank && (
-          <button type="button" className="rf-clear" onClick={() => setF(BLANK)}>
-            Clear filters
-          </button>
+          <button type="button" className="rf-clear" onClick={() => setF(BLANK)}>{t('Clear filters')}</button>
         )}
       </div>
 
@@ -351,14 +358,15 @@ export function ResidenceGrid({
             it.t === 'c' ? (
               <li
                 className="rc"
+                data-ground={HOME_THINGS[it.c.code]?.ground}
                 key={it.c.id}
                 style={{ ['--i' as string]: n }}
                 data-st={it.c.status}
               >
-                <a href={`/residences/${it.c.id}/`} className="rc-a">
+                <a href={u(`/residences/${it.c.id}/`)} className="rc-a">
                   <span className="rc-top">
                     <span className="rc-no">
-                      <small>No.</small>
+                      <small>{t('No.')}</small>
                       {it.c.code}
                     </span>
                     <span className="rc-st">
@@ -368,52 +376,33 @@ export function ResidenceGrid({
                     </span>
                   </span>
                   <span className="rc-plan" aria-hidden="true">
-                    <span className="rc-arch">
+                    <FrontDoor door={it.c.door} className="rc-arch rc-door">
                       {/* eslint-disable-next-line @next/next/no-img-element */}
-                      {it.c.plan ? (
-                        <img
-                          className="rc-pl"
-                          src={it.c.plan}
-                          alt=""
-                          loading="lazy"
-                          decoding="async"
-                        />
-                      ) : null}
-                      {/* eslint-disable-next-line @next/next/no-img-element */}
+                      {it.c.plan ? <img className="rc-pl" src={it.c.plan} alt="" loading="lazy" decoding="async" /> : null}
                       {it.c.mood ? (
-                        <img
-                          className="rc-mood"
-                          src={it.c.mood}
-                          srcSet={srcSet(it.c.mood)}
-                          sizes="(max-width: 700px) 92vw, 30vw"
-                          alt=""
-                          loading="lazy"
-                          decoding="async"
-                        />
+                        // eslint-disable-next-line @next/next/no-img-element
+                        <img className="rc-mood" src={it.c.mood} srcSet={srcSet(it.c.mood)} sizes="(max-width: 700px) 92vw, 30vw" alt="" loading="lazy" decoding="async" />
                       ) : null}
-                    </span>
+                    </FrontDoor>
+                    <HomeThing code={it.c.code} cls="rc-th" sizes="(max-width: 700px) 60vw, 20vw" />
                   </span>
                   <span className="rc-meta">
-                    <b>
-                      {it.c.beds} bed / {it.c.area} m²
-                    </b>
+                    <b>{bedsArea(it.c.beds, it.c.area)}</b>
                     <span>
                       <Icon name="floor" />
-                      {it.c.floorName} floor
-                    </span>
+                      {it.c.floorName}</span>
                   </span>
                   <span className="rc-foot">
                     <span>
-                      {it.c.projectName}, {it.c.layoutName}
-                      {it.c.balcony ? ` · ${it.c.balcony} m² balconies` : ''}
+                      {it.c.projectName}{RTL ? '،' : ','} {it.c.layoutName}
+                      {it.c.balcony ? ` · ${t('{area} m² balconies', { area: it.c.balcony }).replace(' m²', '\u00a0m²')}` : ''}
                     </span>
                     <span>{it.c.price}</span>
                   </span>
-                  <span className="rc-go" aria-hidden="true">
-                    View <Ar />
+                  <span className="rc-go" aria-hidden="true">{t('View')}{' '}<Ar />
                   </span>
                 </a>
-                <SaveButton id={it.c.id} label={`residence ${it.c.code}`} />
+                <SaveButton id={it.c.id} label={t('residence {code}', { code: it.c.code })} />
               </li>
             ) : (
               <li
@@ -423,7 +412,7 @@ export function ResidenceGrid({
               >
                 <a href={it.s.href}>
                   {it.s.kind === 'pic' ? (
-                    <span className="rs-pic">
+                    <span className="rs-win">
                       {/* eslint-disable-next-line @next/next/no-img-element */}
                       {it.s.image ? <img src={it.s.image} alt="" loading="lazy" /> : null}
                     </span>
@@ -431,6 +420,11 @@ export function ResidenceGrid({
                   {it.s.big ? <span className="rs-big">{it.s.big}</span> : null}
                   <span className="rs-t">{it.s.title}</span>
                   {it.s.text ? <span className="rs-x">{it.s.text}</span> : null}
+                  {it.s.kind === 'sun' ? <Knocker className="rs-kn" large /> : null}
+                  {it.s.art ? (
+                    // eslint-disable-next-line @next/next/no-img-element
+                    <img className="rs-art" src={it.s.art.src} width={it.s.art.w} height={it.s.art.h} alt="" loading="lazy" draggable={false} />
+                  ) : null}
                   <span className="rs-l">
                     <span className="lt">{it.s.link}</span> <Ar />
                   </span>
@@ -441,17 +435,20 @@ export function ResidenceGrid({
         </ul>
       ) : (
         <div className="rempty g">
+          <span className="rempty-d">
+            <FrontDoor door={{ ...HOUSE_DOOR, stand: 'half' }} leaves />
+          </span>
           <p className="rempty-t">
-            {f.saved ? 'Nothing saved yet.' : 'No residence matches these filters.'}
+            {f.saved ? t('Nothing saved yet.') : t('No home fits all of these filters.')}
           </p>
           <p className="soft">
             {f.saved
-              ? 'Tap the heart on any residence to keep it here.'
-              : 'Clear a filter, or tell us what you are looking for and we will let you know when it comes up.'}
+              ? t('Tap the heart on a home you like and it will be here when you come back.')
+              : t('Clear a filter, or tell us what you need and we will write when one comes up.')}
           </p>
           <div className="rempty-a">
             <button type="button" className="lnk" onClick={() => setF(BLANK)}>
-              <span className="lt">Show all residences</span> <Ar />
+              <span className="lt">{t('Show all homes')}</span> <Ar />
             </button>
             {contact}
           </div>
@@ -464,14 +461,26 @@ export function ResidenceGrid({
 /* ---------- plan viewer and full-screen picture viewer ---------- */
 export type Shot = { src: string; title: string; alt: string }
 
-export function PlanViewer({ shots, download }: { shots: Shot[]; download?: string | null }) {
+export function PlanViewer({
+  shots,
+  download,
+  rooms,
+  walk,
+}: {
+  shots: Shot[]
+  download?: string | null
+  rooms?: [string, number][]
+  walk?: Walk
+}) {
   const [i, setI] = useState(0)
   const [open, setOpen] = useState(false)
   const s = shots[i]
+  // the first drawing is this home alone: there the rooms are numbered and can be walked through
+  const inside = !i && walk && rooms
   return (
     <div className="pv">
       <div className="pv-tabs">
-        <div className="pv-tl" role="tablist" aria-label="Plan">
+        <div className="pv-tl" role="tablist" aria-label={t('Plan')}>
           {shots.map((x, k) => (
             <button
               type="button"
@@ -485,35 +494,38 @@ export function PlanViewer({ shots, download }: { shots: Shot[]; download?: stri
           ))}
         </div>
         {download ? (
-          <a className="pv-dl" href={download} download>
-            Download plan
-          </a>
+          <a className="pv-dl" href={download} download>{t('Download the plan')}</a>
         ) : null}
       </div>
-      <button
-        type="button"
-        className="pv-fig"
-        onClick={() => setOpen(true)}
-        aria-label={`Open ${s.title.toLowerCase()} full screen`}
-        data-cur="Zoom"
-      >
-        {shots.map((x, k) => (
-          // eslint-disable-next-line @next/next/no-img-element
-          <img
-            key={x.src}
-            src={x.src}
-            alt={x.alt}
-            className={k === i ? 'on' : ''}
-            decoding="async"
-          />
-        ))}
-        <span className="pv-z" aria-hidden="true">
-          <svg viewBox="0 0 24 24">
-            <circle cx="10.5" cy="10.5" r="6.5" />
-            <path d="M15.5 15.5 21 21M10.5 7.5v6M7.5 10.5h6" />
-          </svg>
-        </span>
-      </button>
+      <div className={`pv-fig${walk ? ' pv-fig--walk' : ''}`}>
+        <div className="pv-stage">
+          <button
+            type="button"
+            className="pv-open"
+            onClick={() => setOpen(true)}
+            aria-label={t('Open {title} full screen', { title: s.title.toLowerCase() })}
+            data-cur={t('Zoom')}
+          >
+            {shots.map((x, k) => (
+              // eslint-disable-next-line @next/next/no-img-element
+              <img
+                key={x.src}
+                src={x.src}
+                alt={x.alt}
+                className={k === i ? 'on' : ''}
+                decoding="async"
+              />
+            ))}
+            <span className="pv-z" aria-hidden="true">
+              <svg viewBox="0 0 24 24">
+                <circle cx="10.5" cy="10.5" r="6.5" />
+                <path d="M15.5 15.5 21 21M10.5 7.5v6M7.5 10.5h6" />
+              </svg>
+            </span>
+          </button>
+        </div>
+        {inside ? <RoomWalk rooms={rooms} walk={walk} /> : null}
+      </div>
       {open ? <Viewer shots={shots} start={i} onClose={() => setOpen(false)} /> : null}
     </div>
   )
@@ -554,8 +566,8 @@ export function Viewer({
     box.current?.querySelector<HTMLElement>('.lb-x')?.focus()
     const key = (e: KeyboardEvent) => {
       if (e.key === 'Escape') onClose()
-      if (e.key === 'ArrowRight') go(1)
-      if (e.key === 'ArrowLeft') go(-1)
+      if (e.key === 'ArrowRight') go(DIR)
+      if (e.key === 'ArrowLeft') go(-DIR)
       if (e.key === 'Tab' && box.current) {
         const f = [...box.current.querySelectorAll<HTMLElement>('button')]
         if (!f.length) return
@@ -587,7 +599,7 @@ export function Viewer({
       className="lb"
       role="dialog"
       aria-modal="true"
-      aria-label={`${s.title}, picture ${i + 1} of ${n}`}
+      aria-label={t('{title}, picture {i} of {n}', { title: s.title, i: i + 1, n })}
       ref={box}
     >
       <div className="lb-top">
@@ -595,7 +607,7 @@ export function Viewer({
           {String(i + 1).padStart(2, '0')} <i>/</i> {String(n).padStart(2, '0')}
         </span>
         <span className="lb-t">{s.title}</span>
-        <button type="button" className="lb-x" onClick={onClose} aria-label="Close">
+        <button type="button" className="lb-x" onClick={onClose} aria-label={t('Close')}>
           <svg viewBox="0 0 24 24" aria-hidden="true">
             <path d="M5 5l14 14M19 5 5 19" />
           </svg>
@@ -623,7 +635,7 @@ export function Viewer({
           drag.current = null
           if (!d) return
           if (!d.moved) zoomAt(e.clientX, e.clientY)
-          else if (z === 1 && Math.abs(e.clientX - d.x) > 60) go(e.clientX < d.x ? 1 : -1)
+          else if (z === 1 && Math.abs(e.clientX - d.x) > 60) go(e.clientX < d.x ? DIR : -DIR)
         }}
       >
         {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -637,17 +649,23 @@ export function Viewer({
       </div>
       <div className="lb-foot">
         {n > 1 ? (
-          <button type="button" onClick={() => go(-1)} aria-label="Previous picture">
+          <button type="button" onClick={() => go(-1)} aria-label={t('Previous picture')}>
             <Icon name="arrow" className="flip" />
           </button>
         ) : (
           <span />
         )}
         <span className="cap">
-          {z > 1 ? `Drag to look around, ${press} to zoom out` : `${press === 'tap' ? 'Tap' : 'Click'} the picture to zoom in`}
+          {z > 1
+            ? press === 'tap'
+              ? t('Drag to look around, tap to zoom out')
+              : t('Drag to look around, click to zoom out')
+            : press === 'tap'
+              ? t('Tap the picture to zoom in')
+              : t('Click the picture to zoom in')}
         </span>
         {n > 1 ? (
-          <button type="button" onClick={() => go(1)} aria-label="Next picture">
+          <button type="button" onClick={() => go(1)} aria-label={t('Next picture')}>
             <Icon name="arrow" />
           </button>
         ) : (

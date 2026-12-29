@@ -1,0 +1,409 @@
+/* The 3D tour (components/Tour.tsx, src/tour): the page around it, then the layer over the pictures. White, ink and sun orange,
+   the site's own letters, the door with a true half-circle top, one line that ends in a dot.
+   A tour is a view of a real place: left stays left in Arabic too, so rtlcss leaves this file alone. What follows the direction of
+   reading (paddings of a button, the cross of a note) is written with inline-start and inline-end. */
+/*rtl:begin:ignore*/
+
+/* ---------- the page: the tour covers it, and what it covers is out of the way of the keyboard ---------- */
+.tour3d{display:none}
+.js .tour3d{display:block;position:fixed;inset:0;z-index:42;background:#fbf6f0}
+.js .tour3d-text,.js body:has(.tour3d) :is(#hdr,.skip,.rail,.hov,.cur,#enquire,footer,body>aside){display:none}
+.js:has(.tour3d){overflow:hidden;scrollbar-gutter:auto}
+/* the site's short messages stand under the top bar here: the foot belongs to the plate with the room's name */
+body:has(.tour3d) .toasts{top:calc(88px + env(safe-area-inset-top,0px));bottom:auto!important;align-content:start}
+.tour3d-list ul{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:28px 20px;margin:0 0 28px;padding:0;list-style:none}
+.tour3d-list li{display:flex;flex-wrap:wrap;gap:0 10px}
+.tour3d-list img{display:block;width:100%;height:auto;margin-bottom:10px}
+.tour3d-list b{font-weight:400}
+
+/* ---------- the layer ---------- */
+.cs{--ink:#1f1a17;--soft:#6f6a64;--hair:#e4e0da;--stone:#ece7e0;--shell:#fbf6f0;--sun:#ef7f3e;
+  --frame:#5f8f4e;--win:#f4c552;--line:#29452f;
+  --e:cubic-bezier(.25,1,.5,1);--w:cubic-bezier(.76,0,.24,1);
+  position:fixed;inset:0;overflow:hidden;background:var(--shell);color:var(--ink);
+  font:300 16px/1.45 var(--f-sans),system-ui,sans-serif;-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent}
+.cs *,.cs ::before,.cs ::after{box-sizing:border-box}
+.cs :where(button,a){font:inherit;color:inherit;border:0;border-radius:0;background:none;padding:0;margin:0;cursor:pointer;user-select:none;-webkit-user-select:none}
+.cs :focus-visible{outline:2px solid var(--sun);outline-offset:3px}
+.cs :where(p,h1,h2,ol){max-width:none;margin:0;padding:0;list-style:none;text-wrap:auto}
+
+/* ---------- the picture: a sphere drawn by WebGL, or the same picture flat ---------- */
+.cs-stage{position:absolute;inset:0;overflow:hidden}
+.cs-stage canvas{position:absolute;inset:0;display:block;width:100%;height:100%;touch-action:none;cursor:grab;outline-offset:-4px!important}
+.cs-stage canvas:active{cursor:grabbing}
+.cs-stage .cs-flat{pointer-events:none}
+.cs [hidden]{display:none!important}
+
+/* small labels in wide capitals, parted by the orange dot */
+.cs-lab{font:500 10.5px/1.2 var(--f-sans),sans-serif;letter-spacing:.3em;text-transform:uppercase;white-space:nowrap}
+.cs-lab i{display:inline-block;width:5px;height:5px;border-radius:50%;background:var(--sun);margin:0;margin-inline:.65em .95em;vertical-align:.1em}
+/* a label too long for its line breaks before its last part, and the dot at the break is left out (the script sets cs-two) */
+.cs-lab.cs-two{white-space:normal;line-height:1.55}
+.cs-lab.cs-two>span:last-child{display:block}
+.cs-lab.cs-two>i:last-of-type{display:none}
+/* headlines in Bodoni with one phrase in italics; numbers in Bodoni */
+.cs-h{font:400 31px/1.06 var(--f-serif),serif;letter-spacing:-.005em}
+.cs-h em{font-style:italic}
+.cs-soft{color:var(--soft)}
+
+/* ---------- top: the seal on its disc, and pill buttons like the website's Menu ---------- */
+.cs-top{position:absolute;left:0;right:0;top:0;z-index:4;display:flex;justify-content:space-between;align-items:flex-start;
+  padding:calc(14px + env(safe-area-inset-top,0px)) 16px 14px;pointer-events:none;transition:opacity .5s var(--e)}
+.cs-top>*{pointer-events:auto}
+.cs-seal{display:grid;place-items:center;width:58px;height:58px;border-radius:50%;background:#fff;box-shadow:0 0 0 1px var(--hair)}
+.cs-seal svg{width:40px;height:40px;fill:none;stroke:var(--sun);stroke-width:1.1;stroke-linecap:round}
+.cs-seal svg *{vector-effect:non-scaling-stroke}
+.cs-pills{display:flex;gap:8px}
+.cs .cs-pill{display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:0 17px;border-radius:999px;background:#fff;
+  box-shadow:0 0 0 1px var(--hair);font:400 15px/1 var(--f-sans),sans-serif;transition:scale .3s var(--e),box-shadow .4s var(--e)}
+@media(hover:hover){.cs-pill:hover{box-shadow:0 0 0 1px var(--ink)}}
+.cs-pill:active{scale:.96}
+.cs-pill svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.3;stroke-linecap:round;stroke-linejoin:round}
+.cs-pill.cs-ico{width:44px;padding:0;justify-content:center}
+
+/* ---------- the plate at the foot: where you are, and the row of doors ---------- */
+.cs-dock{position:absolute;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom,0px));z-index:4;background:#fff;
+  padding:15px 16px 11px;box-shadow:0 0 0 1px var(--hair),0 24px 48px -28px rgba(40,22,10,.45);transition:transform .7s var(--e),opacity .4s var(--e)}
+.cs.looking .cs-dock{transform:translateY(var(--tuck,0px))}
+/* while the plate is tucked, its first line reads the small print, which must never leave the view */
+.cs-head{display:grid;height:12.6px}
+.cs-head>*{grid-area:1/1;min-width:0}
+.cs-where,.cs-fine2{transition:opacity .4s var(--e)}
+.cs-fine2{font-size:9.5px;line-height:12.6px;letter-spacing:.18em;color:var(--soft);opacity:0}
+.cs-fine2.cs-two{line-height:15px;margin-top:-6px}
+.cs.looking .cs-where{opacity:0}.cs.looking .cs-fine2{opacity:1}
+.cs.looking .cs-top{opacity:0;pointer-events:none}
+.cs-now{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;margin-top:9px}
+.cs-call{flex:none;display:flex;gap:1px;padding:3px;border-radius:999px;box-shadow:0 0 0 1px var(--hair)}
+.cs .cs-call button{display:grid;place-items:center;width:38px;height:38px;border-radius:50%;transition:background-color .4s ease,scale .2s ease}
+@media(hover:hover){.cs-call button:hover{background:var(--shell)}}
+.cs-call button:active{scale:.88}
+.cs-call svg{width:8px;height:9px;fill:var(--ink)}
+.cs-doors{--dmax:44px;--dmin:33px;--dgap:10px;position:relative;display:grid;grid-auto-flow:column;
+  grid-auto-columns:var(--dw,clamp(35px,calc((100% - (var(--n,7) - 1)*10px)/var(--n,7)),44px));justify-content:space-between;gap:var(--dg,var(--dgap));
+  margin:15px -6px 0;padding:4px 6px 2px;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none;scroll-snap-type:x proximity}
+/* more rooms than fit: the row scrolls, and the last door in view is cut in half by the edge of the plate, so it reads as "more" */
+.cs-doors.cs-more{justify-content:start;margin-inline-end:-16px;padding-inline-end:16px}
+.cs-doors::-webkit-scrollbar{display:none}
+.cs-doors li{scroll-snap-align:center}
+.cs-doors.cs-more{display:flex}
+.cs-doors.cs-more li{flex:none;width:var(--dw)}
+/* the building's views after the rooms of the home: the dot of the small labels parts them, at half the height of the doors */
+.cs-doors .cs-next{position:relative;margin-inline-start:17px}
+.cs-next::before{content:"";position:absolute;inset-inline-start:calc(var(--dg,var(--dgap))/-2 - 11px);top:calc(var(--dw,44px)*.69);width:5px;height:5px;border-radius:50%;background:var(--sun)}
+.cs .cs-doors button{position:relative;display:grid;justify-items:center;width:100%;transition:translate .5s var(--e)}
+.cs-doors button::before{content:"";position:absolute;inset:-4px -5px}
+/* a room's window: ONE line with a dot at each foot, the picture inside it with a small gap */
+.cs-win{position:relative;display:block;width:100%;aspect-ratio:48/66}
+.cs-win svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;fill:none;stroke:#d3c9bb;stroke-width:1.2;transition:stroke .5s var(--e)}
+.cs-win svg *{vector-effect:non-scaling-stroke}
+.cs-win circle{fill:#d3c9bb;stroke:none;transition:fill .5s var(--e)}
+.cs-win img,.cs-win>i{position:absolute;left:8.75%;top:6.4%;width:82.5%;height:89.05%;border-radius:999px 999px 0 0;object-fit:cover;background:var(--stone);transition:filter .5s var(--e)}
+/* no picture yet: the door is shut, with its knob */
+.cs-win>i::after{content:"";position:absolute;inset-inline-end:16%;top:58%;width:3px;height:3px;border-radius:50%;background:#b5a896}
+.cs-doors b{font:400 15px/1 var(--f-serif),serif;color:var(--ink)}
+.cs-dn{display:none}
+@media(hover:hover){.cs-doors button:hover{translate:0 -2px}.cs-doors button:hover svg{stroke:var(--ink)}.cs-doors button:hover circle{fill:var(--ink)}}
+.cs-doors [aria-current] svg,.cs-doors [aria-current]:hover svg{stroke:var(--sun)}
+.cs-doors [aria-current] circle,.cs-doors [aria-current]:hover circle{fill:var(--sun)}
+/* keyboard: the door's line thickens and its number takes a plate */
+.cs .cs-doors button:focus-visible{outline:none}
+.cs-doors button:focus-visible svg{stroke-width:2.6}
+.cs-doors b{padding:2px 7px 3px;border-radius:999px;margin-top:5px}
+.cs-doors button:focus-visible b{box-shadow:0 0 0 1.2px var(--ink)}
+.cs-fine{margin-top:13px;font-size:9.5px;letter-spacing:.18em;color:var(--soft);text-align:center}
+
+/* ---------- walking points: a small door button, standing on its line and dot ---------- */
+.cs-spots{position:absolute;inset:0;z-index:2;pointer-events:none;overflow:hidden;transition:opacity .4s var(--e)}
+.cs .cs-walk{position:absolute;left:0;top:0;display:inline-flex;align-items:stretch;gap:9px;height:36px;padding:0;padding-inline:12px 5px;background:#fff;
+  font:400 13.5px/36px var(--f-sans),sans-serif;white-space:nowrap;pointer-events:auto;translate:-50% calc(-100% - 20px);
+  box-shadow:0 12px 26px -12px rgba(40,22,10,.6);transition:scale .3s var(--e)}
+.cs-walk::before{content:"";position:absolute;left:50%;top:100%;width:1px;height:20px;background:#fff}
+.cs-walk::after{content:"";position:absolute;left:50%;top:calc(100% + 20px);width:7px;height:7px;border-radius:50%;background:#fff;translate:-50% -50%;box-shadow:0 0 0 1px rgba(31,26,23,.18)}
+.cs-walk:active{scale:.96}
+.cs-d{position:relative;align-self:flex-end;flex:none;width:21px;height:27px;border-radius:10.5px 10.5px 0 0;background:var(--sun);overflow:hidden;isolation:isolate}
+.cs-d::before{content:"";position:absolute;left:50%;bottom:0;width:170%;aspect-ratio:1;border-radius:50%;background:var(--ink);transform:translate(-50%,calc(100% + 2px));transition:transform .7s var(--w);z-index:-1}
+.cs-d::after{content:"";position:absolute;inset-inline-end:4px;top:55%;width:3px;height:3px;border-radius:50%;background:var(--ink);transition:background-color .4s var(--e)}
+.cs-walk:hover .cs-d::before,.cs-walk:focus-visible .cs-d::before{transform:translate(-50%,24%)}
+.cs-walk:hover .cs-d::after,.cs-walk:focus-visible .cs-d::after{background:var(--sun)}
+
+/* ---------- things to know: the orange dot, and its note, joined by one line ---------- */
+.cs-tie{position:absolute;inset:0;z-index:2;width:100%;height:100%;pointer-events:none;overflow:visible;opacity:0;transition:opacity .25s var(--e)}
+.cs-tie.on{opacity:1;transition:opacity .5s .3s var(--e)}
+.cs-tie path{fill:none;stroke:#fff;stroke-width:1;filter:drop-shadow(0 0 1.5px rgba(31,26,23,.45))}
+.cs .cs-info{position:absolute;left:0;top:0;display:grid;place-items:center;width:44px;height:44px;border-radius:50%;pointer-events:auto;translate:-50% -50%}
+.cs-info i{position:relative;width:13px;height:13px;border-radius:50%;background:var(--sun);box-shadow:0 0 0 3px #fff;transition:scale .4s var(--e)}
+.cs-info i::after{content:"";position:absolute;inset:-9px;border-radius:50%;border:1px solid #fff;opacity:0;animation:cs-pulse 3.6s var(--e) infinite}
+.cs-info:hover i{scale:1.2}
+.cs-info[aria-expanded=true] i{background:var(--ink)}
+@keyframes cs-pulse{0%{opacity:.9;transform:scale(.5)}70%,100%{opacity:0;transform:scale(1.25)}}
+.cs-note{position:absolute;z-index:5;left:10px;right:10px;bottom:calc(var(--dockh,170px) + 20px);background:#fff;padding:16px 0 17px;padding-inline:18px 52px;
+  box-shadow:0 0 0 1px var(--hair),0 24px 48px -24px rgba(40,22,10,.5);animation:cs-up .55s var(--e) both}
+.cs-note b{display:block;margin-top:9px;font:400 21px/1.15 var(--f-serif),serif}
+.cs-note>span{display:block;margin-top:5px;font-size:15px;line-height:1.4;color:#4c4540}
+.cs .cs-x{position:absolute;inset-inline-end:4px;top:4px;display:grid;place-items:center;width:44px;height:44px}
+.cs-x svg{width:13px;height:13px;stroke:var(--ink);stroke-width:1.2;transition:transform .8s var(--e)}
+.cs-x:hover svg{transform:rotate(90deg)}
+@keyframes cs-up{from{opacity:0;transform:translateY(14px)}}
+/* once, after the first door opens: the view can be dragged */
+.cs-drag{position:absolute;z-index:3;left:50%;bottom:calc(var(--dockh,200px) + 30px + env(safe-area-inset-bottom,0px));translate:-50% 0;display:inline-flex;align-items:center;gap:11px;
+  height:38px;padding:0 18px 0 15px;border-radius:999px;background:#fff;box-shadow:0 0 0 1px var(--hair),0 14px 28px -14px rgba(40,22,10,.5);
+  font:400 14px/1 var(--f-sans),sans-serif;white-space:nowrap;pointer-events:none;animation:cs-up .6s .5s var(--e) both;transition:opacity .4s var(--e)}
+.cs-drag.off,.cs-drag.shy,.cs.behind>.cs-drag,.cs.looking>.cs-drag{opacity:0}
+.cs-drag.up{bottom:auto;top:calc(88px + env(safe-area-inset-top,0px))}
+.cs-drag svg{flex:none;width:30px;height:8px;overflow:visible;fill:var(--ink);stroke:var(--ink);stroke-width:1}
+.cs-drag .m{fill:var(--sun);stroke:#fff;stroke-width:1.3;animation:cs-slide 1.5s var(--w) infinite alternate}
+@keyframes cs-slide{from{transform:translateX(-9px)}to{transform:translateX(9px)}}
+
+/* ---------- the plan: where you stand, and which way you look (a quarter turn) ---------- */
+.cs-plan{position:absolute;z-index:6;left:0;right:0;bottom:0;max-height:88%;overflow:auto;background:#fff;padding:22px 20px calc(22px + env(safe-area-inset-bottom,0px));
+  box-shadow:0 -30px 60px -30px rgba(40,22,10,.45);animation:cs-sheet .7s var(--e) both}
+@keyframes cs-sheet{from{transform:translateY(100%)}}
+.cs-plan>.cs-lab{padding-inline-end:34px}
+.cs-plan .cs-h{margin-top:6px;font-size:44px}
+.cs .cs-plan .cs-ab{display:flex;margin-top:18px}
+.cs-plan .cs-h small{font:500 12px/1 var(--f-sans),sans-serif;letter-spacing:.3em;vertical-align:1.55em;margin-inline-end:.5em}
+.cs-plan .cs-h+p{margin-top:4px;font-size:15px}
+/* --r: how wide this plan is for its height, --r0: the home's own */
+.cs-map{--h:min(calc(var(--csh,100vh)*.58),620px);--w:100%;position:relative;width:min(calc(var(--h)*var(--r)),var(--w));aspect-ratio:var(--r);margin:14px auto 0}
+.cs-map img{display:block;width:100%;height:100%}
+.cs-plan:has(.cs-floors) .cs-map{--h:min(calc(var(--csh,100vh)*.5),620px)}
+/* the floors of the building, under the drawing, so that they stay where they are when the plan changes */
+.cs-credit{margin:14px auto 0;max-width:300px;font-size:11px;line-height:1.4;text-align:center;color:var(--soft);text-wrap:balance}
+.cs-floors{display:flex;width:fit-content;max-width:100%;margin:18px auto 0;padding:3px;border-radius:999px;box-shadow:0 0 0 1px var(--hair)}
+.cs .cs-floors button{min-height:38px;padding:0 15px;border-radius:999px;font:400 14px/1.1 var(--f-sans),sans-serif;transition:background-color .4s var(--e),color .4s var(--e)}
+@media(hover:hover){.cs-floors button:hover{background:var(--shell)}}
+.cs .cs-floors [aria-pressed=true]{background:var(--ink);color:#fff}
+.cs-cone{position:absolute;width:92px;height:92px;margin:-46px 0 0 -46px;pointer-events:none;fill:var(--sun);opacity:.34}
+.cs .cs-pt{position:absolute;display:grid;place-items:center;width:25px;height:25px;border-radius:50%;background:#fff;box-shadow:0 0 0 1px var(--ink);
+  font:400 14px/1 var(--f-serif),serif;translate:-50% -50%;transition:background-color .4s var(--e),scale .3s var(--e)}
+.cs-pt::before{content:"";position:absolute;inset:-9px}
+.cs-pt:hover{scale:1.12}
+.cs-pt[aria-current]{background:var(--sun);box-shadow:0 0 0 1px var(--sun),0 0 0 4px #fff}
+.cs-veil{position:absolute;inset:0;z-index:5;background:rgba(251,246,240,.74);animation:cs-fade .5s both}
+@keyframes cs-fade{from{opacity:0}}
+@keyframes cs-gin{from{opacity:0;translate:-50% -47%}}
+
+/* ---------- the parking under the building: choose a home, see its space, the way in and the way out ---------- */
+.cs-gveil{z-index:6}
+.cs-gsheet{position:absolute;z-index:7;left:0;right:0;bottom:0;max-height:94%;overflow:auto;overscroll-behavior:contain;background:#fff;
+  padding:22px 20px calc(20px + env(safe-area-inset-bottom,0px));box-shadow:0 -30px 60px -30px rgba(40,22,10,.45);animation:cs-sheet .7s var(--e) both}
+.cs-gsheet:focus{outline:0}
+.cs-ghead>.cs-lab{padding-inline-end:34px}
+.cs-gsheet .cs-h{margin-top:6px;font-size:44px}
+.cs-gsheet .cs-h small{font:500 12px/1 var(--f-sans),sans-serif;letter-spacing:.3em;text-transform:uppercase;vertical-align:1.55em;margin-inline-end:.6em}
+.cs-gfact{margin-top:4px!important;font-size:15px}
+/* coming in or going out: two words, the chosen one in an ink ring, as the chosen home below */
+.cs-way{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.cs .cs-way button{min-height:40px;padding:0 16px;border-radius:999px;font:400 14px/1 var(--f-sans),sans-serif;color:var(--soft);box-shadow:0 0 0 1px var(--hair);transition:box-shadow .4s var(--e),color .4s var(--e)}
+.cs .cs-way [aria-pressed=true]{color:var(--ink);box-shadow:0 0 0 1.2px var(--ink)}
+@media(hover:hover){.cs .cs-way button:hover{color:var(--ink)}}
+.cs-gdraw{margin:14px -8px 0}
+.cs-gr{display:block;direction:ltr;width:auto;max-width:100%;height:auto;max-height:calc(var(--csh,100vh)*.6);margin:0 auto;overflow:hidden}
+.g-out{fill:var(--shell)}
+.g-pave{fill:#fff;stroke:var(--hair);stroke-width:.8}
+.g-plot{fill:#fff}
+.g-above{fill:none;stroke:#cdbfae;stroke-width:.8;stroke-dasharray:2.6 2.2}
+.g-svc{fill:var(--stone);stroke:var(--ink);stroke-width:.9;stroke-linejoin:round}
+.g-binbay{fill:none;stroke:var(--ink);stroke-width:1.1;stroke-linejoin:round}
+.g-bin{fill:#fff;stroke:#8c8176;stroke-width:.7}
+/* the turning circles: the band a car needs, its two edges, the dashed cars of the architect's plan */
+.g-sweep{fill:var(--ink);fill-opacity:.045;animation:cs-fade .6s var(--e) both}
+.g-turn{fill:none;stroke:var(--ink);stroke-width:.75;stroke-opacity:.62;animation:cs-fade .6s var(--e) both}
+.g-turn.ours{stroke-dasharray:3.2 2.4}
+.g-pose{fill:none;stroke:var(--ink);stroke-width:.65;stroke-opacity:.5;stroke-dasharray:1.9 1.6;stroke-linejoin:round;animation:cs-fade .6s .15s var(--e) both}
+.g-r{font:500 calc(var(--gt,7.2px)*.92)/1 var(--f-sans),sans-serif;letter-spacing:.06em;fill:var(--ink);text-anchor:middle;dominant-baseline:central;paint-order:stroke;stroke:#fff;stroke-width:2.6px;stroke-linejoin:round}
+.g-bay{fill:#fff;stroke:#cdbfae;stroke-width:.9}
+.g-bay.on{fill:var(--hw);stroke:var(--hf);stroke-width:1.7;animation:cs-fade .7s var(--e) both}
+.g-col,.g-core,.g-end{fill:var(--ink)}
+.g-low{fill:none;stroke:#b5a896;stroke-width:1.1}
+.g-wall{fill:none;stroke:var(--ink);stroke-width:1.5;stroke-linejoin:round}
+.g-t{font:500 var(--gt,7.2px)/1 var(--f-sans),sans-serif;letter-spacing:.14em;text-transform:uppercase;fill:var(--soft);text-anchor:middle}
+.g-n{font:400 var(--gn,11.6px)/1 var(--f-serif),serif;fill:var(--soft);text-anchor:middle}
+.g-n.on{fill:var(--ink)}
+.g-plate{fill:#fff;stroke:var(--ink);stroke-width:.9}
+.g-drive{fill:none;stroke:var(--ink);stroke-width:2.7;stroke-dasharray:.1 6.6;stroke-linecap:round;animation:cs-march 1.15s linear infinite}
+@keyframes cs-march{to{stroke-dashoffset:-6.7}}
+.g-leave{fill:none;stroke:var(--ink);stroke-width:1.7;stroke-dasharray:4.6 4.4;stroke-linecap:round;animation:cs-leave 1.15s linear infinite}
+.g-back{fill:none;stroke:var(--ink);stroke-width:1.7;stroke-opacity:.5;stroke-dasharray:4.6 4.4;stroke-linecap:round}
+@keyframes cs-leave{to{stroke-dashoffset:-9}}
+.g-arrow{fill:var(--ink);stroke:var(--ink);stroke-width:.8;stroke-linejoin:round}
+.g-car{fill:var(--hi,var(--ink));animation:cs-fade .5s .2s var(--e) both}
+/* the row of front doors: one for each home, in its own colours */
+.cs-gpick{margin-top:16px}
+.cs .cs-homes{display:grid;grid-template-columns:repeat(8,1fr);margin-top:10px}
+.cs .cs-homes button{display:grid;justify-items:center;gap:7px;width:100%;padding:4px 0 2px;transition:translate .5s var(--e)}
+.cs-homes svg{display:block;width:24px;height:36px}
+.cs-homes b{font:400 13px/1 var(--f-serif),serif;letter-spacing:.02em;color:var(--ink);padding:3px 6px 4px;border-radius:999px;box-shadow:0 0 0 1.2px transparent;transition:box-shadow .4s var(--e)}
+@media(hover:hover){.cs-homes button:hover{translate:0 -2px}}
+.cs-homes [aria-pressed=true]{translate:0 -3px}
+.cs-homes [aria-pressed=true] b{box-shadow:0 0 0 1.2px var(--ink)}
+.cs-key{display:flex;flex-wrap:wrap;gap:7px 20px;margin:16px 0 0;padding:0;list-style:none;font-size:13.5px;line-height:1.3;color:#4c4540}
+.cs-key li{display:flex;align-items:center;gap:9px}
+.cs-key i{flex:none;display:block;width:27px;height:8px}
+.k-drive{background:radial-gradient(circle,var(--ink) 1.7px,transparent 2px) 0 50%/9px 8px repeat-x}
+.k-leave{background:linear-gradient(90deg,var(--ink) 0 8px,transparent 8px 13px,var(--ink) 13px 21px,transparent 21px) 0 50%/27px 2px no-repeat}
+.cs-key .k-turn{width:15px;height:15px;margin:0 6px;border:solid var(--ink);border-width:1.1px 1.1px 0 0;border-radius:0 15px 0 0;opacity:.75}
+/* the key names only the line that is showing */
+.cs-gsheet[data-show=in] .k-out,.cs-gsheet[data-show=out] .k-in{display:none}
+.cs-gfine{margin-top:12px!important;font-size:13px;line-height:1.4;color:var(--soft)}
+
+/* ---------- the wall with a door in it: arriving, and walking from room to room ---------- */
+/* while the wall is up the controls leave, so only the room shows through the door */
+.cs-plan{transition:opacity .4s var(--e)}
+.cs.behind>.cs-top,.cs.behind>.cs-dock,.cs.behind>.cs-spots,.cs.behind>.cs-tie,.cs.behind>.cs-plan,.cs.behind>.cs-veil{opacity:0}
+.cs-wall{position:absolute;inset:0;z-index:8;pointer-events:none}
+.cs-wall.on{pointer-events:auto}
+.cs-wall svg{position:absolute;inset:0;width:100%;height:100%}
+.cs-wall .wl{fill:#fff}
+.cs-wall .hl{fill:none;stroke:var(--sun);stroke-width:1}
+.cs-wall .hk{fill:var(--sun)}
+.cs-wall .hl,.cs-wall .hk,.cs-say,.cs-plate,.cs-thing{opacity:0;transition:opacity .35s var(--e)}
+.cs-wall.held .hl,.cs-wall.held .hk,.cs-wall.held .cs-say,.cs-wall.held .cs-plate,.cs-wall.held .cs-thing{opacity:1;transition-duration:.6s}
+.cs-wall.quick.held .hl,.cs-wall.quick.held .hk,.cs-wall.quick.held .cs-say{transition-duration:.2s}
+.cs-say{position:absolute;left:0;right:0;text-align:center;padding:0 24px}
+.cs-say .cs-h{margin-top:12px;font-size:40px}
+.cs-say p+p{margin-top:10px}
+.cs-about{max-width:30ch;margin-left:auto!important;margin-right:auto!important;font-size:16px;line-height:1.4}
+/* a wide, short view: the words stand beside the door */
+.cs-wall.side .cs-say{right:auto;text-align:start;padding:0}
+.cs-wall.side .cs-about{margin-inline-start:0!important}
+.cs-plate{position:absolute;display:grid;place-items:center;height:30px;padding:0 13px;border-radius:999px;background:#fff;box-shadow:0 0 0 1.2px var(--ink);
+  font:400 17px/1 var(--f-serif),serif;letter-spacing:.04em}
+.cs-thing{position:absolute;pointer-events:none;height:auto}
+/* the website's button: an ink bar with a door at its end; the sun rises in the door on hover */
+.cs .cs-ab{position:relative;display:inline-flex;align-items:stretch;justify-content:space-between;gap:26px;min-height:58px;margin-top:22px;padding:0;padding-inline:28px 10px;
+  background:var(--ink);color:#fff;font:400 16px/58px var(--f-sans),sans-serif;letter-spacing:.01em;transition:scale .3s var(--e)}
+.cs-ab:active{scale:.975}
+.cs-ab{text-decoration:none}
+.cs-ab .cs-d{width:36px;height:44px;border-radius:18px 18px 0 0}
+.cs .cs-ab.cs-sm{min-height:44px;margin:0;padding-inline:20px 8px;gap:18px;font-size:15px;line-height:44px}
+.cs-sm .cs-d{width:28px;height:34px;border-radius:14px 14px 0 0}
+.cs-top .cs-ab{display:none}
+.cs .cs-back{display:block;min-height:44px;margin:8px auto 0;padding:0 12px;font:400 15px/44px var(--f-sans),sans-serif;color:var(--soft);text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:1px}
+.cs-wall.side .cs-back{margin-inline-start:-12px}
+.cs-ab .cs-d::before{background:#fff}
+.cs-ab .cs-d::after{inset-inline-end:7px;width:4px;height:4px}
+.cs-ab:hover .cs-d::before,.cs-ab:focus-visible .cs-d::before{transform:translate(-50%,24%)}
+
+/* ---------- wider screens: the plate sits bottom centre, the plan stays open bottom left ---------- */
+@media(min-width:900px) and (min-height:560px){
+  .cs-top{padding:calc(26px + env(safe-area-inset-top,0px)) 32px 26px}
+  .cs-seal{width:76px;height:76px}.cs-seal svg{width:52px;height:52px}
+  .cs-dock{left:50%;right:auto;width:600px;margin-left:-300px;bottom:28px;padding:20px 28px 14px}
+  .cs-h{font-size:38px}
+  .cs-doors{--dgap:6px;display:flex;justify-content:space-between;align-items:flex-start;overflow:visible;margin:18px 0 0;padding:0 2px}
+  /* too many rooms for their names to stand side by side: a name shows under its door on hover or keyboard focus, in the same place */
+  .cs-doors.cs-tight{padding-bottom:16px}
+  .cs-doors.cs-tight .cs-dn{position:absolute;left:50%;top:100%;translate:-50% 0;color:var(--ink);opacity:0;pointer-events:none;transition:opacity .25s var(--e)}
+  .cs-doors.cs-tight button:hover .cs-dn,.cs-doors.cs-tight button:focus-visible .cs-dn{opacity:1}
+  .cs-doors.cs-more .cs-dn{display:none}
+  .cs-doors.cs-more{justify-content:flex-start;overflow-x:auto;margin:14px 0 0;margin-inline:-4px -28px;padding:4px 0 16px;padding-inline:6px 28px}
+  .cs-doors.cs-more li{flex:none}
+  .cs .cs-doors button{width:auto;min-width:44px}.cs-win{width:44px}
+  .cs-dn{display:block;margin-top:7px;font:500 9px/1 var(--f-sans),sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--soft);white-space:nowrap}
+  [aria-current]>.cs-dn{color:var(--ink)}
+  .cs-drag{bottom:calc(var(--dockh,230px) + 52px)}
+  .cs-drag.up{top:calc(128px + env(safe-area-inset-top,0px))}
+  .cs-top .cs-ab{display:inline-flex}
+  .cs .cs-plan .cs-ab{display:none}
+  .cs.looking .cs-dock{transform:none}.cs.looking .cs-top{opacity:1;pointer-events:none}
+  .cs.looking .cs-where{opacity:1}.cs.looking .cs-fine2{opacity:0}
+  .cs-plan{left:32px;right:auto;bottom:28px;width:auto;min-width:312px;max-height:none;overflow:visible;padding:18px 18px 16px;box-shadow:0 0 0 1px var(--hair),0 24px 48px -28px rgba(40,22,10,.45);animation:cs-up .6s var(--e) both}
+  .cs-plan .cs-h{font-size:34px}
+  .cs-map{--h:min(calc(var(--csh,100vh) - 282px),640px);--w:max(276px,calc(var(--h)*var(--r0)));margin-top:12px}
+  .cs-plan:has(.cs-floors) .cs-map{--h:min(calc(var(--csh,100vh) - 338px),640px)}
+  .cs-plan:has(.cs-credit) .cs-map{--h:min(calc(var(--csh,100vh) - 386px),640px)}
+  .cs-floors{margin-top:14px}.cs .cs-floors button{min-height:34px;padding:0 13px;font-size:13px}
+  .cs-veil{display:none}.cs-gveil{display:block}
+  /* the drawing on the left, everything else beside it */
+  .cs-gsheet{left:50%;right:auto;top:50%;bottom:auto;translate:-50% -50%;width:max-content;max-width:calc(100% - 64px);max-height:calc(100% - 56px);
+    display:grid;grid-template-columns:auto 330px;grid-template-rows:auto auto auto 1fr;column-gap:36px;padding:30px 34px 28px 30px;
+    box-shadow:0 0 0 1px var(--hair),0 40px 80px -40px rgba(40,22,10,.5);animation:cs-gin .6s var(--e) both}
+  .cs-gdraw{grid-column:1;grid-row:1 / span 4;margin:0;align-self:center}
+  .cs-gr{height:min(calc(var(--csh,100vh) - 132px),680px,calc((100vw - 474px)*1.086));max-height:none;max-width:none;--gt:5.7px;--gn:10.4px}
+  .cs-ghead,.cs-gpick,.cs-key,.cs-gfine{grid-column:2}
+  .cs-ghead{padding-top:8px}
+  .cs-gsheet .cs-h{font-size:54px}
+  .cs-gpick{margin-top:24px}
+  /* the doors stand as in the building: two on each floor */
+  .cs .cs-homes{direction:ltr;grid-template-columns:repeat(2,44px);gap:4px 10px;width:max-content;margin-top:12px}
+  .cs-homes li{position:relative;grid-row:calc(5 - var(--f));grid-column:var(--s)}
+  .cs-homes svg{width:26px;height:39px}
+  .cs-homes li::after{position:absolute;top:16px;font:300 13.5px/1 var(--f-sans),sans-serif;color:var(--soft);white-space:nowrap}
+  html:not([dir=rtl]) .cs-homes li:nth-child(even)::after{content:attr(data-fl);left:calc(100% + 18px)}
+  [dir=rtl] .cs-homes li:nth-child(odd)::after{content:attr(data-fl);right:calc(100% + 18px)}
+  .cs-key{align-self:start;display:grid;gap:11px;margin-top:20px}
+  .cs-gfine{align-self:end}
+  .cs-note{left:auto;right:32px;top:118px;bottom:auto;width:384px}
+  .cs-say .cs-h{font-size:54px}
+}
+@media(min-width:900px) and (min-height:800px){.cs .cs-doors button{min-width:48px}.cs-win{width:48px}}
+@media(min-width:900px) and (min-height:560px) and (max-height:779px){
+  .cs-gsheet .cs-h{font-size:44px}
+  .cs-gpick{margin-top:18px}
+  .cs .cs-homes{grid-template-columns:repeat(8,1fr);gap:0;width:auto}
+  .cs-homes li{grid-row:auto;grid-column:auto}
+  .cs .cs-homes li::after{display:none}
+  .cs-homes svg{width:22px;height:33px}
+  .cs-homes b{font-size:12.5px;padding:3px 4px 4px}
+  .cs-key{margin-top:18px;gap:8px}
+}
+/* a dozen views: a wider plate, so that every door fits in it */
+@media(min-width:900px) and (min-height:560px){
+  .cs-many .cs-dock{width:700px;margin-left:-350px}
+  .cs.cs-many .cs-doors button{min-width:44px}.cs-many .cs-win{width:44px}
+}
+@media(min-width:900px) and (max-width:1339px) and (min-height:560px){
+  .cs-dock{left:auto;right:32px;margin-left:0;width:min(600px,calc(100% - 396px))}
+}
+@media(min-width:900px) and (max-width:1429px) and (min-height:560px){
+  .cs-many .cs-dock{left:auto;right:32px;margin-left:0;width:min(700px,calc(100% - 396px))}
+}
+/* a phone held sideways: the plate keeps low in the left corner, and the plan, too tall for it, is left out */
+@media(max-height:559px){
+  .cs .cs-pill[data-a=plan]{display:none}
+}
+@media(max-height:559px) and (min-width:560px){
+  .cs-dock{right:auto;width:min(400px,calc(100% - 20px));padding:11px 14px 9px}
+  .cs-dock .cs-h{font-size:26px}
+  .cs-now{margin-top:6px}
+  .cs .cs-call button{width:34px;height:34px}
+  .cs-doors{--dmax:36px;--dgap:9px;margin-top:9px;grid-auto-columns:var(--dw,36px);justify-content:start}
+  .cs-doors.cs-more{margin-inline-end:-14px;padding-inline-end:14px}
+  .cs-doors b{margin-top:3px}
+  .cs-fine{margin-top:8px}
+}
+/* on a phone two fingers bring the picture closer, so the bar keeps to the plan, the full screen and the way out */
+@media(max-width:559px){.cs .cs-zoom,.cs-park span{display:none}.cs .cs-pill.cs-park{width:44px;padding:0;justify-content:center}}
+@media(max-width:379px){.cs-pill:not(.cs-ico){padding:0 14px;gap:8px}.cs-pills{gap:6px}}
+@media(max-width:349px){.cs-pill span{display:none}.cs-pill:not(.cs-ico){width:44px;padding:0;justify-content:center}}
+@media(prefers-reduced-motion:reduce){.cs *,.cs ::before,.cs ::after{animation-duration:.01s!important;animation-delay:0s!important;animation-iteration-count:1!important;transition-duration:.01s!important;transition-delay:0s!important}}
+
+/* a picture inside a note, with its small line */
+.cs-note img{display:block;width:100%;height:auto;margin-top:12px}
+.cs-note small{display:block;margin-top:6px;font-size:13px;color:var(--soft)}
+@media(max-width:899px),(max-height:559px){
+  .cs-note:has(img){max-height:calc(var(--csh,100vh) - var(--dockh,170px) - 40px);overflow:auto;overscroll-behavior:contain}
+  .cs-note:has(img)>span{display:grid;grid-template-columns:minmax(0,1fr) 104px;column-gap:14px}
+  .cs-note:has(img) img{grid-column:2;grid-row:1 / span 2;margin-top:2px}
+}
+
+/* ---------- Greek and Russian: longer words; Arabic: letters that join need more room above and below ---------- */
+html:is([lang=el],[lang=ru]) .cs-lab{letter-spacing:.16em}
+html:is([lang=el],[lang=ru]) :is(.cs-fine,.cs-fine2){letter-spacing:.08em}
+html[lang=ar] .cs-lab{font-size:13px;line-height:1.5}
+html[lang=ar] :is(.cs-fine,.cs-fine2){font-size:12px}
+/* on a phone the usual small print takes two lines; a room with one line keeps the plate as high */
+@media(max-width:700px) and (orientation:portrait){html:is([lang=en],[lang=ar]) .cs-fine:not(.cs-two){line-height:3.1}}
+html[lang=ar] .cs-fine2{line-height:19.5px}
+html[lang=ar] .cs-lab i{margin-inline:.8em}
+html[lang=ar] .cs-h{line-height:1.3}
+html[lang=ar] .cs-dn{font-size:11px}
+html[lang=ar] .g-t{letter-spacing:0;font-size:calc(var(--gt,7.2px)*1.2)}
+html[lang=ar] :is(.cs-gsheet,.cs-plan) .cs-h small{letter-spacing:0;font-size:15px}
+html:is([lang=el],[lang=ru]) :is(.g-t,.cs-gsheet .cs-h small){letter-spacing:.08em}
+html[lang=ar] :is(.cs-about,.cs-note>span){line-height:1.65}
+/* back and on point the way one reads */
+[dir=rtl] .cs-call svg{scale:-1 1}
+/*rtl:end:ignore*/

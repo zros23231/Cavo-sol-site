@@ -23,6 +23,7 @@ import { codeForStegaUnit, stegaTwin, stegaUnitId } from '@/lib/stega'
 
 import { StegaMark } from './StegaMark'
 import { Door, Icon } from './icons'
+import { t } from '@/lib/i18n'
 
 type StegaEvent = { type: string; payload: Record<string, unknown> }
 type StegaEmbedApi = { scan(): void; consent(granted: boolean): void; send(el: Element, type: string, payload: Record<string, unknown>): boolean }
@@ -42,7 +43,7 @@ type Props = {
   loadLabel?: string
 }
 
-export function StegaTwin({ project, unit, view, height = 640, onSelect, onViewingRequested, loadLabel = 'Explore the building in 3D' }: Props) {
+export function StegaTwin({ project, unit, view, height = 640, onSelect, onViewingRequested, loadLabel = t('Explore the building in 3D') }: Props) {
   const twin = stegaTwin(project)
   const box = useRef<HTMLDivElement>(null)
   const cb = useRef({ onSelect, onViewingRequested })
@@ -103,16 +104,14 @@ export function StegaTwin({ project, unit, view, height = 640, onSelect, onViewi
             <path d="M20 160V96l30-22 30 22v64M20 118h60M20 140h60M50 74v86" />
           </svg>
           <p className="stega-twin__t">{loadLabel}</p>
-          <p className="stega-twin__l">Turn the building, open any home and see where it sits on the map.</p>
+          <p className="stega-twin__l">{t('Turn the building, open any home and see where it sits on the map.')}</p>
           <button type="button" className="ab ab--ink" onClick={open}>
             <span className="ab-fill" aria-hidden="true" />
-            <span className="ab-t">Open the 3D view</span>
+            <span className="ab-t">{t('Open the 3D view')}</span>
             <Door name="cube" />
           </button>
           <p className="stega-twin__n">
-            <Icon name="info" />
-            The 3D view opens right here on this page. Your device connects to our partner Stega only when you press.
-          </p>
+            <Icon name="info" />{t('The 3D view opens right here on this page. Your device connects to our partner Stega only when you press.')}</p>
         </div>
       ) : (
         <div
@@ -129,7 +128,7 @@ export function StegaTwin({ project, unit, view, height = 640, onSelect, onViewi
         />
       )}
       <figcaption className="stega-twin__credit">
-        <StegaMark label="3D digital twin powered by" />
+        <StegaMark label={t('3D digital twin powered by')} />
       </figcaption>
     </figure>
   )

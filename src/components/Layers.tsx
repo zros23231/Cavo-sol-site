@@ -263,7 +263,7 @@ export function ProjectDoor({
         </h2>
         <div className="pdr-info">
           <p className="pdr-where">
-            N°{n} · {place} · {stage}
+            N°{n} <i className="odot" aria-hidden="true" /> {place} <i className="odot" aria-hidden="true" /> {stage}
           </p>
           <dl className="pdr-facts">
             {facts.map((f) => (

@@ -9,6 +9,7 @@ import { useRef, useState, useSyncExternalStore } from 'react'
 
 import { StegaTwin } from './StegaTwin'
 import { Icon } from './icons'
+import { t } from '@/lib/i18n'
 
 // The home named in the address (?r=101) when the page opens; the server has none.
 const still = () => () => {}
@@ -29,21 +30,21 @@ export function TwinStega({ slug, name, homes }: { slug: string; name: string; h
     history.replaceState(history.state, '', `?${q}`)
   }
   const view = (code: string) => {
-    dispatchEvent(new CustomEvent('cs:prefill', { detail: { project: name, residence: code, msg: `I'd like to view residence No. ${code} at ${name}.` } }))
+    dispatchEvent(new CustomEvent('cs:prefill', { detail: { project: name, residence: code, msg: t("I'd like to view residence No. {code} at {name}.", { code, name }) } }))
     ask.current?.click()
   }
   return (
     <div className="tws">
       <div className="tws-frame">
-        <StegaTwin project={slug} unit={unit} height={680} onSelect={pick} onViewingRequested={view} loadLabel={`Explore ${name} in 3D`} />
+        <StegaTwin project={slug} unit={unit} height={680} onSelect={pick} onViewingRequested={view} loadLabel={t('Explore {name} in 3D', { name })} />
       </div>
       <div className="tws-side">
-        <p className="cap">Choose a home</p>
+        <p className="cap">{t('Choose a home')}</p>
         <ul className="tws-list">
           {homes.map((h) => (
             <li key={h.code} className={unit === h.code ? 'on' : undefined} data-home={`${slug}:${h.code}`} data-st={h.status}>
               <button type="button" onClick={() => pick(h.code)} aria-pressed={unit === h.code}>
-                <b>No. {h.code}</b>
+                <b>{t('No. {code}', { code: h.code })}</b>
                 <span>
                   {h.floor} · {h.size}
                 </span>
@@ -52,7 +53,7 @@ export function TwinStega({ slug, name, homes }: { slug: string; name: string; h
                   <span data-st-text="">{h.statusText}</span>
                 </span>
               </button>
-              <a href={h.href} aria-label={`Open residence ${h.code}`}>
+              <a href={h.href} aria-label={t('Open residence {code}', { code: h.code })}>
                 <Icon name="arrow" />
               </a>
             </li>

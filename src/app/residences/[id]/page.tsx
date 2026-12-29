@@ -4,28 +4,38 @@ import { notFound } from 'next/navigation'
 import { Prefill } from '@/components/Client'
 import { FloorKey } from '@/components/FloorKey'
 import { Arrow, Crumb, Ph } from '@/components/bits'
-import { ResidenceCard } from '@/components/ResidenceCard'
 import { PlanViewer, SaveButton, type Shot } from '@/components/Residences'
 import { MarkSeen } from '@/components/Seen'
 import {
   CGI,
   STATUS,
+  bedsArea,
+  floorName,
   floorWord,
   getHome,
   homes,
   homesOf,
   inWords,
+  onFloor,
   priceText,
+  sqm,
   type Home,
 } from '@/lib/content'
+import { DoorWay } from '@/components/FrontDoor'
+import { Lamp } from '@/components/Lamp'
+import { NamePlate } from '@/components/NamePlate'
+import { SendHome } from '@/components/Postcard'
 import { Door, Icon, type IconName } from '@/components/icons'
 import { StegaServices } from '@/components/StegaServices'
 import { StegaLinks } from '@/components/StegaLinks'
 import { stegaHomeLinks } from '@/lib/stegaPaths'
 import { stegaTwin } from '@/lib/stega'
+import { tourNote, tourOf } from '@/lib/tour'
 import { Strip } from '@/components/Client'
-import { seo } from '@/lib/seo'
+import { SITE, seo } from '@/lib/seo'
 import { Ld, homeLd } from '@/components/Ld'
+import { t, u } from '@/lib/i18n'
+import { Italic } from '@/lib/text'
 
 const FACT_ICON: Record<string, IconName> = {
   Bedrooms: 'bed',
@@ -47,22 +57,32 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!h) return {}
   return seo({
     path: `/residences/${h.id}/`,
-    title: `No. ${h.code}, ${h.p.name}`,
-    description: `${h.l.beds} bedrooms, about ${h.l.area} m² on the ${floorWord(h.floor).toLowerCase()} floor of ${h.p.name}, ${h.p.location}. Plan, rooms and viewing requests.`,
+    title: t('{name} No. {code}, apartment for sale in Limassol', { code: h.code, name: h.p.name }),
+    description: t('{beds}, about {area} m² {floor} of {name}, {place}. Plan, rooms and viewing requests.', { beds: t('{count} bedrooms', { count: h.l.beds, n: h.l.beds }), area: h.l.area, floor: onFloor(h.floor), name: h.p.name, place: h.p.location }),
     card: `residence-${h.project}-${h.code}`,
   })
 }
 
-/** Other homes worth a look: same layout first, then the nearest floors. */
-function similar(h: Home) {
+/** The nearest front doors: the home across the landing, then the ones above and below on the same side. */
+function neighbours(h: Home) {
   return homesOf(h.project)
     .filter((x) => x.id !== h.id && x.status !== 'sold')
     .sort(
       (a, b) =>
+        Number(a.floor !== h.floor) - Number(b.floor !== h.floor) ||
         Number(a.layout !== h.layout) - Number(b.layout !== h.layout) ||
-        Math.abs(a.floor - h.floor) - Math.abs(b.floor - h.floor),
+        Math.abs(a.floor - h.floor) - Math.abs(b.floor - h.floor) ||
+        b.floor - a.floor,
     )
     .slice(0, 3)
+}
+
+/** Where a neighbour's door is, seen from this one. */
+function whereTo(h: Home, x: Home) {
+  const d = x.floor - h.floor
+  if (!d) return t('Next door')
+  if (Math.abs(d) === 1) return d > 0 ? t('One floor up') : t('One floor down')
+  return t(d > 0 ? '{count} floors up' : '{count} floors down', { count: inWords(Math.abs(d)).replace(/^./, (c) => c.toUpperCase()), n: Math.abs(d) })
 }
 
 export default async function ResidencePage({ params }: Props) {
@@ -76,14 +96,14 @@ export default async function ResidencePage({ params }: Props) {
   const floors = p.building?.floors ?? Math.max(...all.map((x) => x.floor))
   const perFloor = p.building?.perFloor ?? 2
   const pos = Math.max(0, p.layouts?.findIndex((x) => x.key === h.layout) ?? 0)
-  const side = l.side === 'right' ? 'right-hand' : 'left-hand'
+  const side = l.side === 'right' ? t('right-hand') : t('left-hand')
   const shots: Shot[] = [
     ...(l.plan
       ? [
           {
             src: l.plan,
-            title: 'This residence',
-            alt: `Floor plan of residence ${h.code}: ${l.rooms.map(([r, a]) => `${r.toLowerCase()} ${a} m²`).join(', ')}.`,
+            title: t('This home'),
+            alt: t('Floor plan of residence {code}: {rooms}.', { code: h.code, rooms: l.rooms.map(([r, a]) => `${r.toLowerCase()} ${sqm(a)}`).join(', ') }),
           },
         ]
       : []),
@@ -91,8 +111,8 @@ export default async function ResidencePage({ params }: Props) {
       ? [
           {
             src: l.floorPlan,
-            title: 'The whole floor',
-            alt: `Plan of the ${floorWord(h.floor).toLowerCase()} floor with residence ${h.code} on the ${l.side ?? 'left'} and its neighbour faded.`,
+            title: t('The whole floor'),
+            alt: t('{floor}, whole plan: residence {code} is the {side} home, its neighbour is faded.', { floor: floorName(h.floor), code: h.code, side }),
           },
         ]
       : []),
@@ -102,35 +122,33 @@ export default async function ResidencePage({ params }: Props) {
     ['Status', STATUS[h.status]],
     ['Bedrooms', String(l.beds)],
     ['Bathrooms', String(l.baths)],
-    ['Interior', `about ${l.area} m²`],
-    ['Balconies', `about ${l.balcony} m²`],
-    ['Floor', `${floorWord(h.floor)} of ${inWords(floors)}`],
+    ['Interior', t('about {size}', { size: sqm(l.area) })],
+    ['Balconies', t('about {size}', { size: sqm(l.balcony) })],
+    ['Floor', t('{floor} of {floors}', { floor: floorWord(h.floor), floors: inWords(floors) })],
     ['Layout', l.name],
-    ['Price', priceText(h)],
+    ['Price', h.status !== 'sold' && !(h.showPrice && h.price) ? t('Contact us') : priceText(h)],
   ]
-  const sim = similar(h)
+  const sim = neighbours(h)
   const inside = (p.renders ?? []).filter((r) => r.kind === 'interior' && (!r.layout || r.layout === l.key))
   const lead = inside[0]
-  const msg = `I'd like to view residence No. ${h.code} at ${p.name}.`
+  const msg = t("I'd like to view residence No. {code} at {name}.", { code: h.code, name: p.name })
+  const tour = tourOf(p.slug)
+  const inTour = tour?.home.id === h.id // the 3D tour goes through this very home
   return (
     <>
       <Ld data={homeLd(h)} />
-      <section className="phero g rz-head" data-bg="light">
-        <Crumb items={[['Cavo Sol', '/'], ['Residences', '/residences/'], [`No. ${h.code}`]]} />
+      <section className="phero g rz-head" data-bg="door">
+        <Crumb items={[['Cavo Sol', '/'], [t('Residences'), '/residences/'], [t('No. {code}', { code: h.code })]]} />
         <div className="rz-hgrid">
           <div className="rz-title">
             <p className="cap">
-              <a href={`/projects/${p.slug}/`}>{p.name}</a> · {p.location}
+              <a href={u(`/projects/${p.slug}/`)}>{p.name}</a> <i className="odot" aria-hidden="true" /> {p.location}
             </p>
             <h1 className="rz-no">
-              <span className="rz-nol">No.</span>
+              <span className="rz-nol">{t('No.')}</span>
               <span className="rz-num">{h.code}</span>
             </h1>
-            <p className="rz-sub" data-r="p">
-              {inWords(l.beds).replace(/^./, (c) => c.toUpperCase())} bedrooms and{' '}
-              {inWords(l.baths)} bathrooms on the {floorWord(h.floor).toLowerCase()} floor, the{' '}
-              {side} home of two.
-            </p>
+            <p className="rz-sub" data-r="p">{t('{beds} and {baths} {floor}, the {side} home of two.', { beds: t('{count} bedrooms', { count: inWords(l.beds), n: l.beds }).replace(/^./, (c) => c.toUpperCase()), baths: t('{count} bathrooms', { count: inWords(l.baths), n: l.baths }), floor: onFloor(h.floor), side })}</p>
           </div>
           {lead ? (
             <div className="rz-pic" data-px-w="">
@@ -139,17 +157,50 @@ export default async function ResidencePage({ params }: Props) {
                 {lead.caption}. {CGI}.
               </p>
             </div>
+          ) : h.door ? (
+            // until there are pictures of the rooms, the home shows its front door: it opens when the page does
+            <div className="rz-pic rz-front dr-go">
+              {/* a lemon lantern would not show its own light */}
+              <Lamp tone={h.door.frame === 'lemon' ? 'sun' : h.door.frame} />
+              <DoorWay code={h.code} door={h.door} sizes="(max-width: 900px) 90vw, 44vw">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                {tour && inTour ? <img src={tour.inside} alt="" /> : null}
+              </DoorWay>
+              {tour && inTour ? (
+                // through the open door one sees the living room, and walks in
+                <a className="rz-in" href={`${u(tour.path)}?room=${tour.rooms[0].id}`} aria-label={t('See the rooms in 3D')}>
+                  <span>
+                    {t('3D tour')}
+                    <i />
+                  </span>
+                </a>
+              ) : null}
+              {/* the mat says "come in", the way it is said in Cyprus */}
+              <span className="mat" data-tone={h.door.leaf} style={{ ['--mat' as string]: `var(--d-${h.door.leaf})` }} aria-hidden="true">
+                Kopiaste
+              </span>
+              <div className="rz-wall">
+                <NamePlate guest />
+                <Prefill className="bell" project={p.name} residence={h.code} msg={msg}>
+                  <span className="sr">{t('Ring the bell of No. {code}', { code: h.code })}</span>
+                </Prefill>
+              </div>
+            </div>
           ) : l.mood ? (
             <div className="rz-pic" data-px-w="">
               <Ph className="arch" src={l.mood} alt="" />
-              <p className="cap">Mood picture. Interiors of {p.name} to come.</p>
+              <p className="cap">{t('A picture for the mood. The real interiors of {name} are still to come.', { name: p.name })}</p>
             </div>
           ) : null}
         </div>
+        {!lead && h.door ? (
+          // the landing's mosaic floor
+          <span className="mosaic rz-floor" aria-hidden="true" />
+        ) : null}
       </section>
 
       <section className="rz g" data-bg="light">
-        <aside className="rz-facts" aria-label="Key facts">
+        <aside className="rz-facts" aria-label={t('Key facts')}>
           <dl>
             {facts.map(([k, v]) => (
               <div
@@ -160,7 +211,7 @@ export default async function ResidencePage({ params }: Props) {
               >
                 <dt>
                   {FACT_ICON[k] ? <Icon name={FACT_ICON[k]} /> : null}
-                  {k}
+                  {t(k)}
                 </dt>
                 <dd>
                   {k === 'Status' ? <i aria-hidden="true" /> : null}
@@ -173,65 +224,71 @@ export default async function ResidencePage({ params }: Props) {
           <div className="rz-acts">
             <Prefill className="ab ab--ink rz-cta" project={p.name} residence={h.code} msg={msg}>
               <span className="ab-fill" aria-hidden="true" />
-              <span className="ab-t">Request a viewing</span>
+              <span className="ab-t">{t('Book a viewing')}</span>
               <Door name="calendar" />
             </Prefill>
-            <SaveButton id={h.id} label={`residence ${h.code}`} big />
-            <button
-              type="button"
-              className="sharebtn"
-              data-share=""
-              data-share-title={`Residence ${h.code}, ${p.name}`}
-              data-share-text={`Residence ${h.code} at ${p.name} by Cavo Sol`}
-            >
-              <Icon name="share" />
-              Share this residence
-            </button>
+            <SaveButton id={h.id} label={t('residence {code}', { code: h.code })} big />
+            <SendHome
+              code={h.code}
+              url={SITE + u(`/residences/${h.id}/`)}
+              title={t('Residence {code}, {name}', { code: h.code, name: p.name })}
+              address={[`${floorName(h.floor)}, ${t('No. {code}', { code: h.code })}`, p.name, p.location]}
+            />
           </div>
           {p.twin?.enabled && stegaTwin(p.slug) ? (
             <p className="rz-3d">
-              <Arrow href={`/projects/${p.slug}/explore/?r=${encodeURIComponent(h.code)}`}>See No. {h.code} in the 3D building</Arrow>
+              <Arrow href={u(`/projects/${p.slug}/explore/?r=${encodeURIComponent(h.code)}`)}>{t('See No. {code} in the 3D building', { code: h.code })}</Arrow>
+            </p>
+          ) : null}
+          {tour ? (
+            <div className="rz-3d">
+              <Arrow href={u(tour.path)}>{t('See the rooms in 3D')}</Arrow>
+              {inTour ? null : <p className="soft">{tourNote(tour, h)}</p>}
+            </div>
+          ) : null}
+          {tour?.parking ? (
+            <p className="rz-3d">
+              <Arrow href={`${u(tour.path)}?room=parking-${h.code}`}>{t('See its parking space')}</Arrow>
             </p>
           ) : null}
           {pay ? (
             <p className="rz-pay">
-              <b>{pay.deposit}%</b> on reservation, the balance over {inWords(pay.months)} months.
-            </p>
+              <b>{pay.deposit}%</b>{' '}{t('to reserve, the balance over {months} months.', { months: inWords(pay.months), n: pay.months })}</p>
           ) : null}
-          <StegaLinks links={stegaHomeLinks(p, h.code)} title="This home with our technology partner" home={`${h.project}:${h.code}`} status={h.status} compact />
+          <StegaLinks links={stegaHomeLinks(p, h.code)} title={t('This home with our technology partner')} home={`${h.project}:${h.code}`} status={h.status} compact />
           <StegaServices compact />
         </aside>
 
-        <div className="rz-main">
+        <div className="rz-main" style={h.door ? { ['--rw' as string]: `var(--d-${h.door.window})` } : undefined}>
           {shots.length ? (
-            <PlanViewer shots={shots} download={l.plan} />
+            <PlanViewer shots={shots} download={l.plan} rooms={l.rooms} walk={l.walk} />
           ) : (
-            <Ph className="flat" caption="Plan to come" style={{ aspectRatio: '4/5' }} />
+            <Ph className="flat" caption={t('Plan coming soon')} style={{ aspectRatio: '4/5' }} />
           )}
 
           <div className="rz-two">
             <div className="rz-key">
-              <p className="cap">Where it sits</p>
+              <p className="cap">{t('Where it is in the building')}</p>
               <FloorKey
                 floors={floors}
                 perFloor={perFloor}
                 floor={h.floor}
                 pos={pos}
-                label={`Residence ${h.code} is on floor ${h.floor}, the ${side} home. Covered parking is on the ground floor.`}
+                label={t('Residence {code} is on floor {floor}, the {side} home. Covered parking is on the ground floor.', { code: h.code, floor: h.floor, side })}
               />
-              <p className="soft">
-                {floorWord(h.floor)} floor, {side} home. {p.building?.ground ?? 'Parking'} on the
-                ground floor.
-              </p>
+              <p className="soft">{t('{floor}, {side} home. {ground} on the ground floor.', { floor: floorName(h.floor), side, ground: p.building?.ground ?? t('Parking') })}</p>
             </div>
             <div className="rz-rooms">
-              <p className="cap">Rooms</p>
+              <p className="cap">{t('Rooms')}</p>
               <table>
                 <tbody>
                   {l.rooms.map(([r, a], i) => (
                     <tr key={r + i}>
-                      <th scope="row">{r}</th>
-                      <td>{a} m²</td>
+                      <th scope="row">
+                        {l.walk ? <span className="rw-no">{i + 1}</span> : null}
+                        {r}
+                      </th>
+                      <td>{sqm(a)}</td>
                     </tr>
                   ))}
                 </tbody>
@@ -244,45 +301,48 @@ export default async function ResidencePage({ params }: Props) {
 
       {inside.length > 1 ? (
         <section className="g sandb rz-renders" data-bg="sand" aria-labelledby="in-t">
-          <h2 className="bigt bigt-s sech" id="in-t">
-            Inside <em>No. {h.code}</em>
-          </h2>
-          <Strip items={inside.map((r) => ({ image: r.image, caption: r.caption }))} label={`Inside residence ${h.code}`} />
-          <p className="cgi">{CGI}. Finishes, furniture and views may differ.</p>
+          <h2 className="bigt bigt-s sech" id="in-t"><Italic text={t('Inside *No. {code}*', { code: h.code })} /></h2>
+          <Strip items={inside.map((r) => ({ image: r.image, caption: r.caption }))} label={t('Inside residence {code}', { code: h.code })} />
+          <p className="cgi">{t('{cgi}. Finishes, furniture and views may differ.', { cgi: CGI })}</p>
         </section>
       ) : null}
 
       {sim.length ? (
         <section className="rz-sim sandb" data-bg="sand" aria-labelledby="sim-t">
           <div className="rz-sim-in g">
-            <h2 className="bigt bigt-s" id="sim-t">
-              Similar <em>options</em>
-            </h2>
-            <ul className="rgrid rgrid-s">
-              {sim.map((x, i) => (
-                <ResidenceCard h={x} i={i} key={x.id} save />
+            <h2 className="bigt bigt-s" id="sim-t"><Italic text={t('More homes *like this*')} /></h2>
+            <ul className="nb">
+              {sim.map((x) => (
+                <li key={x.id} data-st={x.status} data-home={`${x.project}:${x.code}`}>
+                  <a href={u(`/residences/${x.id}/`)}>
+                    <DoorWay code={x.code} door={x.door} sizes="(max-width: 700px) 34vw, 18vw" />
+                    <span className="nb-x">{whereTo(h, x)}</span>
+                    <span className="nb-n">{x.code}</span>
+                    <span className="nb-m">{bedsArea(x.l.beds, x.l.area)}</span>
+                  </a>
+                </li>
               ))}
             </ul>
           </div>
         </section>
       ) : null}
 
-      <nav className="rz-pn g" aria-label="Other residences">
-        <a href={`/residences/${prev.id}/`} rel="prev">
-          <span className="cap">Previous</span>
-          <span className="rz-pn-n">No. {prev.code}</span>
+      <nav className="rz-pn g" aria-label={t('Other residences')}>
+        <a href={u(`/residences/${prev.id}/`)} rel="prev">
+          <span className="cap">{t('Previous')}</span>
+          <span className="rz-pn-n">{t('No. {code}', { code: prev.code })}</span>
         </a>
-        <a href="/residences/" className="rz-pn-all">
-          <span className="cap">All residences</span>
+        <a href={u('/residences/')} className="rz-pn-all">
+          <span className="cap">{t('All residences')}</span>
           <span className="rz-pn-g" aria-hidden="true">
             {all.map((x) => (
               <i key={x.id} className={x.id === h.id ? 'on' : ''} />
             ))}
           </span>
         </a>
-        <a href={`/residences/${next.id}/`} rel="next">
-          <span className="cap">Next</span>
-          <span className="rz-pn-n">No. {next.code}</span>
+        <a href={u(`/residences/${next.id}/`)} rel="next">
+          <span className="cap">{t('Next')}</span>
+          <span className="rz-pn-n">{t('No. {code}', { code: next.code })}</span>
         </a>
       </nav>
     </>

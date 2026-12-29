@@ -1,0 +1,97 @@
+/* The detailed pattern: the lining one sees when something opens. It is the inside of the envelope (envelope.css),
+   it stands in the menu's arch until a page is pointed at, and on the About page it shows how it is made. */
+
+/* ---------- the menu's arch (more.css, "menu: links on the left") ---------- */
+.m-lin{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.m-win{background:var(--pine)}
+.m-cap{white-space:nowrap}
+@media(max-width:900px){
+  /* a small one stands beside the last short links; its pictures come up under a finger */
+  .m-mid{position:relative}
+  .m-pic{display:block;justify-items:stretch;position:absolute;right:0;top:calc(100%*7/9 + 10px);margin:0;width:clamp(76px,25vw,112px)}
+  .m-frame{padding:5px 5px 0}
+  .m-win{width:100%;height:auto;aspect-ratio:2/3}
+  /* two turns wide and three high, down to the threshold of the pink door */
+  /*rtl:begin:ignore*/
+  .m-lin{width:200%;height:auto;max-width:none;inset:auto;left:-100%;top:-33.34%}
+  /*rtl:end:ignore*/
+  .m-cap{display:none}
+  html[lang=el] .m-pic{width:clamp(68px,20vw,90px)}
+}
+@media(max-width:900px) and (max-height:640px){.m-pic{display:none}}
+
+/* ---------- one arch, turned (Turns.tsx; About, after the chapel and the mosque) ----------
+   --t is one turn. Base: everything stands under one another, for reduced motion and no script. */
+.tn{--t:min(21.5vw,220px);--m:max(4vw,16px);--dw:min(126vw,660px);position:relative;background:var(--bg)}
+.tn-st{position:relative;padding-top:clamp(64px,9vw,150px)}
+.tn-lb{margin:0 var(--m) 14px}
+.tn-h{display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 .3em;margin:0 var(--m);font:400 clamp(52px,7.6vw,140px)/1 var(--f-display),serif;letter-spacing:-.015em}
+.tn-h em{font-family:var(--f-serif),serif;font-style:italic;letter-spacing:-.03em}
+.tn-w,.tn-w>span{display:block;white-space:nowrap}
+/*rtl:begin:ignore*/
+.tn-row{list-style:none;display:flex;width:calc(var(--t)*4);margin:clamp(30px,5vw,80px) auto 0;padding:0 0 112px}
+.tn-l{position:relative;flex:none;width:var(--t);height:var(--t)}
+.tn-a,.tn-a svg,.tn-up{position:relative;display:block;width:100%;height:100%}
+.tn-up .kn{position:absolute;left:58.75%;top:55.7%;width:7.5%;filter:drop-shadow(0 .6px .6px rgba(40,20,10,.4))}
+.tn-l--o .tn-a{border-radius:50%;background:var(--sun)}
+.tn-a .tn-sun{color:#fff;padding:3.5%;--lw:max(.8px,calc(var(--t)/104))}
+.tn-cap{position:absolute;top:calc(100% + 16px);left:4%;right:4%;text-align:center;font:400 clamp(12px,1.05vw,16px)/1.3 var(--f-sans),sans-serif;color:var(--soft);text-wrap:balance}
+.tn-bd{fill:var(--leaf)}
+.tn-ln{fill:none;stroke:var(--pine);stroke-width:2.55}
+.tn-dt{fill:var(--pine)}
+.tn-tx{font:500 13.92px var(--f-sans),sans-serif;fill:var(--pine);dominant-baseline:central}
+.tn-gl{fill:var(--lemon)}
+.tn-sp{fill:none;stroke:var(--leaf);stroke-width:2.8}
+.tn-lf{fill:var(--pink)}
+.tn-pn{fill:none;stroke:var(--leaf);stroke-width:1.53;opacity:.5}
+.tn-kn{fill:var(--sun)}
+.tn-win{position:relative;height:clamp(620px,66vw,1000px);margin:0 var(--m);border-radius:50vw 50vw 0 0;overflow:hidden;background:var(--pine)}
+.tn-cloth{position:absolute;inset:0;background:var(--pine) url(/media/pattern/cloth.webp) calc(50% - 3*var(--t)) calc(50% + .5*var(--t))/calc(8*var(--t)) auto}
+.tn-door{position:absolute;left:calc(50% - var(--dw)/2);bottom:0;width:var(--dw);height:var(--dw);transform-origin:50% 100%}
+.tn-door .dr{border-radius:50% 50% 0 0;box-shadow:0 0 0 1.4cqw var(--pine)}
+.tn-door .dr-in{background:#fff}
+.tn-door .dr-gl{fill:var(--lemon)}
+.tn-door .dr-l{transition:none}
+.tn-door .dr-kn{width:30%}
+.tn-door .dr-l--a{transform:rotateY(84deg)}.tn-door .dr-l--b{transform:rotateY(-84deg)}
+/*rtl:end:ignore*/
+.tn-say{position:absolute;left:25%;right:25%;top:50%;bottom:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(8px,1vw,14px);padding:0 9% 2%;text-align:center}
+.tn-say p{margin:0;max-width:none;font:400 clamp(25px,2.7vw,42px)/1.08 var(--f-serif),serif;text-wrap:balance}
+.tn-say em{display:block}
+.tn-say span{font-size:clamp(14px,1.1vw,16px);line-height:1.4}
+
+/* with the scroll: the page stands still and the arch turns */
+.js:not(.rm) .tn{--t:min(15vw,25svh);--gy:71svh;--k:1.5;--z:.74;--dw:min(47vw,76svh);height:calc(100svh + 360vh)}
+.js:not(.rm) .tn-st{position:sticky;top:0;height:100svh;min-height:540px;padding:0;overflow:clip}
+.js:not(.rm) .tn-lb{position:absolute;left:var(--m);top:calc(var(--gy) - 1.55*7.6vw);margin:0}
+.js:not(.rm) .tn-h{position:absolute;left:var(--m);right:var(--m);bottom:calc(100% - var(--gy));margin:0;flex-wrap:nowrap;font-size:7.6vw;line-height:1.02}
+.js:not(.rm) .tn-w{overflow:clip;overflow-clip-margin:0;padding-bottom:.1em;margin-bottom:-.1em}
+.js:not(.rm) .tn-g{position:absolute;left:var(--m);right:var(--m);top:var(--gy);height:1px;background:var(--ink);transform-origin:0 0}
+/*rtl:begin:ignore*/
+.js:not(.rm) .tn-row{position:absolute;z-index:3;left:calc(50% - var(--t)*2);top:calc(var(--gy) - var(--t));margin:0;padding:0;transform-origin:37.5% 100%}
+.js:not(.rm) :is(.tn-l--a,.tn-l--o) .tn-a{overflow:hidden}
+.js:not(.rm) .tn-up{translate:0 var(--up,0)}
+.js:not(.rm) .tn-l--o .tn-a{background:none}
+.js:not(.rm) .tn-l--o .tn-sun{border-radius:50%;background:var(--sun)}
+.js:not(.rm) .tn-l--a{z-index:1}
+.js:not(.rm) .tn-win{position:absolute;inset:0;z-index:2;height:auto;margin:0;border-radius:0;background:none;clip-path:inset(100% 0 0)}
+.js:not(.rm) .tn-cloth{inset:auto;left:-50%;top:calc(var(--gy) - var(--t)/2 - 130%);width:200%;height:260%}
+/*rtl:end:ignore*/
+/* the two halves of the title keep clear of the door in every language */
+.js:not(.rm):is([lang=el],[lang=ru]) .tn-h{font-size:5.6vw}
+.js:not(.rm)[lang=ar] .tn-h{font-size:5.4vw} /* clear of the arch */
+@media(max-width:991px){
+  .js:not(.rm) .tn{--t:min(20vw,22svh);--dw:min(86vw,70svh)}
+  .js:not(.rm):is([lang=el],[lang=ru]) .tn-h{font-size:5vw}
+  .js:not(.rm)[lang=ar] .tn-h{font-size:4.8vw}
+}
+@media(max-width:700px){
+  .js:not(.rm) .tn{--t:21.5vw;--gy:63svh;--k:2.3;--z:.82;--dw:126vw;height:calc(100svh + 300vh)}
+  .js:not(.rm) .tn-lb{top:calc(var(--hh,84px) + 4svh)}
+  .js:not(.rm) .tn-h{bottom:auto;top:calc(var(--hh,84px) + 7.5svh);display:block;font-size:16.5vw}
+  .js:not(.rm):is([lang=el],[lang=ru]) .tn-h{font-size:15.6vw}
+  .js:not(.rm)[lang=ar] .tn-h{font-size:16.5vw}
+  .js:not(.rm) .tn-w:last-child{text-align:right}
+  /* clear of the bar at the foot of the screen */
+  .js:not(.rm) .tn-say{justify-content:flex-start;padding-top:9%}
+}

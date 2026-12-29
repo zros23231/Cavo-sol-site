@@ -12,6 +12,8 @@ h3,h4,.lede,.rz-sub,.aop-line,.rs-t,.rempty-t{text-wrap:balance}
 /* an address has to be read letter by letter: the display cut's hairline hyphen and @ nearly vanish at this
    size, so the email is set in the text cut of the same face */
 .cbig.cmail{font-optical-sizing:none;font-variation-settings:"opsz" 11;letter-spacing:.005em}
+/* a phone number has to be read digit by digit: the sturdier cut, so the + and the 4 keep their thin strokes */
+.cbig.ctel{font-optical-sizing:none;font-variation-settings:"opsz" 11;letter-spacing:.02em;white-space:nowrap}
 
 /* ---------- selection, caret ---------- */
 .sunb ::selection,.sunb::selection,.rs-sun ::selection,.mbar ::selection{background:#1f1a17;color:#fff4ea}
@@ -20,7 +22,7 @@ input,textarea{caret-color:var(--sun)}
 
 /* ---------- scrollbars: slim and warm instead of the grey default (mostly seen on Windows) ---------- */
 html{scrollbar-color:#cdbfae transparent;scrollbar-gutter:stable}
-.emod-card,.snd-panel ol,.xlist,.xdet,.xsel ul{scrollbar-width:thin;scrollbar-color:var(--hair) transparent}
+.snd-panel ol,.xlist,.xdet,.xsel ul{scrollbar-width:thin;scrollbar-color:var(--hair) transparent}
 
 /* ---------- the menu's Close button: plain words like Menu, not the browser's grey button ---------- */
 .menu .mclose{border:0;background:none;cursor:pointer;min-height:44px;padding:0;font-size:15px;font-weight:400;color:var(--ink)}
@@ -42,7 +44,7 @@ a,button,summary,label,[role=tab]{-webkit-tap-highlight-color:transparent}
 .savebig:active{border-color:var(--ink);background:var(--warm2)}
 .rc-save:active .heart,.savebig:active .heart,.rf-saved:active .heart{transform:scale(.82)}
 .rf-c button:active,.pv-tabs button:active,.filt button:active,.chs-b:active{color:var(--ink)}
-.lb-x:active,.lb-foot button:active,.pv-fig:active .pv-z{transform:scale(.92)}
+.lb-x:active,.lb-foot button:active,.pv-open:active .pv-z{transform:scale(.92)}
 .lb-x,.lb-foot button{transition:border-color var(--dur-s) var(--out),transform var(--dur-s) var(--out)}
 .seal:active .seal-up{transform:translateY(-2px) scale(.94)}
 .snd-btn:active{transform:scale(.92)}
@@ -62,9 +64,9 @@ a,button,summary,label,[role=tab]{-webkit-tap-highlight-color:transparent}
 
 /* ---------- pictures arrive softly once they have loaded (the sand behind them shows until then) ---------- */
 @keyframes img-in{from{opacity:0}}
-.js .ph img.img.wait,.js .rc-arch .rc-pl.wait,.js .rs-pic img.wait{opacity:0}
-.ph img.img.in,.rc-arch .rc-pl.in,.rs-pic img.in{animation:img-in .9s var(--out) both}
-.rm .ph img.img.in,.rm .rc-arch .rc-pl.in,.rm .rs-pic img.in{animation:none}
+.js .ph img.img.wait,.js .rc-arch .rc-pl.wait,.js .rs-win img.wait{opacity:0}
+.ph img.img.in,.rc-arch .rc-pl.in,.rs-win img.in{animation:img-in .9s var(--out) both}
+.rm .ph img.img.in,.rm .rc-arch .rc-pl.in,.rm .rs-win img.in{animation:none}
 
 /* ---------- small messages: saved, copied ---------- */
 .toasts{position:fixed;left:50%;bottom:28px;z-index:76;translate:-50% 0;display:grid;gap:8px;justify-items:center;width:max-content;max-width:calc(100vw - 24px);pointer-events:none}
@@ -270,3 +272,43 @@ html.lift-up .seal-up{animation:lift-ride 1.5s var(--out,ease)}
 .rm .rail,.rm .sdown,.rm .liftm{display:none!important}
 /* the floor label covers any tick it passes, so the two never cross */
 .rail-n{padding:2px 4px;border-radius:3px;background:var(--bg)}
+
+/* ---------- round 3: the door ---------- */
+/* intro: the name stands in a door. One line, a dot at each foot; it opens into the hero's arch */
+.l-door{overflow:visible;pointer-events:none;color:var(--sun)}
+.l-door path{fill:none;stroke:currentColor;stroke-width:1}
+.l-door circle{fill:currentColor}
+.loader .l-door{position:absolute;left:-14%;width:128%;top:calc(-1 * clamp(30px,7vh,72px));height:calc(100% + clamp(30px,7vh,72px) + clamp(26px,5.5vh,56px))}
+.l-dfly{position:fixed;z-index:51;margin:0}
+@media(max-width:700px){.loader .l-door{left:-9%;width:118%}}
+
+/* no home fits the filters, or nothing is saved yet: a half door, with nobody at it */
+.rempty-d{display:block;width:clamp(130px,12vw,170px);aspect-ratio:100/155;margin:0 0 clamp(18px,2.4vw,30px)}
+/* the orange dot between two labels */
+.odot{display:inline-block;width:.42em;height:.42em;border-radius:50%;background:var(--sun);margin:0 .5em;vertical-align:.14em}
+
+/* ---------- round 4: more of the design system ---------- */
+/* the homes' colours, on their front doors (FrontDoor.tsx) */
+:root{--d-pink:#efa3c4;--d-pine:#29452f;--d-lemon:#f4c552;--d-leaf:#5f8f4e;--d-sun:#ef7f3e;--d-shell:#fbf6f0;--d-white:#fff}
+
+/* the footer is light: the pale pattern on shell (scripts/pattern.mjs draws the tile). One turn is --turn wide.
+   The top row is kept clear of words, so the doors that light up after sunset in Cyprus never sit under text */
+/*rtl:begin:ignore*/
+footer{--turn:100px;position:relative;background:#fbf6f0;padding-top:max(clamp(56px,8vw,100px),calc(var(--turn) + 30px))}
+footer .f-in{position:relative;z-index:1}
+.fpat{position:absolute;inset:0;pointer-events:none;background:url(/media/pattern/whisper.svg) 0 0/calc(var(--turn)*4) calc(var(--turn)*4)}
+/* the pattern is clearest along the top and quieter behind the name */
+.fpat::after{content:"";position:absolute;inset:var(--turn) 0 0;background:linear-gradient(rgba(251,246,240,0),rgba(251,246,240,.5) 38%,rgba(251,246,240,.5))}
+.fpat i{position:absolute;top:calc(var(--turn)*.25);left:calc(var(--turn)*(var(--i) + .25));width:calc(var(--turn)*.5);height:calc(var(--turn)*.75);border-radius:999px 999px 0 0;background:var(--sun);opacity:0;transition:opacity .6s var(--out)}
+/*rtl:end:ignore*/
+[data-night] .fpat.on i{opacity:1;animation:fwin 1.1s steps(1,end) calc(.5s + var(--i)*.09s) both}
+@keyframes fwin{0%{opacity:0}18%{opacity:.85}26%{opacity:.15}40%{opacity:1}100%{opacity:1}}
+.rm .fpat i{animation:none!important}
+/* on a wide screen the first door would sit under the header's seal; a phone has room for that one only */
+.fpat i:first-child{display:none}
+/*rtl:begin:ignore*/
+@media(max-width:700px){footer{--turn:72px}.fpat{background-position:var(--turn) 0}.fpat i{display:none}.fpat i:first-child{display:block;--i:2!important}}
+/*rtl:end:ignore*/
+@media print{.fpat{display:none}}
+/* the dot rule: a row of the orange dot closes the footer's name */
+footer .legal-line{border-top:0;padding-top:calc(18px + 6px);background:radial-gradient(circle at center,var(--sun) 2.3px,transparent 2.8px) left top/17px 6px repeat-x}

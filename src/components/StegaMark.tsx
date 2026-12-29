@@ -6,6 +6,7 @@
 
 import { STEGA_SVG_INNER, STEGA_VIEWBOX } from './stegaLockup'
 import { stegaOrigin } from '@/lib/stega'
+import { t } from '@/lib/i18n'
 
 type Props = { label?: string; height?: number; href?: string | null; className?: string }
 
@@ -19,13 +20,13 @@ export function StegaLogo({ height = 18, className }: { height?: number; classNa
       height={height}
       fill="currentColor"
       role="img"
-      aria-label="Stega"
+      aria-label={t('Stega')}
       dangerouslySetInnerHTML={{ __html: STEGA_SVG_INNER }}
     />
   )
 }
 
-export function StegaMark({ label = 'Powered by', height = 18, href, className }: Props) {
+export function StegaMark({ label = t('Powered by'), height = 18, href, className }: Props) {
   const link = href === undefined ? stegaOrigin() : href
   const body = (
     <>
@@ -35,7 +36,7 @@ export function StegaMark({ label = 'Powered by', height = 18, href, className }
   )
   const cls = ['stega-mark', className].filter(Boolean).join(' ')
   return link ? (
-    <a className={cls} href={link} target="_blank" rel="noopener" title="Stega, Cavo Sol's technology partner">
+    <a className={cls} href={link} target="_blank" rel="noopener" title={t("Stega, Cavo Sol's technology partner")}>
       {body}
     </a>
   ) : (

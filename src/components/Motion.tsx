@@ -12,6 +12,7 @@ import { usePathname, useRouter } from 'next/navigation'
 import { useEffect, useRef } from 'react'
 
 import { duskNow } from '@/lib/dusk'
+import { DIR, LOCALE, bare, localeOf, t as tr } from '@/lib/i18n'
 
 import * as era from './era'
 
@@ -157,17 +158,13 @@ export function Motion({ places = {} }: { places?: Record<string, string> }) {
         else st.lenis.start()
       }
       if (o) {
-        // the menu's arch: load its pictures once, mark this page's link and show its picture
-        const links = [...menu.querySelectorAll<HTMLAnchorElement>('nav a')]
-        for (const im of menu.querySelectorAll<HTMLImageElement>('.m-img[data-src]')) {
-          im.src = im.dataset.src!
-          im.removeAttribute('data-src')
+        // the menu's arch opens on its lining, the pattern; load the pictures once and mark this page's link
+        loadPics()
+        for (const a of menu.querySelectorAll<HTMLAnchorElement>('nav a')) {
+          if (norm(a.getAttribute('href')!) === norm(location.pathname)) a.setAttribute('aria-current', 'page')
+          else a.removeAttribute('aria-current')
         }
-        let here = links.findIndex((a) => norm(a.getAttribute('href')!) === norm(location.pathname))
-        links.forEach((a, i) => (i === here ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current')))
-        if (here < 0) here = 0
-        mcur = -1
-        showPic(here, true)
+        showLining(true)
         if (G) {
           G.fromTo('#menu .m-win', { clipPath: 'inset(34% 22% 0% 22% round 50vw 50vw 0 0)' }, { clipPath: 'inset(0% 0% 0% 0% round 50vw 50vw 0 0)', duration: 1.2, ease: 'csInOut', delay: 0.15 })
           G.fromTo('#menu .m-frame', { '--fo': 0 }, { '--fo': 1, duration: 1, ease: 'csOut', delay: 0.7 })
@@ -178,7 +175,16 @@ export function Motion({ places = {} }: { places?: Record<string, string> }) {
         setTimeout(() => mclose.focus(), 50)
       } else if (refocus) mopen.focus()
     }
-    // menu picture: each link brings its own picture up into the arch, over the last one
+    function loadPics(which = '.m-win [data-src]') {
+      for (const im of menu.querySelectorAll<HTMLImageElement>(which)) {
+        im.src = im.dataset.src!
+        im.removeAttribute('data-src')
+      }
+    }
+    // a hand on its way to the button is enough notice to have the lining there when the arch opens
+    mopen.addEventListener('pointerenter', () => loadPics('.m-lin[data-src]'), { once: true })
+    // menu picture: each link brings its own picture up into the arch, over the last one; away from the links the
+    // pictures go down again and the lining is back
     const mwin = menu.querySelector<HTMLElement>('.m-win')
     const mcap = $('mcap')
     let mz = 1,
@@ -194,6 +200,22 @@ export function Motion({ places = {} }: { places?: Record<string, string> }) {
       if (!G || instant) gsap.set(im, { clipPath: 'inset(0% 0% 0% 0%)', scale: 1 })
       else G.fromTo(im, { clipPath: 'inset(100% 0% 0% 0%)', scale: 1.25 }, { clipPath: 'inset(0% 0% 0% 0%)', scale: 1, duration: 0.8, ease: 'csInOut', overwrite: true })
     }
+    function showLining(instant = false) {
+      if (!mwin) return
+      mcur = -1
+      if (mcap) mcap.textContent = mcap.dataset.rest ?? ''
+      const up = [...mwin.querySelectorAll<HTMLImageElement>('.m-img')]
+      if (!G || instant) gsap.set(up, { clipPath: 'inset(100% 0% 0% 0%)' })
+      else G.to(up, { clipPath: 'inset(100% 0% 0% 0%)', duration: 0.7, ease: 'csInOut', overwrite: true })
+    }
+    const mnav = menu.querySelector('nav')!
+    let rest: ReturnType<typeof setTimeout> | undefined
+    const leave = () => {
+      clearTimeout(rest)
+      rest = setTimeout(() => menu.classList.contains('on') && !mnav.matches(':hover, :focus-within') && showLining(), 160)
+    }
+    mnav.addEventListener('pointerleave', leave)
+    mnav.addEventListener('focusout', leave)
     menu.querySelectorAll<HTMLElement>('nav a').forEach((a, i) => {
       a.addEventListener('pointerenter', () => showPic(i))
       a.addEventListener('focus', () => showPic(i))
@@ -255,7 +277,7 @@ export function Motion({ places = {} }: { places?: Record<string, string> }) {
       on(document, 'pointerover', ((e: PointerEvent) => {
         const t = (e.target as Element).closest<HTMLElement>(sel)
         if (t) {
-          cur.textContent = t.dataset.cur || (t.closest('.feat') ? 'View' : 'Scroll')
+          cur.textContent = t.dataset.cur || (t.closest('.feat') ? tr('View') : tr('Scroll'))
           gsap.to(cur, { scale: 1, opacity: 1, duration: 0.4, ease: EO, overwrite: 'auto' })
         }
         const r = (e.target as Element).closest<HTMLElement>('a[data-hov]')
@@ -321,6 +343,8 @@ export function Motion({ places = {} }: { places?: Record<string, string> }) {
       const url = new URL(a.href, location.href)
       if (url.origin !== location.origin) return
       if (/^\/(api|admin)\b/.test(url.pathname)) return
+      // each language is its own build: changing language is a full page load
+      if (localeOf(url.pathname) !== LOCALE) return
       const samePage = norm(url.pathname) === norm(location.pathname)
       if (samePage) {
         if (url.hash) {
@@ -345,7 +369,9 @@ export function Motion({ places = {} }: { places?: Record<string, string> }) {
       const a = (e.target as Element).closest<HTMLAnchorElement>('a[href^="/"]')
       if (a && !a.dataset.pf) {
         a.dataset.pf = '1'
-        router.prefetch(a.getAttribute('href')!)
+        const path = a.getAttribute('href')!
+        // the router adds the language itself
+        if (localeOf(path) === LOCALE) router.prefetch(bare(path))
       }
     }) as EventListener)
 
@@ -389,6 +415,21 @@ export function Motion({ places = {} }: { places?: Record<string, string> }) {
       last.alt = ''
       const tl = gsap.timeline()
       let t = 0.35 // when the stage leaves
+      // the door around the name: its line is written in pixels, so it stays a true arch at any size
+      const door = $('ldoor') as unknown as SVGSVGElement | null
+      const dline = door?.querySelector('path') ?? null
+      const dfeet = door ? [...door.querySelectorAll('circle')] : []
+      const doorShape = (w: number, h: number) => {
+        const r = Math.max(1, Math.min(w / 2, h) - 0.5)
+        dline?.setAttribute('d', `M.5 ${h}V${r + 0.5}A${r} ${r} 0 0 1 ${r + 0.5} .5H${w - r - 0.5}A${r} ${r} 0 0 1 ${w - 0.5} ${r + 0.5}V${h}`)
+        dfeet[0]?.setAttribute('cx', '0.5')
+        dfeet[1]?.setAttribute('cx', String(w - 0.5))
+        for (const c of dfeet) c.setAttribute('cy', String(h))
+      }
+      if (door) {
+        const b = door.getBoundingClientRect()
+        doorShape(b.width, b.height)
+      }
       // the sea's drift and the lettering's turn run on their own (killing a tween inside the playing timeline from
       // one of its own callbacks makes the timeline fire that callback twice)
       let drift: gsap.core.Tween | null = null,
@@ -420,6 +461,16 @@ export function Motion({ places = {} }: { places?: Record<string, string> }) {
           SHOT = 0.85
         const shots = hero ? [...phs, last] : phs
         t = P0 + (shots.length - 1) * GAP + SHOT + 0.15
+        // the line draws the door from one foot to the other, and a dot lands at each
+        if (dline) {
+          const len = dline.getTotalLength()
+          gsap.set(dline, { strokeDasharray: len, strokeDashoffset: len })
+          gsap.set(dfeet, { scale: 0, transformOrigin: '50% 50%' })
+          tl.to(dfeet[0], { scale: 1, duration: 0.5, ease: 'back.out(2.5)' }, 0.2)
+            .to(dline, { strokeDashoffset: 0, duration: 2.0, ease: 'csInOut' }, 0.3)
+            .to(dfeet[1], { scale: 1, duration: 0.5, ease: 'back.out(2.5)' }, 2.15)
+            .set(dline, { clearProps: 'strokeDasharray,strokeDashoffset' }, 2.4)
+        }
         tl.add(draw, 0.15)
           .add(write, 1.85)
           .add(() => {
@@ -543,6 +594,35 @@ export function Motion({ places = {} }: { places?: Record<string, string> }) {
         })
       }
 
+      // the door opens: its line grows into the hairline around the hero's arch, where the page's own line takes over
+      const flyDoor = (dur: number) => {
+        if (!door || !dline) return
+        if (!frame) return void gsap.to(door, { opacity: 0, duration: 0.6, ease: 'csIn' })
+        const a = door.getBoundingClientRect(),
+          f = frame.getBoundingClientRect()
+        const g = Math.abs(parseFloat(getComputedStyle(frame, '::before').left)) || 8
+        const o = { x: a.left, y: a.top, w: a.width, h: a.height }
+        const put = () => {
+          gsap.set(door, { left: o.x, top: o.y, width: o.w, height: o.h })
+          doorShape(o.w, o.h)
+        }
+        document.body.append(door)
+        door.classList.add('l-dfly')
+        gsap.set(dline, { clearProps: 'strokeDasharray,strokeDashoffset' })
+        gsap.set(dfeet, { scale: 1 })
+        put()
+        gsap.to(o, {
+          x: f.left - g,
+          y: f.top - g,
+          w: f.width + 2 * g,
+          h: f.height + g,
+          duration: dur,
+          ease: 'csInOut',
+          onUpdate: put,
+          onComplete: () => void gsap.to(door, { opacity: 0, duration: 0.9, delay: 0.5, ease: 'csOut', onComplete: () => door.remove() }),
+        })
+      }
+
       if (hero) {
         // the circle flies down and opens into the hero's arch (every corner written out in pixels at both ends)
         tl.add(() => {
@@ -553,6 +633,7 @@ export function Motion({ places = {} }: { places?: Record<string, string> }) {
             r1 = rx * Math.min(1, b.width / (2 * rx), b.height / rx)
           toSeal(1.4)
           flyWord(1.45)
+          flyDoor(1.5)
           win.classList.add('l-fly')
           document.body.append(win)
           gsap.set(hero, { visibility: 'hidden' })
@@ -588,6 +669,7 @@ export function Motion({ places = {} }: { places?: Record<string, string> }) {
         tl.add(() => toSeal(1.2), t)
           .to(win, { opacity: 0, scale: 0.92, duration: 0.6, ease: 'csIn' }, t)
           .to(word, { opacity: 0, y: -30, duration: 0.6, ease: 'csIn' }, t)
+          .to(door ? [door] : [], { opacity: 0, duration: 0.5, ease: 'csIn' }, t)
           .fromTo(L, { clipPath: 'inset(0% 0% 0% 0%)' }, { clipPath: 'inset(0% 0% 100% 0%)', duration: 1.1, ease: 'csInOut', immediateRender: false }, t + 0.2)
           .add(() => build(), t + 0.45)
           .add(done)
@@ -696,7 +778,7 @@ export function Motion({ places = {} }: { places?: Record<string, string> }) {
       st.navTo = href
       st.pop = false
       keepSpot(location.pathname + location.search, left)
-      router.push(href, { scroll: false })
+      router.push(bare(href), { scroll: false })
       // if the page never arrives, fall back to a normal load
       const target = norm(href.split('?')[0])
       setTimeout(() => {
@@ -710,7 +792,7 @@ export function Motion({ places = {} }: { places?: Record<string, string> }) {
     const w = document.getElementById('wipe')!
     // the wipe names where you are going
     const to = document.getElementById('wto')
-    if (to) to.textContent = places[norm(href.split('?')[0])] ?? ''
+    if (to) to.textContent = places[norm(bare(href.split('?')[0]))] ?? ''
     // the pointer's picture and bubble don't follow you onto the next page
     st.G.to(['#hov', '#cur'], { opacity: 0, scale: 0.8, duration: 0.25, overwrite: true })
     era.hideVisible(document.getElementById('main')!)
@@ -766,7 +848,7 @@ export function Motion({ places = {} }: { places?: Record<string, string> }) {
       }
       // statements: words light up as you read down
       for (const stmt of root.querySelectorAll('.statement:not(.rv)')) {
-        const sp = SplitText.create(stmt, { type: 'words', wordsClass: 'word', aria: era.ariaFor(stmt) })
+        const sp = SplitText.create(stmt, { ...era.WORDS, type: 'words', wordsClass: 'word', aria: era.ariaFor(stmt) })
         G.to(sp.words, { opacity: 1, stagger: 0.1, ease: 'none', scrollTrigger: { trigger: stmt, start: 'top 88%', end: 'top 42%', scrub: true } })
         // our emblem stands in for the sun: it draws itself as the line reaches it, then its sea keeps moving gently
         for (const m of stmt.querySelectorAll('.disc-m')) {
@@ -826,7 +908,7 @@ export function Motion({ places = {} }: { places?: Record<string, string> }) {
         const n = strip.children.length
         const dist = () => strip.scrollWidth - pin.clientWidth + 40
         G.to(strip, {
-          x: () => -dist(),
+          x: () => -DIR * dist(),
           ease: 'none',
           scrollTrigger: {
             trigger: pin,
@@ -842,12 +924,12 @@ export function Motion({ places = {} }: { places?: Record<string, string> }) {
         })
         for (const f of strip.querySelectorAll('figure')) G.from(f, { opacity: 0, y: 60, duration: 1, ease: EO, scrollTrigger: { trigger: pin, start: 'top 80%' } })
         // the strip no longer scrolls on its own: Previous and Next move the page to the neighbouring picture
-        strip.dataset.cur = 'Scroll'
+        strip.dataset.cur = tr('Scroll')
         const slide = (d: number) => {
-          const tr = ScrollTrigger.getAll().find((x) => x.trigger === pin && x.pin)
-          if (!tr || n < 2) return
-          const k = Math.max(0, Math.min(n - 1, Math.round(tr.progress * (n - 1)) + d))
-          const y = tr.start + (k / (n - 1)) * (tr.end - tr.start)
+          const at = ScrollTrigger.getAll().find((x) => x.trigger === pin && x.pin)
+          if (!at || n < 2) return
+          const k = Math.max(0, Math.min(n - 1, Math.round(at.progress * (n - 1)) + d))
+          const y = at.start + (k / (n - 1)) * (at.end - at.start)
           if (st.lenis) st.lenis.scrollTo(y, { duration: 1.2 })
           else scrollTo({ top: y, behavior: 'smooth' })
         }
@@ -855,9 +937,6 @@ export function Motion({ places = {} }: { places?: Record<string, string> }) {
         bs.forEach((b, j) => b.addEventListener('click', () => slide(j ? 1 : -1)))
       }
       for (const f of root.querySelectorAll('.strip:not(#pin .strip) figure')) G.from(f, { y: 40, opacity: 0, duration: 1, ease: EO, scrollTrigger: { trigger: f, start: 'top 92%' } })
-      // buying steps: the sun travels along the track
-      const stp = root.querySelector('#steps')
-      if (stp) G.fromTo(stp, { '--sp': 0 }, { '--sp': 1, ease: 'none', scrollTrigger: { trigger: stp, start: 'top 75%', end: 'bottom 45%', scrub: 0.6 } })
       for (const g of root.querySelectorAll('.chap>div')) G.from(g.children, { y: 50, opacity: 0, duration: 1, ease: EO, stagger: 0.12, scrollTrigger: { trigger: g, start: 'top 85%' } })
       // fromTo + clearProps: these rows also dim on hover (CSS opacity), so the tween must end at 1 and hand back to CSS
       for (const g of root.querySelectorAll('.team,.fam,.princ,.plist,.faq,.cgrid,.jgrid')) G.fromTo(g.children, { y: 30, opacity: 0 }, { y: 0, opacity: 1, duration: 0.8, ease: EO, stagger: 0.07, clearProps: 'opacity,transform', scrollTrigger: { trigger: g, start: 'top 88%' } })
