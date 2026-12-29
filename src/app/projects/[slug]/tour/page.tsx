@@ -27,7 +27,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     path: x.path,
     title: t('3D tour of No. {code}, {name}', { code, name: p.name }),
     description: t('Look around the rooms of No. {code} at {name}, {place}. Every picture is computer-generated.', { code, name: p.name, place: p.location }),
-    card: `residence-${p.slug}-${code}`,
+    card: `tour-${p.slug}`,
   })
 }
 
