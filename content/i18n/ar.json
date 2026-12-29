@@ -838,5 +838,8 @@
   "The link opens this page, with {name} written beside the front door.": "يفتح الرابط هذه الصفحة، واسم {name} مكتوب بجانب الباب.",
   "The link opens this page.": "يفتح الرابط هذه الصفحة.",
   "See what they will see": "شاهد ما سيراه المستلم",
-  "A friend sent you this home.": "أرسل لك صديق هذه الشقة."
+  "A friend sent you this home.": "أرسل لك صديق هذه الشقة.",
+  "In short": "باختصار",
+  "Where to check": "أين تتحقق",
+  "Last checked {date}.": "آخر تحقق: {date}."
 }

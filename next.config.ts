@@ -11,11 +11,15 @@ const nextConfig: NextConfig = {
   images: { unoptimized: true },
   reactStrictMode: true,
   poweredByHeader: false,
+  // The saved cache does not notice that postcss.config.mjs changes with the language, and once gave the Arabic
+  // build another language's left-to-right styles.
+  experimental: { turbopackFileSystemCacheForBuild: false },
   ...(locale === 'en' ? {} : { basePath: `/${locale}` }),
   turbopack: {
     // only this language's words and typefaces go into the build
     resolveAlias: {
       '@dict': `./content/i18n/${locale}.json`,
+      '@dict-journal': `./content/i18n/journal/${locale}.json`,
       '@fonts': `./src/fonts/${locale}.ts`,
     },
   },

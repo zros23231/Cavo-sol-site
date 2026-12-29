@@ -35,7 +35,9 @@ live in `content/i18n/{el,ru,ar}.json`, keyed by the English sentence.
 - Arabic is mirrored by rtlcss in `postcss.config.mjs`. Write CSS for left to
   right; wrap what must not flip in `/*rtl:begin:ignore*/ ... /*rtl:end:ignore*/`.
 - Typefaces per language: `src/fonts/`. Per-language adjustments: `src/app/i18n.css`.
-- Journal articles are not translated; the other languages say so on the page.
+- Journal articles have their own files, `content/i18n/journal/{el,ru,ar}.json`. An
+  article shows in a language once every sentence of it is translated there; until
+  then the whole article stays in English and the page says so.
 - Form values are always posted in English.
 
 ## Commands

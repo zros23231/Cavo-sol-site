@@ -1,7 +1,6 @@
 // Site content. For now it lives in /content/*.json; the admin panel (cms/)
 // stores the same shapes, so only this file changes when it goes live.
 import pagesJson from '@content/pages.json'
-import postsJson from '@content/posts.json'
 import projectsJson from '@content/projects.json'
 import residencesJson from '@content/residences.json'
 import settingsJson from '@content/settings.json'
@@ -188,6 +187,8 @@ export type Post = {
   /** The question at the end; the button opens the enquiry form with msg typed in. */
   ask?: { text: string; label: string; msg: string }
   sample?: boolean
+  /** The language the entry reads in on this page: English until every sentence of it is translated. */
+  lang: Locale
 }
 export type PostBlock = string | { h: string } | { list: string[] } | { table: { caption: string; head: string[]; rows: string[][] } }
 
@@ -242,9 +243,6 @@ export const pages = localize(pagesJson)
 export const projects = (localize(projectsJson) as Project[]).slice().sort((a, b) => a.number - b.number)
 export const residences = residencesJson as Residence[]
 export const twinSample = twinSampleJson as SampleUnit[]
-export const posts = (localize(postsJson) as unknown as Post[]).slice().sort((a, b) => b.date.localeCompare(a.date))
-/** posts that are real entries, not layout samples; the journal shows in menus only when there is one */
-export const livePosts = posts.filter((p) => !p.sample)
 
 export const announcedProjects = projects.filter((p) => p.announced)
 export const featuredProject = projects.find((p) => p.featured && p.announced) ?? announcedProjects[0]
@@ -271,7 +269,6 @@ export const onFloor = (f: number) => t('on the {floor} floor', { floor: floorWo
 export const bedsArea = (beds: number, area: number) => t('{n} bed / {area} m²', { n: beds, area })
 export const sqm = (n: number) => t('{n} m²', { n })
 export const priceText = (h: Residence) => (h.status === 'sold' ? t('Sold') : h.showPrice && h.price ? eur(h.price) : t('Price: contact us'))
-export const getPost = (slug: string) => posts.find((p) => p.slug === slug)
 
 export const STAGE: Record<Project['stage'], string> = {
   planning: t('In planning'),

@@ -812,5 +812,8 @@
   "The link opens this page, with {name} written beside the front door.": "Ссылка откроет эту страницу, а рядом с дверью будет имя {name}.",
   "The link opens this page.": "Ссылка откроет эту страницу.",
   "See what they will see": "Посмотреть, что увидит получатель",
-  "A friend sent you this home.": "Вам прислали эту квартиру."
+  "A friend sent you this home.": "Вам прислали эту квартиру.",
+  "In short": "Коротко",
+  "Where to check": "Где проверить",
+  "Last checked {date}.": "Последняя проверка: {date}."
 }

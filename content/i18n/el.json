@@ -795,5 +795,8 @@
   "The link opens this page, with {name} written beside the front door.": "Ο σύνδεσμος ανοίγει αυτή τη σελίδα, με το όνομα {name} δίπλα στην εξώπορτα.",
   "The link opens this page.": "Ο σύνδεσμος ανοίγει αυτή τη σελίδα.",
   "See what they will see": "Δείτε τι θα δουν",
-  "A friend sent you this home.": "Ένας φίλος σάς έστειλε αυτή την κατοικία."
+  "A friend sent you this home.": "Ένας φίλος σάς έστειλε αυτή την κατοικία.",
+  "In short": "Με λίγα λόγια",
+  "Where to check": "Πού να το ελέγξετε",
+  "Last checked {date}.": "Τελευταίος έλεγχος: {date}."
 }
