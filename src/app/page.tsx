@@ -11,6 +11,7 @@ import { Ar, Door, Icon } from '@/components/icons'
 import { seo } from '@/lib/seo'
 import { ArchOpen, Chapters, Dapple, Pack, type Chapter } from '@/components/Layers'
 import { RTL, t, u } from '@/lib/i18n'
+import { tourOf } from '@/lib/tour'
 import { Wall } from '@/components/Wall'
 
 export const metadata = seo({ path: '/', title: t('Property developer in Cyprus, new homes in Limassol'), description: pages.home.intro })
@@ -26,6 +27,7 @@ export default function Home() {
   const h = pages.home
   const pay = p.payment
   const c = h.collage
+  const tour = tourOf(p.slug)
   const hs = homesOf(p.slug)
     .filter((x) => x.status !== 'sold')
     .sort((a, b) => b.floor - a.floor || a.code.localeCompare(b.code))
@@ -169,6 +171,7 @@ export default function Home() {
             <div className="links">
               <Arrow href={u(`/projects/${p.slug}/`)}>{t('View the project')}</Arrow>
               {p.twin?.enabled && <Arrow href={u(`/projects/${p.slug}/explore/`)}>{t('Explore in 3D')}</Arrow>}
+              {tour ? <Arrow href={u(tour.path)}>{t('3D tour')}</Arrow> : null}
               <Arrow href={u(`/projects/${p.slug}/#viewing`)}>{t('Book a viewing')}</Arrow>
             </div>
           </div>

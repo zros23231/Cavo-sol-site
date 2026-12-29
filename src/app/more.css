@@ -1401,7 +1401,7 @@ i.ar{display:inline-flex;font-style:normal;vertical-align:-.22em}
 .tws-list li[data-st=available] .tws-st i{background:var(--sun)}
 .tws-list li.on b{color:var(--sun)}
 .tws-list a{display:grid;place-items:center;height:44px}
-.rz-3d{margin:16px 0 0}
+.rz-3d{margin:16px 0 0}.rz-3d p{margin:6px 0 0}
 @media(max-width:991px){.tws{grid-template-columns:1fr}}
 /* Stega twin cover: drawn by the site, so nothing reaches Stega before the press and the box is never blank */
 .stega-twin__cover{min-height:min(var(--twh,640px),78vh);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:clamp(28px,5vw,64px) clamp(20px,4vw,48px);text-align:center;background:radial-gradient(120% 80% at 50% 0%,rgba(255,255,255,.55),transparent 60%),var(--stone)}

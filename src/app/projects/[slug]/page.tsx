@@ -24,6 +24,7 @@ import { srcSet } from '@/lib/img'
 import { seo } from '@/lib/seo'
 import { Ld, projectLd } from '@/components/Ld'
 import { t, u } from '@/lib/i18n'
+import { tourOf } from '@/lib/tour'
 
 export const dynamicParams = false
 export const generateStaticParams = () => announcedProjects.map((p) => ({ slug: p.slug }))
@@ -43,6 +44,7 @@ const tbc = (v: unknown, fmt: (x: never) => string = (x) => String(x)) =>
 export default async function ProjectPage({ params }: Props) {
   const p = getProject((await params).slug)
   if (!p) notFound()
+  const tour = tourOf(p.slug)
   const hs = homesOf(p.slug).sort((a, b) => a.floor - b.floor || a.code.localeCompare(b.code))
   const pay = p.payment
   const view = (i: number) => p.amenityViews?.[i] ?? null
@@ -90,6 +92,12 @@ export default async function ProjectPage({ params }: Props) {
           )}
         </div>
         <StegaVerified project={p.slug} />
+        {tour ? (
+          <div className="pcta">
+            <Arrow href={u(tour.path)}>{t('See the rooms of No. {code} in 3D', { code: tour.home.code })}</Arrow>
+            <CircleLink href={u(tour.path)}>{t('3D tour')}</CircleLink>
+          </div>
+        ) : null}
         {p.twin?.enabled && (
           <div className="pcta">
             <Arrow href={u(`/projects/${p.slug}/explore/`)}>{t('Explore the building in 3D and choose a residence')}</Arrow>

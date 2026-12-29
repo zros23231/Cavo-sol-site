@@ -12,6 +12,7 @@ import { LiveHomes } from '@/components/LiveHomes'
 import { Motion } from '@/components/Motion'
 import { Emblem, Seal, Sprite, Wordmark } from '@/components/marks'
 import { announcedProjects, homes, pages, posts, settings } from '@/lib/content'
+import { tourOf } from '@/lib/tour'
 import { indexing } from '@/lib/seo'
 
 import './site.css'
@@ -71,6 +72,7 @@ const places: Record<string, string> = {
       [`/projects/${p.slug}`, p.name],
       ...(p.twin?.enabled ? [[`/projects/${p.slug}/explore`, t('{name} in 3D', { name: p.name })]] : []),
       [`/projects/${p.slug}/construction`, t('Construction')],
+      ...(tourOf(p.slug) ? [[`/projects/${p.slug}/tour`, t('3D tour')]] : []),
     ]),
   ),
   ...Object.fromEntries(

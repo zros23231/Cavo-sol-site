@@ -8,12 +8,14 @@ import { small } from '@/lib/img'
 import { HeartMark } from './Details'
 import { CyprusNow } from './CyprusNow'
 import { constructionOf } from '@/lib/construction'
+import { tourOf } from '@/lib/tour'
 import { LanguagePick, LanguageRow } from './Language'
 import { RTL, t, u } from '@/lib/i18n'
 
 const nav = () => {
   const main = announcedProjects[0]
   const pic = (k: string) => settings.menuPictures?.[k] ?? null
+  const tour = main && tourOf(main.slug)
   return [
     ...(main
       ? [
@@ -45,6 +47,7 @@ const nav = () => {
           },
         ]
       : []),
+    ...(tour ? [{ href: tour.path, label: t('3D tour'), k: tour.home.code, pic: tour.inside }] : []),
     { href: '/projects/', label: t('Projects'), k: '', pic: pic('projects') },
     { href: '/about/', label: t('About'), k: '', pic: pic('about') },
     { href: '/living-in-limassol/', label: t('Living in Limassol'), k: '', pic: pic('limassol') },
