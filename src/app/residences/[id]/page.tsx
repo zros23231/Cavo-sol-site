@@ -246,6 +246,11 @@ export default async function ResidencePage({ params }: Props) {
               {inTour ? null : <p className="soft">{tourNote(tour, h)}</p>}
             </div>
           ) : null}
+          {tour?.parking ? (
+            <p className="rz-3d">
+              <Arrow href={`${u(tour.path)}?room=parking-${h.code}`}>{t('See its parking space')}</Arrow>
+            </p>
+          ) : null}
           {pay ? (
             <p className="rz-pay">
               <b>{pay.deposit}%</b>{' '}{t('to reserve, the balance over {months} months.', { months: inWords(pay.months), n: pay.months })}</p>

@@ -17,19 +17,29 @@ export function Tour({ cfg, ask }: { cfg: Omit<LayerConfig, 'emblem'>; ask: Ask 
   const box = useRef<HTMLDivElement>(null)
   useEffect(() => {
     const root = box.current!
+    // The address names the room, so that a link can lead straight to it: "#kitchen", or "?room=kitchen" on a link inside the
+    // site, whose router brings the part after # too late. "parking-201" opens the card of that home's space.
+    let here = ''
+    const name = (place: string) => {
+      try {
+        history.replaceState(null, '', `#${place}`)
+      } catch {
+        // a page inside another page may not change its address
+      }
+    }
+    const asked = location.hash.slice(1) || new URLSearchParams(location.search).get('room') || ''
+    const space = asked.startsWith('parking-') ? asked.slice(8) : ''
+    const homes = cfg.parking?.homes ?? []
     const stop = startTour({
       root,
       layer: createLayer(),
-      cfg: { ...cfg, emblem, parking: cfg.parking && { ...cfg.parking, data: parking } },
-      first: location.hash.slice(1) || new URLSearchParams(location.search).get('room') || '',
-      // the address names the room, so that a link can lead straight to it
-      onRoom: (id) => {
-        try {
-          history.replaceState(null, '', `#${id}`)
-        } catch {
-          // a page inside another page may not change its address
-        }
+      cfg: {
+        ...cfg,
+        emblem,
+        parking: cfg.parking && { homes, data: parking, open: homes.some((h) => h.no === space) ? space : '', chosen: (no) => name(no ? `parking-${no}` : here) },
       },
+      first: space ? 'parking' : asked,
+      onRoom: (id) => name((here = id)),
     })
     // "Book a viewing" opens the envelope of the site (Motion.tsx), filled in for this home
     const book = (e: MouseEvent) => {

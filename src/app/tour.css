@@ -188,6 +188,7 @@ body:has(.tour3d) .toasts{top:calc(88px + env(safe-area-inset-top,0px));bottom:a
 .cs-gveil{z-index:6}
 .cs-gsheet{position:absolute;z-index:7;left:0;right:0;bottom:0;max-height:94%;overflow:auto;overscroll-behavior:contain;background:#fff;
   padding:22px 20px calc(20px + env(safe-area-inset-bottom,0px));box-shadow:0 -30px 60px -30px rgba(40,22,10,.45);animation:cs-sheet .7s var(--e) both}
+.cs-gsheet:focus{outline:0}
 .cs-ghead>.cs-lab{padding-inline-end:34px}
 .cs-gsheet .cs-h{margin-top:6px;font-size:44px}
 .cs-gsheet .cs-h small{font:500 12px/1 var(--f-sans),sans-serif;letter-spacing:.3em;text-transform:uppercase;vertical-align:1.55em;margin-inline-end:.6em}

@@ -16,8 +16,8 @@ export type LayerConfig = {
   book: { href: string; text: string }
   home: { no: string; floor: string; facts: string; about: string; frame: string; win: string; line: string; thing?: string; thingAt?: number[] }
   words: Record<string, string | string[]>
-  /** the parking card: every home with its door's colours. The drawing's data comes in with Tour.tsx */
-  parking?: { data?: object; homes: { no: string; name: string; floor: string; win: string; frame: string; line: string; ink: string; fact: string; alt: string }[] }
+  /** the parking card: every home with its door's colours. The drawing's data comes in with Tour.tsx, and so does the home a link asks for */
+  parking?: { data?: object; open?: string; chosen?: (no: string) => void; homes: { no: string; name: string; floor: string; win: string; frame: string; line: string; ink: string; fact: string; alt: string }[] }
 }
 
 type Layer = {
@@ -112,19 +112,29 @@ export function startTour(o: { root: HTMLElement; layer: Layer; cfg: LayerConfig
       const im = new Image()
       im.decoding = 'async'
       im.src = src
-      p = im.decode().then(() => im)
+      // a phone short of memory may refuse to decode ahead of time: a picture that has arrived is still used
+      p = im.decode().then(
+        () => im,
+        (e) => {
+          if (im.naturalWidth) return im
+          throw e
+        },
+      )
       p.catch(() => held.delete(src))
       held.set(src, p)
     }
     return p
   }
 
-  try {
-    gl = c.getContext('webgl')
-  } catch {
-    gl = null
-  }
-  if (gl) {
+  // the program that turns a picture into a view of the room
+  function prepare() {
+    try {
+      gl = c.getContext('webgl')
+    } catch {
+      gl = null
+    }
+    if (gl?.isContextLost()) gl = null
+    if (!gl) return
     const g = gl
     const shader = (type: number, source: string) => {
       const s = g.createShader(type)!
@@ -144,6 +154,7 @@ export function startTour(o: { root: HTMLElement; layer: Layer; cfg: LayerConfig
     g.vertexAttribPointer(0, 2, g.FLOAT, false, 0, 0)
     U = { f: g.getUniformLocation(pr, 'f'), r: g.getUniformLocation(pr, 'r') }
   }
+  prepare()
 
   // No WebGL, or the phone refuses the picture: the same picture flat, sliding sideways without an end
   function flatten() {
@@ -162,14 +173,32 @@ export function startTour(o: { root: HTMLElement; layer: Layer; cfg: LayerConfig
       e.preventDefault()
       if (!gl) return
       flatten()
-      if (R)
-        picture(R.src).then((im) => {
-          tex = im
-          dirty = true
-        }, () => {})
+      again()
     },
     on,
   )
+  // back from another app or tab: draw once, in case the phone emptied the picture meanwhile
+  document.addEventListener('visibilitychange', () => (dirty = true), on)
+  // iPhones take the drawing surface away while another app is in front, and give it back on return
+  c.addEventListener(
+    'webglcontextrestored',
+    () => {
+      prepare()
+      if (!gl) return
+      flat?.remove()
+      flat = null
+      tex = null
+      again()
+    },
+    on,
+  )
+  function again() {
+    const r = R
+    if (r)
+      picture(r.src).then((im) => {
+        if (R === r) show(im)
+      }, () => {})
+  }
 
   function texture(im: HTMLImageElement): WebGLTexture | HTMLImageElement {
     const g = gl

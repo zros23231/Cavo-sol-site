@@ -330,8 +330,9 @@ export const createLayer = () => {
   function yaw(rad) { lastYaw = rad; if (cone) cone.style.transform = 'rotate(' + rad + 'rad)' }
 
   // The parking under the building: the space of one home, the way in and the way out with the turning circles a car needs.
-  // cfg.parking = { data (content/parking.json), homes: [{ no, name, floor, win, frame, line, ink, fact, alt }] }. It opens on the home of this tour.
-  function parking() {
+  // cfg.parking = { data (content/parking.json), homes: [{ no, name, floor, win, frame, line, ink, fact, alt }], open, chosen(no) }. It opens on the
+  // home of this tour, or on the one a link asks for (open). chosen hears which home is shown, and '' when the card closes.
+  function parking(no = cfg.home.no, linked) {
     if (park || busy) return
     unnote(); if (!wide()) shut()
     parkFrom = document.activeElement
@@ -346,8 +347,10 @@ export const createLayer = () => {
       '<p class="cs-gfine">' + T('planned') + '</p>' +
       '<button class="cs-x" data-a="unpark" aria-label="' + T('close') + '">' + X + '</button></section>')
     for (const n of root.children) n.inert = true
-    root.append(parkVeil, park); pick(cfg.home.no); fit()
-    park.querySelector('[data-home][aria-pressed=true]').focus({ preventScroll: true })
+    root.append(parkVeil, park); pick(no); fit()
+    // opened by a link nothing was pressed yet, and a ring round the home would only puzzle: the card itself takes the focus
+    if (linked) park.tabIndex = -1
+    ;(linked ? park : park.querySelector('[data-home][aria-pressed=true]')).focus({ preventScroll: true })
   }
   function pick(no) {
     const g = cfg.parking, h = g.homes.find((x) => x.no === no)
@@ -359,6 +362,7 @@ export const createLayer = () => {
     park.dataset.show = parkWay
     for (const b of park.querySelectorAll('[data-home]')) b.setAttribute('aria-pressed', b.dataset.home === no)
     for (const b of park.querySelectorAll('[data-way]')) b.setAttribute('aria-pressed', b.dataset.way === parkWay)
+    g.chosen?.(no)
   }
   function unpark() {
     if (!park) return
@@ -366,6 +370,7 @@ export const createLayer = () => {
     for (const n of root.children) n.inert = false
     if (parkFrom && parkFrom.isConnected) parkFrom.focus({ preventScroll: true })
     parkFrom = null
+    cfg.parking.chosen?.('')
   }
 
   // Walking: the view draws back into a door in a white wall, the room changes behind it, the door opens again.
@@ -398,7 +403,9 @@ export const createLayer = () => {
     if (say.childElementCount > 2) { say.innerHTML = naming(id); fit() }
     room(id)
     wall.classList.remove('held'); root.classList.remove('behind'); await wait(rm() ? 0 : quick ? 40 : 140); await run(1, 0, quick ? 420 : 760)
-    clear(); hintDrag()
+    clear()
+    const no = cfg.parking && cfg.parking.open   // a link to one home's space: the card opens once the door has
+    if (no) { cfg.parking.open = ''; parking(no, true) } else hintDrag()
   }
   // Still waiting: one quiet line under the room's name, and the way back. The door stays where it is unless the words no longer fit.
   function still(id, from) {
