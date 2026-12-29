@@ -73,32 +73,36 @@ async function enquire(req: Request, env: Env, ctx: ExecutionContext) {
     .bind(id, at, d.name, d.email, d.phone, d.via, d.interest, d.residence, d.message, d.page, utm, country)
     .run()
 
-  if (env.EMAIL) {
-    const rows: [string, string][] = [
-      ['Name', d.name],
-      ['Email', d.email],
-      ['Phone', d.phone],
-      ['Reply by', d.via],
-      ['Interested in', d.interest],
-      ['Residence', d.residence],
-      ['Message', d.message],
-      ['Sent from', d.page],
-      ['Country', country],
-    ].filter((r): r is [string, string] => !!r[1])
-    const subject = `New enquiry: ${d.name}${d.residence ? ', ' + d.residence : d.interest ? ', ' + d.interest : ''}`
-    const text = rows.map(([k, v]) => `${k}: ${v}`).join('\n')
-    const html = `<table style="font:15px/1.5 system-ui,sans-serif;border-collapse:collapse">${rows
-      .map(([k, v]) => `<tr><td style="padding:6px 16px 6px 0;color:#777;vertical-align:top">${k}</td><td style="padding:6px 0;white-space:pre-wrap">${esc(v)}</td></tr>`)
-      .join('')}</table>`
-    ctx.waitUntil(
-      env.EMAIL.send({ from: { email: env.MAIL_FROM, name: 'Cavo Sol website' }, to: env.MAIL_TO, replyTo: { email: d.email, name: d.name }, subject, text, html })
-        .then(() => env.D1.prepare('UPDATE enquiries SET emailed = 1 WHERE id = ?').bind(id).run())
-        .catch((e) => console.error('enquiry email failed', id, e)),
-    )
-  }
+  // the alert and Stega run on their own: if one fails, the enquiry is still saved and the other still goes out
+  if (env.EMAIL) ctx.waitUntil(alertTeam(env.EMAIL, env, id, d, country).catch((e) => console.error('enquiry email failed', id, e)))
   const stega = stegaEnv(env)
   if (stega) ctx.waitUntil(toStega(stega, env, id, at, d, String(raw.language ?? '')).catch((e) => console.error('stega lead failed', id, e)))
   return json({ ok: true, id })
+}
+
+/** The alert to the team for one enquiry. Pressing reply answers the visitor. */
+async function alertTeam(mail: Email, env: Env, id: string, d: Record<Field, string>, country: string) {
+  const line = (s: string) => s.replace(/\s+/g, ' ') // a subject or a name must stay on one line
+  const rows: [string, string][] = [
+    ['Name', d.name],
+    ['Email', d.email],
+    ['Phone', d.phone],
+    ['Reply by', d.via],
+    ['Interested in', d.interest],
+    ['Residence', d.residence],
+    ['Message', d.message],
+    ['Sent from', d.page],
+    ['Country', country],
+  ].filter((r): r is [string, string] => !!r[1])
+  const about = d.residence || d.interest
+  const subject = line(`New enquiry: ${d.name}${about ? ', ' + about : ''}`)
+  const hint = `Reply to this email to answer ${line(d.name)}.`
+  const text = `${rows.map(([k, v]) => `${k}: ${v}`).join('\n')}\n\n${hint}`
+  const html = `<table style="font:15px/1.5 system-ui,sans-serif;border-collapse:collapse">${rows
+    .map(([k, v]) => `<tr><td style="padding:6px 16px 6px 0;color:#777;vertical-align:top">${k}</td><td style="padding:6px 0;white-space:pre-wrap">${esc(v)}</td></tr>`)
+    .join('')}</table><p style="font:15px/1.5 system-ui,sans-serif">${esc(hint)}</p>`
+  await mail.send({ from: { email: env.MAIL_FROM, name: 'Cavo Sol website' }, to: env.MAIL_TO, replyTo: { email: d.email, name: line(d.name) }, subject, text, html })
+  await env.D1.prepare('UPDATE enquiries SET emailed = 1 WHERE id = ?').bind(id).run()
 }
 
 // ---------------------------------------------------------------- Stega
