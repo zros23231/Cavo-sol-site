@@ -60,3 +60,5 @@ html[lang=ru] .ptitle{font-size:clamp(40px,8vw,136px)}
 @media(min-width:701px){html[lang=ru] .ptitle--long{font-size:clamp(52px,7vw,120px)}}
 /* longer headlines turn onto a second line before they reach the branch in the corner */
 @media(min-width:701px){html:is([lang=el],[lang=ru]) .phero .ptitle:not(.ptitle--long,.post-t){max-width:min(11.5em,72vw)}}
+/* the introduction keeps clear of the branch on a phone; its lines are longer in Greek and Russian */
+@media(max-width:700px){html:is([lang=el],[lang=ru]) .phero:has(.cut) .lede{max-width:calc(100% - 64px)}}
