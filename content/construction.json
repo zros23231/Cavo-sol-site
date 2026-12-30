@@ -5,13 +5,44 @@
     "text": "There are six stages, from the empty plot to handing over the keys. When a stage is finished, its door on this page opens.",
     "datesNote": "The dates are not set yet. Contact us and we will send them when they are.",
     "drawingNote": "This is a drawing, not a photo of the site today.",
+    "started": false,
     "stages": [
-      { "key": "plot", "name": "The plot", "text": "The plot is cleared and fenced, and the corners of the building are marked on the ground.", "status": "planned", "date": null },
-      { "key": "groundworks", "name": "Groundworks", "text": "The ground is dug, and the foundations are made with steel and concrete.", "status": "planned", "date": null },
-      { "key": "frame", "name": "Frame", "text": "The columns, floors and stairs are built, one floor at a time.", "status": "planned", "date": null },
-      { "key": "walls", "name": "Walls and windows", "text": "The walls are built, the pipes and cables go in, and the windows are fitted.", "status": "planned", "date": null },
-      { "key": "finishes", "name": "Finishes", "text": "The floors are laid, the walls are painted, and the kitchens, wardrobes and doors are fitted.", "status": "planned", "date": null },
-      { "key": "keys", "name": "Keys", "text": "Everything is checked, and you get your keys.", "status": "planned", "date": null }
+      { "key": "plot", "name": "The plot", "text": "The plot is cleared and fenced, and the corners of the building are marked on the ground.",
+        "milestones": [
+          { "key": "fence", "name": "Clearing and fencing the plot", "date": null },
+          { "key": "corners", "name": "Marking the corners of the building", "date": null }
+        ] },
+      { "key": "groundworks", "name": "Groundworks", "text": "The ground is dug, and the foundations are made with steel and concrete.",
+        "milestones": [
+          { "key": "dig", "name": "Digging", "date": null },
+          { "key": "foundations", "name": "Foundations", "date": null }
+        ] },
+      { "key": "frame", "name": "Frame", "text": "The columns, floors and stairs are built, one floor at a time.",
+        "milestones": [
+          { "key": "floor-1", "name": "Parking columns and first floor", "date": null },
+          { "key": "floor-2", "name": "Second floor", "date": null },
+          { "key": "floor-3", "name": "Third floor", "date": null },
+          { "key": "floor-4", "name": "Fourth floor", "date": null },
+          { "key": "roof", "name": "Top slab", "date": null }
+        ] },
+      { "key": "walls", "name": "Walls and windows", "text": "The walls are built, the pipes and cables go in, and the windows are fitted.",
+        "milestones": [
+          { "key": "walls", "name": "Walls", "date": null },
+          { "key": "pipes", "name": "Pipes and cables", "date": null },
+          { "key": "windows", "name": "Windows", "date": null }
+        ] },
+      { "key": "finishes", "name": "Finishes", "text": "The floors are laid, the walls are painted, and the kitchens, wardrobes and doors are fitted.",
+        "milestones": [
+          { "key": "facade", "name": "Plaster and paint outside", "date": null },
+          { "key": "floors", "name": "Laying the floors", "date": null },
+          { "key": "kitchens", "name": "Kitchens, wardrobes and doors", "date": null },
+          { "key": "outside", "name": "Parking and roof terrace", "date": null }
+        ] },
+      { "key": "keys", "name": "Keys", "text": "Everything is checked, and you get your keys.",
+        "milestones": [
+          { "key": "checks", "name": "Last checks", "date": null },
+          { "key": "delivery", "name": "Handing over the keys", "date": null }
+        ] }
     ],
     "updates": []
   }

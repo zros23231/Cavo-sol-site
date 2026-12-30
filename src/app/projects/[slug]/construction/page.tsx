@@ -4,9 +4,9 @@ import { notFound } from 'next/navigation'
 import { Prefill } from '@/components/Client'
 import { Arrow, Crumb } from '@/components/bits'
 import { BuildStages } from '@/components/BuildStages'
-import { SiteUpdates, stageState } from '@/components/Construction'
+import { Milestones, SiteUpdates, stageState, stepState } from '@/components/Construction'
 import { Ar } from '@/components/icons'
-import { constructionOf, firstStage, updatesOf } from '@/lib/construction'
+import { constructionOf, currentStep, stepsOf, updatesOf } from '@/lib/construction'
 import { announcedProjects, getProject } from '@/lib/content'
 import { t } from '@/lib/i18n'
 import { seo } from '@/lib/seo'
@@ -34,6 +34,7 @@ export default async function ConstructionPage({ params }: Props) {
   const c = p && constructionOf(p.slug)
   if (!p || !c) notFound()
   const updates = updatesOf(c)
+  const steps = stepsOf(c)
   return (
     <>
       <section className="bs-sec" data-bg="light">
@@ -46,8 +47,12 @@ export default async function ConstructionPage({ params }: Props) {
             <p className="soft">{c.text}</p>
           </div>
         </div>
-        <BuildStages stages={c.stages.map((s) => ({ ...s, state: stageState(s) }))} start={firstStage(c)} />
+        <BuildStages stages={c.stages.map((s) => ({ ...s, state: stageState(s) }))} steps={steps.map((s) => ({ ...s, state: stepState(s) }))} start={currentStep(steps)} />
         <p className="cap g bs-note">{c.drawingNote}</p>
+      </section>
+
+      <section className="sec g" data-bg="light" id="steps" aria-labelledby="ms-h">
+        <Milestones stages={c.stages} updates={updates} />
       </section>
 
       <section className="sec g peachb" data-bg="peach" id="site" aria-labelledby="su-h">

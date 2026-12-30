@@ -53,7 +53,7 @@ export function source(text: string): string {
 }
 
 // fields that are codes, addresses or file paths, never words
-const CODES = new Set(['slug', 'emblem', 'icon', 'kind', 'stage', 'status', 'key', 'art', 'side', 'category', 'date', 'code', 'layout', 'project', 'email', 'url', 'href', 'mapLink', 'languages', 'legalName', 'company', 'door', 'walk', 'fromStairs', 'youtube', 'id', 'folder', 'walks', 'pic', 'on', 'tour', 'outside'])
+const CODES = new Set(['slug', 'emblem', 'icon', 'kind', 'stage', 'milestone', 'status', 'key', 'art', 'side', 'category', 'date', 'code', 'layout', 'project', 'email', 'url', 'href', 'mapLink', 'languages', 'legalName', 'company', 'door', 'walk', 'fromStairs', 'youtube', 'id', 'folder', 'walks', 'pic', 'on', 'tour', 'outside'])
 
 /** Content (JSON) with every text in this page's language. */
 export function localize<T>(v: T, key = ''): T {

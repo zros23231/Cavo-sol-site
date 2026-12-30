@@ -28,7 +28,16 @@
 .bs-doors [data-st=done] .bs-d i,.bs-doors [data-st=done]:hover .bs-d i{transform:rotateY(-66deg)}
 .bs-doors [data-st=now] .bs-d::after{content:"";position:absolute;right:-5px;bottom:-5px;width:12px;height:12px;border-radius:50%;background:var(--sun);border:2px solid var(--bg);box-shadow:0 0 0 1px var(--sun)}
 .bs-say{margin-top:24px}
-.bs-say>div{min-height:158px;margin-bottom:16px}
+.bs-what{min-height:124px}
+.bs-step{display:grid;grid-template-columns:44px minmax(0,1fr) 44px;gap:12px;align-items:center;margin:16px 0;padding:12px 0;border-block:1px solid var(--hair)}
+.bs-say .bs-step p{display:grid;gap:4px;align-content:center;min-height:92px;margin:0;max-width:none;text-align:center}
+.bs-step b{font-weight:400;font-size:17px;line-height:1.25}
+.bs-step .cap{margin:0}
+.bs-go{display:grid;place-items:center;width:44px;height:44px;padding:0;border:1px solid var(--ink);border-radius:50%;background:none;color:inherit;cursor:pointer;transition:background .25s,color .25s}
+.bs-go svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+[dir=rtl] .bs-go svg{transform:scaleX(-1)}
+@media(hover:hover){.bs-go:hover:not(:disabled){background:var(--ink);color:var(--bg)}}
+.bs-go:disabled{opacity:.3;cursor:default}
 .bs-say h2{margin:0;font:400 clamp(26px,2.2vw,34px)/1.1 var(--f-display),serif}
 .bs-say p{margin:8px 0 0;max-width:34ch}
 .bs-play{flex:none;min-height:44px;padding:0 20px;border:1px solid var(--ink);border-radius:99px;background:none;color:inherit;font:400 15px/1 var(--f-sans),sans-serif;cursor:pointer;transition:background .25s,color .25s}
@@ -43,6 +52,20 @@
 @keyframes bs-sway{from{transform:rotate(-.9deg)}to{transform:rotate(.9deg)}}
 .bs-note{margin:10px 0 clamp(48px,7vw,110px);max-width:none;text-align:end}
 
+/* the milestones, under their stages */
+.ms-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(260px,420px);align-items:end;gap:clamp(16px,4vw,64px);margin-bottom:clamp(32px,5vw,72px)}
+.ms-head h2,.ms-head p{margin:0}
+.ms,.ms ul{list-style:none;margin:0;padding:0}
+.ms{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(36px,4vw,60px) clamp(20px,4vw,64px)}
+.ms h3{display:flex;align-items:baseline;gap:12px;margin:0;padding-bottom:14px;border-bottom:1px solid var(--ink);font:400 clamp(22px,2vw,30px)/1.2 var(--f-display),serif}
+.ms h3 b{font:400 17px/1 var(--f-serif),serif;font-variant-numeric:lining-nums}
+.ms ul li{display:grid;grid-template-columns:22px minmax(0,1fr);gap:12px;padding:12px 0;border-bottom:1px solid var(--hair);line-height:1.35}
+.ms svg{width:22px;height:22px;fill:none;stroke:#b9ad9f;stroke-width:1.2}
+.ms [data-done] circle{fill:#28432f;stroke:#28432f}
+.ms path{stroke:#fff;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.ms small{display:block;margin-top:2px;font-size:14px;color:var(--soft)}
+.ms a{color:inherit;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}
+
 /* photos and films */
 .su{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:clamp(32px,4vw,56px) clamp(16px,2.4vw,36px)}
 .su li:first-child{grid-column:1/-1}
@@ -51,6 +74,11 @@
 .su-m img,.su-m video,.su-m iframe,.su-m button{position:absolute;inset:0;width:100%;height:100%;border:0;padding:0;object-fit:cover;background:none}
 .su-m video{object-fit:contain;background:#1a1411}
 .su-m button{cursor:pointer}
+.su-n{position:absolute;inset-inline-end:12px;bottom:12px;padding:7px 13px;border-radius:99px;background:#fff;color:#1a1411;font:400 14px/1 var(--f-sans),sans-serif}
+.su-strip{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:8px;margin-top:8px}
+.su-strip button{aspect-ratio:4/3;padding:0;border:0;background:none;cursor:pointer;overflow:hidden}
+.su-strip img{display:block;width:100%;height:100%;object-fit:cover}
+.su>li{scroll-margin-top:110px}
 .su-play{position:absolute;inset:0;margin:auto;display:grid;place-items:center;width:76px;height:76px;border-radius:50%;background:var(--sun);transition:scale .3s var(--e)}
 /*rtl:ignore*/
 .su-play svg{width:30px;height:30px;fill:#1a1411;translate:2px 0}
@@ -73,8 +101,9 @@
 
 /* narrow: the drawing first and wider than the screen, the doors in a row right under it */
 @media(max-width:900px){
-  .bs-head,.bt,.su-none{grid-template-columns:minmax(0,1fr)}
+  .bs-head,.ms-head,.bt,.su-none{grid-template-columns:minmax(0,1fr)}
   .bs{grid-template-columns:minmax(0,1fr);gap:14px}
+  .ms{grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr))}
   .bs-view{order:-1;overflow-x:auto;scrollbar-width:none;margin-inline:calc(-1*max(4vw,16px))}
   .bs-view::-webkit-scrollbar{display:none}
   .bs-stack{width:150vw;min-width:0;margin:0}
@@ -84,9 +113,9 @@
   .bs-d{width:40px}
   .bs-name{display:none}
   .bs-say{margin-top:12px}
-  .bs-say>div{min-height:140px}
+  .bs-what{min-height:104px}
   .su-none img{max-width:300px}
   .bs-note{text-align:start}
 }
 @media(prefers-reduced-motion:reduce){.bs-load{animation:none}.bs-pic,.bs-d i,.su-play{transition:none}}
-@media print{.bs-play{display:none}}
+@media print{.bs-play,.bs-go{display:none}}
