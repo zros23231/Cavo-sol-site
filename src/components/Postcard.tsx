@@ -4,6 +4,8 @@ import { useEffect, useRef, useState, type RefObject } from 'react'
 import { createPortal } from 'react-dom'
 
 import { t } from '@/lib/i18n'
+import { onBack } from '@/lib/onBack'
+import { opener, returnTo } from '@/lib/opener'
 import { Italic } from '@/lib/text'
 
 import { copyText } from './Details'
@@ -118,7 +120,7 @@ function Postcard({ code, url, title, address, name, words, onName, onWords, onG
   useEffect(() => {
     const el = root.current!
     const c = card.current!
-    const from = document.activeElement as HTMLElement | null
+    const from = opener()
     let here = true
     lenis()?.stop()
     document.documentElement.classList.add('locked')
@@ -140,11 +142,13 @@ function Postcard({ code, url, title, address, name, words, onName, onWords, onG
       if (here && !leaving.current) await turn(false)
     }
     void arrive()
+    const offBack = onBack(() => void close())
     return () => {
       here = false
+      offBack()
       lenis()?.start()
       document.documentElement.classList.remove('locked')
-      from?.focus?.({ preventScroll: true })
+      returnTo(from)
     }
     // the card arrives once
     // eslint-disable-next-line react-hooks/exhaustive-deps

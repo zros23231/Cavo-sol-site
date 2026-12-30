@@ -4,7 +4,6 @@ import pagesJson from '@content/pages.json'
 import projectsJson from '@content/projects.json'
 import residencesJson from '@content/residences.json'
 import settingsJson from '@content/settings.json'
-import twinSampleJson from '@content/twin-sample.json'
 
 import { LOCALE, localize, t, type Locale } from './i18n'
 
@@ -59,7 +58,20 @@ export type Layout = {
   note?: string
 }
 
-export type Render = { image: string; caption: string; kind: 'exterior' | 'aerial' | 'interior'; layout?: string; room?: string }
+export type Render = {
+  image: string
+  caption: string
+  kind: 'exterior' | 'aerial' | 'interior'
+  /** width and height of the file (scripts/place-render.py writes them): the row of pictures keeps each one's proportions */
+  size?: [number, number]
+  layout?: string
+  /** the only homes whose pages show it, for what the others do not have: the round stair, the roof garden */
+  homes?: string[]
+  /** the view of the 3D tour that stands in the same place */
+  tour?: string
+  /** what one sees through the windows or beyond the balcony: a picture made with AI, or modelled */
+  outside?: 'ai' | 'model'
+}
 /** The label every render carries (computer-generated, not a photograph). */
 export const CGI = t('Computer-generated image, indicative only')
 
@@ -124,6 +136,8 @@ export type Project = {
   heroImage?: string | null
   /** Picture for the project card on Home and Projects (a mood image until real photography is cleared). */
   cardImage?: string | null
+  /** The hero picture upright: for the tall frame on the start page, and for a phone. */
+  heroTall?: string | null
   heroCaption?: string
   /** Labelled mood picture shown in the hero arch until a cleared render or aerial exists. */
   heroMood?: string | null
@@ -144,6 +158,7 @@ export type Project = {
   geo?: { lon: number; lat: number }
   mapCaption?: string
   gallery?: { image: string | null; caption: string }[]
+  /** The finished PDF. Until it is set the page says that the brochure is still being made. */
   brochure?: string | null
   twin?: Twin
   layouts?: Layout[]
@@ -151,13 +166,15 @@ export type Project = {
   pins?: { x: number; y: number; title: string; text: string }[]
   /** kind "plan": a cleared drawing on warm paper, set beside the title instead of full-bleed. */
   architecture?: { title: string; text: string; caption: string; image?: string | null; kind?: 'plan' | 'render' }
-  /** Renders once the owner clears them: exterior, aerial or interior (interior can name its layout and room).
+  /** Renders once the owner clears them: exterior, aerial or interior, in the order the project's page shows them.
    *  Every render is labelled as a computer-generated image wherever it shows. */
   renders?: Render[]
+  /** The home the interior renders show: the pages of the others say so. */
+  rendersHome?: string
   /** Which Stega pieces the site shows for this project. Each stays off until Stega really serves it. */
   stegaShow?: StegaShow
   /** Key confirmed facts on a held picture; values count up. */
-  glance?: { title: string; image: string; alt?: string; note?: string; facts: { k: string; v: number; unit?: string; note?: string }[]; link?: { href: string; label: string } }
+  glance?: { title: string; image: string; /** the same view upright, for a phone */ tall?: string; alt?: string; note?: string; facts: { k: string; v: number; unit?: string; note?: string }[]; link?: { href: string; label: string } }
   /** The building cut open along its side street: words only, the drawing and the floors are in CutOpen.tsx. */
   cutOpen?: { title: string; text: string; note: string }
   /** The bells and the front doors. `fromStairs`: which home stands on the left and which on the right when one comes up the stairs. The stairs lie on the
@@ -242,12 +259,10 @@ export const settings = localize(settingsJson) as Settings
 export const pages = localize(pagesJson)
 export const projects = (localize(projectsJson) as Project[]).slice().sort((a, b) => a.number - b.number)
 export const residences = residencesJson as Residence[]
-export const twinSample = twinSampleJson as SampleUnit[]
 
 export const announcedProjects = projects.filter((p) => p.announced)
 export const featuredProject = projects.find((p) => p.featured && p.announced) ?? announcedProjects[0]
 export const getProject = (slug: string) => announcedProjects.find((p) => p.slug === slug)
-export const twinSampleOf = (slug: string) => twinSample.filter((r) => r.project === slug)
 
 /** A residence joined with its project and layout, ready for cards and pages. */
 export type Home = Residence & { id: string; p: Project; l: Layout }
@@ -269,6 +284,8 @@ export const onFloor = (f: number) => t('on the {floor} floor', { floor: floorWo
 export const bedsArea = (beds: number, area: number) => t('{n} bed / {area} m²', { n: beds, area })
 export const sqm = (n: number) => t('{n} m²', { n })
 export const priceText = (h: Residence) => (h.status === 'sold' ? t('Sold') : h.showPrice && h.price ? eur(h.price) : t('Price: contact us'))
+/** The same where the word "Price" already stands beside or above it. */
+export const priceAlone = (h: Residence) => (h.status !== 'sold' && !(h.showPrice && h.price) ? t('Contact us') : priceText(h))
 
 export const STAGE: Record<Project['stage'], string> = {
   planning: t('In planning'),

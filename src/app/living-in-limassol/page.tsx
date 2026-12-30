@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import type { CSSProperties } from 'react'
 
 import { PageHead, Ph } from '@/components/bits'
 import { CoastMap, type MapStop } from '@/components/CoastMap'
@@ -36,7 +37,7 @@ export default function Limassol() {
       </div>
 
       <section className="hs" data-hscroll="" data-bg="light" aria-label={t('Chapters')}>
-        <div className="hs-track">
+        <div className="hs-track" style={{ '--n': L.chapters.length } as CSSProperties}>
           <div className="hs-intro">
             <p className="cap">{t('Around the city')}</p>
             <h2 className="hs-title" aria-label={t('A city by the sea')}>

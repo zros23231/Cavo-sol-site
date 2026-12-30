@@ -18,3 +18,13 @@ export function LocalTime() {
   }, [])
   return <time suppressHydrationWarning>{t || '--:--'}</time>
 }
+
+/** The year in the footer: first the one the site was built in, then the visitor's own, so that New Year needs no new build. */
+export function Year({ built }: { built: number }) {
+  const [year, setYear] = useState(built)
+  useEffect(() => {
+    const first = setTimeout(() => setYear(Math.max(built, new Date().getFullYear())), 0)
+    return () => clearTimeout(first)
+  }, [built])
+  return <>{year}</>
+}

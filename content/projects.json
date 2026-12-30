@@ -15,7 +15,8 @@
       "Sol Marina is in Agios Ioannis, west of Limassol's old town and about 1.2 km from the sea.",
       "Each home is about 89 m², with two bedrooms, two bathrooms, and the kitchen, dining and living room in one open space. The front balcony is about 15 m² and runs along the living room. Cars park under the building."
     ],
-    "heroImage": "/media/renders/sol-marina/01-exterior.webp",
+    "heroImage": "/media/renders/sol-marina/15-exterior.webp",
+    "heroTall": "/media/renders/sol-marina/03-exterior.webp",
     "cardImage": "/media/mood/07-sol-marina-table.webp",
     "heroCaption": "The building from the corner of the street. Computer-generated image, indicative only.",
     "heroMood": "/media/mood/17-limassol-sea.webp",
@@ -96,61 +97,37 @@
           "title": "Sol Marina",
           "text": "Open the building and choose a residence.",
           "opens": "building",
-          "pos": [
-            0,
-            30,
-            0
-          ]
+          "pos": [0, 30, 0]
         },
         {
           "title": "Sun deck",
           "text": "Photograph or cleared render to come.",
           "opens": "card",
-          "pos": [
-            0,
-            1.5,
-            21
-          ]
+          "pos": [0, 1.5, 21]
         },
         {
           "title": "Gardens",
           "text": "Planting plan and photographs to come.",
           "opens": "card",
-          "pos": [
-            -34,
-            1.5,
-            8
-          ]
+          "pos": [-34, 1.5, 8]
         },
         {
           "title": "Seafront promenade",
           "text": "Walking distance to be confirmed against the site.",
           "opens": "card",
-          "pos": [
-            10,
-            1.5,
-            60
-          ]
+          "pos": [10, 1.5, 60]
         },
         {
           "title": "Marina",
           "text": "Berths, restaurants and evening walks. Distance to be confirmed.",
           "opens": "card",
-          "pos": [
-            96,
-            1.5,
-            104
-          ]
+          "pos": [96, 1.5, 104]
         },
         {
           "title": "Parking entrance",
           "text": "Covered parking and storage rooms below the building.",
           "opens": "card",
-          "pos": [
-            28,
-            1.5,
-            -16
-          ]
+          "pos": [28, 1.5, -16]
         }
       ],
       "enabled": false,
@@ -322,7 +299,8 @@
     },
     "glance": {
       "title": "At a *glance*",
-      "image": "/media/renders/sol-marina/02-aerial.webp",
+      "image": "/media/renders/sol-marina/16-aerial.webp",
+      "tall": "/media/renders/sol-marina/18-aerial.webp",
       "facts": [
         {
           "k": "Residences",
@@ -357,20 +335,113 @@
         "href": "#residences",
         "label": "See every residence"
       },
-      "note": "Computer-generated image, indicative only. It shows pools on the roof. The plan today is jacuzzis, and the structural engineer has the last word."
+      "note": "Computer-generated image, indicative only. The jacuzzis and the equipment on the roof can still change: the engineers have the last word."
     },
     "renders": [
       {
-        "image": "/media/renders/sol-marina/01-exterior.webp",
+        "image": "/media/renders/sol-marina/15-exterior.webp",
         "caption": "The building from the corner of the street",
-        "kind": "exterior"
+        "kind": "exterior",
+        "size": [2560, 1920],
+        "tour": "street",
+        "outside": "model"
       },
       {
-        "image": "/media/renders/sol-marina/02-aerial.webp",
-        "caption": "The roof terraces from above. Jacuzzis are planned where this image shows pools",
-        "kind": "aerial"
+        "image": "/media/renders/sol-marina/04-interior.webp",
+        "caption": "Living room",
+        "kind": "interior",
+        "size": [2560, 1830],
+        "tour": "living",
+        "outside": "ai",
+        "homes": ["401", "402"]
+      },
+      {
+        "image": "/media/renders/sol-marina/05-interior.webp",
+        "caption": "Kitchen",
+        "kind": "interior",
+        "size": [2304, 2560],
+        "tour": "kitchen",
+        "outside": "ai"
+      },
+      {
+        "image": "/media/renders/sol-marina/06-interior.webp",
+        "caption": "Kitchen, along the island",
+        "kind": "interior",
+        "size": [2560, 1830],
+        "tour": "kitchen"
+      },
+      {
+        "image": "/media/renders/sol-marina/07-interior.webp",
+        "caption": "Dining area",
+        "kind": "interior",
+        "size": [2560, 1830],
+        "tour": "dining",
+        "outside": "ai"
+      },
+      {
+        "image": "/media/renders/sol-marina/08-interior.webp",
+        "caption": "Main bedroom",
+        "kind": "interior",
+        "size": [2560, 1830],
+        "tour": "bedroom"
+      },
+      {
+        "image": "/media/renders/sol-marina/09-interior.webp",
+        "caption": "Shower room",
+        "kind": "interior",
+        "size": [1800, 2560],
+        "tour": "ens"
+      },
+      {
+        "image": "/media/renders/sol-marina/10-interior.webp",
+        "caption": "Bathroom",
+        "kind": "interior",
+        "size": [1800, 2560],
+        "tour": "bath"
+      },
+      {
+        "image": "/media/renders/sol-marina/11-interior.webp",
+        "caption": "Hall",
+        "kind": "interior",
+        "size": [1800, 2560],
+        "tour": "hall"
+      },
+      {
+        "image": "/media/renders/sol-marina/12-interior.webp",
+        "caption": "Front balcony",
+        "kind": "interior",
+        "size": [2560, 1830],
+        "tour": "balcony",
+        "outside": "model",
+        "homes": ["401", "402"]
+      },
+      {
+        "image": "/media/renders/sol-marina/13-interior.webp",
+        "caption": "Roof garden",
+        "kind": "interior",
+        "size": [2560, 1830],
+        "tour": "roof",
+        "outside": "model",
+        "homes": ["401", "402"]
+      },
+      {
+        "image": "/media/renders/sol-marina/14-interior.webp",
+        "caption": "Roof garden, the loungers",
+        "kind": "interior",
+        "size": [2120, 2560],
+        "tour": "roof",
+        "outside": "model",
+        "homes": ["401", "402"]
+      },
+      {
+        "image": "/media/renders/sol-marina/16-aerial.webp",
+        "caption": "The building and its roof gardens from above",
+        "kind": "aerial",
+        "size": [2400, 1700],
+        "outside": "model"
       }
     ],
+    "rendersHome": "401",
     "stegaShow": {
       "page": false,
       "map": false,
@@ -381,20 +452,25 @@
     },
     "amenityViews": [
       {
-        "image": "/media/renders/sol-marina/01-exterior.webp",
-        "x": 52,
-        "y": 88,
-        "zoom": 2.1
-      },
-      null,
-      {
-        "image": "/media/renders/sol-marina/01-exterior.webp",
-        "x": 70,
-        "y": 52,
-        "zoom": 2.2
+        "image": "/media/renders/sol-marina/17-parking.webp",
+        "x": 50,
+        "y": 50,
+        "zoom": 1
       },
       {
-        "image": "/media/renders/sol-marina/01-exterior.webp",
+        "image": "/media/renders/sol-marina/10-interior.webp",
+        "x": 50,
+        "y": 40,
+        "zoom": 1
+      },
+      {
+        "image": "/media/renders/sol-marina/04-interior.webp",
+        "x": 35,
+        "y": 50,
+        "zoom": 1
+      },
+      {
+        "image": "/media/renders/sol-marina/15-exterior.webp",
         "x": 52,
         "y": 45,
         "zoom": 1

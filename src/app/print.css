@@ -1,0 +1,281 @@
+/* On paper: a buyer prints a home, or saves it as a PDF for their family or their lawyer. Ink on white; what a scene shows one
+   after the other stands there at once; what needs a hand or lives by moving is left out; and at the end stands who to write
+   to and who to call. Browsers lay a sheet of A4 out at about 690 px and US Letter at about 710, and leave coloured grounds out
+   unless the visitor asks for them. In a picture with an upright version the one on the screen stays (Details.tsx). */
+@media print{
+  @page{margin:13mm 14mm}
+
+  html,body{height:auto!important;overflow:visible!important;background:#fff!important}
+  body,main :is(.dark,.sandb,.sunb,.peachb),footer{--bg:#fff;--ink:#1f1a17;--soft:#4d4640;--hair:#cfc7bd}
+  main section{height:auto!important;min-height:0!important;margin:0!important;padding:0 0 7mm!important;background:none!important;border-radius:0!important;overflow:visible!important;color:var(--ink)!important}
+  :is(main,footer) *{animation:none!important;transition:none!important;text-shadow:none!important;box-shadow:none!important}
+  /* without coloured grounds a browser paints every shade that lies on a picture as white paper */
+  main *,main ::before,main ::after,footer *{background-image:none!important}
+  main ::before,main ::after{background-color:transparent!important}
+  /* and where the visitor does ask for them, dark ink must not land on a dark ground: only the doors of the homes and the
+     marks on the map keep their colours */
+  main :not(.rc,.rc *,.hl-d,.hl-d *,.cm-map *){background-color:transparent!important}
+  main :is(h1,h2,h3,summary,.sechead,.hl-h,.amen-side>.cap:first-child){break-after:avoid}
+  main :is(li,tr,table,figure,details,dl>div,.hl-r,.idx>a,.nums,.hres,#plan,#residences,.cop,.amen,.statement-wrap:has(.fam),.sec:has(.cc),.sec.abr,.cm,.sec:has(>.nums,>.cm,>.su-none,>.idx--st)){break-inside:avoid}
+  /* Firefox and Safari leave a heading alone at the foot of a sheet all the same: here it is as tall as the first lines after it, and gives the room back */
+  main .sechead{display:block!important}
+  main :is(.sec>.bigt,.sechead>.bigt,.post-body h2,.legal h3){break-inside:avoid}
+  main :is(.sec>.bigt,.sechead>.bigt,.post-body h2,.legal h3)::after{content:"";display:block;height:var(--room,24mm);margin-bottom:calc(-1*var(--room,24mm))}
+  /* Chrome asks width questions of the whole sheet, those two of its printed part: with the columns named here a sheet is the same in all three */
+  main :is(.heroline,.cols,.big2){grid-template-columns:repeat(2,minmax(0,1fr))!important;align-items:start!important}
+  main .statement-wrap{grid-template-columns:minmax(0,1fr) minmax(0,2.4fr)!important}
+  main .feat{grid-template-columns:minmax(0,5fr) minmax(0,6fr)!important}
+  main .facts{grid-template-columns:repeat(4,minmax(0,1fr))!important}
+  main .fam{grid-template-columns:repeat(5,minmax(0,1fr))!important}
+  main :is(.nums,.princ){grid-template-columns:repeat(3,minmax(0,1fr))!important}
+  main :is(.nums,.princ) div{padding:5mm 5mm 0 0!important;border-bottom:0!important;border-inline-end:1px solid var(--hair)}
+  main :is(.nums,.princ) div+div{padding-inline-start:5mm!important}
+  main :is(.nums,.princ) div:last-child{border-inline-end:0!important}
+  main .idx>a :is(.d,.k){display:block!important}
+  main .phero{padding-top:0!important}
+  main .ptitle{font-size:32pt!important;margin-inline-end:30mm!important}
+  main .bigt{font-size:26pt!important}
+  main .g{padding-inline:0!important}
+  main p{max-width:none}
+  .statement .word{opacity:1!important}
+  main .sec:last-of-type{padding-bottom:2mm!important}
+  main .dark .ic{color:var(--ink)!important}
+  main img.wait{opacity:1!important}
+  main summary::after{content:none!important}
+
+  /* only for the screen: the ways around the site, buttons and fields */
+  .menu,.rail,.ftip,.bvp,.mbar,.loader,.wipe,.cut,.dap,.totop,.skip,.crumb,.snav,.cur,.hov,.sl-pag,.toasts,.lb,.ev,.pc,.psheet,.sunp,.curtain,.liftm,.sdown,body>aside,#enquire,video,.savebig,#hdr .hr,.snd>:not(.hseal),
+  main :is(.lnk,.ab,.cbtn,.links,.pcta,input[type=range],time,.abr-clock,.cnow,.cof,.dn,.rf,.rc-save,.rc-go,.rhead-n,.rz-3d,.rz-acts,.rz-sim,.rz-pn,.pv-tabs,.pv-z,.rw-plate,.rw-dot,.rw-plan svg,.gla-go,.gla-name,.amen-n,.pdr-go,.pdr-n,.hs-n,.hl-go,.hl-more,.cop-head .soft,.cmail-row,.csoc),
+  /* and the scenes that are there to be watched */
+  main :is(.collage,.aop,.sldr,.chs,.pin,.pk,.wl,.ctab,.marq,.lan,.awl,.acs,.tn,.rs,.ctext,.bt,.amen-pic,.arw-l,.arw-r,.pdr-mk,.pdr-rim,.plumb,.pdr~section:has(>.plist),.archsec-bg,.archsec-mid,.vline,.jarr,.filt,.post-ask,section:has(>.nextpost),#viewing){display:none!important}
+
+  /* what movement has put aside, turned or not yet drawn */
+  :is(main,footer) :is([style*="opacity"],[style*="visibility"],[style*="transform"],[style*="clip-path"]):not(svg *){opacity:1!important;visibility:visible!important;transform:none!important;translate:none!important;rotate:none!important;scale:none!important;clip-path:none!important}
+  main svg [style*="opacity"]{opacity:1!important}
+  main svg [style*="dashoffset"]{stroke-dashoffset:0!important}
+  main .pin-spacer,main .pin-spacer>:not(.pin){position:relative!important;inset:auto!important;display:block!important;width:auto!important;height:auto!important;min-width:0!important;min-height:0!important;max-width:none!important;max-height:none!important;margin:0!important}
+  main .pin-spacer{padding:0!important}
+  /* lines that were broken for the screen run on */
+  .sl-mask,.sl-mask>*{display:inline!important}
+  .sl-mask::after{content:" "}
+  details::details-content{display:block!important;height:auto!important;content-visibility:visible!important;opacity:1!important}
+
+  /* the seal at the head of the first sheet */
+  #hdr{position:absolute!important;top:0!important;right:0!important;bottom:auto!important;left:auto!important;display:block!important;width:auto!important;padding:0!important;background:none!important;opacity:1!important;transform:none!important}
+  body:has(main .hero) #hdr{display:none!important}
+  #hdr .hseal{box-shadow:none!important;background:none!important}
+  #hdr .hseal .badge{width:24mm!important;height:24mm!important}
+
+  /* the tour lives by turning: on paper its list of rooms stands in for it, on one sheet, without so much ceiling and floor */
+  .tour3d{display:none!important}
+  .js .tour3d-text,.js body:has(.tour3d) footer{display:block!important}
+  .js:has(.tour3d){overflow:visible!important}
+  .tour3d-text .phero{padding-bottom:4mm!important}
+  .tour3d-text .ptitle{max-width:none!important;font-size:28pt!important}
+  .tour3d-text .lede{max-width:none!important;margin-inline-end:30mm!important}
+  .tour3d-list{padding-bottom:2mm!important}
+  .tour3d-list ul{grid-template-columns:repeat(3,1fr)!important;gap:3mm 4mm!important;margin:0 0 4mm!important}
+  .tour3d-list li{font-size:14px!important;line-height:1.4!important}
+  .tour3d-list img{aspect-ratio:5/2;object-fit:cover;margin-bottom:1.5mm!important}
+
+  /* who to write to and who to call */
+  footer{break-inside:avoid;padding:4mm 0 0!important;border-top:1px solid #1f1a17!important;background:none!important}
+  footer :is(.fbrand,.fpartner,.ic,.fcols>div:not(:first-child)){display:none!important}
+  footer .f-in{transform:none!important}
+  footer .fcols{display:block!important}
+  footer .fcols .cap{max-width:none!important;margin:0!important;text-transform:none!important;letter-spacing:0!important;font-size:10pt!important;line-height:1.6!important;color:#1f1a17!important}
+  footer .fcols .cap::after{content:"cavosol.com.cy"}
+  footer .fcols .cap>br:nth-of-type(n+3),footer .fcols .cap>span>br{display:none}
+  footer .fcols .cap>:is(a:nth-of-type(n+2),span){margin-inline-end:7mm}
+  /*rtl:ignore*/[dir=rtl] footer .fcols .cap::after{margin-left:7mm}
+  footer .fcols a{display:inline!important;padding:0!important}
+  footer .legal-line{display:block!important;margin-top:3mm!important;padding:0!important;background:none!important;font-size:8pt!important}
+  footer .legal-line span{display:block}
+
+  /* a home: its number, the facts and the plan on the first sheet, the pictures on the second */
+  .rz-hgrid,.rz{display:block!important}
+  main .rz-head{padding-bottom:5mm!important}
+  main .rz{padding-bottom:0!important}
+  .rz-title{display:block!important;margin:0!important;padding-inline-end:30mm}
+  .rz-no{margin:2mm 0 0!important}
+  .rz-nol{margin-top:2mm!important}
+  .rz-num{margin:0!important;font-size:52pt!important}
+  .rz-sub{margin:3mm 0 0!important;font-size:13pt!important}
+  .rz-facts{position:static!important}
+  .rz-facts dl{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0 6mm}
+  .rz-facts dl>div{display:block!important;padding:1.6mm 0!important}
+  .rz-facts dt{display:block!important;font-size:7pt!important;letter-spacing:.14em!important}
+  .rz-facts dt .ic,.rz-st dd i{display:none!important}
+  .rz-facts dd{margin-top:.6mm!important;font-size:12pt!important;text-align:start!important}
+  .rz-st dd,.rz-st dd span{letter-spacing:0!important;text-transform:none!important}
+  .rz-pay{margin-top:3mm!important;font-size:10pt!important}
+  .rz-pay b{font-size:14pt!important}
+  .rz-main{display:grid;grid-template-columns:62mm minmax(0,1fr);gap:0 12mm;margin-top:6mm;break-inside:avoid}
+  .pv{grid-row:1}
+  .pv-fig{--pl-h:134mm!important;--pl-y:0mm!important;width:auto!important;height:134mm;aspect-ratio:auto!important;padding:0!important;background:none!important;overflow:visible!important}
+  .pv-stage{position:absolute!important;inset:0!important;aspect-ratio:auto!important;transform:none!important}
+  .pv-open img:not(.on){display:none!important}
+  .pv-open img.on{inset:0!important;width:100%!important;height:100%!important;opacity:1!important;transform:none!important;object-position:50% 0}
+  .pv-fig--walk .pv-open img.on:first-child,.rw-plan{inset:0 auto auto!important;inset-inline-start:0!important;width:auto!important;height:134mm!important}
+  main .rw-pin{background:#fff!important;border-color:#1f1a17!important;color:#1f1a17!important}
+  .rz-two{display:flex!important;flex-direction:column-reverse;justify-content:flex-end;gap:5mm!important;margin:0!important}
+  .rz-two .cap{margin:0 0 1mm!important;padding-bottom:1.4mm!important}
+  .rz-rooms :is(th,td){padding:1.1mm 0!important;font-size:10.5pt!important}
+  .rz-key svg{max-width:56mm}
+  .rz-key .soft{margin-top:2mm!important;font-size:10pt!important}
+  .rz .note{grid-column:1/-1;margin-top:3mm!important;font-size:9pt!important}
+  .rz-renders{break-before:page}
+
+  /* a picture stands whole, its caption under it */
+  main .ph .mood-cap{position:static!important;max-width:none!important;margin:2mm 0 0!important;text-align:start!important;color:var(--soft)!important;font-size:8.5pt!important}
+  main .ph:has(>.mood-cap){height:auto!important;aspect-ratio:auto!important;border-radius:0!important;overflow:visible!important}
+  main .ph:has(>.mood-cap)>.img{position:static!important;height:92mm!important}
+  main .ph.arch>.img{border-radius:50% 50% 0 0/26% 26% 0 0}
+  main .ph.archs>.img{height:92mm!important;border-radius:999px 999px 0 0}
+  .heroimg{height:92mm!important;aspect-ratio:auto!important}
+  .heroline h1{break-after:auto!important}
+  .heroimg .img{border-radius:0!important}
+  .archsec-in{padding-top:0!important}
+
+  /* the row of pictures: all of them, three or four beside each other */
+  .pics{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));gap:4mm 5mm!important;margin:0!important;padding:0!important;overflow:visible!important}
+  .pics:has(figure:nth-child(10)){grid-template-columns:repeat(4,minmax(0,1fr))}
+  .pics figure{width:auto!important}
+  .pics button{height:auto!important;aspect-ratio:8/5}
+  .pics figcaption{margin-top:1.5mm!important;font-size:8.5pt!important}
+  .pics small{font-size:7.5pt!important}
+  .pics-foot{margin-top:3mm;break-before:avoid}
+  :is(.pics-note,.pics-foot .cgi){max-width:none!important}
+  .gla~section .pics figure:has(img[src*="-aerial"]){display:none!important} /* it stands beside the facts already */
+
+  /* the project: the picture from above beside its facts, the list of what comes with it, the plan of a floor */
+  .phero .ph.arch.cgi-hero{width:100%!important;margin:5mm 0 0!important}
+  .gla-st,.arw-sticky{position:static!important;display:grid!important;grid-template-columns:80mm minmax(0,1fr);gap:4mm 10mm;height:auto!important;min-height:0!important;overflow:visible!important;break-inside:avoid}
+  .gla-pic{position:static!important;height:auto!important}
+  .gla-pic::after{content:none!important}
+  .gla .gla-pic .ph{position:static!important;height:auto!important;background:none!important}
+  .gla .gla-pic .ph img.img{position:static!important;width:auto!important;max-width:100%!important;height:auto!important;max-height:130mm!important}
+  .gla-card,.gla-head{position:static!important;width:auto!important;padding:0!important;border-radius:0!important}
+  .gla-head{grid-area:2/1/auto/-1}
+  .gla-note{max-width:none!important;padding:0!important;background:none!important;color:var(--soft)!important;font-size:8.5pt!important}
+  .gla-t{text-align:start!important}
+  .amen-side{position:static!important;padding:0!important}
+  .amen-list li{opacity:1!important}
+  .arw-pic{position:static!important;width:auto!important;height:auto!important;aspect-ratio:auto!important;border-radius:0!important;overflow:visible!important}
+  .arw-pic .ph{position:static!important;display:block!important;height:auto!important}
+  .arw-pic .ph img.img{position:static!important;width:100%!important;height:auto!important}
+  .arw-pic figcaption{position:static!important;max-width:none!important;margin-top:2mm!important;text-align:start!important;color:var(--soft)!important}
+  .arw-copy{position:static!important;padding:0!important}
+  .arw-t{font-size:30pt!important}
+
+  /* the eighteen months: lines, since a coloured ground is not printed */
+  .ticks i{width:0;border-inline-start:1.4px solid var(--ink);background:none!important}
+  .ticks i:last-child{border-color:var(--sun)}
+
+  /* the house cut open and the list of its homes, on one sheet */
+  .cop-head{display:block!important}
+  .cop-pic{width:102mm!important;margin:0!important}
+  .cop-note{padding:0!important}
+  .hl .hl-r{grid-template-columns:22mm minmax(0,.7fr) minmax(0,1fr) minmax(0,1.1fr) minmax(0,.95fr) minmax(0,1.6fr)!important;column-gap:2.5mm!important}
+  .hl a.hl-r{min-height:13mm!important}
+  .hl a.hl-r .hl-no{grid-template-columns:7mm minmax(0,1fr)!important;column-gap:3mm!important;font-size:17pt!important}
+  .hl-r .x{display:block!important}
+  .hl a.hl-r>:not(.hl-no,.hl-st){font-size:14px!important}
+  .hl-d{height:11mm!important}
+
+  /* the map: SVG prints its ground, and the marks on it keep their colour */
+  .cm{display:grid!important;grid-template-columns:98mm minmax(0,1fr);gap:0 8mm!important;align-items:end;padding-bottom:6mm}
+  .cm-map{print-color-adjust:exact;-webkit-print-color-adjust:exact}
+  .cm-land{fill:#f0e8dc!important;fill-opacity:1!important}
+  :is(.cm-coast,.cm-route){stroke-dashoffset:0!important}
+  :is(.cm-pin,.cm-home){opacity:1!important}
+  .cm-sea{display:none!important}
+  .cm-key{break-inside:avoid}
+  .cm-key li{gap:2mm!important;padding:2mm 0!important}
+  .cm-key b{font-size:10.5pt!important}
+
+  /* the homes side by side */
+  .rgrid{grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:4mm!important;padding:0!important}
+  .hres-row{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+  .rc{filter:none!important}
+  .rc-a{min-height:0!important;padding:3mm!important}
+  .rc-plan{height:52mm;min-height:0!important;margin:3mm 0!important}
+  .rc-no{font-size:22pt!important}
+  .rc-meta,.rc-foot{display:block!important}
+  :is(.rc-meta,.rc-foot)>*{display:block}
+  .rc-meta span,.rc-foot{font-size:9pt!important}
+
+  /* the projects, and the places around Limassol */
+  .pdr-st{position:static!important;display:block!important;height:auto!important;min-height:0!important;padding:0!important;overflow:visible!important}
+  .pdr-pic{position:relative!important;inset:auto!important;height:110mm!important}
+  .pdr-pic::after{content:none!important}
+  :is(.pdr-name,.pdr-info){position:static!important;display:block!important;translate:none!important;margin:4mm 0 0!important;padding:0!important;color:var(--ink)!important}
+  .pdr-name{font-size:40pt!important}
+  .pdr-name>span{display:inline!important}
+  .pdr-a::after{content:" "}
+  .pdr-info::before{content:none!important}
+  .pdr-info :is(.pdr-where,dt,.pdr-cap){color:var(--soft)!important}
+  .pdr-facts{display:flex!important;gap:0 12mm!important;margin:4mm 0!important}
+  .pdr-facts>div{margin:0!important;padding:0!important;border:0!important}
+  .hs-track{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));gap:7mm 6mm;width:auto!important;height:auto!important;padding:0!important}
+  .hs-intro{grid-column:1/-1;width:auto!important}
+  .hs-title{display:block!important;font-size:26pt!important}
+  .hs-line{display:inline!important}
+  .hs-line::after{content:" "}
+  .hs-card{display:block!important;width:auto!important;break-inside:avoid}
+  .hs-card .ph{width:auto!important;height:auto!important;aspect-ratio:4/3!important}
+  .hs-card .ph img.img{inset:0!important;width:100%!important;height:100%!important}
+  .hs-card h2{margin-top:3mm!important;font-size:15pt!important}
+
+  .fam figcaption{font-size:6pt!important;letter-spacing:.1em!important}
+
+  /* the office */
+  .cgrid{grid-template-columns:auto auto minmax(0,1fr)!important;gap:0 10mm!important}
+  .cgrid .cbig{font-size:13pt!important}
+  .cgrid .cmail a{overflow-wrap:normal!important;white-space:nowrap}
+
+  /* the five steps of buying, the plate with a name once one is written on it, the questions, and the list of the articles */
+  .np:not(.on){display:none!important}
+  .steps ol{gap:0!important}
+  .steps li{display:grid!important;grid-template-columns:13mm minmax(0,1fr);padding-block:3.5mm!important}
+  .steps li .si{grid-row:1/4;margin:0!important}
+  .steps li>:not(.si){grid-column:2;margin-bottom:1mm!important}
+  .abr-list{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:0 7mm!important}
+  .abr-list li{padding-block:3mm!important;border-bottom:0!important}
+  .faq summary{padding:2.5mm 0 1mm!important;min-height:0!important}
+  .faq .a{padding:0 0 2.5mm!important;font-size:15px!important;line-height:1.5!important}
+  .faq .a p{margin:0!important;font-size:inherit!important;line-height:inherit!important}
+  .idx--st>a{grid-template-columns:12mm minmax(0,1fr) 24mm 24mm!important;padding-block:1.5mm!important}
+
+  /* the six stages, each with its name */
+  .bs{display:block!important;margin-top:5mm!important}
+  .bs-head{margin-inline-end:30mm!important}
+  .bs-view{margin:0!important;overflow:visible!important}
+  .bs-stack{width:117mm!important;margin:0!important;break-inside:avoid}
+  .bs-doors{display:grid!important;grid-template-columns:repeat(6,minmax(0,1fr));gap:2mm!important;margin-top:4mm!important}
+  .bs-doors li{border:0!important}
+  .bs-doors button{display:grid!important;grid-template-columns:minmax(0,1fr)!important;justify-items:center;align-items:start!important;gap:1.5mm!important;padding:0!important;text-align:center!important}
+  .bs-name{display:block!important;color:var(--ink)!important;font-size:9pt!important}
+  .bs-say{margin-top:3mm!important}
+  .bs-say>div{min-height:0!important;margin-bottom:3mm!important}
+  .bs-note{margin:2mm 0 0!important;text-align:start!important}
+  .su-none img{width:60mm!important;margin:0!important}
+
+  /* an article: a lower picture, smaller type and closer lines, three sheets instead of four; the marks before a line as lines, and where a source is named, its address */
+  main section:has(.post-body){padding-bottom:2mm!important}
+  .post-cover{width:100%!important;height:72mm!important;aspect-ratio:auto!important}
+  .post-t+div{margin-top:7mm!important}
+  .post-body{margin:0!important;max-width:none!important}
+  .post-body,.post-body :is(p,li,th,td):not(.post-lede){font-size:15px!important;line-height:1.5!important}
+  .post-body p:not(.post-lede){margin-bottom:2.8mm!important}
+  .post-body h2{--room:16mm;margin-top:6mm!important}
+  .post-body h2:has(+table){--room:62mm}
+  .post-body .post-short{margin:6mm 0!important;padding:4mm 0 2mm!important}
+  .post-body :is(.post-short,.post-src) h2{margin:0 0 2mm!important}
+  .post-body .post-src{padding-bottom:0!important}
+  .post-body .post-src p:last-child{margin-bottom:0!important}
+  .post-body .post-src :is(p,li){font-size:13px!important}
+  .post-body .post-src li{padding-block:.15em!important}
+  .post-body li::before{height:0!important;border-top:1px solid var(--sun)}
+  .post-body a[href^="http"]::after{content:" (" attr(href) ")";font-size:8pt;color:var(--soft)}
+}

@@ -60,7 +60,7 @@ export default function Home() {
         </div>
         <Giant />
         <div className="heroframe">
-          <DayDusk caption={h.heroCaption} day={h.heroDay} dusk={h.heroDusk} />
+          <DayDusk day={h.heroDay} dusk={h.heroDusk} />
           <Cutout art="judas-hang" at="hero" flip="x" tilt={3} sway={7} depth={1.2} eager />
         </div>
         <div className="heroline">
@@ -83,9 +83,14 @@ export default function Home() {
             <defs>
               <path id="carc" d="M90 500 A410 410 0 0 1 910 500" />
             </defs>
-            <text data-circle-text="">
-              <textPath href="#carc" startOffset="50%" textAnchor="middle">{t('Your name on the door')}</textPath>
-            </text>
+            {RTL ? (
+              // Arabic letters join, and Safari takes them apart on a curve: the words stand on a straight line there
+              <text data-circle-text="" x="500" y="118" textAnchor="middle">{t('Before you buy')}</text>
+            ) : (
+              <text data-circle-text="">
+                <textPath href="#carc" startOffset="50%" textAnchor="middle">{t('Before you buy')}</textPath>
+              </text>
+            )}
           </svg>
           <div className="archsec-mid">
             <span className="cap">{t('Developments')}</span>
@@ -126,8 +131,8 @@ export default function Home() {
 
       <section className="sec g featsec" data-bg="light">
         <div className="feat">
-          <a href={u(`/projects/${p.slug}/`)} aria-label={t('{name} project page', { name: p.name })} className="imgcard" data-cur={t('View')}>
-            <Ph className={`archs${p.heroImage ? ' cgi-card' : ''}`} src={p.heroImage ?? p.cardImage} caption={t('Photograph coming soon')}>
+          <a href={u(`/projects/${p.slug}/`)} aria-label={`${t('{name} project page', { name: p.name })}. ${p.heroImage ? CGI : t('Photograph coming soon')}`} className="imgcard" data-cur={t('View')}>
+            <Ph className={`archs${p.heroImage ? ' cgi-card' : ''}`} src={p.heroTall ?? p.heroImage ?? p.cardImage} caption={t('Photograph coming soon')}>
               {p.heroImage ? <figcaption className="mood-cap">{CGI}</figcaption> : null}
             </Ph>
           </a>
@@ -217,10 +222,8 @@ export default function Home() {
 
       {pay ? <Chapters id="chs" label={h.chaptersLabel} items={chs} /> : null}
 
-      <section className="g pin dark" id="pin" style={{ paddingBlock: 'clamp(40px,6vw,80px)' }} data-bg="dark">
-        <p className="cap" style={{ marginBottom: 20 }}>
-          {h.galleryLabel}
-        </p>
+      <section className="g pin dark" id="pin" data-bg="dark">
+        <p className="cap">{h.galleryLabel}</p>
         <span className="count" aria-hidden="true">
           01 / {String(h.gallery.length).padStart(2, '0')}
         </span>

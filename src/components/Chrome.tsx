@@ -8,6 +8,7 @@ import { Icon } from './icons'
 import { small } from '@/lib/img'
 import { HeartMark } from './Details'
 import { CyprusNow } from './CyprusNow'
+import { Year } from './LocalTime'
 import { constructionOf } from '@/lib/construction'
 import { tourOf } from '@/lib/tour'
 import { LanguagePick, LanguageRow } from './Language'
@@ -362,7 +363,7 @@ export function Footer() {
           <div className="fb-word">
             <Giant className="fwm" label={null} />
             <p className="fb-sub">
-              <span>{t('Your name on a door in Cyprus')}</span>
+              <span>{t('New homes in Cyprus')}</span>
               {/* the hour in Cyprus right now: a buyer abroad sees at a glance whether the office is awake */}
               <CyprusNow mode="footer" city={settings.city} greetings={settings.greetings} />
             </p>
@@ -370,7 +371,7 @@ export function Footer() {
         </div>
         <div className="legal-line cap">
           <span>
-            © {new Date().getFullYear()} {settings.legalName}
+            © <Year built={new Date().getFullYear()} /> {settings.legalName}
           </span>
           <span className="moodnote">{t('Pictures are mood images and computer-generated views, not photographs of our developments.')}</span>
           <span className="fpartner">

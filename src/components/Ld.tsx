@@ -84,9 +84,9 @@ export const homeLd = (h: Home) => ({
 })
 
 /** The trail above a page's title, so results show "Cavo Sol › Projects › Sol Marina" instead of the address. */
-export const crumbLd = (items: [string, string?][]) => ({
+export const crumbLd = (items: [string, string?, string?][]) => ({
   '@type': 'BreadcrumbList',
-  itemListElement: items.map(([name, href], i) => ({ '@type': 'ListItem', position: i + 1, name, ...(href ? { item: SITE + u(href) } : {}) })),
+  itemListElement: items.map(([label, href, name = label], i) => ({ '@type': 'ListItem', position: i + 1, name, ...(href ? { item: SITE + u(href) } : {}) })),
 })
 
 /** One journal entry. dateModified follows the day its facts were last checked. */

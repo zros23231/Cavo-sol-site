@@ -70,7 +70,7 @@ export function Badge({ uid = 'bcirc', children }: { uid?: string; children?: Re
           <path id={uid} d="M50 50 m-40 0 a40 40 0 1 1 80 0 a40 40 0 1 1 -80 0" />
         </defs>
         <text>
-          <textPath href={`#${uid}`} textLength="248" lengthAdjust="spacing">{t('CAVO SOL · DEVELOPMENTS · CYPRUS ·')}</textPath>
+          <textPath href={`#${uid}`}>{`${t('CAVO SOL · DEVELOPMENTS · CYPRUS ·')}\u00a0`}</textPath>
         </text>
       </svg>
       {children ?? <Emblem uid={`${uid}e`} className="badge-mark" />}
@@ -98,21 +98,32 @@ export function Lockup({
   emblem,
   name,
   sub,
+  by,
   size,
   dim,
 }: {
   emblem: string
   name: string
   sub: string
+  /** who builds it, after the line's dot; on a phone on a line of its own */
+  by?: string
   size?: 'sm'
   dim?: boolean
 }) {
   return (
-    <span className={`lockup${size ? ' ' + size : ''}`} aria-label={`${name} ${sub}`}>
+    <span className={`lockup${size ? ' ' + size : ''}`} aria-label={[name, sub, by].filter(Boolean).join(' ')}>
       <Mark emblem={emblem} />
       <span>
         <span className={`t5${dim ? ' soft' : ''}`}>{name}</span>
-        <span className="t5s">{sub}</span>
+        <span className="t5s">
+          {sub}
+          {by ? (
+            <>
+              <span className="t5s-dot"> · </span>
+              <span className="t5s-by">{by}</span>
+            </>
+          ) : null}
+        </span>
       </span>
     </span>
   )

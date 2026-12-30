@@ -1,20 +1,22 @@
 'use client'
 
 // Residences: the filterable grid (with story cards between the homes), the save
-// button, and the plan viewer that opens a full-screen picture viewer with zoom.
+// button, and the plan viewer that opens the full-screen picture viewer (Viewer.tsx).
 import { FrontDoor, HOUSE_DOOR } from './FrontDoor'
 import { Knocker } from './Knocker'
-import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
+import { useCallback, useEffect, useMemo, useState, type ReactNode } from 'react'
 import { toast } from './Details'
 import { SeenMark } from './Seen'
 import { Ar, Icon } from './icons'
 import { srcSet } from '@/lib/img'
 import { bedsArea } from '@/lib/content'
-import { DIR, RTL, source, t, u } from '@/lib/i18n'
+import { RTL, source, t, u } from '@/lib/i18n'
+import { keepHomes, savedHomes } from '@/lib/saved'
 import { HOME_THINGS } from '@/lib/homeThings'
 import type { Walk } from '@/lib/content'
 import { RoomWalk } from './RoomWalk'
 import { HomeThing } from './HomeThing'
+import { Viewer, spotOf, type Shot, type Spot } from './Viewer'
 
 export type Card = {
   id: string
@@ -49,7 +51,6 @@ export type Story = {
   caption?: string
 }
 
-const KEY = 'cs-homes'
 const STATUS: Record<Card['status'], string> = {
   available: t('Available'),
   reserved: t('Reserved'),
@@ -70,21 +71,14 @@ const BLANK: F = { project: '', layout: '', floor: 0, status: '', saved: false, 
 function useSaved() {
   const [saved, set] = useState<string[]>([])
   useEffect(() => {
-    try {
-      set(JSON.parse(localStorage.getItem(KEY) || '[]'))
-    } catch {}
-    const on = () => {
-      try {
-        set(JSON.parse(localStorage.getItem(KEY) || '[]'))
-      } catch {}
-    }
+    const on = () => set(savedHomes())
+    on()
     addEventListener('cs:saved', on)
     return () => removeEventListener('cs:saved', on)
   }, [])
   const toggle = useCallback((id: string) => {
-    const cur: string[] = JSON.parse(localStorage.getItem(KEY) || '[]')
-    const next = cur.includes(id) ? cur.filter((x) => x !== id) : [...cur, id]
-    localStorage.setItem(KEY, JSON.stringify(next))
+    const cur = savedHomes()
+    keepHomes(cur.includes(id) ? cur.filter((x) => x !== id) : [...cur, id])
     dispatchEvent(new Event('cs:saved'))
   }, [])
   return [saved, toggle] as const
@@ -393,9 +387,9 @@ export function ResidenceGrid({
                       {it.c.floorName}</span>
                   </span>
                   <span className="rc-foot">
-                    <span>
-                      {it.c.projectName}{RTL ? '،' : ','} {it.c.layoutName}
-                      {it.c.balcony ? ` · ${t('{area} m² balconies', { area: it.c.balcony }).replace(' m²', '\u00a0m²')}` : ''}
+                    <span className="rc-facts">
+                      <span>{it.c.projectName}{RTL ? '،' : ','} {it.c.layoutName}</span>{' '}
+                      {it.c.balcony ? <span>{t('{area} m² balconies', { area: it.c.balcony })}</span> : null}
                     </span>
                     <span>{it.c.price}</span>
                   </span>
@@ -458,8 +452,7 @@ export function ResidenceGrid({
   )
 }
 
-/* ---------- plan viewer and full-screen picture viewer ---------- */
-export type Shot = { src: string; title: string; alt: string }
+/* ---------- plan viewer ---------- */
 
 export function PlanViewer({
   shots,
@@ -473,7 +466,7 @@ export function PlanViewer({
   walk?: Walk
 }) {
   const [i, setI] = useState(0)
-  const [open, setOpen] = useState(false)
+  const [open, setOpen] = useState<{ at?: Spot } | null>(null)
   const s = shots[i]
   // the first drawing is this home alone: there the rooms are numbered and can be walked through
   const inside = !i && walk && rooms
@@ -502,7 +495,7 @@ export function PlanViewer({
           <button
             type="button"
             className="pv-open"
-            onClick={() => setOpen(true)}
+            onClick={(e) => setOpen({ at: spotOf(e, e.currentTarget.querySelector('img.on')) })}
             aria-label={t('Open {title} full screen', { title: s.title.toLowerCase() })}
             data-cur={t('Zoom')}
           >
@@ -526,152 +519,7 @@ export function PlanViewer({
         </div>
         {inside ? <RoomWalk rooms={rooms} walk={walk} /> : null}
       </div>
-      {open ? <Viewer shots={shots} start={i} onClose={() => setOpen(false)} /> : null}
-    </div>
-  )
-}
-
-export function Viewer({
-  shots,
-  start,
-  onClose,
-}: {
-  shots: Shot[]
-  start: number
-  onClose: () => void
-}) {
-  const [i, setI] = useState(start)
-  const [z, setZ] = useState(1)
-  // the hint under the picture speaks of a click on a desk and a tap on a phone
-  const [press] = useState(() => (matchMedia('(pointer:fine)').matches ? 'click' : 'tap'))
-  const [o, setO] = useState({ x: 0, y: 0 })
-  const box = useRef<HTMLDivElement>(null)
-  const back = useRef<HTMLElement | null>(null)
-  const drag = useRef<{ x: number; y: number; ox: number; oy: number; moved: boolean } | null>(null)
-  const n = shots.length
-  const go = useCallback(
-    (d: number) => {
-      setI((v) => (v + d + n) % n)
-      setZ(1)
-      setO({ x: 0, y: 0 })
-    },
-    [n],
-  )
-  useEffect(() => {
-    back.current = document.activeElement as HTMLElement
-    const lenis = (window as unknown as { __lenis?: { stop: () => void; start: () => void } })
-      .__lenis
-    lenis?.stop()
-    document.documentElement.classList.add('lb-open')
-    box.current?.querySelector<HTMLElement>('.lb-x')?.focus()
-    const key = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') onClose()
-      if (e.key === 'ArrowRight') go(DIR)
-      if (e.key === 'ArrowLeft') go(-DIR)
-      if (e.key === 'Tab' && box.current) {
-        const f = [...box.current.querySelectorAll<HTMLElement>('button')]
-        if (!f.length) return
-        const a = f[0],
-          b = f[f.length - 1]
-        if (e.shiftKey && document.activeElement === a) (e.preventDefault(), b.focus())
-        else if (!e.shiftKey && document.activeElement === b) (e.preventDefault(), a.focus())
-      }
-    }
-    addEventListener('keydown', key)
-    return () => {
-      removeEventListener('keydown', key)
-      document.documentElement.classList.remove('lb-open')
-      lenis?.start()
-      back.current?.focus()
-    }
-  }, [go, onClose])
-
-  const zoomAt = (cx: number, cy: number) => {
-    if (z > 1) return (setZ(1), setO({ x: 0, y: 0 }))
-    const r = box.current!.querySelector('.lb-stage')!.getBoundingClientRect()
-    const Z = 2.5
-    setZ(Z)
-    setO({ x: (r.left + r.width / 2 - cx) * (Z - 1), y: (r.top + r.height / 2 - cy) * (Z - 1) })
-  }
-  const s = shots[i]
-  return (
-    <div
-      className="lb"
-      role="dialog"
-      aria-modal="true"
-      aria-label={t('{title}, picture {i} of {n}', { title: s.title, i: i + 1, n })}
-      ref={box}
-    >
-      <div className="lb-top">
-        <span className="lb-n">
-          {String(i + 1).padStart(2, '0')} <i>/</i> {String(n).padStart(2, '0')}
-        </span>
-        <span className="lb-t">{s.title}</span>
-        <button type="button" className="lb-x" onClick={onClose} aria-label={t('Close')}>
-          <svg viewBox="0 0 24 24" aria-hidden="true">
-            <path d="M5 5l14 14M19 5 5 19" />
-          </svg>
-        </button>
-      </div>
-      <div className="lb-bar" aria-hidden="true">
-        <i style={{ transform: `scaleX(${(i + 1) / n})` }} />
-      </div>
-      <div
-        className={`lb-stage${z > 1 ? ' zoomed' : ''}`}
-        onPointerDown={(e) => {
-          drag.current = { x: e.clientX, y: e.clientY, ox: o.x, oy: o.y, moved: false }
-          ;(e.target as HTMLElement).setPointerCapture?.(e.pointerId)
-        }}
-        onPointerMove={(e) => {
-          const d = drag.current
-          if (!d) return
-          const dx = e.clientX - d.x,
-            dy = e.clientY - d.y
-          if (Math.abs(dx) + Math.abs(dy) > 6) d.moved = true
-          if (z > 1 && d.moved) setO({ x: d.ox + dx, y: d.oy + dy })
-        }}
-        onPointerUp={(e) => {
-          const d = drag.current
-          drag.current = null
-          if (!d) return
-          if (!d.moved) zoomAt(e.clientX, e.clientY)
-          else if (z === 1 && Math.abs(e.clientX - d.x) > 60) go(e.clientX < d.x ? DIR : -DIR)
-        }}
-      >
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img
-          key={s.src}
-          src={s.src}
-          alt={s.alt}
-          draggable={false}
-          style={{ transform: `translate(${o.x}px,${o.y}px) scale(${z})` }}
-        />
-      </div>
-      <div className="lb-foot">
-        {n > 1 ? (
-          <button type="button" onClick={() => go(-1)} aria-label={t('Previous picture')}>
-            <Icon name="arrow" className="flip" />
-          </button>
-        ) : (
-          <span />
-        )}
-        <span className="cap">
-          {z > 1
-            ? press === 'tap'
-              ? t('Drag to look around, tap to zoom out')
-              : t('Drag to look around, click to zoom out')
-            : press === 'tap'
-              ? t('Tap the picture to zoom in')
-              : t('Click the picture to zoom in')}
-        </span>
-        {n > 1 ? (
-          <button type="button" onClick={() => go(1)} aria-label={t('Next picture')}>
-            <Icon name="arrow" />
-          </button>
-        ) : (
-          <span />
-        )}
-      </div>
+      {open ? <Viewer shots={shots} start={i} at={open.at} onClose={() => setOpen(null)} /> : null}
     </div>
   )
 }

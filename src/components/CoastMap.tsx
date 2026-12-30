@@ -57,6 +57,8 @@ export function CoastMap({ home, stops, title, note }: { home: MapHome; stops: M
     return { ...s, x, y, d: `M${hx.toFixed(1)} ${hy.toFixed(1)} Q${c[0].toFixed(1)} ${c[1].toFixed(1)} ${x.toFixed(1)} ${y.toFixed(1)}`, side: s.side ?? (x < hx ? 'l' : 'r') }
   })
   const bar = Math.round(20 * KM)
+  // the scale stands under the name of the lowest place, also where that name is set large (Greek, small laptop)
+  const barY = CY_VIEW.h + 54
 
   return (
     <figure ref={ref} className={`cm${seen ? ' in' : ''}${act !== null ? ' has-act' : ''}`}>
@@ -75,7 +77,7 @@ export function CoastMap({ home, stops, title, note }: { home: MapHome; stops: M
           {pts.map((p, i) => (
             <path key={p.place} className={`cm-route${act === i ? ' act' : ''}`} d={p.d} pathLength={1} style={{ transitionDelay: `${1.1 + i * 0.16}s` }} />
           ))}
-          <g className="cm-scale" transform={`translate(0 ${CY_VIEW.h + 16})`}>
+          <g className="cm-scale" transform={`translate(0 ${barY})`}>
             <line x1={0} x2={bar} y1={0} y2={0} />
             <line x1={0} x2={0} y1={-6} y2={6} />
             <line x1={bar} x2={bar} y1={-6} y2={6} />
@@ -95,7 +97,7 @@ export function CoastMap({ home, stops, title, note }: { home: MapHome; stops: M
           <i />N
         </span>
         <span className="cm-sea" aria-hidden="true" style={pct(780, 560)}>{t('Mediterranean Sea')}</span>
-        <span className="cm-km" aria-hidden="true" style={pct(bar + 14, CY_VIEW.h + 16)}>{t('20 km')}</span>
+        <span className="cm-km" aria-hidden="true" style={pct(bar + 14, barY)}>{t('20 km')}</span>
         {pts.map((p, i) => (
           <span
             key={p.place}

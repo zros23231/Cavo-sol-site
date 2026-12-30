@@ -2,7 +2,7 @@
 // shields are arches), one 1.25 hairline, round ends; a small sun dot (.s) is the only fill.
 // Generated from the design sheet; keep new icons in the same grammar.
 
-import { RTL } from '@/lib/i18n'
+import { RTL, source } from '@/lib/i18n'
 
 export const ICONS = {
   arch: '<path d="M6 21V11a6 6 0 0 1 12 0v10"/><path d="M3.5 21h17"/>',
@@ -127,7 +127,8 @@ const KEYWORDS: [RegExp, IconName][] = [
   [/sun|south/i, 'sun'],
 ]
 
-/** Picks an icon from plain words ("Larnaca airport" → plane, "Covered parking" → parking). */
+/** Picks an icon from plain words, in every language ("Larnaca airport" → plane, "Covered parking" → parking). */
 export function iconFor(text: string, fallback: IconName = 'pin'): IconName {
-  return KEYWORDS.find(([re]) => re.test(text))?.[1] ?? fallback
+  const words = source(text)
+  return KEYWORDS.find(([re]) => re.test(words))?.[1] ?? fallback
 }

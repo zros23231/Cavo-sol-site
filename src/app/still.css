@@ -1,0 +1,53 @@
+/* The pages for a visitor who has movement switched off (.rm), or whose browser runs no scripts: whatever a scene shows
+   one after the other while the page moves stands here side by side or one below the other, and nothing is left hidden
+   behind something that nobody will open. */
+
+/* Living in Limassol, sideways chapters: the title on top, the cards in one row below it. Under 992px they stand in a column (more.css) */
+@media(min-width:992px){
+  :is(.rm,html:not(.js)) .hs-track{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));align-items:start;gap:clamp(40px,5vw,72px) clamp(20px,2.2vw,36px);width:auto;height:auto;padding-block:clamp(72px,9vw,140px)}
+  :is(.rm,html:not(.js)) .hs-intro{grid-column:1/-1;width:auto}
+  :is(.rm,html:not(.js)) .hs-title{font-size:clamp(56px,7.4vw,120px)}
+  :is(.rm,html:not(.js)) .hs-card{width:auto;gap:16px}
+  :is(.rm,html:not(.js)) .hs-card h2{font-size:clamp(24px,2.2vw,36px)}
+}
+
+/* Buying at Sol Marina: every step has its own picture, beside its words where there is room, above them on a phone */
+:is(.rm,html:not(.js)) .chs-n{display:none}
+:is(.rm,html:not(.js)) .chs-mid{grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:clamp(48px,6vw,88px) clamp(28px,5vw,96px)}
+:is(.rm,html:not(.js)) :is(.chs-pics,.chs-list){display:contents}
+:is(.rm,html:not(.js)) :is(.chs-pic,.chs-i){grid-row:var(--k)}
+:is(.rm,html:not(.js)) .chs-i{grid-column:2}
+:is(.rm,html:not(.js)) .chs-pic{position:relative;inset:auto;grid-column:1;justify-self:center;width:min(100%,300px);aspect-ratio:3/4;clip-path:none}
+:is(.rm,html:not(.js)) .chs-pic .ph img.img{scale:1}
+@media(max-width:700px){
+  :is(.rm,html:not(.js)) .chs-mid{grid-template-columns:1fr;gap:22px}
+  :is(.rm,html:not(.js)) :is(.chs-pic,.chs-i){grid-column:1;grid-row:auto}
+  :is(.rm,html:not(.js)) .chs-pic{order:calc(var(--k)*2 - 1);justify-self:start;width:min(44vw,190px)}
+  :is(.rm,html:not(.js)) .chs-i{order:calc(var(--k)*2)}
+  :is(.rm,html:not(.js)) .chs-i:not(:last-child){margin-bottom:34px}
+}
+
+/* Residence types: both stand there, one below the other, so there is nothing to turn */
+:is(.rm,html:not(.js)) .sl-pag{display:none}
+
+/* the projects page: the name above the facts, however tall they are */
+:is(.rm,html:not(.js)) .pdr-st{display:flex;flex-direction:column;justify-content:flex-end;gap:clamp(14px,2.4vh,26px);padding-bottom:calc(clamp(28px,5vw,64px) + 64px)}
+:is(.rm,html:not(.js)) .pdr-name{position:relative;top:auto;translate:none;justify-content:flex-start}
+html[lang=ar]:is(.rm,:not(.js)) .pdr-name{justify-content:flex-end} /* the Latin name runs left to right, but stands on the page's right */
+:is(.rm,html:not(.js)) .pdr-info{position:relative;left:auto;right:auto;bottom:auto;margin-inline:max(4vw,16px)}
+@media(max-width:700px){:is(.rm,html:not(.js)) .pdr-st{gap:20px;padding-bottom:calc(96px + env(safe-area-inset-bottom,0px))}}
+
+/* At a glance, on a phone: the card stands under the picture instead of on it, on the page's own ground */
+@media(max-width:700px){
+  :is(.rm,html:not(.js)) :is(.gla,.gla-st){height:auto;min-height:0;background:var(--bg)}
+  :is(.rm,html:not(.js)) .gla-pic{position:relative;height:max(64svh,440px)}
+  :is(.rm,html:not(.js)) .gla-card{position:relative;left:auto;right:auto;margin:-22vw 12px 0}
+}
+
+/* What comes with the building: all four lines at full strength, no counter */
+:is(.rm,html:not(.js)) .amen-list li{opacity:1;cursor:default}
+:is(.rm,html:not(.js)) .amen-n{display:none}
+
+/* The architecture: the two panels that part in front of the plan are gone, and so is the way they needed */
+:is(.rm,html:not(.js)) :is(.arw-l,.arw-r){display:none}
+:is(.rm,html:not(.js)) .arw{height:auto}

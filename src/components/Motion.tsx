@@ -11,8 +11,10 @@ import Lenis from 'lenis'
 import { usePathname, useRouter } from 'next/navigation'
 import { useEffect, useRef } from 'react'
 
+import { doorLine } from '@/lib/doorLine'
 import { duskNow } from '@/lib/dusk'
 import { DIR, LOCALE, bare, localeOf, t as tr } from '@/lib/i18n'
+import { onBack } from '@/lib/onBack'
 
 import * as era from './era'
 
@@ -56,6 +58,9 @@ const keepSpot = (key: string, y: number) => {
   } catch {}
 }
 
+/** The part of the page that the address asks for: /#enquire */
+const asked = () => document.getElementById(location.hash.slice(1))
+
 export function Motion({ places = {} }: { places?: Record<string, string> }) {
   const router = useRouter()
   const pathname = usePathname()
@@ -79,7 +84,11 @@ export function Motion({ places = {} }: { places?: Record<string, string> }) {
   useEffect(() => {
     const st = s.current
     const $ = (id: string) => document.getElementById(id)
-    st.reduce = matchMedia('(prefers-reduced-motion: reduce)').matches
+    // where the scripts came so late that the page has already shown itself without them (layout.tsx), it stays as it is, without movement
+    const root = document.documentElement
+    ;(window as unknown as { __started: boolean }).__started = true
+    if (root.classList.contains('late')) root.classList.add('js', 'rm')
+    st.reduce = root.classList.contains('rm') || matchMedia('(prefers-reduced-motion: reduce)').matches
     st.fine = matchMedia('(pointer:fine)').matches && innerWidth > 900
     const G = st.reduce ? null : gsap
     st.G = G
@@ -148,9 +157,17 @@ export function Motion({ places = {} }: { places?: Record<string, string> }) {
     const menu = $('menu')!,
       mopen = $('mopen')!,
       mclose = $('mclose')!
+    // in a low window the menu is longer than the screen: then it scrolls by itself, otherwise nothing behind it moves
+    const reach = () => menu.toggleAttribute('data-lenis-prevent', menu.scrollHeight > menu.clientHeight + 1)
+    on(window, 'resize', reach)
+    let offBack = () => {}
     const openM = (o: boolean, refocus = true) => {
       if (menu.classList.contains('on') === o) return
+      offBack()
+      if (o) offBack = onBack(() => openM(false))
       menu.classList.toggle('on', o)
+      menu.scrollTop = 0
+      reach()
       document.body.classList.toggle('menu-on', o)
       mopen.setAttribute('aria-expanded', String(o))
       if (st.lenis) {
@@ -400,7 +417,8 @@ export function Motion({ places = {} }: { places?: Record<string, string> }) {
         num = $('lnum')!
       const side = [$('lk1')!, $('lk2')!]
       const phs = [...win.querySelectorAll<HTMLImageElement>('.l-ph')]
-      const hero = document.querySelector<HTMLElement>('#main #heroimg')
+      // a link that leads to a part of the page (the form, say) does not end in the arch at its top: the stage lifts as on the inner pages
+      const hero = asked() ? null : document.querySelector<HTMLElement>('#main #heroimg')
       const frame = hero?.closest<HTMLElement>('.heroframe') ?? null
       const giant = document.querySelector<HTMLElement>('#main .giant')
       // the emblem's sun, rays and waves (its clipped group) and the seal's turning lettering
@@ -413,15 +431,15 @@ export function Motion({ places = {} }: { places?: Record<string, string> }) {
       const last = document.createElement('img')
       last.className = 'l-ph'
       last.alt = ''
-      const tl = gsap.timeline()
+      const tl = gsap.timeline({ paused: short }) // the short one starts at the foot of this function, once the page behind is built
       let t = 0.35 // when the stage leaves
+      let land: () => void = () => void document.dispatchEvent(new CustomEvent('cs:page')) // the page's own first words come in (see behind())
       // the door around the name: its line is written in pixels, so it stays a true arch at any size
       const door = $('ldoor') as unknown as SVGSVGElement | null
       const dline = door?.querySelector('path') ?? null
       const dfeet = door ? [...door.querySelectorAll('circle')] : []
       const doorShape = (w: number, h: number) => {
-        const r = Math.max(1, Math.min(w / 2, h) - 0.5)
-        dline?.setAttribute('d', `M.5 ${h}V${r + 0.5}A${r} ${r} 0 0 1 ${r + 0.5} .5H${w - r - 0.5}A${r} ${r} 0 0 1 ${w - 0.5} ${r + 0.5}V${h}`)
+        dline?.setAttribute('d', doorLine(w, h))
         dfeet[0]?.setAttribute('cx', '0.5')
         dfeet[1]?.setAttribute('cx', String(w - 0.5))
         for (const c of dfeet) c.setAttribute('cy', String(h))
@@ -441,6 +459,8 @@ export function Motion({ places = {} }: { places?: Record<string, string> }) {
         if (fast) return
         fast = true
         gsap.globalTimeline.timeScale(5)
+        // the door draws itself without gsap
+        for (const a of L.getAnimations?.({ subtree: true }) ?? []) a.playbackRate = 5
       }
       L.addEventListener('pointerdown', hurry)
       addEventListener('keydown', hurry)
@@ -461,16 +481,6 @@ export function Motion({ places = {} }: { places?: Record<string, string> }) {
           SHOT = 0.85
         const shots = hero ? [...phs, last] : phs
         t = P0 + (shots.length - 1) * GAP + SHOT + 0.15
-        // the line draws the door from one foot to the other, and a dot lands at each
-        if (dline) {
-          const len = dline.getTotalLength()
-          gsap.set(dline, { strokeDasharray: len, strokeDashoffset: len })
-          gsap.set(dfeet, { scale: 0, transformOrigin: '50% 50%' })
-          tl.to(dfeet[0], { scale: 1, duration: 0.5, ease: 'back.out(2.5)' }, 0.2)
-            .to(dline, { strokeDashoffset: 0, duration: 2.0, ease: 'csInOut' }, 0.3)
-            .to(dfeet[1], { scale: 1, duration: 0.5, ease: 'back.out(2.5)' }, 2.15)
-            .set(dline, { clearProps: 'strokeDasharray,strokeDashoffset' }, 2.4)
-        }
         tl.add(draw, 0.15)
           .add(write, 1.85)
           .add(() => {
@@ -501,6 +511,14 @@ export function Motion({ places = {} }: { places?: Record<string, string> }) {
           tl.fromTo(im, { clipPath: 'inset(100% 0% 0% 0%)', scale: 1.3 }, { clipPath: 'inset(0% 0% 0% 0%)', scale: 1, duration: SHOT, ease: 'csInOut', immediateRender: false }, P0 + i * GAP),
         )
         tl.add(() => L.classList.add('lit'), P0 + 0.25)
+        // it has counted to 100 and shows the page's own picture: a moment's rest, in which the page behind is built
+        tl.add(() => {
+          const all = [tl, drift, spin]
+          for (const a of all) a?.pause()
+          rest(() => {
+            for (const a of all) a?.play()
+          })
+        }, t - 0.36)
         tl.add(() => {
           era.chars(side, 'hide', 0)
           era.blocks([sub, num, rule], 'hide', 0)
@@ -529,6 +547,7 @@ export function Motion({ places = {} }: { places?: Record<string, string> }) {
         gsap.globalTimeline.timeScale(1)
         L.remove()
         st.lenis?.start()
+        settle()
       }
       // the header waits for the seal
       const seal = document.querySelector<SVGElement>('#hdr .hs-mark')
@@ -575,7 +594,10 @@ export function Motion({ places = {} }: { places?: Record<string, string> }) {
         if (!giant || !to) return void gsap.to(word, { opacity: 0, y: -24, duration: 0.6, ease: 'csIn' })
         const a = word.getBoundingClientRect(),
           b = to.getBoundingClientRect()
-        giant.setAttribute('data-landed', '')
+        // its place on the stage stays empty: the door is as wide as the name, and the small line under it would move up
+        const gap = document.createElement('i')
+        gap.style.cssText = `display:block;width:${a.width}px;height:${a.height}px;margin-top:${getComputedStyle(word).marginTop}`
+        word.before(gap)
         document.body.append(word)
         word.classList.add('l-wfly')
         gsap.set(word, { left: a.left, top: a.top, width: a.width, height: a.height, '--wc': '#1b140f' })
@@ -608,8 +630,6 @@ export function Motion({ places = {} }: { places?: Record<string, string> }) {
         }
         document.body.append(door)
         door.classList.add('l-dfly')
-        gsap.set(dline, { clearProps: 'strokeDasharray,strokeDashoffset' })
-        gsap.set(dfeet, { scale: 1 })
         put()
         gsap.to(o, {
           x: f.left - g,
@@ -662,7 +682,7 @@ export function Motion({ places = {} }: { places?: Record<string, string> }) {
               },
             },
           )
-          gsap.delayedCall(0.5, build)
+          gsap.delayedCall(0.5, () => land())
         }, t)
       } else {
         // inner pages: the emblem goes to the header, the name and the circle fade and the stage lifts like a curtain
@@ -671,15 +691,64 @@ export function Motion({ places = {} }: { places?: Record<string, string> }) {
           .to(word, { opacity: 0, y: -30, duration: 0.6, ease: 'csIn' }, t)
           .to(door ? [door] : [], { opacity: 0, duration: 0.5, ease: 'csIn' }, t)
           .fromTo(L, { clipPath: 'inset(0% 0% 0% 0%)' }, { clipPath: 'inset(0% 0% 100% 0%)', duration: 1.1, ease: 'csInOut', immediateRender: false }, t + 0.2)
-          .add(() => build(), t + 0.45)
+          .add(() => land(), t + 0.45)
           .add(done)
       }
       try {
         sessionStorage.setItem('cs-intro', '1')
       } catch {}
+
+      if (hero) giant?.setAttribute('data-landed', '') // its wordmark is the one that flies in
+      if (short) {
+        // whoever has waited longer than most sees the picture rise from further on, so that nobody waits longer for the page
+        const began = performance.now()
+        const faces = Promise.race([document.fonts?.ready, new Promise((go) => setTimeout(go, 1200))])
+        void faces.then(() => rest(() => void tl.play(Math.max(0, (performance.now() - began) / 1000 - 0.4), false)))
+      }
+      // Building the page takes a fast computer a quarter of a second and a slow phone two, and everything stands still meanwhile. It used
+      // to happen in the middle of the flight. Now it happens while the stage rests: before the short opening, at the end of the long one.
+      function rest(then: () => void) {
+        const painted = (go: () => void) => void requestAnimationFrame(() => requestAnimationFrame(go))
+        painted(() => {
+          try {
+            land = behind()
+          } finally {
+            requestAnimationFrame(then)
+          }
+        })
+      }
+    }
+    /** Builds the page and keeps back whatever would start at once (the words of the first screen, coming in): that starts when the
+     *  function it returns is called. */
+    function behind() {
+      const before = new Set(gsap.globalTimeline.getChildren(false))
+      build(true)
+      const goal = asked()
+      if (goal) {
+        st.lenis?.resize()
+        scrollToEl(goal, true)
+        ScrollTrigger.update()
+      }
+      const kept = gsap.globalTimeline.getChildren(false).filter((a) => !before.has(a) && !a.paused())
+      for (const a of kept) a.pause()
+      return () => {
+        for (const a of kept) a.play()
+        document.dispatchEvent(new CustomEvent('cs:page'))
+      }
     }
 
-    on(window, 'load', () => ScrollTrigger.refresh())
+    // Every page is measured once it is built. When its last picture and typeface are in, it is measured again, but only if they have
+    // moved something: measuring holds everything still for a moment, and by itself ScrollTrigger would do it in the middle of the opening
+    ScrollTrigger.config({ autoRefreshEvents: 'visibilitychange,resize' })
+    const size = () => [root, ...document.querySelectorAll('#main .hs-track, #pin .strip, #main .wl-row')].map((e) => `${e.scrollWidth} ${e.scrollHeight}`).join()
+    let sized = ''
+    const note = () => void (sized = size())
+    ScrollTrigger.addEventListener('refresh', note)
+    offs.push(() => ScrollTrigger.removeEventListener('refresh', note))
+    function settle() {
+      if (document.readyState === 'complete' && !document.getElementById('loader') && sized && sized !== size()) ScrollTrigger.refresh()
+    }
+    on(window, 'load', settle)
     return () => offs.forEach((f) => f())
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])
@@ -689,10 +758,12 @@ export function Motion({ places = {} }: { places?: Record<string, string> }) {
     const st = s.current
     if (first.current) {
       first.current = false
-      // the intro calls build() itself when it plays
-      if (!document.getElementById('loader') || !st.G) build()
-      const h = location.hash.slice(1)
-      if (h) setTimeout(() => { const el = document.getElementById(h); if (el) scrollToEl(el, true) }, 400)
+      // the opening builds the page itself, and goes to the part of it that a link asked for: before the held scenes are measured,
+      // everything under them lies far too high
+      if (document.getElementById('loader') && st.G) return
+      build()
+      const goal = asked()
+      if (goal) setTimeout(() => scrollToEl(goal, true), 400)
       return
     }
     // arrived through the wipe, or the browser's back and forward buttons
@@ -757,7 +828,8 @@ export function Motion({ places = {} }: { places?: Record<string, string> }) {
   }
   function scrollToEl(el: HTMLElement, instant = false) {
     const st = s.current
-    if (st.lenis) st.lenis.scrollTo(el, { offset: -70, immediate: instant, duration: 1.4 })
+    // the room for the header comes from scroll-padding-top (site.css), which Lenis reads as the browsers do
+    if (st.lenis) st.lenis.scrollTo(el, { immediate: instant, force: instant, duration: 1.4 })
     else el.scrollIntoView({ behavior: instant || st.reduce ? 'auto' : 'smooth' })
   }
 
@@ -811,7 +883,8 @@ export function Motion({ places = {} }: { places?: Record<string, string> }) {
       .add(nav)
   }
 
-  function build() {
+  /** `quiet`: behind the opening, which says itself when the page is there (cs:page) */
+  function build(quiet = false) {
     const st = s.current
     const G = st.G
     const root = document.getElementById('main')!
@@ -819,7 +892,7 @@ export function Motion({ places = {} }: { places?: Record<string, string> }) {
     if (G && cur) G.set(cur, { scale: 0, opacity: 0 })
     st.ctx?.revert()
     st.ctx = null
-    document.dispatchEvent(new CustomEvent('cs:page'))
+    if (!quiet) document.dispatchEvent(new CustomEvent('cs:page'))
     if (!G) return
     st.ctx = gsap.context(() => {
       const split = (el: Element) => SplitText.create(el, { type: 'lines', mask: 'lines', linesClass: 'line', aria: era.ariaFor(el) })
@@ -906,7 +979,7 @@ export function Motion({ places = {} }: { places?: Record<string, string> }) {
         const strip = pin.querySelector<HTMLElement>('.strip')!
         const count = pin.querySelector<HTMLElement>('.count')
         const n = strip.children.length
-        const dist = () => strip.scrollWidth - pin.clientWidth + 40
+        const dist = () => Math.max(0, strip.scrollWidth - pin.clientWidth + 40) // nothing to move where all the pictures fit in
         G.to(strip, {
           x: () => -DIR * dist(),
           ease: 'none',
@@ -937,6 +1010,7 @@ export function Motion({ places = {} }: { places?: Record<string, string> }) {
         bs.forEach((b, j) => b.addEventListener('click', () => slide(j ? 1 : -1)))
       }
       for (const f of root.querySelectorAll('.strip:not(#pin .strip) figure')) G.from(f, { y: 40, opacity: 0, duration: 1, ease: EO, scrollTrigger: { trigger: f, start: 'top 92%' } })
+      for (const g of root.querySelectorAll('.pics')) G.from(g.children, { y: 40, opacity: 0, duration: 1, ease: EO, stagger: 0.08, scrollTrigger: { trigger: g, start: 'top 88%' } })
       for (const g of root.querySelectorAll('.chap>div')) G.from(g.children, { y: 50, opacity: 0, duration: 1, ease: EO, stagger: 0.12, scrollTrigger: { trigger: g, start: 'top 85%' } })
       // fromTo + clearProps: these rows also dim on hover (CSS opacity), so the tween must end at 1 and hand back to CSS
       for (const g of root.querySelectorAll('.team,.fam,.princ,.plist,.faq,.cgrid,.jgrid')) G.fromTo(g.children, { y: 30, opacity: 0 }, { y: 0, opacity: 1, duration: 0.8, ease: EO, stagger: 0.07, clearProps: 'opacity,transform', scrollTrigger: { trigger: g, start: 'top 88%' } })

@@ -1,8 +1,8 @@
 {
   "home": {
     "kicker": "Residential developer in Cyprus",
-    "heading": "Your name on a door *in Cyprus.*",
-    "intro": "Cavo Sol designs and builds homes in Cyprus. Our first building, Sol Marina, has eight two-bedroom homes in Limassol, about 1.2 km from the sea.",
+    "heading": "New homes *in Cyprus.*",
+    "intro": "Cavo Sol is a property developer in Cyprus. Our first building, Sol Marina, has eight two-bedroom homes in Limassol, about 1.2 km from the sea.",
     "introImages": [
       "/media/mood/intro/ladder.webp",
       "/media/mood/intro/olive.webp",
@@ -11,7 +11,6 @@
       "/media/mood/intro/marina.webp",
       "/media/mood/intro/table.webp"
     ],
-    "heroCaption": "Film goes here: the same view by day and at dusk, muted and looping",
     "statementLabel": "How we work",
     "statement": "Buying a home in another country raises a lot of questions. {sun} Cavo Sol answers the big ones here, before you call: the plans, the sizes, the payments and the paperwork.",
     "collage": {
@@ -65,7 +64,7 @@
     "numbers": [
       {
         "value": 1200,
-        "suffix": "m",
+        "suffix": "metres",
         "text": "Roughly, from Sol Marina to the sea."
       },
       {
@@ -165,7 +164,7 @@
   },
   "projects": {
     "title": "Projects",
-    "lede": "What we are building, where it is, and which homes are still available.",
+    "lede": "What we will build, where, and which homes are still available.",
     "familyLabel": "One family",
     "familyStatement": "Every project is named and drawn for *its place.*",
     "family": [
@@ -214,7 +213,7 @@
     "title": "Who you are *buying from.*",
     "heroImage": "/media/mood/06-collage-linen.webp",
     "heroCaption": "A curtain by the sea",
-    "statement": "Cavo Sol is a Cyprus company that designs and builds homes, and answers its messages.",
+    "statement": "Cavo Sol is a Cyprus company that builds homes, and answers its messages.",
     "story": [
       "Cavo Sol Developments has its office in Nicosia. We take on a small number of homes at a time, so when you write to us, you hear from someone who knows the building you are asking about.",
       "Sol Marina is our first project: eight two-bedroom homes in Agios Ioannis, Limassol, about 1.2 km from the sea, two to a floor. Every home has its own page here with its plan and room sizes, so you can choose one before you book a flight.",
@@ -367,7 +366,7 @@
         "side": "t"
       }
     ],
-    "distancesNote": "Approximate drive times from central Limassol, outside rush hour.",
+    "distancesNote": "Approximate drive times, outside rush hour.",
     "marquee": [
       "The sea",
       "The marina",
@@ -542,7 +541,7 @@
       },
       {
         "h": "Where it is kept and who sees it",
-        "p": "Enquiries are stored in our database on Cloudflare, which hosts this site, and passed to our customer records on Stega, our technology partner, so our team can reply. We do not sell your data or share it for advertising."
+        "p": "Enquiries are stored in our database on Cloudflare, which hosts this site. A copy goes to our company mailbox, which Google runs for us, and to our customer records on Stega, our technology partner, so our team can reply. We do not sell your data or share it for advertising."
       },
       {
         "h": "How long we keep it",
@@ -557,6 +556,6 @@
         "p": "The site itself sets no cookies and uses no tracking or analytics. Homes you save or have opened, the fact that you have seen the opening and an enquiry you have started typing are kept only in your own browser's storage; nothing is sent to us until you press Send. If you choose a song from the music list on our mark, it plays through Spotify, which may set its own cookies under its own policy."
       }
     ],
-    "updated": "17 December 2026"
+    "updated": "30 December 2026"
   }
 }

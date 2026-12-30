@@ -83,14 +83,14 @@ export function Chapters({ id, label, items }: { id: string; label: string; item
         <div className="chs-mid g">
           <div className="chs-pics" aria-hidden="true">
             {items.map((it, i) => (
-              <div className={`chs-pic${it.plan ? ' chs-pic--plan' : ''}${i === 0 ? ' on' : ''}`} key={i}>
+              <div className={`chs-pic${it.plan ? ' chs-pic--plan' : ''}${i === 0 ? ' on' : ''}`} key={i} style={{ '--k': i + 1 } as CSSProperties}>
                 <Ph src={it.image} sizes="(max-width: 700px) 50vw, 24vw" />
               </div>
             ))}
           </div>
           <ol className="chs-list">
             {items.map((it, i) => (
-              <li className={`chs-i${i === 0 ? ' on' : ''}`} key={i}>
+              <li className={`chs-i${i === 0 ? ' on' : ''}`} key={i} style={{ '--k': i + 1 } as CSSProperties}>
                 <p className="chs-k cap">
                   <span aria-hidden="true">{ROMAN[i]}.</span> {it.name}
                 </p>
@@ -126,6 +126,7 @@ export function Glance({
   name,
   title,
   image,
+  tall,
   alt = '',
   note,
   facts,
@@ -134,6 +135,8 @@ export function Glance({
   name: string
   title: ReactNode
   image: string
+  /** the same view upright, for a window that is taller than it is wide */
+  tall?: string
   alt?: string
   /** label over the picture, for a render */
   note?: string
@@ -144,12 +147,15 @@ export function Glance({
     <section className="gla" data-bg="dark" aria-labelledby="gla-h">
       <div className="gla-st">
         <div className="gla-pic">
-          <Ph src={image} alt={alt} sizes="100vw" />
+          {/* on a phone it is as high as the window, and wider than it */}
+          <Ph src={image} tall={tall} alt={alt} sizes={tall ? '100vw' : '(max-width: 700px) and (orientation: portrait) 142vh, 100vw'} />
         </div>
-        <p className="gla-name" aria-hidden="true">
-          {name}
-        </p>
-        {note ? <p className="gla-note">{note}</p> : null}
+        <div className="gla-head">
+          <p className="gla-name" aria-hidden="true">
+            {name}
+          </p>
+          {note ? <p className="gla-note">{note}</p> : null}
+        </div>
         <div className="gla-card">
           <h2 className="gla-t" id="gla-h">
             {title}
@@ -229,6 +235,7 @@ export function ProjectDoor({
   mark,
   markVb,
   image,
+  tall,
   caption,
   facts,
   children,
@@ -240,6 +247,8 @@ export function ProjectDoor({
   mark: string
   markVb: string
   image: string
+  /** the same view upright, for a phone */
+  tall?: string | null
   caption: string
   facts: { k: string; v: string }[]
   children?: ReactNode
@@ -249,7 +258,7 @@ export function ProjectDoor({
     <section className="pdr" data-bg="sand" aria-label={`N°${n} ${name}`}>
       <div className="pdr-st">
         <div className="pdr-pic">
-          <Ph src={image} sizes="100vw" />
+          <Ph src={image} tall={tall} sizes="100vw" />
         </div>
         <svg className="pdr-mk" viewBox={markVb} aria-hidden="true" dangerouslySetInnerHTML={{ __html: mark }} />
         <span className="pdr-rim" aria-hidden="true" />

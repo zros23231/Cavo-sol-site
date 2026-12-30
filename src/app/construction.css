@@ -29,7 +29,7 @@
 .bs-doors [data-st=now] .bs-d::after{content:"";position:absolute;right:-5px;bottom:-5px;width:12px;height:12px;border-radius:50%;background:var(--sun);border:2px solid var(--bg);box-shadow:0 0 0 1px var(--sun)}
 .bs-say{margin-top:24px}
 .bs-say>div{min-height:158px;margin-bottom:16px}
-.bs-say h3{margin:0;font:400 clamp(26px,2.2vw,34px)/1.1 var(--f-display),serif}
+.bs-say h2{margin:0;font:400 clamp(26px,2.2vw,34px)/1.1 var(--f-display),serif}
 .bs-say p{margin:8px 0 0;max-width:34ch}
 .bs-play{flex:none;min-height:44px;padding:0 20px;border:1px solid var(--ink);border-radius:99px;background:none;color:inherit;font:400 15px/1 var(--f-sans),sans-serif;cursor:pointer;transition:background .25s,color .25s}
 .bs-play:hover{background:var(--ink);color:var(--bg)}
@@ -90,5 +90,3 @@
 }
 @media(prefers-reduced-motion:reduce){.bs-load{animation:none}.bs-pic,.bs-d i,.su-play{transition:none}}
 @media print{.bs-play{display:none}}
-/* these captions are sentences, not capitals: Greek and Russian keep their own spacing */
-html:is([lang=el],[lang=ru]) :is(.bs-note,.bs-state,.bt-pic .cap){letter-spacing:.02em}

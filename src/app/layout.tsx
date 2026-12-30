@@ -12,6 +12,7 @@ import { LiveHomes } from '@/components/LiveHomes'
 import { Motion } from '@/components/Motion'
 import { Emblem, Seal, Sprite, Wordmark } from '@/components/marks'
 import { announcedProjects, homes, pages, settings } from '@/lib/content'
+import { doorLine } from '@/lib/doorLine'
 import { posts } from '@/lib/posts'
 import { tourOf } from '@/lib/tour'
 import { indexing } from '@/lib/seo'
@@ -29,6 +30,9 @@ import './steps.css'
 import './things.css'
 import './construction.css'
 import './postcard.css'
+import './turned.css'
+import './still.css'
+import './print.css'
 import { Ld, siteLd } from '@/components/Ld'
 import { LANGUAGE, LOCALE, RTL, t } from '@/lib/i18n'
 
@@ -36,7 +40,7 @@ export const metadata: Metadata = {
   metadataBase: new URL('https://cavosol.com.cy'),
   title: { default: t('Cavo Sol · Residential developer in Cyprus'), template: '%s · Cavo Sol' },
   description:
-    t('Cavo Sol designs and builds homes in Cyprus. Our first building, Sol Marina, has eight two-bedroom homes in Limassol, about 1.2 km from the sea.'),
+    t('Cavo Sol is a property developer in Cyprus. Our first building, Sol Marina, has eight two-bedroom homes in Limassol, about 1.2 km from the sea.'),
   openGraph: {
     siteName: 'Cavo Sol',
     type: 'website',
@@ -50,13 +54,18 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = {
   themeColor: '#ffffff',
-  colorScheme: 'light',
+  // "only": Chrome on Android can darken websites by itself, and the black half of the name disappeared on black
+  colorScheme: 'only light',
   width: 'device-width',
   initialScale: 1,
 }
 
-// Runs before first paint: skip the intro on repeat visits and with reduced motion.
-const boot = `try{var d=document.documentElement;d.classList.add('js');if(matchMedia('(prefers-reduced-motion: reduce)').matches)d.classList.add('rm');if(sessionStorage.getItem('cs-intro')==='1')d.classList.add('seen');history.scrollRestoration='manual'}catch(e){}`
+// Runs before first paint: skip the intro on repeat visits and with reduced motion. If the scripts have not started ten seconds
+// later (a lost connection, an old browser), the page shows itself as it does without them; until then it was an empty screen for good.
+const boot = `try{var d=document.documentElement;d.classList.add('js');setTimeout(function(){if(!window.__started){d.classList.remove('js');d.classList.add('late')}},1e4);if(matchMedia('(prefers-reduced-motion: reduce)').matches)d.classList.add('rm');if(sessionStorage.getItem('cs-intro')==='1')d.classList.add('seen');history.scrollRestoration='manual'}catch(e){}`
+
+// Runs as soon as the intro's stage is there: the door gets its line and draws itself (details.css) while the scripts are on their way
+const stage = `try{var s=document.getElementById('ldoor'),b=s.getBoundingClientRect(),w=b.width,h=b.height,c=s.querySelectorAll('circle');if(w){s.querySelector('path').setAttribute('d',(${doorLine})(w,h));c[0].setAttribute('cx',.5);c[1].setAttribute('cx',w-.5);c[0].setAttribute('cy',h);c[1].setAttribute('cy',h)}}catch(e){}`
 
 // Names the page wipe shows on its way to each page
 const places: Record<string, string> = {
@@ -102,11 +111,12 @@ export default function RootLayout({ children }: { children: ReactNode }) {
             into the hero's arch while the wordmark lands as the hero's and the emblem settles into the header seal */}
         <div className="loader" id="loader" aria-hidden="true">
           <div className="l-c">
-            {/* the door the name goes on: one line and a dot at each foot, drawn by the intro, then it opens into the hero's arch */}
+            {/* the door the name goes on: one line and a dot at each foot. It draws itself from the first paint on, and the intro
+                opens it into the hero's arch. The line is one unit long whatever its size */}
             <svg className="l-door" id="ldoor" aria-hidden="true">
-              <path />
-              <circle r="2.6" />
-              <circle r="2.6" />
+              <path pathLength={1} suppressHydrationWarning />
+              <circle r="2.6" suppressHydrationWarning />
+              <circle r="2.6" suppressHydrationWarning />
             </svg>
             <div className="l-mk">
               <div className="l-win" id="lwin">
@@ -119,7 +129,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
             </div>
             <Wordmark id="lword" className="l-word" label={null} />
             <i className="l-rule" id="lrule" />
-            <span className="t5s l-s" id="lsub">{t('Your name on a door in Cyprus')}</span>
+            <span className="t5s l-s" id="lsub">{t('New homes in Cyprus')}</span>
           </div>
           <span className="l-side l-l" id="lk1">{t('Developments')}</span>
           <span className="l-side l-r" id="lk2">{t('Cyprus')}</span>
@@ -128,6 +138,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
           </span>
           <span className="l-skip" id="lskip">{t('Skip intro')}</span>
         </div>
+        <script dangerouslySetInnerHTML={{ __html: stage }} />
         <div className="wipe" id="wipe" aria-hidden="true">
           <span className="brand wm">
             <Emblem uid="qWipe" className="w-mark" />

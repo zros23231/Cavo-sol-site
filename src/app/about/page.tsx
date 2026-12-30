@@ -10,7 +10,7 @@ import { seo } from '@/lib/seo'
 import { t } from '@/lib/i18n'
 
 const a = pages.about
-export const metadata: Metadata = seo({ path: '/about/', title: t('About us: a property developer in Cyprus'), description: t('Cavo Sol designs and builds homes in Cyprus, with an office in Nicosia. Who we are, how we work and what you can expect from us.'), card: 'about' })
+export const metadata: Metadata = seo({ path: '/about/', title: t('About us: a property developer in Cyprus'), description: t('Cavo Sol is a property developer in Cyprus, with an office in Nicosia. Who we are, how we work and what you can expect from us.'), card: 'about' })
 
 export default function About() {
   return (

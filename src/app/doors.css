@@ -221,15 +221,22 @@
 .lan .dr-l{transition-delay:.12s}
 .lan-floor{grid-area:f;height:var(--floor);margin-inline:calc(max(4vw,16px)*-1)}
 .lan-c{grid-area:c;display:grid;grid-template-columns:minmax(0,1fr) 150px auto;align-items:center;gap:18px;min-height:60px;margin:clamp(18px,2vw,30px) 0 clamp(24px,3vw,44px)}
+.lan-c:not([data-on]){visibility:hidden}
 .lan-c p{margin:0;font-size:15px;line-height:1.35}.lan-c p b{display:block;font:400 24px/1.15 var(--f-serif),serif;font-variant-numeric:lining-nums}
+/* under the bells the chosen home and its button share a line, and the plate for the visitor's name goes below them */
+@media(max-width:1500px){
+  .lan-c{grid-template-columns:minmax(0,1fr) auto;row-gap:12px}
+  .lan-c .np{grid-column:1/-1;order:3}
+}
+/* the painted number stays clear of the two plates; outside English its letters are wider, on every screen */
+@media(max-width:1240px){.lan-p{top:27%}.lan-no{font-size:calc(var(--dw)*1.05)}}
+html:not([lang=en]) .lan-p{top:27%}html:not([lang=en]) .lan-no{font-size:calc(var(--dw)*1.05)}
 @media(max-width:900px){
   .lan{grid-template-columns:minmax(0,1fr);grid-template-areas:"h" "a" "b" "f" "c"}
   .lan-b{margin-top:34px}
   .lan-f{--dw:min(33cqw,240px)}
   .bells{padding-inline:0 12px}.bells-r{grid-template-columns:30px minmax(0,1fr) minmax(0,1fr)}
-  .lan-p{top:27%}.lan-no{font-size:calc(var(--dw)*1.05)}
-  .lan-c{grid-template-columns:minmax(0,1fr) auto;margin-block:20px 0}
-  .lan-c .np{grid-column:1/-1;order:3}
+  .lan-c{margin-block:20px 0}
 }
 .rm .lan-f,.rm .bells i{transition:none;animation:none}
 @media(prefers-reduced-motion:reduce){.lan-f,.bells i{transition:none;animation:none}}

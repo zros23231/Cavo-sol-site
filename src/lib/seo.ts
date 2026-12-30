@@ -1,7 +1,7 @@
 import type { Metadata } from 'next'
 
 import { settings } from './content'
-import { LANGUAGE, LOCALE, inLocale, t, u, type Locale } from './i18n'
+import { COMMA, LANGUAGE, LOCALE, inLocale, t, u, type Locale } from './i18n'
 
 /** The live address. Canonical links, the sitemap and share pictures are built on it. */
 export const SITE = 'https://cavosol.com.cy'
@@ -36,7 +36,7 @@ export function seo({
   /** the languages the text exists in, when not all: the other copies point search engines to the English page */
   languages?: Locale[]
 }): Metadata {
-  const image = { url: `/og/${card}.jpg`, width: 1200, height: 630, alt: title ? `${title}, Cavo Sol` : t('Cavo Sol, Cyprus') }
+  const image = { url: `/og/${card}.jpg`, width: 1200, height: 630, alt: title ? `${title}${COMMA}Cavo Sol` : t('Cavo Sol, Cyprus') }
   return {
     ...(title ? { title } : {}),
     ...(description ? { description } : {}),

@@ -12,7 +12,7 @@ import { Icon } from '@/components/icons'
 import { seo } from '@/lib/seo'
 import { source, t, u } from '@/lib/i18n'
 
-export const metadata: Metadata = seo({ path: '/projects/', title: t('New property developments in Cyprus'), description: t('What Cavo Sol is building in Cyprus, where it is, and which homes are still available. First project: Sol Marina in Limassol.'), card: 'projects' })
+export const metadata: Metadata = seo({ path: '/projects/', title: t('New property developments in Cyprus'), description: t('What Cavo Sol will build in Cyprus, where, and which homes are still available. First project: Sol Marina in Limassol.'), card: 'projects' })
 
 export default function Projects() {
   const p = pages.projects
@@ -48,6 +48,7 @@ export default function Projects() {
               mark={MARKS_INLINE[x.emblem].replace(/(id="|url\(#)/g, '$1door-')} /* own clip ids: the family below draws the same mark */
               markVb={MARK_VB}
               image={x.heroImage ?? x.heroMood ?? x.cardImage ?? ''}
+              tall={x.heroImage ? x.heroTall : null}
               caption={(x.heroImage ? x.heroCaption : (x.heroMoodCaption ?? x.heroCaption)) ?? ''}
               facts={facts}
             >
@@ -68,14 +69,14 @@ export default function Projects() {
             x.announced ? (
               <a href={u(`/projects/${x.slug}/`)} className="prow" key={x.slug} data-hov={x.cardImage ?? x.heroImage ?? ''} data-dim-item="">
                 <span className="cap">N°{x.number}</span>
-                <Lockup emblem={x.emblem} name={x.name} sub={`${x.location} · ${x.byline}`} size="sm" />
+                <Lockup emblem={x.emblem} name={x.name} sub={x.location} by={x.byline} size="sm" />
                 <span className="cap">{STAGE[x.stage]}</span>
                 <span className="arr" aria-hidden="true"><Icon name="arrow" /></span>
               </a>
             ) : (
               <div className="prow off" key={x.slug} data-dim-item="">
                 <span className="cap">N°{x.number}</span>
-                <Lockup emblem={x.emblem} name={x.name} sub={`${x.location} · ${x.byline}`} size="sm" dim />
+                <Lockup emblem={x.emblem} name={x.name} sub={x.location} by={x.byline} size="sm" dim />
                 <span className="cap">{STAGE[x.stage]}</span>
                 <span className="arr soft" aria-hidden="true">
                   ·

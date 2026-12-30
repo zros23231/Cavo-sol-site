@@ -32,10 +32,17 @@ html[lang=ar]{--f-display:var(--f-bodoni),var(--f-messiri);--f-serif:var(--f-bod
 
 /* ---------- Greek and Russian: longer words, looser capitals ---------- */
 html:is([lang=el],[lang=ru]) :is(h1,h2,h3,.ptitle){overflow-wrap:break-word;hyphens:manual}
-html:is([lang=el],[lang=ru]) :is(.cap,.t5s,.hr-sub,.cm-t){letter-spacing:.14em}
+html:is([lang=el],[lang=ru]) :is(.t5s,.hr-sub,.cm-t){letter-spacing:.14em}
+/* "about 50 min" is a long line in Greek: smaller on a laptop, clear of the place's name beside it */
+@media(min-width:992px){html[lang=el] .cm-key b{font-size:clamp(16px,1.25vw,22px)}}
 
 /* ---------- Arabic: letters join, so nothing is spaced out, slanted or cut tight ---------- */
 html[lang=ar] body :is(*,*::before,*::after){letter-spacing:0!important;font-style:normal!important}
+/* the words round the name plate and in the band of the pattern are Latin letters in every language and keep their space */
+html[lang=ar] body :is(.badge-ring text,.badge-ring text *,.tn-tx,.tn-tx *){letter-spacing:var(--sp)!important}
+/* Safari sets upright Arabic letter by letter. Under the lift the word is written level, and the whole word is turned */
+html[lang=ar] .call-l{writing-mode:horizontal-tb;display:grid;place-items:center;width:1.5em;height:3em;font-size:12px}
+html[lang=ar] .call-l>span{rotate:90deg}
 html[lang=ar] :is(h1,h2,h3,h4,.ptitle,.hbig,.lede,.statement){line-height:1.35}
 html[lang=ar] body{line-height:1.8}
 html[lang=ar] svg{/*rtl:ignore*/direction:ltr}
@@ -51,13 +58,30 @@ html[lang=el] .ctext text{font-size:38px;letter-spacing:.03em}
 @media(max-width:700px){html[lang=el] .pk-t{font-size:10vw}html[lang=ru] .pk-t{font-size:14.5vw}html[lang=el] .ctext text{font-size:40px}}
 /* the Greek mu and rho hang lower than any Latin letter */
 html[lang=el] :is(.bigt,.ptitle){line-height:1.1}
+/* the start page, "Limassol, in January.": on a laptop two pictures pass over this title. The Greek and the Arabic one are wider
+   than the room between them, so they are set smaller, and the Arabic one in two lines like the others */
+@media(min-width:992px){
+  html[lang=el] .col-t .bigt{font-size:clamp(60px,min(9vw,17.5vh),172px)}
+  html[lang=ar] .col-t .bigt{max-width:6ch;font-size:clamp(60px,min(9.6vw,17vh),184px)}
+}
 /* the numbers are Bodoni here, wider than Italiana: a little smaller, so that they end before the lantern */
 html[lang=el] .rz-num{font-size:clamp(150px,21vw,340px)}
+/* and taller: on phones and small tablets they stood close under the line with the place */
+@media(max-width:991px){html:is([lang=el],[lang=ar]) .rz-num{margin-top:.09em}}
 /* one long word on a line of its own: small enough to stay whole */
 html:is([lang=el],[lang=ru]) .arw-t{font-size:clamp(44px,6.4vw,112px);line-height:1.04}
 html[lang=ru] .ptitle{font-size:clamp(40px,8vw,136px)}
 @media(max-width:700px){html:is([lang=el],[lang=ru]) .arw-t{font-size:13vw}html[lang=ru] .ptitle--long{font-size:8.2vw}}
 @media(min-width:701px){html[lang=ru] .ptitle--long{font-size:clamp(52px,7vw,120px)}}
+/* "by the" is the long line here: it ends before the first picture */
+html[lang=el] .hs-title{font-size:clamp(56px,10vw,166px)}
+@media(max-width:991px){html[lang=el] .hs-title{font-size:14.2vw}}
+/* the Arabic lines stand further apart: on a low window the three of them still leave the seal its corner */
+@media(min-width:992px){html[lang=ar] .hs-title{font-size:clamp(56px,min(11vw,15svh),190px)}}
+/* the names of the five cards are longer than in English: a size smaller they keep to two lines */
+@media(min-width:992px){html:is([lang=el],[lang=ru],[lang=ar]) .hs--on .hs-card h2{font-size:clamp(28px,min(3vw,5.6vh),52px)}}
+/* a smaller branch beside the longest title */
+@media(max-width:700px){html[lang=el] .cut--nums{--cw:27vw}}
 /* the booking bar of a phone: the Russian words need the room of the two icons */
 @media(max-width:429px){html[lang=ru] .mbar .ic{display:none}html[lang=ru] .mbar a{font-size:clamp(12.5px,3.9vw,15px)}}
 /* longer headlines turn onto a second line before they reach the branch in the corner */

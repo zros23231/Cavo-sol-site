@@ -49,10 +49,16 @@
 .cof-a img{display:block;width:100%;height:auto;filter:drop-shadow(0 7px 6px rgba(40,20,10,.2))}
 @media(max-width:1000px){.cof-a{width:17.5vw}}
 @media(max-width:700px){.cof-a{width:30vw}}
-/* the title breaks into even lines, and in every language it leaves the cup its place */
-.phero:has(.cof,.steps) .ptitle{text-wrap:balance}
+/* the title breaks into even lines: in every language it leaves the cup its place, and on About no line begins with the long f of "from",
+   which hung over the lift */
+.phero:has(.cof,.steps,.about-hero) .ptitle{text-wrap:balance}
 @media(min-width:701px){html[lang=ar] .cof-a{width:min(14.4vw,276px)}}
-@media(max-width:700px){html[lang=ru] .phero:has(.cof) .ptitle{max-width:62vw}}
+@media(max-width:700px){
+  html[lang=ru] .phero:has(.cof) .ptitle{max-width:62vw}
+  html[lang=el] .cof-a{width:27vw}
+  /* browsers break these words in different places, so the cup stands below the last of them */
+  html[lang=ar] .phero:has(.cof) .ptitle{padding-bottom:42px}
+}
 @media(hover:hover){.cof-a:hover{rotate:-3deg}}
 .js:not(.rm) .cof-a img{animation:set-down .8s cubic-bezier(.5,0,.7,.4) 1s both}
 @keyframes set-down{from{opacity:0;translate:0 -34px;rotate:-5deg}40%{opacity:1}82%{translate:0 0;rotate:0deg}91%{translate:0 -3px}}
@@ -128,7 +134,19 @@ html[lang=ar] .rs-art{scale:1 1}
   .hl a.hl-r{min-height:74px}
   .hl a.hl-r .hl-no{grid-template-columns:32px 1fr;column-gap:12px}
   .hl-d{height:50px}
-  html[lang=ar] .hl .hl-r{grid-template-columns:92px minmax(0,.62fr) minmax(0,1.5fr) 18px}
+}
+/* up to a tablet each column is as wide as its words, in every language */
+@supports(grid-template-columns:subgrid){
+  @media(max-width:1100px){
+    .hl{display:grid;grid-template-columns:repeat(7,auto);column-gap:16px}
+    .hl .hl-r{grid-column:1/-1;grid-template-columns:subgrid}
+    .hl a.hl-r:hover{padding-left:0}
+  }
+  @media(max-width:800px){
+    html[lang=el] .hl{grid-template-columns:repeat(6,auto)}
+    html[lang=el] .hl-r .x:nth-child(3){display:none}
+  }
+  @media(max-width:700px){.hl,html[lang=el] .hl{grid-template-columns:repeat(4,auto);column-gap:10px}}
 }
 /*rtl:begin:ignore*/
 @media(hover:hover){.hl-r:hover .hl-d .dr-l--a{transform:rotateY(74deg)}.hl-r:hover .hl-d .dr--two .dr-l--b{transform:rotateY(-74deg)}}
@@ -137,3 +155,8 @@ html[lang=ar] .rs-art{scale:1 1}
 
 /* the price on a home's card stays on one line, and the home gives way */
 .rc-foot>span:last-child{flex:none;white-space:nowrap}
+/* the dot stands between the two facts; where the second one starts a line of its own, the dot lies outside the box and is not seen */
+.rc-facts{overflow:hidden}
+.rc-facts>span{display:inline-block;position:relative}
+.rc-facts>span:first-child{margin-right:.5em}
+.rc-facts>span+span::before{content:'·';position:absolute;top:0;left:-.75em;width:.75em;text-align:center}
