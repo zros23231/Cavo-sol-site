@@ -9,6 +9,7 @@ import { livePosts as posts } from '@/lib/posts'
 import { Italic, WithSun } from '@/lib/text'
 import { HousePick } from '@/components/HousePick'
 import { Ar, Door, Icon } from '@/components/icons'
+import { small } from '@/lib/img'
 import { seo } from '@/lib/seo'
 import { ArchOpen, Chapters, Dapple, Pack, type Chapter } from '@/components/Layers'
 import { RTL, t, u } from '@/lib/i18n'
@@ -249,7 +250,7 @@ export default function Home() {
             <div key={n.text}>
               <b>
                 <span data-n={n.value}>{n.value}</span>
-                {n.suffix ? <small className="nsuf">{n.suffix}</small> : null}
+                {n.suffix ? <small className="nsuf"><span className="sr">{' '}</span>{n.suffix}</small> : null}
               </b>
               <p className="soft">{n.text}</p>
             </div>
@@ -266,7 +267,7 @@ export default function Home() {
         </div>
         <div className="idx idx--st" data-dim="">
           {posts.slice(0, 3).map((j) => (
-            <a href={u(`/journal/${j.slug}/`)} key={j.slug} data-hov={j.cover ?? ''} data-dim-item="">
+            <a href={u(`/journal/${j.slug}/`)} key={j.slug} data-hov={small(j.cover) ?? ''} data-dim-item="">
               <PostStamp slug={j.slug} cover={j.cover} />
               <span className="cap d">{monthYear(j.date)}</span>
               <span className="t">{j.title}</span>

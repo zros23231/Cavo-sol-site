@@ -15,11 +15,11 @@
   /* and where the visitor does ask for them, dark ink must not land on a dark ground: only the doors of the homes and the
      marks on the map keep their colours */
   main :not(.rc,.rc *,.hl-d,.hl-d *,.cm-map *){background-color:transparent!important}
-  main :is(h1,h2,h3,summary,.sechead,.hl-h,.amen-side>.cap:first-child){break-after:avoid}
+  main :is(h1,h2,h3,summary,.sechead,.ms-head,.hl-h,.amen-side>.cap:first-child){break-after:avoid}
   main :is(li,tr,table,figure,details,dl>div,.hl-r,.idx>a,.nums,.hres,#plan,#residences,.cop,.amen,.statement-wrap:has(.fam),.sec:has(.cc),.sec.abr,.cm,.sec:has(>.nums,>.cm,>.su-none,>.idx--st)){break-inside:avoid}
   /* Firefox and Safari leave a heading alone at the foot of a sheet all the same: here it is as tall as the first lines after it, and gives the room back */
   main .sechead{display:block!important}
-  main :is(.sec>.bigt,.sechead>.bigt,.post-body h2,.legal h3){break-inside:avoid}
+  main :is(.sec>.bigt,.sechead>.bigt,.ms-head,.post-body h2,.legal h3){break-inside:avoid}
   main :is(.sec>.bigt,.sechead>.bigt,.post-body h2,.legal h3)::after{content:"";display:block;height:var(--room,24mm);margin-bottom:calc(-1*var(--room,24mm))}
   /* Chrome asks width questions of the whole sheet, those two of its printed part: with the columns named here a sheet is the same in all three */
   main :is(.heroline,.cols,.big2){grid-template-columns:repeat(2,minmax(0,1fr))!important;align-items:start!important}
@@ -252,7 +252,7 @@
   .bs{display:block!important;margin-top:5mm!important}
   .bs-head{margin-inline-end:30mm!important}
   .bs-view{margin:0!important;overflow:visible!important}
-  .bs-stack{width:117mm!important;margin:0!important;break-inside:avoid}
+  .bs-stack{width:104mm!important;margin:0!important;break-inside:avoid}
   .bs-doors{display:grid!important;grid-template-columns:repeat(6,minmax(0,1fr));gap:2mm!important;margin-top:4mm!important}
   .bs-doors li{border:0!important}
   .bs-doors button{display:grid!important;grid-template-columns:minmax(0,1fr)!important;justify-items:center;align-items:start!important;gap:1.5mm!important;padding:0!important;text-align:center!important}
@@ -262,6 +262,9 @@
   .bs-step{display:block!important;margin:2mm 0!important;padding:2mm 0!important}
   .bs-step p{text-align:start!important}
   .bs-note{margin:2mm 0 0!important;text-align:start!important}
+  /* the steps in two columns, three stages in each */
+  .ms{display:block!important;columns:2;column-gap:14mm}
+  .ms>li{margin-bottom:7mm}
   .su-none img{width:60mm!important;margin:0!important}
 
   /* an article: a lower picture, smaller type and closer lines, three sheets instead of four; the marks before a line as lines, and where a source is named, its address, kept left to right inside an Arabic line */

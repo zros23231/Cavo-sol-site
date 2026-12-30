@@ -275,7 +275,7 @@ body:has(.toast) .cs-drag.up{opacity:0}
 .cs-say{position:absolute;left:0;right:0;text-align:center;padding:0 24px}
 .cs-say .cs-h{margin-top:12px;font-size:40px}
 .cs-say p+p{margin-top:10px}
-.cs-about{max-width:30ch;margin-left:auto!important;margin-right:auto!important;font-size:16px;line-height:1.4}
+.cs-about{max-width:30ch;margin-left:auto!important;margin-right:auto!important;font-size:16px;line-height:1.4;text-wrap:balance}
 /* a wide, short view: the words stand beside the door */
 .cs-wall.side .cs-say{right:auto;text-align:start;padding:0}
 .cs-wall.side .cs-about{margin-inline-start:0!important}
@@ -409,6 +409,15 @@ body:has(.toast) .cs-drag.up{opacity:0}
   .cs-doors.cs-more{margin-inline-end:-14px;padding-inline-end:14px}
   .cs-doors b{margin-top:3px}
   .cs-fine{margin-top:8px}
+}
+/* a small phone held sideways: the words beside the front door draw together, so that all of them and both buttons are in view */
+@media(max-height:359px) and (min-width:560px){
+  .cs-wall.side .cs-h{margin-top:8px;font-size:34px}
+  .cs-wall.side p+p{margin-top:6px}
+  .cs-wall.side .cs-about{font-size:15px;line-height:1.36}
+  .cs .cs-wall.side .cs-ab{min-height:50px;margin-top:14px;font-size:15.5px;line-height:50px}
+  .cs-wall.side .cs-d{width:32px;height:39px;border-radius:16px 16px 0 0}
+  .cs .cs-wall.side .cs-back{margin-top:3px}
 }
 /* on a phone two fingers bring the picture closer, so the bar keeps to the plan, the full screen and the way out */
 @media(max-width:559px){.cs .cs-zoom,.cs-park span{display:none}.cs .cs-pill.cs-park{width:44px;padding:0;justify-content:center}}

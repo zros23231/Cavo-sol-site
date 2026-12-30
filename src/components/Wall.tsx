@@ -1,6 +1,7 @@
 import type { CSSProperties, ReactNode } from 'react'
 
 import type { Residence } from '@/lib/content'
+import { onPhone } from '@/lib/img'
 
 import { DoorWay } from './FrontDoor'
 import { Knocker } from './Knocker'
@@ -16,13 +17,13 @@ import { Knocker } from './Knocker'
 type Lay = {
   src: string
   /** intrinsic size of the file */
-  size: [number, number]
+  size: readonly [number, number]
   w: number
   x: number
   y: number
   r?: number
-  /** half-size copy, for phones */
-  s?: string
+  /** half-size copy, for phones, and how wide it is */
+  s?: readonly [string, number]
   /** stands in front of the board instead of being printed on it */
   out?: boolean
   shade?: boolean
@@ -30,10 +31,10 @@ type Lay = {
 type Panel = { id: string; ground: string; things?: Lay[] }
 
 const O = '/media/objects/'
-const thing = (art: string, size: [number, number], w: number, x: number, y: number, more: Partial<Lay> = {}): Lay => ({
+const thing = (art: string, [width, height, small]: [number, number, number], w: number, x: number, y: number, more: Partial<Lay> = {}): Lay => ({
   src: `${O}${art}.webp`,
-  s: `${O}${art}-s.webp`,
-  size,
+  s: [`${O}${art}-s.webp`, small],
+  size: [width, height],
   w,
   x,
   y,
@@ -42,7 +43,7 @@ const thing = (art: string, size: [number, number], w: number, x: number, y: num
 })
 const branch = (art: string, size: [number, number], w: number, x: number, y: number, r = 0): Lay => ({
   src: `/media/cutouts/${art}-1200.webp`,
-  s: `/media/cutouts/${art}-640.webp`,
+  s: [`/media/cutouts/${art}-640.webp`, 640],
   size,
   w,
   x,
@@ -52,12 +53,12 @@ const branch = (art: string, size: [number, number], w: number, x: number, y: nu
 })
 
 const PANELS: Panel[] = [
-  { id: 'orange', ground: 'orange', things: [thing('orange', [800, 810], 1560, -190, 250, { r: 9 })] },
-  { id: 'flipflops', ground: 'pink', things: [thing('flipflops', [850, 1000], 1010, 35, 150, { r: -8 })] },
-  { id: 'fig', ground: 'lemon', things: [thing('fig', [600, 831], 800, 140, 165)] },
+  { id: 'orange', ground: 'orange', things: [thing('orange', [800, 810, 400], 1560, -190, 250, { r: 9 })] },
+  { id: 'flipflops', ground: 'pink', things: [thing('flipflops', [850, 1000, 560], 1010, 35, 150, { r: -8 })] },
+  { id: 'fig', ground: 'lemon', things: [thing('fig', [600, 831, 320], 800, 140, 165)] },
   { id: 'door', ground: 'shell' },
-  { id: 'surfboard', ground: 'leaf', things: [thing('surfboard', [420, 1500], 700, 190, -530, { r: 24 })] },
-  { id: 'sunglasses', ground: 'orange', things: [thing('sunglasses-doors', [1400, 510], 1230, -75, 480, { out: true, r: -4 })] },
+  { id: 'surfboard', ground: 'leaf', things: [thing('surfboard', [420, 1500, 240], 700, 190, -530, { r: 24 })] },
+  { id: 'sunglasses', ground: 'orange', things: [thing('sunglasses-doors', [1400, 510, 700], 1230, -75, 480, { out: true, r: -4 })] },
   { id: 'judas', ground: 'pine', things: [branch('judas-rise', [1200, 1247], 1290, -90, -30)] },
   { id: 'knock', ground: 'pink' },
   {
@@ -65,10 +66,10 @@ const PANELS: Panel[] = [
     ground: 'shell',
     things: [
       { src: `${O}home.webp`, size: [873, 1644], w: 690, x: 180, y: 70 },
-      thing('flipflops', [850, 1000], 104, 255, 1215, { r: 14 }),
-      thing('orange', [800, 810], 84, 612, 900),
-      thing('sunglasses', [1000, 364], 120, 305, 890, { r: -24 }),
-      thing('surfboard', [420, 1500], 78, 520, 1120, { r: 82 }),
+      thing('flipflops', [850, 1000, 560], 104, 255, 1215, { r: 14 }),
+      thing('orange', [800, 810, 400], 84, 612, 900),
+      thing('sunglasses', [1000, 364, 520], 120, 305, 890, { r: -24 }),
+      thing('surfboard', [420, 1500, 240], 78, 520, 1120, { r: 82 }),
     ],
   },
 ]
@@ -76,14 +77,16 @@ const PANELS: Panel[] = [
 const WORDS_AFTER = 'surfboard'
 
 function Picture({ t }: { t: Lay }) {
-  const small = t.s ? `${t.s} ${Math.floor(t.size[0] / 2)}w, ${t.src} ${t.size[0]}w` : undefined
+  const [small, s] = t.s ?? []
+  // a board is 76 hundredths of a phone's window wide; on anything wider it is 43 hundredths of the window's height
+  const phone = (t.w / 1080) * 76
   return (
     // eslint-disable-next-line @next/next/no-img-element
     <img
       className={`wl-i${t.shade ? ' wl-i--sh' : ''}`}
       src={t.src}
-      srcSet={small}
-      sizes={`(max-width: 700px) ${Math.round((t.w / 1080) * 88)}vw, ${Math.round((t.w / 1080) * 29)}vw`}
+      srcSet={small && `${small} ${s}w, ${t.src} ${t.size[0]}w`}
+      sizes={`${s ? onPhone(phone, s) : `(max-width: 700px) ${Math.round(phone)}vw`}, ${Math.round((t.w / 1080) * 43)}vh`}
       width={t.size[0]}
       height={t.size[1]}
       style={{ '--w': t.w, '--x': t.x, '--y': t.y, '--r': `${t.r ?? 0}deg` } as CSSProperties}
@@ -108,7 +111,7 @@ const Pattern = ({ art }: { art: 'doors' | 'things' }) => (
 export function Wall({ title, words, line, home, children }: { title: ReactNode; words: ReactNode; line: string; /** whose front door stands on the wall */ home?: Residence; children?: ReactNode }) {
   // two boards carry something that is built, not a picture that is laid
   const built: Record<string, ReactNode> = {
-    door: home ? <DoorWay className="wl-dw" code={home.code} door={home.door} sizes="(max-width: 700px) 40vw, 14vw" /> : null,
+    door: home ? <DoorWay className="wl-dw" code={home.code} door={home.door} phone={58} sizes="33vh" /> : null,
     knock: <Knocker className="wl-kn" large />,
   }
   return (
@@ -149,7 +152,7 @@ export function Wall({ title, words, line, home, children }: { title: ReactNode;
             </div>
             <span className="wl-cat" aria-hidden="true">
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={`${O}cat.webp`} srcSet={`${O}cat-s.webp 538w, ${O}cat.webp 1076w`} sizes="(max-width: 700px) 40vw, 19vw" width={1076} height={486} alt="" loading="lazy" decoding="async" draggable={false} />
+              <img src={`${O}cat.webp`} srcSet={`${O}cat-s.webp 538w, ${O}cat.webp 1076w`} sizes="(max-width: 700px) 40vw, 29vh" width={1076} height={486} alt="" loading="lazy" decoding="async" draggable={false} />
             </span>
           </div>
         </div>

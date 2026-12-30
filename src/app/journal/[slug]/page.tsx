@@ -88,7 +88,7 @@ export default async function Post({ params }: { params: Promise<{ slug: string 
         </p>
         <h1 className="ptitle post-t" {...own(p)}>{p.title}</h1>
         <div data-px-w="">
-          <Ph className="flat post-cover" sizes="(max-width: 700px) 100vw, 80vw" src={p.cover} caption={t('Photograph to come')} />
+          <Ph className="flat post-cover" sizes="(max-width: 700px) 96vw, 80vw" src={p.cover} caption={t('Photograph to come')} />
         </div>
         {p.lang !== LOCALE && <Note>{t('This article is in English for now.')}</Note>}
         <div className="post-body" {...own(p)}>

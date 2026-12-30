@@ -16,9 +16,9 @@ Workers static assets, with one small Worker route for the enquiry form.
   parallax, header colour switching, scroll rail, magnetic buttons, sliders.
 - `src/components/Explorer.tsx` + `twin/scene.ts`: the 3D residence selector
   (`/projects/<slug>/explore/`). Stand-in model until the real one is cleared.
-- `worker/index.ts`: `POST /api/enquire` saves to D1 (`enquiries` table) and
-  emails the team once the `send_email` binding is switched on (needs the
-  Workers Paid plan and Email Service onboarding; see `wrangler.jsonc`).
+- `worker/index.ts`: `POST /api/enquire` saves to D1 (`enquiries` table),
+  emails the team (`send_email` in `wrangler.jsonc`) and passes the enquiry on
+  to Stega (`STEGA.md`). Once an hour it sends again what did not go through.
 - `cms/`: the Payload admin panel, parked for a later stage. Not built.
 
 ## Languages

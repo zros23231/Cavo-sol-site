@@ -12,17 +12,20 @@ import { t, u } from '@/lib/i18n'
 export function Ph({
   src,
   tall,
+  tallAt = '(orientation:portrait)',
   alt = '',
   caption,
   className = '',
   style,
   children,
   video,
-  sizes = '(max-width: 700px) 100vw, 50vw',
+  sizes = '(max-width: 700px) 96vw, 50vw',
 }: {
   src?: string | null
   /** the same view upright, for a window that is taller than it is wide */
   tall?: string | null
+  /** which windows that is */
+  tallAt?: string
   alt?: string
   caption?: string
   className?: string
@@ -36,12 +39,13 @@ export function Ph({
   // eslint-disable-next-line @next/next/no-img-element
   const img = src ? <img className="img" src={src} srcSet={set} sizes={set ? sizes : undefined} alt={alt} loading="lazy" decoding="async" /> : null
   return (
-    <figure className={`ph ${className}`} style={{ margin: 0, ...style }}>
+    // a picture without words of its own only sets the mood: whoever hears the page does not have to stop at it
+    <figure className={`ph ${className}`} style={{ margin: 0, ...style }} aria-hidden={!alt && !caption && !children ? true : undefined}>
       {video ? (
         <video className="img" src={video} autoPlay muted loop playsInline aria-hidden="true" />
       ) : img && tall ? (
         <picture>
-          <source media="(orientation:portrait)" srcSet={srcSet(tall) ?? tall} sizes={sizes} />
+          <source media={tallAt} srcSet={srcSet(tall) ?? tall} sizes={sizes} />
           {img}
         </picture>
       ) : (

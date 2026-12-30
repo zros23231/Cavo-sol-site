@@ -4,6 +4,7 @@ import { useEffect, useRef, useState, type CSSProperties } from 'react'
 
 import type { BuildStage, BuildStep } from '@/lib/construction'
 import { t } from '@/lib/i18n'
+import { onPhone } from '@/lib/img'
 
 /** What hangs on the crane, as [left, top, width] in % of the drawing. It turns about the point where the rope starts. */
 const LOADS: Record<string, [number, number, number]> = {
@@ -31,7 +32,7 @@ const ALT: Record<string, string> = {
   walls: t('Drawing: bricklayers build the walls floor by floor, and the crane lifts a pallet of bricks.'),
   pipes: t('Drawing: people fit pipes and cables between brick walls, and the lower floors are being plastered.'),
   windows: t('Drawing: people carry tall windows through the rooms. On the lower floors they are already in.'),
-  facade: t('Drawing: people on the scaffolding plaster and paint the outside of the building white.'),
+  facade: t('Drawing: people on the scaffolding plaster and paint the outside of the building.'),
   floors: t('Drawing: people lay tiles room by room, and more tiles wait on the ground floor.'),
   kitchens: t('Drawing: the scaffolding comes down while people paint, fit kitchens and carry in a wardrobe.'),
   outside: t('Drawing: the flats are finished. People paint the parking lines and carry a hot tub and plants onto the roof.'),
@@ -80,8 +81,8 @@ export function BuildStages({ stages, steps, start }: { stages: Stated<BuildStag
   const [ready, setReady] = useState<number[]>([])
   const [playing, setPlaying] = useState(false)
   const view = useRef<HTMLDivElement>(null)
+  const film = useRef<HTMLButtonElement>(null)
   const step = steps[at]
-  const s = stages[step.stage]
 
   // while it plays, the next three are fetched ahead
   const show = (i: number, ahead = 0) => {
@@ -92,10 +93,30 @@ export function BuildStages({ stages, steps, start }: { stages: Stated<BuildStag
     setPlaying(false)
     show(i)
   }
+  // a door, an arrow or the film can be pressed where less than `part` of the drawing is in the window: the page goes back
+  // to it. The way is measured from the top of the block, because a phone on its side holds the drawing in the window while
+  // the words move. The arrows and the film's button come into the window too, above the bar at a phone's foot
+  const look = (part: number) => {
+    const v = view.current?.getBoundingClientRect()
+    if (!v || Math.min(v.bottom, innerHeight) - Math.max(v.top, 0) > v.height * part) return
+    const start = view.current!.parentElement!.getBoundingClientRect().top
+    const free = innerHeight - Math.max(v.height, (film.current?.getBoundingClientRect().bottom ?? 0) - start)
+    const top = scrollY + start - Math.min(Math.max(free - 80, Math.min(8, free - 12)), 84)
+    const lenis = (window as unknown as { __lenis?: { scrollTo(y: number, o: object): void } }).__lenis
+    if (lenis) lenis.scrollTo(top, { duration: 0.9 })
+    // without it the visitor has movement switched off
+    else scrollTo({ top, behavior: 'instant' })
+  }
+  const go = (i: number) => {
+    if (i < 0 || i === steps.length) return
+    pick(i)
+    look(0.6)
+  }
   // a door opens on the step we are at, on the last step of a finished stage, on the first of one still to come
   const enter = (stage: number) => {
     const own = steps.map((_, i) => i).filter((i) => steps[i].stage === stage)
     pick(own.includes(start) ? start : stages[stage].status === 'done' ? own[own.length - 1] : own[0])
+    look(0.9)
   }
 
   // on a phone the drawing is wider than the screen: start in the middle of the building
@@ -119,6 +140,7 @@ export function BuildStages({ stages, steps, start }: { stages: Stated<BuildStag
     if (running) return setPlaying(false)
     show(0, 3)
     setPlaying(true)
+    look(0.9)
   }
   // the last picture that has arrived stays until the new one is there
   const [front, setFront] = useState(start)
@@ -142,12 +164,17 @@ export function BuildStages({ stages, steps, start }: { stages: Stated<BuildStag
           ))}
         </ol>
         <div className="bs-say">
+          {/* the words of all six stages lie in one place: the longest keeps the room, so nothing moves from step to step */}
           <div className="bs-what">
-            <h2>{s.name}</h2>
-            <p>{s.text}</p>
+            {stages.map((x, i) => (
+              <div key={x.key} data-on={i === step.stage ? '' : undefined}>
+                <h2>{x.name}</h2>
+                <p>{x.text}</p>
+              </div>
+            ))}
           </div>
           <div className="bs-step">
-            <button type="button" className="bs-go" aria-label={t('Previous step')} disabled={at === 0} onClick={() => pick(at - 1)}>
+            <button type="button" className="bs-go" aria-label={t('Previous step')} aria-disabled={at === 0} onClick={() => go(at - 1)}>
               <svg viewBox="0 0 24 24" aria-hidden="true">
                 <path d="m14.5 6-6 6 6 6" />
               </svg>
@@ -159,13 +186,13 @@ export function BuildStages({ stages, steps, start }: { stages: Stated<BuildStag
                 {step.state}
               </span>
             </p>
-            <button type="button" className="bs-go" aria-label={t('Next step')} disabled={last} onClick={() => pick(at + 1)}>
+            <button type="button" className="bs-go" aria-label={t('Next step')} aria-disabled={last} onClick={() => go(at + 1)}>
               <svg viewBox="0 0 24 24" aria-hidden="true">
                 <path d="m9.5 6 6 6-6 6" />
               </svg>
             </button>
           </div>
-          <button type="button" className="bs-play" onClick={play}>
+          <button type="button" className="bs-play" ref={film} onClick={play}>
             {running ? t('Stop') : t('Watch it being built')}
           </button>
         </div>
@@ -175,7 +202,7 @@ export function BuildStages({ stages, steps, start }: { stages: Stated<BuildStag
         <div className="bs-stack">
           {steps.map((x, i) =>
             seen.includes(i) ? (
-              <StepPicture key={x.key} step={x.key} on={i === front} eager={i !== start} sizes="(max-width: 900px) 150vw, 72vw" onLoad={() => setReady((v) => (v.includes(i) ? v : [...v, i]))} />
+              <StepPicture key={x.key} step={x.key} on={i === front} eager={i !== start} sizes={`${onPhone(150, 1400, 500)}, (max-width: 900px) 150vw, 72vw`} onLoad={() => setReady((v) => (v.includes(i) ? v : [...v, i]))} />
             ) : null,
           )}
         </div>

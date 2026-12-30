@@ -30,6 +30,9 @@
   // free on every plan, and the binding is locked to that one address. An automatic reply to the visitor would need
   // the Workers Paid plan and a binding without the lock. Previews have no EMAIL binding, so they send no alerts.
   "send_email": [{ "name": "EMAIL", "destination_address": "moshokir@cavo-sol.com" }],
+  // Once an hour the Worker looks for enquiries whose email or whose way into Stega did not go through, and sends them
+  // again (`sendAgain` in worker/index.ts). Free on every plan; previews have no schedule.
+  "triggers": { "crons": ["23 * * * *"] },
   // Pull-request previews (`npx wrangler preview`, the branch deploy command in Workers Builds) need their own
   // bindings. They share the site's D1 for now (a preview enquiry is saved with its preview page address in
   // `page`); give previews their own database later if test enquiries get in the way. No Stega key here, so a

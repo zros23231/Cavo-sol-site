@@ -90,6 +90,7 @@ html:is([lang=el],[lang=ru]) .tn{--say:.043}
 }
 /* phones: the door is wider than the screen, and its words start under the fan, clear of the bar at the foot of the screen */
 @media(max-width:700px){
+  .tn-cloth{background-image:url(/media/pattern/cloth-s.webp)}
   .js:not(.rm) .tn{--dw:140vw;--say:.041}
   html:is([lang=el],[lang=ru]).js:not(.rm) .tn{--say:.036}
   .js:not(.rm) .tn-say{justify-content:flex-start;padding-top:5%}

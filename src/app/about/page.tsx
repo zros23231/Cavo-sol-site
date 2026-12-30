@@ -5,6 +5,7 @@ import { Icon, type IconName } from '@/components/icons'
 import { ArchOpen, Arches, Dapple } from '@/components/Layers'
 import { Turns } from '@/components/Turns'
 import { pages } from '@/lib/content'
+import { FULL } from '@/lib/img'
 import { Italic } from '@/lib/text'
 import { seo } from '@/lib/seo'
 import { t } from '@/lib/i18n'
@@ -17,7 +18,7 @@ export default function About() {
     <>
       <PageHead crumb={t('About')} title={<Italic text={a.title} />} art="almond">
         <div data-px-w="" className="about-hero">
-          <Ph className="arch" sizes="100vw" src={a.heroImage} caption={a.heroCaption} style={{ height: 'clamp(300px,64vh,760px)', marginTop: 'clamp(24px,3vw,40px)' }} />
+          <Ph className="arch" sizes={FULL} src={a.heroImage} caption={a.heroCaption} style={{ height: 'clamp(300px,64vh,760px)', marginTop: 'clamp(24px,3vw,40px)' }} />
         </div>
       </PageHead>
       <section className="sec g" data-bg="light">

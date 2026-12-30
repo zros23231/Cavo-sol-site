@@ -233,13 +233,13 @@ export function EnquireModal({ email, replyTime }: { email: string; replyTime: s
           </EnvelopeParts>
         </div>
         <div className="ev-ty" role="status" hidden>
-          <h3>{who.first ? t('Thank you, {name}. We have your message.', { name: who.first }) : t('Thank you. We have your message.')}</h3>
+          <h3 id="emod-ty">{who.first ? t('Thank you, {name}. We have your message.', { name: who.first }) : t('Thank you. We have your message.')}</h3>
           <ol className="ty-next">
             <li>{replyTime}</li>
             <li>{t('We send you the plans and the payment terms.')}</li>
             <li>{t('We arrange a viewing on site, at our office or by video call.')}</li>
           </ol>
-          <button type="button" className="lnk ev-done" onClick={close}>
+          <button type="button" className="lnk ev-done" aria-describedby="emod-ty" onClick={close}>
             <span className="lt">{t('Back to the page')}</span>
           </button>
         </div>

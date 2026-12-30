@@ -165,7 +165,7 @@ legend{font-size:14px;color:var(--soft);margin-bottom:6px;padding:0}
 .send button:hover{background:var(--sun);color:#111}
 .thanks{display:none}
 form.sent>*:not(.thanks){display:none}form.sent .thanks{display:block}
-.thanks h3{font:400 clamp(30px,3.6vw,48px)/1.05 var(--f-display),serif;margin-bottom:12px}
+.thanks h3{outline:0;font:400 clamp(30px,3.6vw,48px)/1.05 var(--f-display),serif;margin-bottom:12px}
 @media(max-width:700px){.enq,form{grid-template-columns:1fr}}
 
 footer{border-top:1px solid var(--ink);padding-top:48px;overflow:hidden}
@@ -281,7 +281,7 @@ a.prow:hover{padding-left:16px}
 .faq details{border-bottom:1px solid var(--hair)}.faq{border-top:1px solid var(--ink)}
 .faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:20px;padding:22px 0;font:400 clamp(20px,2vw,28px)/1.25 var(--f-serif),serif;min-height:44px}
 .faq summary::-webkit-details-marker{display:none}
-.faq summary::after{content:"+";font:300 28px var(--f-sans),sans-serif;transition:transform .4s var(--e)}
+.faq summary::after{content:"+";content:"+" / "";font:300 28px var(--f-sans),sans-serif;transition:transform .4s var(--e)}
 .faq details[open] summary::after{transform:rotate(45deg);color:var(--sun)}
 .faq .a{padding:0 0 24px;max-width:62ch;color:var(--soft)}
 .filt{display:flex;flex-wrap:wrap;gap:8px 26px;margin-top:28px}

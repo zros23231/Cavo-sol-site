@@ -3,11 +3,18 @@
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { useEffect, useRef, useState, type ReactNode } from 'react'
+import { preload } from 'react-dom'
 
 import { duskNow } from '@/lib/dusk'
 import { Icon } from './icons'
-import { srcSet } from '@/lib/img'
+import { onPhone, SMALL, srcSet, upright } from '@/lib/img'
 import { DIR, t } from '@/lib/i18n'
+
+/** On a phone held upright the hero's arch shows the middle of the wide picture: there it takes the upright cut. */
+const UPRIGHT = '(max-width: 700px) and (max-aspect-ratio: 3/5)'
+/** Wider windows show it 92 hundredths wide. Told 70, a large screen takes the 1920 copy and a laptop with two dots to each
+ *  point the original; a tablet held upright, whose arch is nearly square, needs the 1920 copy too. */
+const HERO = `${SMALL}(max-width: 700px) 96vw, (orientation: portrait) 92vw, 70vw`
 
 /** Hero arch with the day / dusk switch. Opens at dusk after 17:00 Limassol time. */
 export function DayDusk({ children, day, dusk: duskImg }: { children?: ReactNode; day?: string | null; dusk?: string | null }) {
@@ -15,15 +22,25 @@ export function DayDusk({ children, day, dusk: duskImg }: { children?: ReactNode
   useEffect(() => {
     if (duskNow()) setDusk(true)
   }, [])
+  // the page's first picture is announced in its head; React does that by itself, but not for one that has a cut
+  const cut = upright(day)
+  if (day && cut) {
+    preload(cut, { as: 'image', media: UPRIGHT, fetchPriority: 'high' })
+    preload(day, { as: 'image', imageSrcSet: srcSet(day), imageSizes: HERO, media: `not all and ${UPRIGHT}`, fetchPriority: 'high' })
+  }
   return (
     <figure className={`ph arch heroimg${dusk ? ' dusk' : ''}${day && duskImg ? ' has-img' : ''}`} id="heroimg">
       {children}
       {day && duskImg ? (
         <>
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img className="img hi-day" src={day} srcSet={srcSet(day)} sizes="(max-width: 700px) 100vw, 64vw" alt="" fetchPriority="high" />
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img className="img hi-dusk" src={duskImg} srcSet={srcSet(duskImg)} sizes="(max-width: 700px) 100vw, 64vw" alt="" loading="lazy" />
+          <picture>
+            {cut ? <source media={UPRIGHT} srcSet={cut} /> : null}
+            <img className="img hi-day" src={day} srcSet={srcSet(day)} sizes={HERO} alt="" fetchPriority="high" />
+          </picture>
+          <picture>
+            {upright(duskImg) ? <source media={UPRIGHT} srcSet={upright(duskImg)} /> : null}
+            <img className="img hi-dusk" src={duskImg} srcSet={srcSet(duskImg)} sizes={HERO} alt="" loading="lazy" fetchPriority="low" />
+          </picture>
         </>
       ) : (
         <span className="sunh" />
@@ -36,6 +53,10 @@ export function DayDusk({ children, day, dusk: duskImg }: { children?: ReactNode
     </figure>
   )
 }
+
+/** A picture of the row on a phone, on a tablet held upright (small, large) and on anything wider. The small tablet shows it
+ *  74 hundredths wide and is told 60: so it takes the 1000 copy, not the original of twice the weight. */
+const STRIP = `${onPhone(76, 720)}, (orientation: portrait) and (max-width: 991px) 60vw, (orientation: portrait) 46vw, 34vw`
 
 /** Sideways gallery: a native scroller with arrow keys and previous / next buttons. */
 export function Strip({ items, label, id }: { items: { image: string | null; caption: string }[]; label: string; id?: string }) {
@@ -60,7 +81,7 @@ export function Strip({ items, label, id }: { items: { image: string | null; cap
             <div className="ph">
               {c.image ? (
                 // eslint-disable-next-line @next/next/no-img-element
-                <img className="img" src={c.image} srcSet={srcSet(c.image)} sizes="(max-width: 700px) 80vw, 34vw" alt={c.caption} loading="lazy" />
+                <img className="img" src={c.image} srcSet={srcSet(c.image)} sizes={STRIP} alt={c.caption} loading="lazy" />
               ) : null}
             </div>
             <figcaption>{c.caption}</figcaption>

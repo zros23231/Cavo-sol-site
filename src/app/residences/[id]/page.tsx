@@ -164,7 +164,7 @@ export default async function ResidencePage({ params }: Props) {
             <div className="rz-pic rz-front dr-go">
               {/* a lemon lantern would not show its own light */}
               <Lamp tone={h.door.frame === 'lemon' ? 'sun' : h.door.frame} />
-              <DoorWay code={h.code} door={h.door} sizes="(max-width: 900px) 90vw, 44vw">
+              <DoorWay code={h.code} door={h.door} phone={58} sizes="(max-width: 900px) 50vw, 30vw">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 {tour && inTour ? <img src={tour.inside} alt="" /> : null}
               </DoorWay>
@@ -319,7 +319,7 @@ export default async function ResidencePage({ params }: Props) {
               {sim.map((x) => (
                 <li key={x.id} data-st={x.status} data-home={`${x.project}:${x.code}`}>
                   <a href={u(`/residences/${x.id}/`)}>
-                    <DoorWay code={x.code} door={x.door} sizes="(max-width: 700px) 34vw, 18vw" />
+                    <DoorWay code={x.code} door={x.door} phone={26} sizes="16vw" />
                     <span className="nb-x">{whereTo(h, x)}</span>
                     <span className="nb-n">{x.code}</span>
                     <span className="nb-m">{bedsArea(x.l.beds, x.l.area)}</span>

@@ -84,12 +84,12 @@ export function CoastMap({ home, stops, title, note }: { home: MapHome; stops: M
           </g>
         </svg>
         {grid.lon.map((l) => (
-          <span key={l} className="cm-gl" style={{ left: pct(cyXY(l, 35)[0], 0).left, top: '0%' }}>
+          <span key={l} className="cm-gl" aria-hidden="true" style={{ left: pct(cyXY(l, 35)[0], 0).left, top: '0%' }}>
             {l}°E
           </span>
         ))}
         {grid.lat.map((l) => (
-          <span key={l} className="cm-gl lat" style={{ top: pct(0, cyXY(33, l)[1]).top, left: '0%' }}>
+          <span key={l} className="cm-gl lat" aria-hidden="true" style={{ top: pct(0, cyXY(33, l)[1]).top, left: '0%' }}>
             {l}°N
           </span>
         ))}

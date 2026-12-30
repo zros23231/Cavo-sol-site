@@ -5,6 +5,7 @@ import { PageHead, Ph } from '@/components/bits'
 import { CoastMap, type MapStop } from '@/components/CoastMap'
 import { ArchWall } from '@/components/Layers'
 import { pages } from '@/lib/content'
+import { upright } from '@/lib/img'
 import { Italic } from '@/lib/text'
 import { seo } from '@/lib/seo'
 import { t } from '@/lib/i18n'
@@ -54,7 +55,7 @@ export default function Limassol() {
           {L.chapters.map((c, i) => (
             <article className="hs-card" key={i}>
               <span className="hs-n cap">{String(i + 1).padStart(2, '0')} / {String(L.chapters.length).padStart(2, '0')}</span>
-              <Ph className={`${i % 2 ? 'flat' : 'archs'}`} src={c.image} caption={c.caption} />
+              <Ph className={`${i % 2 ? 'flat' : 'archs'}`} src={c.image} tall={upright(c.image)} tallAt="(max-width: 1000px)" caption={c.caption} />
               <div>
                 <h2>
                   <Italic text={c.title} />

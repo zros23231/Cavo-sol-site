@@ -9,6 +9,7 @@ import { ProjectDoor } from '@/components/Layers'
 import { Door } from '@/components/icons'
 import { Italic } from '@/lib/text'
 import { Icon } from '@/components/icons'
+import { small } from '@/lib/img'
 import { seo } from '@/lib/seo'
 import { source, t, u } from '@/lib/i18n'
 
@@ -67,7 +68,7 @@ export default function Projects() {
         <div className="plist" data-dim="">
           {announcedProjects.map((x) =>
             x.announced ? (
-              <a href={u(`/projects/${x.slug}/`)} className="prow" key={x.slug} data-hov={x.cardImage ?? x.heroImage ?? ''} data-dim-item="">
+              <a href={u(`/projects/${x.slug}/`)} className="prow" key={x.slug} data-hov={small(x.cardImage ?? x.heroImage) ?? ''} data-dim-item="">
                 <span className="cap">N°{x.number}</span>
                 <Lockup emblem={x.emblem} name={x.name} sub={x.location} by={x.byline} size="sm" />
                 <span className="cap">{STAGE[x.stage]}</span>

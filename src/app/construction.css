@@ -28,16 +28,20 @@
 .bs-doors [data-st=done] .bs-d i,.bs-doors [data-st=done]:hover .bs-d i{transform:rotateY(-66deg)}
 .bs-doors [data-st=now] .bs-d::after{content:"";position:absolute;right:-5px;bottom:-5px;width:12px;height:12px;border-radius:50%;background:var(--sun);border:2px solid var(--bg);box-shadow:0 0 0 1px var(--sun)}
 .bs-say{margin-top:24px}
-.bs-what{min-height:124px}
+.bs-what{display:grid}
+.bs-what>*{grid-area:1/1;visibility:hidden}
+.bs-what>[data-on]{visibility:visible}
 .bs-step{display:grid;grid-template-columns:44px minmax(0,1fr) 44px;gap:12px;align-items:center;margin:16px 0;padding:12px 0;border-block:1px solid var(--hair)}
-.bs-say .bs-step p{display:grid;gap:4px;align-content:center;min-height:92px;margin:0;max-width:none;text-align:center}
+.bs-say .bs-step p{display:grid;gap:4px;align-content:center;min-height:96px;margin:0;max-width:none;text-align:center}
 .bs-step b{font-weight:400;font-size:17px;line-height:1.25}
 .bs-step .cap{margin:0}
 .bs-go{display:grid;place-items:center;width:44px;height:44px;padding:0;border:1px solid var(--ink);border-radius:50%;background:none;color:inherit;cursor:pointer;transition:background .25s,color .25s}
 .bs-go svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
 [dir=rtl] .bs-go svg{transform:scaleX(-1)}
-@media(hover:hover){.bs-go:hover:not(:disabled){background:var(--ink);color:var(--bg)}}
-.bs-go:disabled{opacity:.3;cursor:default}
+[lang=ar] .bs-say .bs-step p{min-height:101px}
+@media(min-width:901px),(max-width:340px){[lang=el] .bs-say .bs-step p{min-height:117px}}
+@media(hover:hover){.bs-go:hover:not([aria-disabled=true]){background:var(--ink);color:var(--bg)}}
+.bs-go[aria-disabled=true]{opacity:.3;cursor:default}
 .bs-say h2{margin:0;font:400 clamp(26px,2.2vw,34px)/1.1 var(--f-display),serif}
 .bs-say p{margin:8px 0 0;max-width:34ch}
 .bs-play{flex:none;min-height:44px;padding:0 20px;border:1px solid var(--ink);border-radius:99px;background:none;color:inherit;font:400 15px/1 var(--f-sans),sans-serif;cursor:pointer;transition:background .25s,color .25s}
@@ -99,7 +103,15 @@
 .bt-pic .bs-pic{position:relative;inset:auto}
 .bt-pic .cap{margin-top:8px}
 
-/* narrow: the drawing first and wider than the screen, the doors in a row right under it */
+/* a low laptop window: lower rows, so that the doors, the words, the arrows and the film's button fit beside the drawing */
+@media(min-width:901px) and (max-height:790px){
+  .bs-doors button{gap:12px;padding-block:3px}
+  .bs-d{width:26px}
+  .bs-say{margin-top:16px}
+  .bs-step{margin-block:12px;padding-block:8px}
+}
+
+/* narrow: the drawing first and wider than the screen, the doors in a row */
 @media(max-width:900px){
   .bs-head,.ms-head,.bt,.su-none{grid-template-columns:minmax(0,1fr)}
   .bs{grid-template-columns:minmax(0,1fr);gap:14px}
@@ -113,9 +125,21 @@
   .bs-d{width:40px}
   .bs-name{display:none}
   .bs-say{margin-top:12px}
-  .bs-what{min-height:104px}
   .su-none img{max-width:300px}
   .bs-note{text-align:start}
 }
+/* and on a narrow screen: the arrows and the film's button right under the drawing. The three stand in the window together:
+   --under is what the drawing leaves for the two and, on a phone, for the bar at the foot. Then the doors, then the stage's
+   words. A phone on its side: turned.css */
+@media screen and (max-width:900px){
+  .bs{--under:200px}
+  .bs-side,.bs-say{display:contents}
+  .bs-stack{width:clamp(240px,calc((100svh - var(--under))*1.19),150vw);margin:0 auto}
+  .bs-step{margin:0;padding:0 0 10px;border-top:0}
+  .bs-play{justify-self:center}
+  .bs-doors{order:1;margin-top:10px}
+  .bs-what{order:2}
+}
+@media screen and (max-width:700px){.bs{--under:268px}}
 @media(prefers-reduced-motion:reduce){.bs-load{animation:none}.bs-pic,.bs-d i,.su-play{transition:none}}
 @media print{.bs-play,.bs-go{display:none}}
