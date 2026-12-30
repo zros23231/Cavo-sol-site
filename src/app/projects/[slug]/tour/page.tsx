@@ -25,7 +25,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { code, p } = x.home
   return seo({
     path: x.path,
-    title: t('3D tour of No. {code}, {name}', { code, name: p.name }),
+    title: t('3D tour of an apartment in Limassol, {name} No. {code}', { code, name: p.name }),
     description: t('Look around the rooms of No. {code} at {name}, {place}. Every picture is computer-generated.', { code, name: p.name, place: p.location }),
     card: `tour-${p.slug}`,
   })
@@ -75,7 +75,7 @@ export default async function TourPage({ params }: Props) {
   return (
     <>
       <div className="tour3d-text">
-        <PageHead crumb={t('3D tour')} title={t('Look around No. {code}', { code })} lede={about} />
+        <PageHead under={[[t('Projects'), '/projects/'], [p.name, `/projects/${p.slug}/`]]} crumb={t('3D tour')} title={t('Look around No. {code}', { code })} lede={about} />
         <section className="g tour3d-list" data-bg="light">
           <ul>
             {x.rooms.map((r) => (
@@ -144,7 +144,7 @@ export default async function TourPage({ params }: Props) {
             wayOut: t('Going out'),
             drive: t('The way in'),
             backOut: t('Backing out first, then driving off'),
-            circle: t('Turning circle, {outer} m outside and {inner} m inside', { outer: metres(parking.radii[0]), inner: metres(parking.radii[1]) }),
+            circle: t('Turning radius, {outer} m outside and {inner} m inside', { outer: metres(parking.radii[0]), inner: metres(parking.radii[1]) }),
             radii: parking.radii.map(metres),
             planned: t("From the architect's drawings. It may change in the final design."),
             stairs: t('Stairs'),

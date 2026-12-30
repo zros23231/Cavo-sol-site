@@ -23,7 +23,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     ? seo({
         path: `/projects/${p.slug}/construction/`,
         title: t('{name}, construction', { name: p.name }),
-        description: t('The six building stages of {name}, and photos and films from the site.', { name: p.name }),
+        description: t('The six building stages of {name}, from the empty plot to the keys.', { name: p.name }),
         card: `construction-${p.slug}`,
       })
     : {}

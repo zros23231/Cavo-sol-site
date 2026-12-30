@@ -314,29 +314,203 @@
   ],
   "s": "/media/stamps/towns.webp"
  },
- "/media/renders/sol-marina/01-exterior.webp": {
-  "w": 2560,
+ "/media/renders/sol-marina/03-exterior.webp": {
+  "w": 1910,
   "v": [
    [
-    "/media/renders/sol-marina/01-exterior-720.webp",
+    "/media/renders/sol-marina/03-exterior-720.webp",
     720
    ],
    [
-    "/media/renders/sol-marina/01-exterior-1280.webp",
+    "/media/renders/sol-marina/03-exterior-1280.webp",
     1280
    ]
   ]
  },
- "/media/renders/sol-marina/02-aerial.webp": {
-  "w": 2350,
+ "/media/renders/sol-marina/04-interior.webp": {
+  "w": 2560,
   "v": [
    [
-    "/media/renders/sol-marina/02-aerial-720.webp",
+    "/media/renders/sol-marina/04-interior-720.webp",
     720
    ],
    [
-    "/media/renders/sol-marina/02-aerial-1280.webp",
+    "/media/renders/sol-marina/04-interior-1280.webp",
     1280
+   ]
+  ]
+ },
+ "/media/renders/sol-marina/05-interior.webp": {
+  "w": 2304,
+  "v": [
+   [
+    "/media/renders/sol-marina/05-interior-720.webp",
+    720
+   ],
+   [
+    "/media/renders/sol-marina/05-interior-1280.webp",
+    1280
+   ]
+  ]
+ },
+ "/media/renders/sol-marina/06-interior.webp": {
+  "w": 2560,
+  "v": [
+   [
+    "/media/renders/sol-marina/06-interior-720.webp",
+    720
+   ],
+   [
+    "/media/renders/sol-marina/06-interior-1280.webp",
+    1280
+   ]
+  ]
+ },
+ "/media/renders/sol-marina/07-interior.webp": {
+  "w": 2560,
+  "v": [
+   [
+    "/media/renders/sol-marina/07-interior-720.webp",
+    720
+   ],
+   [
+    "/media/renders/sol-marina/07-interior-1280.webp",
+    1280
+   ]
+  ]
+ },
+ "/media/renders/sol-marina/08-interior.webp": {
+  "w": 2560,
+  "v": [
+   [
+    "/media/renders/sol-marina/08-interior-720.webp",
+    720
+   ],
+   [
+    "/media/renders/sol-marina/08-interior-1280.webp",
+    1280
+   ]
+  ]
+ },
+ "/media/renders/sol-marina/09-interior.webp": {
+  "w": 1800,
+  "v": [
+   [
+    "/media/renders/sol-marina/09-interior-720.webp",
+    720
+   ],
+   [
+    "/media/renders/sol-marina/09-interior-1280.webp",
+    1280
+   ]
+  ]
+ },
+ "/media/renders/sol-marina/10-interior.webp": {
+  "w": 1800,
+  "v": [
+   [
+    "/media/renders/sol-marina/10-interior-720.webp",
+    720
+   ],
+   [
+    "/media/renders/sol-marina/10-interior-1280.webp",
+    1280
+   ]
+  ]
+ },
+ "/media/renders/sol-marina/11-interior.webp": {
+  "w": 1800,
+  "v": [
+   [
+    "/media/renders/sol-marina/11-interior-720.webp",
+    720
+   ],
+   [
+    "/media/renders/sol-marina/11-interior-1280.webp",
+    1280
+   ]
+  ]
+ },
+ "/media/renders/sol-marina/12-interior.webp": {
+  "w": 2560,
+  "v": [
+   [
+    "/media/renders/sol-marina/12-interior-720.webp",
+    720
+   ],
+   [
+    "/media/renders/sol-marina/12-interior-1280.webp",
+    1280
+   ]
+  ]
+ },
+ "/media/renders/sol-marina/13-interior.webp": {
+  "w": 2560,
+  "v": [
+   [
+    "/media/renders/sol-marina/13-interior-720.webp",
+    720
+   ],
+   [
+    "/media/renders/sol-marina/13-interior-1280.webp",
+    1280
+   ]
+  ]
+ },
+ "/media/renders/sol-marina/14-interior.webp": {
+  "w": 2120,
+  "v": [
+   [
+    "/media/renders/sol-marina/14-interior-720.webp",
+    720
+   ],
+   [
+    "/media/renders/sol-marina/14-interior-1280.webp",
+    1280
+   ]
+  ]
+ },
+ "/media/renders/sol-marina/15-exterior.webp": {
+  "w": 2560,
+  "v": [
+   [
+    "/media/renders/sol-marina/15-exterior-720.webp",
+    720
+   ],
+   [
+    "/media/renders/sol-marina/15-exterior-1280.webp",
+    1280
+   ]
+  ]
+ },
+ "/media/renders/sol-marina/16-aerial.webp": {
+  "w": 2400,
+  "v": [
+   [
+    "/media/renders/sol-marina/16-aerial-720.webp",
+    720
+   ],
+   [
+    "/media/renders/sol-marina/16-aerial-1280.webp",
+    1280
+   ]
+  ]
+ },
+ "/media/renders/sol-marina/17-parking.webp": {
+  "w": 1000,
+  "v": [
+   [
+    "/media/renders/sol-marina/17-parking-720.webp",
+    720
+   ]
+  ]
+ },
+ "/media/renders/sol-marina/18-aerial.webp": {
+  "w": 1300,
+  "v": [
+   [
+    "/media/renders/sol-marina/18-aerial-720.webp",
+    720
    ]
   ]
  }

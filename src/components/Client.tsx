@@ -10,7 +10,7 @@ import { srcSet } from '@/lib/img'
 import { DIR, t } from '@/lib/i18n'
 
 /** Hero arch with the day / dusk switch. Opens at dusk after 17:00 Limassol time. */
-export function DayDusk({ caption, children, day, dusk: duskImg }: { caption?: string; children?: ReactNode; day?: string | null; dusk?: string | null }) {
+export function DayDusk({ children, day, dusk: duskImg }: { children?: ReactNode; day?: string | null; dusk?: string | null }) {
   const [dusk, setDusk] = useState(false)
   useEffect(() => {
     if (duskNow()) setDusk(true)
@@ -26,10 +26,7 @@ export function DayDusk({ caption, children, day, dusk: duskImg }: { caption?: s
           <img className="img hi-dusk" src={duskImg} srcSet={srcSet(duskImg)} sizes="(max-width: 700px) 100vw, 64vw" alt="" loading="lazy" />
         </>
       ) : (
-        <>
-          <span className="sunh" />
-          {caption ? <figcaption>{caption}</figcaption> : null}
-        </>
+        <span className="sunh" />
       )}
       <div className="dn" role="group" aria-label={t('Time of day')}>
         <button type="button" aria-pressed={!dusk} onClick={() => setDusk(false)}>{t('By day')}</button>

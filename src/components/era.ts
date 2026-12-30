@@ -10,6 +10,7 @@ import { SplitText } from 'gsap/SplitText'
 import type Lenis from 'lenis'
 
 import { DIR, RTL } from '@/lib/i18n'
+import { onBack } from '@/lib/onBack'
 
 gsap.registerPlugin(ScrollTrigger, SplitText, CustomEase)
 // reveals often get an empty set (a heading with no italic word); that is expected
@@ -80,6 +81,9 @@ export const ariaFor = (el: Element): 'auto' | 'none' => (/^(H[1-6]|A|BUTTON|LAB
 export function chars(els: Element[] | NodeListOf<Element>, mode: Mode, delay = DELAY) {
   ;[...els].forEach((e: El, i) => {
     if (!e.textContent?.trim()) return
+    // GSAP lifts a hidden piece out to measure it and puts it back before the next element, not before the space: in Arabic,
+    // where whole words move, the last two would lose the space between them. What nobody sees needs no movement.
+    if (RTL && !e.getClientRects().length) return
     if (!live(e, e._sp, BIT)) e._sp = bits(e, 'sc', { smartWrap: true, aria: ariaFor(e) })
     if (!e._sp) return
     const all = e._sp[BIT] as HTMLElement[]
@@ -283,6 +287,9 @@ export function hideVisible(root: Element) {
 export function page(root: HTMLElement, lenis: Lenis | null) {
   const isDesk = desk()
 
+  // the sideways chapters stand in their row first: their words are set in lines at the width they will have there
+  for (const hs of root.querySelectorAll('[data-hscroll]')) hs.classList.add('hs--on')
+
   // 1. reveals, grouped by their nearest [data-r-w] so groups stagger together
   const groups = new Map<Element, Map<string, Element[]>>()
   const add = (e: Element, k: string) => {
@@ -346,16 +353,18 @@ export function page(root: HTMLElement, lenis: Lenis | null) {
     if (pic) tl.fromTo(pic, { scale: 1 }, { scale: 1.12, transformOrigin: '50% 75%', ease: 'csIn' }, 0)
     if (inner.length) tl.fromTo(inner, { scale: 1 }, { scale: 1.35, transformOrigin: '50% 75%', ease: 'csIn' }, 0)
     chs.forEach((c, i) => tl.fromTo(c, { y: 0 }, { y: -(16 + (i % 3) * 11), ease: 'none', immediateRender: false }, 0))
-    // the statement's sand arch rises over the hero while it holds still (Era's panel over the pinned hero)
-    if (hz.nextElementSibling?.classList.contains('archsec')) {
-      ScrollTrigger.create({ trigger: hz, start: 'bottom bottom', end: () => '+=' + innerHeight * (isDesk ? 0.85 : 0.6), pin: true, pinSpacing: false, anticipatePin: 1 })
+    // the statement's sand arch rises over the hero while it holds still (Era's panel over the pinned hero). On a laptop the
+    // headline comes into view last, so the hero first stands still for as long as the arch's margin (.archsec in more.css)
+    const next = hz.nextElementSibling
+    if (next?.classList.contains('archsec')) {
+      const hold = () => parseFloat(getComputedStyle(next).marginTop) || 0
+      ScrollTrigger.create({ trigger: hz, start: 'bottom bottom', end: () => '+=' + (hold() + innerHeight * (isDesk ? 0.85 : 0.6)), pin: true, pinSpacing: false, anticipatePin: 1 })
     }
   }
 
   // 6. sideways chapters, pinned while you scroll down (on a phone too: one card to a screen)
   for (const hs of root.querySelectorAll<HTMLElement & { _tw?: gsap.core.Tween }>('[data-hscroll]')) {
     const track = hs.querySelector<HTMLElement>('.hs-track')!
-    hs.classList.add('hs--on')
     const dist = () => track.scrollWidth - innerWidth
     const tw = gsap.to(track, {
       x: () => -DIR * dist(),
@@ -505,7 +514,8 @@ function projectDoors(root: HTMLElement) {
       b = d.querySelector<HTMLElement>('.pdr-b'),
       info = d.querySelector('.pdr-info')
     if (!st || !mk || !pic) continue
-    const deskNow = desk()
+    // the two words of the name stand beside the arch, or on a phone above and below it: the style sheet decides
+    const inRow = () => !!a?.parentElement && getComputedStyle(a.parentElement).flexDirection === 'row'
     // the mark's inner arch, in the stage's pixels (from its laid-out size: transforms don't count)
     const box = () => {
       const W = st.offsetWidth,
@@ -571,8 +581,14 @@ function projectDoors(root: HTMLElement) {
     if (img) tl.fromTo(img, { scale: 1.25 }, { scale: 1, ease: E, duration: DU + 0.2 }, 0.08)
     if (n) tl.fromTo(n, { autoAlpha: 1 }, { autoAlpha: 0, ease: 'none', duration: 0.08 }, T0)
     // the name is pushed out to the sides (above and below on a phone) in step with the window's edges
-    if (a) tl.fromTo(a, { x: 0, y: 0 }, deskNow ? { x: () => -(box().W - box().w) / 2 - 40, ease: E, duration: DU } : { y: () => -box().t - 40, ease: E, duration: DU }, T0)
-    if (b) tl.fromTo(b, { x: 0, y: 0 }, deskNow ? { x: () => (box().W - box().w) / 2 + 40, ease: E, duration: DU } : { y: () => box().H - box().t - box().h + 40, ease: E, duration: DU }, T0)
+    const out = (side: 1 | -1) => ({
+      x: () => (inRow() ? side * ((box().W - box().w) / 2 + 40) : 0),
+      y: () => (inRow() ? 0 : side < 0 ? -box().t - 40 : box().H - box().t - box().h + 40),
+      ease: E,
+      duration: DU,
+    })
+    if (a) tl.fromTo(a, { x: 0, y: 0 }, out(-1), T0)
+    if (b) tl.fromTo(b, { x: 0, y: 0 }, out(1), T0)
     // 3. the dome squares off to the whole picture; the facts rise
     tl.fromTo(s, v(dome), { ...v(open), ease: 'csOut', duration: 0.14, immediateRender: false }, T0 + DU)
     if (info) tl.fromTo(info, { autoAlpha: 0, y: 40 }, { autoAlpha: 1, y: 0, ease: 'csOut', duration: 0.16 }, T0 + DU + 0.1)
@@ -624,6 +640,7 @@ function archOpen(root: HTMLElement) {
     // the words begin as one short line in ink, part to the edges and turn to light as the picture fills
     if (h && w.length) {
       const gap = () => parseFloat(getComputedStyle(h).fontSize) * 0.26
+      const inRow = () => getComputedStyle(h).flexDirection === 'row'
       const startX = (i: number) => {
         const ws = w.map((s) => s.offsetWidth)
         const total = ws.reduce((x, y) => x + y, 0) + gap() * (w.length - 1)
@@ -634,7 +651,8 @@ function archOpen(root: HTMLElement) {
       }
       w.forEach((s, i) => {
         const off = i - (w.length - 1) / 2
-        const from = d ? { x: () => startX(i), color: '#1b140f' } : { y: () => -off * innerHeight * 0.025, color: '#1b140f' }
+        // one under the other, on a phone, they only draw apart a little
+        const from = { x: () => (inRow() ? startX(i) : 0), y: () => (inRow() ? 0 : -off * innerHeight * 0.025), color: '#1b140f' }
         tl.fromTo(s, from, { x: 0, y: 0, color: '#ffffff', ease: 'csInOut', duration: 0.82 }, 0.14)
       })
     }
@@ -650,13 +668,21 @@ function glance(root: HTMLElement) {
     if (!card) continue
     const img = g.querySelector('.gla-pic .img'),
       name = g.querySelector('.gla-name'),
+      head = g.querySelector<HTMLElement>('.gla-head'),
       t = g.querySelector('.gla-t'),
       go = g.querySelector('.gla-go'),
       rows = [...g.querySelectorAll<HTMLElement>('.gla-r')]
     const tl = gsap.timeline({ scrollTrigger: { trigger: g, start: 'top top', end: 'bottom bottom', scrub: 0.6, invalidateOnRefresh: true } })
-    if (img) tl.fromTo(img, { scale: 1.16 }, { scale: 1, ease: 'none', duration: 1 }, 0)
+    // an upright window shows the whole building first and then comes a little nearer: at the end the card stands before it
+    const upright = () => innerHeight > innerWidth && !!g.querySelector('.gla-pic source')
+    if (img) tl.fromTo(img, { scale: () => (upright() ? 1 : 1.16) }, { scale: () => (upright() ? 1.06 : 1), ease: 'none', duration: 1 }, 0)
     if (name) tl.fromTo(name, { yPercent: 30, autoAlpha: 0 }, { yPercent: 0, autoAlpha: 1, ease: 'csOut', duration: 0.2 }, 0.02)
     tl.fromTo(card, { y: () => card.offsetHeight + 24 }, { y: 0, ease: 'csInOut', duration: 0.4 }, 0.1)
+    // on most phones the card ends higher than the words on the picture: they leave before it reaches them
+    if (head) {
+      const covered = () => head.offsetTop + head.offsetHeight > card.offsetTop && head.offsetLeft < card.offsetLeft + card.offsetWidth && card.offsetLeft < head.offsetLeft + head.offsetWidth
+      tl.fromTo(head, { autoAlpha: 1 }, { autoAlpha: () => (covered() ? 0 : 1), ease: 'none', duration: 0.07, immediateRender: false }, 0.25)
+    }
     if (t) tl.fromTo(t, { autoAlpha: 0, y: 24 }, { autoAlpha: 1, y: 0, ease: 'csOut', duration: 0.14 }, 0.3)
     rows.forEach((r, i) => {
       const at = 0.37 + i * 0.07
@@ -667,9 +693,15 @@ function glance(root: HTMLElement) {
       tl.fromTo(bits, { autoAlpha: 0, y: 14 }, { autoAlpha: 1, y: 0, ease: 'csOut', duration: 0.1 }, at + 0.02)
       if (b) {
         const n = Number(b.dataset.gv),
-          dec = (b.dataset.gv!.split('.')[1] ?? '').length,
-          o = { v: 0 }
-        tl.fromTo(o, { v: 0 }, { v: n, ease: 'csOut', duration: 0.16, onUpdate: () => void (b.textContent = o.v.toFixed(dec)) }, at + 0.02)
+          dec = (b.dataset.gv!.split('.')[1] ?? '').length
+        // the value writes the figure itself: a refresh (a turned phone, a window made smaller) renders without callbacks,
+        // and a figure written by onUpdate then stayed at 0
+        let now = n
+        const o = {
+          get v() { return now },
+          set v(x: number) { now = x; b.textContent = x.toFixed(dec) },
+        }
+        tl.fromTo(o, { v: 0 }, { v: n, ease: 'csOut', duration: 0.16, immediateRender: false }, at + 0.02)
       }
     })
     if (go) tl.fromTo(go, { autoAlpha: 0, y: 14 }, { autoAlpha: 1, y: 0, ease: 'csOut', duration: 0.1 }, 0.39 + rows.length * 0.07)
@@ -767,7 +799,7 @@ function wall(root: HTMLElement, lenis: Lenis | null) {
 
   const up = gsap.timeline({ scrollTrigger: { trigger: s, start: 'top 62%', end: 'top top', scrub: 0.8, invalidateOnRefresh: true } })
   up.fromTo(boards.slice(0, 5), { yPercent: 112 }, { yPercent: 0, ease: 'csOut', duration: 0.5, stagger: 0.09 }, 0)
-  up.fromTo(title, { yPercent: 116 }, { yPercent: 0, ease: 'csOut', duration: 0.5 }, 0.36)
+  up.fromTo(title, { yPercent: 140 }, { yPercent: 0, ease: 'csOut', duration: 0.5 }, 0.36)
   if (cat) up.fromTo(cat, { autoAlpha: 0, y: () => -cat.offsetHeight * 0.5 }, { autoAlpha: 1, y: 0, ease: 'csOut', duration: 0.26 }, 0.7)
 
   const go = gsap.timeline({
@@ -1184,15 +1216,18 @@ function pins(root: HTMLElement) {
       if (desk() && matchMedia('(pointer:fine)').matches) return
       fill(sheet, p)
       sheet.hidden = false
+      offBack = onBack(closeSheet)
       gsap.fromTo(sheet.querySelector('.ps-card'), { yPercent: 125 }, { yPercent: 0, duration: D.l, ease: 'csOut' })
       gsap.fromTo(sheet.querySelector('.ps-over'), { opacity: 0 }, { opacity: 1, duration: D.l, ease: 'csOut' })
       sheet.querySelector<HTMLElement>('button')?.focus()
     })
 }
 
+let offBack = () => {}
 export function closeSheet() {
   const sheet = document.getElementById('psheet')
   if (!sheet || sheet.hidden) return
+  offBack()
   gsap.to(sheet.querySelector('.ps-card'), { yPercent: 125, duration: D.m, ease: 'csIn', onComplete: () => { sheet.hidden = true } })
   gsap.to(sheet.querySelector('.ps-over'), { opacity: 0, duration: D.m, ease: 'csIn' })
 }

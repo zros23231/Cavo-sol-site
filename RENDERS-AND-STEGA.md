@@ -7,23 +7,24 @@ reserving a home through Stega.)
 
 ## Renders (exterior, aerial, interior)
 
-Only renders the owner has cleared. On 26 Dec 2026 the owner sent two Sol Marina renders for the site (corner view and
-roof from above): they are placed as `01-exterior` and `02-aerial`. The 3D model is still not cleared.
+Only renders the owner has cleared, each with its label wherever it shows. They live in `content/projects.json` `renders`, in the
+order the project page shows them.
 
 | Where it shows | Filled by |
 | --- | --- |
-| Sol Marina hero arch (with the hotspot pins), labelled "Computer-generated image, indicative only" | `place-render.py ... --hero` (replaces the labelled mood picture) |
-| "In pictures" strip on the project page, each render marked (CGI) and a note under the strip | any exterior, aerial or interior render |
-| Residence page arch picture: the first interior render of that home's layout, labelled CGI | interior render with `--layout <key>` (or none: all homes) |
-| "Inside No. 101" strip on the residence page, when a layout has two or more interiors | more interior renders |
-| Architecture block (`architecture.kind: "render"`) | content edit in `content/projects.json` |
-| At a glance picture | `glance.image`, with its label in `glance.note` (the aerial since 26 Dec) |
+| Sol Marina hero arch, and the arch on the projects page | `heroImage` with `heroCaption` (`place-render.py ... --hero`) |
+| The tall frame on the start page, and the projects page on a phone | `heroTall`: the same view upright |
+| "In pictures" on the project page, right after "At a glance": a row at one height, a press opens a picture large | every render |
+| "Inside No. 101" on a home's page | the interior renders, unless `layout` or `homes` ties them to other homes; when they show another home (`rendersHome`), a line says so |
+| "3D tour" under the large picture | `tour`: the place of the 3D tour the picture was taken in (`content/tours.json`) |
+| Small print about what one sees outside | `outside`: `ai` (a picture made with AI) or `model` (modelled) |
+| Architecture block (`architecture.kind: "render"`) | content edit |
+| At a glance picture | `glance.image`, with its label in `glance.note` |
 | Amenities window | `amenityViews`: per amenity, a render and the point to look at (`x`, `y` in %, `zoom`), or `null` for its icon |
-| Arch window, chapters (mood pictures today) | can switch to an exterior render by editing the image path |
 
-To place one: `python3 scripts/place-render.py sol-marina interior "Living room" render.jpg --layout a`
-(kind: exterior, aerial or interior). It writes `public/media/renders/<project>/`, adds the entry to
-`content/projects.json` `renders`, makes the smaller copies, and every place it shows carries the CGI label.
+To add one: `python3 scripts/place-render.py sol-marina interior "Living room" render.jpg --tour living --outside ai --homes 401,402`
+(kind: exterior, aerial or interior). It writes `public/media/renders/<project>/`, adds the entry to `renders` and makes the
+smaller copies. To replace one: write the new file under the old name and run `python3 scripts/img-variants.py`.
 
 ## Stega pieces
 

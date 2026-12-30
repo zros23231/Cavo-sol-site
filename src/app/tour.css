@@ -11,6 +11,8 @@
 .js:has(.tour3d){overflow:hidden;scrollbar-gutter:auto}
 /* the site's short messages stand under the top bar here: the foot belongs to the plate with the room's name */
 body:has(.tour3d) .toasts{top:calc(88px + env(safe-area-inset-top,0px));bottom:auto!important;align-content:start}
+/* the pill "drag to look around" waits while a message stands in the same place */
+body:has(.toast) .cs-drag.up{opacity:0}
 .tour3d-list ul{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:28px 20px;margin:0 0 28px;padding:0;list-style:none}
 .tour3d-list li{display:flex;flex-wrap:wrap;gap:0 10px}
 .tour3d-list img{display:block;width:100%;height:auto;margin-bottom:10px}
@@ -68,7 +70,9 @@ body:has(.tour3d) .toasts{top:calc(88px + env(safe-area-inset-top,0px));bottom:a
 /* while the plate is tucked, its first line reads the small print, which must never leave the view */
 .cs-head{display:grid;height:12.6px}
 .cs-head>*{grid-area:1/1;min-width:0}
-.cs-where,.cs-fine2{transition:opacity .4s var(--e)}
+.cs-where,.cs-fine2{transition:opacity .2s var(--e)}
+/* one line goes before the other one comes: they stand in the same place */
+.cs:not(.looking) .cs-where,.cs.looking .cs-fine2{transition-delay:.2s}
 .cs-fine2{font-size:9.5px;line-height:12.6px;letter-spacing:.18em;color:var(--soft);opacity:0}
 .cs-fine2.cs-two{line-height:15px;margin-top:-6px}
 .cs.looking .cs-where{opacity:0}.cs.looking .cs-fine2{opacity:1}
@@ -174,12 +178,19 @@ body:has(.tour3d) .toasts{top:calc(88px + env(safe-area-inset-top,0px));bottom:a
 .cs .cs-floors button{min-height:38px;padding:0 15px;border-radius:999px;font:400 14px/1.1 var(--f-sans),sans-serif;transition:background-color .4s var(--e),color .4s var(--e)}
 @media(hover:hover){.cs-floors button:hover{background:var(--shell)}}
 .cs .cs-floors [aria-pressed=true]{background:var(--ink);color:#fff}
-.cs-cone{position:absolute;width:92px;height:92px;margin:-46px 0 0 -46px;pointer-events:none;fill:var(--sun);opacity:.34}
-.cs .cs-pt{position:absolute;display:grid;place-items:center;width:25px;height:25px;border-radius:50%;background:#fff;box-shadow:0 0 0 1px var(--ink);
-  font:400 14px/1 var(--f-serif),serif;translate:-50% -50%;transition:background-color .4s var(--e),scale .3s var(--e)}
-.cs-pt::before{content:"";position:absolute;inset:-9px}
-.cs-pt:hover{scale:1.12}
-.cs-pt[aria-current]{background:var(--sun);box-shadow:0 0 0 1px var(--sun),0 0 0 4px #fff}
+/* the numbers of the rooms: small, as on an architect's drawing, so that the drawing stays readable. The finger still finds them (::before). */
+.cs-map{--d:16px}
+.cs-cone{position:absolute;width:calc(var(--d)*3.9);aspect-ratio:1;translate:-50% -50%;pointer-events:none;fill:var(--sun);opacity:.36}
+.cs .cs-pt{position:absolute;display:grid;place-items:center;width:var(--d);height:var(--d);padding-top:.25em;border-radius:50%;background:#fff;box-shadow:0 0 0 .8px var(--ink);
+  font:500 calc(var(--d)*.6)/1 var(--f-sans),sans-serif;translate:-50% -50%;transition:background-color .4s var(--e),scale .3s var(--e)}
+.cs-pt::before{content:"";position:absolute;inset:-10px}
+.cs-pt[aria-current]{background:var(--sun);box-shadow:0 0 0 .8px var(--sun),0 0 0 3px #fff}
+/* with a mouse or the keyboard the number says which room it is */
+.cs-pt span{position:absolute;left:50%;bottom:calc(100% + 7px);translate:-50% 3px;padding:6px 9px;background:var(--ink);color:#fff;font:400 12.5px/1 var(--f-sans),sans-serif;white-space:nowrap;
+  opacity:0;pointer-events:none;transition:opacity .25s var(--e),translate .35s var(--e)}
+.cs-pt:is(:hover,:focus-visible){z-index:1}
+.cs-pt:focus-visible span{opacity:1;translate:-50% 0}
+@media(hover:hover){.cs-pt:hover span{opacity:1;translate:-50% 0}}
 .cs-veil{position:absolute;inset:0;z-index:5;background:rgba(251,246,240,.74);animation:cs-fade .5s both}
 @keyframes cs-fade{from{opacity:0}}
 @keyframes cs-gin{from{opacity:0;translate:-50% -47%}}
@@ -299,8 +310,8 @@ body:has(.tour3d) .toasts{top:calc(88px + env(safe-area-inset-top,0px));bottom:a
   .cs-doors.cs-tight button:hover .cs-dn,.cs-doors.cs-tight button:focus-visible .cs-dn{opacity:1}
   .cs-doors.cs-more .cs-dn{display:none}
   .cs-doors.cs-more{justify-content:flex-start;overflow-x:auto;margin:14px 0 0;margin-inline:-4px -28px;padding:4px 0 16px;padding-inline:6px 28px}
-  .cs-doors.cs-more li{flex:none}
-  .cs .cs-doors button{width:auto;min-width:44px}.cs-win{width:44px}
+  .cs-doors li{flex:none}
+  .cs .cs-doors button{width:auto;min-width:var(--dw,44px)}.cs-win{width:var(--dw,44px)}
   .cs-dn{display:block;margin-top:7px;font:500 9px/1 var(--f-sans),sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--soft);white-space:nowrap}
   [aria-current]>.cs-dn{color:var(--ink)}
   .cs-drag{bottom:calc(var(--dockh,230px) + 52px)}
@@ -338,7 +349,7 @@ body:has(.tour3d) .toasts{top:calc(88px + env(safe-area-inset-top,0px));bottom:a
   .cs-note{left:auto;right:32px;top:118px;bottom:auto;width:384px}
   .cs-say .cs-h{font-size:54px}
 }
-@media(min-width:900px) and (min-height:800px){.cs .cs-doors button{min-width:48px}.cs-win{width:48px}}
+@media(min-width:900px) and (min-height:800px){.cs .cs-doors button{min-width:var(--dw,48px)}.cs-win{width:var(--dw,48px)}.cs-map{--d:18px}}
 @media(min-width:900px) and (min-height:560px) and (max-height:779px){
   .cs-gsheet .cs-h{font-size:44px}
   .cs-gpick{margin-top:18px}
@@ -352,13 +363,38 @@ body:has(.tour3d) .toasts{top:calc(88px + env(safe-area-inset-top,0px));bottom:a
 /* a dozen views: a wider plate, so that every door fits in it */
 @media(min-width:900px) and (min-height:560px){
   .cs-many .cs-dock{width:700px;margin-left:-350px}
-  .cs.cs-many .cs-doors button{min-width:44px}.cs-many .cs-win{width:44px}
+  .cs.cs-many .cs-doors button{min-width:var(--dw,44px)}.cs-many .cs-win{width:var(--dw,44px)}
 }
 @media(min-width:900px) and (max-width:1339px) and (min-height:560px){
   .cs-dock{left:auto;right:32px;margin-left:0;width:min(600px,calc(100% - 396px))}
 }
 @media(min-width:900px) and (max-width:1429px) and (min-height:560px){
   .cs-many .cs-dock{left:auto;right:32px;margin-left:0;width:min(700px,calc(100% - 396px))}
+}
+/* a small window on a computer: everything a size smaller, so that the room keeps the most of it */
+@media(min-width:900px) and (max-width:1199px) and (min-height:560px),(min-width:900px) and (min-height:560px) and (max-height:719px){
+  .cs-top{padding:calc(20px + env(safe-area-inset-top,0px)) 22px 20px}
+  .cs-seal{width:60px;height:60px}.cs-seal svg{width:41px;height:41px}
+  .cs-pills{gap:6px}
+  .cs .cs-pill{min-height:40px;padding:0 14px;gap:8px;font-size:14px}.cs .cs-pill.cs-ico{width:40px;padding:0}
+  .cs .cs-ab.cs-sm{min-height:40px;padding-inline:16px 7px;gap:14px;font-size:14px;line-height:40px}
+  .cs-sm .cs-d{width:25px;height:30px}
+  .cs-h{font-size:32px}
+  .cs-dock,.cs-many .cs-dock{bottom:20px;padding:16px 22px 12px}
+  .cs-call button{width:34px;height:34px}
+  .cs-doors{margin-top:14px}
+  .cs .cs-walk{height:32px;font-size:12.5px;line-height:32px}.cs-walk .cs-d{width:19px;height:24px}
+  .cs-drag{height:34px;font-size:13px}.cs-drag.up{top:calc(98px + env(safe-area-inset-top,0px))}
+  .cs-note{right:22px;top:94px;width:340px}
+  .cs-plan{left:22px;bottom:20px;width:296px;min-width:0;padding:15px 14px 14px}
+  .cs-plan .cs-h{margin-top:4px;font-size:29px}.cs-plan .cs-h+p{margin-top:2px;font-size:14px}
+  .cs-map{--h:min(calc(var(--csh,100vh) - 236px),640px);margin-top:10px}
+  .cs-plan:has(.cs-floors) .cs-map{--h:min(calc(var(--csh,100vh) - 290px),640px)}
+  .cs-plan:has(.cs-credit) .cs-map{--h:min(calc(var(--csh,100vh) - 338px),640px)}
+  .cs-floors{margin-top:12px}.cs .cs-floors button{min-height:32px;padding:0 11px;font-size:12.5px}
+}
+@media(min-width:900px) and (max-width:1199px) and (min-height:560px){
+  .cs-dock,.cs-many .cs-dock{right:22px;width:min(700px,calc(100% - 356px))}
 }
 /* a phone held sideways: the plate keeps low in the left corner, and the plan, too tall for it, is left out */
 @media(max-height:559px){
@@ -380,13 +416,26 @@ body:has(.tour3d) .toasts{top:calc(88px + env(safe-area-inset-top,0px));bottom:a
 @media(max-width:349px){.cs-pill span{display:none}.cs-pill:not(.cs-ico){width:44px;padding:0;justify-content:center}}
 @media(prefers-reduced-motion:reduce){.cs *,.cs ::before,.cs ::after{animation-duration:.01s!important;animation-delay:0s!important;animation-iteration-count:1!important;transition-duration:.01s!important;transition-delay:0s!important}}
 
-/* a picture inside a note, with its small line */
+/* a picture inside a note, with its small line: under the words in a large window, beside them in every other */
 .cs-note img{display:block;width:100%;height:auto;margin-top:12px}
 .cs-note small{display:block;margin-top:6px;font-size:13px;color:var(--soft)}
-@media(max-width:899px),(max-height:559px){
-  .cs-note:has(img){max-height:calc(var(--csh,100vh) - var(--dockh,170px) - 40px);overflow:auto;overscroll-behavior:contain}
-  .cs-note:has(img)>span{display:grid;grid-template-columns:minmax(0,1fr) 104px;column-gap:14px}
-  .cs-note:has(img) img{grid-column:2;grid-row:1 / span 2;margin-top:2px}
+.cs-note:has(img){--pic:104px;max-height:calc(var(--csh,100vh) - var(--dockh,170px) - 40px);padding-inline-end:18px;overflow:auto;overscroll-behavior:contain}
+.cs-note:has(img)>:is(.cs-lab,b){margin-inline-end:34px}
+@media(max-width:899px),(max-height:920px){
+  .cs-note:has(img)>span{display:grid;grid-template-columns:minmax(0,1fr) var(--pic);grid-template-rows:auto 1fr;column-gap:16px}
+  .cs-note:has(img) img{grid-column:2;grid-row:1 / span 2;margin-top:3px}
+}
+@media(min-width:600px) and (max-width:899px) and (min-height:560px){.cs-note:has(img){--pic:170px}}
+/* on a computer it is as high as the room above the row of rooms allows */
+@media(min-width:900px) and (min-height:560px){.cs-note:has(img){max-height:calc(var(--csh,100vh) - 138px)}}
+@media(min-width:900px) and (min-height:560px) and (max-height:920px){
+  .cs-note:has(img){--pic:clamp(104px,calc((var(--csh,100vh) - var(--dockh,230px) - var(--off,247px))*.75),190px);width:max(396px,calc(242px + var(--pic)))}
+}
+@media(min-width:900px) and (max-width:1199px) and (min-height:560px),(min-width:900px) and (min-height:560px) and (max-height:719px){.cs-note{--off:215px}}
+/* on a phone held sideways it takes the place of that row until it is closed */
+@media(max-height:559px) and (min-width:560px){
+  .cs-note:has(img){--pic:min(150px,calc((var(--csh,100vh) - 124px)*.75));right:auto;bottom:calc(10px + env(safe-area-inset-bottom,0px));z-index:6;width:min(430px,calc(100% - 20px));max-height:calc(var(--csh,100vh) - 20px)}
+  .cs:has(.cs-note img) .cs-drag{visibility:hidden}
 }
 
 /* ---------- Greek and Russian: longer words; Arabic: letters that join need more room above and below ---------- */

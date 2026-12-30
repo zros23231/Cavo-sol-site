@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useRef, useState, type ReactNode } from 'react'
 
 import type { Home } from '@/lib/content'
-import { t, u } from '@/lib/i18n'
+import { COMMA, t, u } from '@/lib/i18n'
 
 import { DoorWay } from './FrontDoor'
 import { NamePlate, useName } from './NamePlate'
@@ -59,7 +59,9 @@ export function Landing({ homes, name, title, text }: { homes: LandingHome[]; na
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])
 
-  const open = homes.find((h) => h.code === cur)
+  // the line under the doors holds the words of the first home from the start, unseen, so that nothing below it moves when
+  // the first bell rings: the scenes further down are held at places measured before that
+  const shown = homes.find((h) => h.code === cur) ?? first
   return (
     <section className="lan g" data-bg="light" aria-labelledby="lan-h">
       <h2 className="bigt bigt-s" id="lan-h">
@@ -115,21 +117,16 @@ export function Landing({ homes, name, title, text }: { homes: LandingHome[]; na
         ))}
       </div>
       <span className="mosaic lan-floor" aria-hidden="true" />
-      <div className="lan-c" data-on={open ? '' : undefined}>
-        {open ? (
-          <>
-            <p aria-live="polite">
-              <b>{t('No. {code}', { code: open.code })}</b>
-              <span className="soft">
-                {open.floorName}, {open.sub}
-              </span>
-            </p>
-            {open.taken ? null : <NamePlate />}
-            <a className="lnk" href={u(`/residences/${open.id}/`)}>
-              <span className="lt">{t('See this home')}</span> <Ar />
-            </a>
-          </>
-        ) : null}
+      <div className="lan-c" data-on={cur ? '' : undefined}>
+        <p aria-live="polite">
+          <b>{t('No. {code}', { code: shown.code })}</b>
+          {/* one text, not three: where the browser translates the page, only a whole text is changed again by the next bell */}
+          <span className="soft">{`${shown.floorName}${COMMA}${shown.sub}`}</span>
+        </p>
+        {shown.taken ? null : <NamePlate />}
+        <a className="lnk" href={u(`/residences/${shown.id}/`)}>
+          <span className="lt">{t('See this home')}</span> <Ar />
+        </a>
       </div>
     </section>
   )

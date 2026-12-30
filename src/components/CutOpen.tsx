@@ -2,7 +2,7 @@ import type { CSSProperties, ReactNode } from 'react'
 
 import { STATUS, floorName, type Home } from '@/lib/content'
 import { HOME_THINGS } from '@/lib/homeThings'
-import { t, u } from '@/lib/i18n'
+import { COMMA, t, u } from '@/lib/i18n'
 
 /** Where each floor lies in the drawing, in percent of its height: top edge and height of the rooms. */
 const FLOORS: Record<number, [number, number]> = { 4: [22.2, 13.3], 3: [37.7, 13.1], 2: [52.9, 13.1], 1: [68.2, 13.1] }
@@ -47,7 +47,7 @@ export function CutOpen({ title, text, note, homes }: { title: ReactNode; text: 
                   {h.code}
                 </span>
                 <span className="sr">
-                  {t('Residence {code}, {status}', { code: h.code, status: `${floorName(h.floor)}, ${STATUS[h.status]}` })}
+                  {t('Residence {code}, {status}', { code: h.code, status: `${floorName(h.floor)}${COMMA}${STATUS[h.status]}` })}
                 </span>
               </a>
             ) : null

@@ -81,6 +81,10 @@ a,button,summary,label,[role=tab]{-webkit-tap-highlight-color:transparent}
 .toast a:hover,.toast button:hover{color:#fff}
 .toast a:focus-visible,.toast button:focus-visible{outline-offset:2px}
 @media(max-width:700px){.toasts{bottom:calc(84px + env(safe-area-inset-bottom,0px))}.by-form .toasts,.locked .toasts,.typing .toasts{bottom:calc(16px + env(safe-area-inset-bottom,0px))}}
+/* between a phone and a wide laptop the note would lie on the card "Book a viewing": it stands above the card there */
+@media(min-width:701px) and (max-width:1330px) and (min-height:501px){.toasts{bottom:104px}}
+/* a note that is already up when a picture is opened large stays on the page behind it */
+.lb-open .toasts{z-index:69}
 .rm .toast,.rm .toast.out{animation-duration:.01s}
 .rm .toast-i .ic path{animation:none;stroke-dashoffset:0}
 @media(prefers-reduced-motion:reduce){.toast-i .ic path{stroke-dashoffset:0}}
@@ -130,7 +134,7 @@ html:not(.js) .copybtn,html:not(.js) .sharebtn{display:none}
 .lb-x,.lb-foot button{position:relative}
 
 /* ---------- the enquiry form ---------- */
-.fl-o{font-style:normal;font-size:.76em;letter-spacing:.02em;margin-left:.6em;opacity:.8}
+.fl-o{font-style:normal;font-size:.76em;letter-spacing:.02em;margin-left:.6em}
 .fl>textarea{resize:none;overflow:hidden;min-height:90px}
 /* a field that reads right gets a quiet tick at the end of its line */
 .fl-ok{position:absolute;right:2px;top:37px;width:16px;height:16px;fill:none;stroke:#b8541c;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;pointer-events:none}
@@ -244,7 +248,7 @@ html.lift-up .seal-up{animation:lift-ride 1.5s var(--out,ease)}
 
 /* ---------- the hour in Cyprus, said the way it is said there ---------- */
 .fb-now .fb-sun{margin-left:.9em;padding-left:.9em;border-left:1px solid var(--hair)}
-@media(max-width:700px){footer .fb-sub{flex-wrap:wrap;row-gap:8px}.fb-now .fb-sun{display:none}}
+@media(max-width:700px){.fb-now .fb-sun{display:none}}
 .mnow time{margin-left:.5em;font-variant-numeric:tabular-nums}
 .cnow{font-variant-numeric:tabular-nums;min-height:1.5em}
 .cnow i{display:inline-block;width:5px;height:5px;border-radius:50%;background:var(--sun);margin-right:.7em;translate:0 -2px;animation:now-dot 2.4s ease-in-out infinite}
@@ -279,6 +283,13 @@ html.lift-up .seal-up{animation:lift-ride 1.5s var(--out,ease)}
 .l-door path{fill:none;stroke:currentColor;stroke-width:1}
 .l-door circle{fill:currentColor}
 .loader .l-door{position:absolute;left:-14%;width:128%;top:calc(-1 * clamp(30px,7vh,72px));height:calc(100% + clamp(30px,7vh,72px) + clamp(26px,5.5vh,56px))}
+/* it draws itself: the line runs from one foot to the other, which are one unit apart (pathLength), and a dot lands at each */
+.loader .l-door path{stroke-dasharray:1.02;animation:ld-line 2s var(--w) .1s both}
+.loader .l-door circle{transform-box:fill-box;transform-origin:50% 50%;animation:ld-dot .5s cubic-bezier(.34,1.8,.64,1) both}
+.loader .l-door circle+circle{animation-delay:1.95s}
+.seen .loader .l-door :is(path,circle){animation:none}
+@keyframes ld-line{from{stroke-dashoffset:1.02}to{stroke-dashoffset:0}}
+@keyframes ld-dot{from{transform:scale(0)}to{transform:none}}
 .l-dfly{position:fixed;z-index:51;margin:0}
 @media(max-width:700px){.loader .l-door{left:-9%;width:118%}}
 
@@ -312,3 +323,9 @@ footer .f-in{position:relative;z-index:1}
 @media print{.fpat{display:none}}
 /* the dot rule: a row of the orange dot closes the footer's name */
 footer .legal-line{border-top:0;padding-top:calc(18px + 6px);background:radial-gradient(circle at center,var(--sun) 2.3px,transparent 2.8px) left top/17px 6px repeat-x}
+
+/* Windows' high contrast makes the ground black: our name takes the colour of the words, and what is drawn in dark ink gets white paper */
+@media (forced-colors:active){
+  .wmk .w-c{fill:CanvasText}
+  :is(.pv-open,.arw-pic,.rc-plan,.sl-ph.plan,.chs-pic--plan,.wl-p--plan,.lb-stage) img{background:#fff;forced-color-adjust:none}
+}

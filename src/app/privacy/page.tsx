@@ -6,7 +6,7 @@ import { seo } from '@/lib/seo'
 import { t } from '@/lib/i18n'
 
 const P = pages.privacy
-export const metadata: Metadata = seo({ path: '/privacy/', title: t('Privacy and cookies') })
+export const metadata: Metadata = seo({ path: '/privacy/', title: t('Privacy and cookies'), description: t('What we keep when you write to us, why and for how long, and how to ask us to delete it. The site sets no cookies.') })
 
 export default function Privacy() {
   return (

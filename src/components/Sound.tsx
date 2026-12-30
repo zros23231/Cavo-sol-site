@@ -11,6 +11,7 @@
 // everyone else. A track with src plays a licensed file of our own instead.
 import gsap from 'gsap'
 import { t } from '@/lib/i18n'
+import { onBack } from '@/lib/onBack'
 import { useCallback, useEffect, useRef, useState, type PointerEvent as RPE, type ReactNode } from 'react'
 
 import type { Track } from '@/lib/content'
@@ -114,7 +115,9 @@ export function Sound({ label, note, tracks, children }: { label: string; note?:
     const out = (e: PointerEvent) => !wrap.current?.contains(e.target as Node) && setOpen(false)
     addEventListener('keydown', key)
     addEventListener('pointerdown', out)
+    const offBack = onBack(() => setOpen(false))
     return () => {
+      offBack()
       removeEventListener('keydown', key)
       removeEventListener('pointerdown', out)
     }

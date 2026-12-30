@@ -4,7 +4,7 @@ import { SaveButton } from './Residences'
 import { SeenMark } from './Seen'
 import { Ar, Icon } from './icons'
 import { srcSet } from '@/lib/img'
-import { t, u } from '@/lib/i18n'
+import { COMMA, t, u } from '@/lib/i18n'
 import { HOME_THINGS } from '@/lib/homeThings'
 import { FrontDoor } from './FrontDoor'
 import { HomeThing } from './HomeThing'
@@ -43,9 +43,9 @@ export function ResidenceCard({ h, i = 0, save = false, project = false }: { h: 
             {floorName(h.floor)}</span>
         </span>
         <span className="rc-foot">
-          <span>
-            {project ? `${h.p.name}, ${h.l.name}` : h.l.name}
-            {h.l.balcony ? ` · ${t('{area} m² balconies', { area: h.l.balcony }).replace(' m²', '\u00a0m²')}` : ''}
+          <span className="rc-facts">
+            <span>{project ? `${h.p.name}${COMMA}${h.l.name}` : h.l.name}</span>{' '}
+            {h.l.balcony ? <span>{t('{area} m² balconies', { area: h.l.balcony })}</span> : null}
           </span>
           <span>{priceText(h)}</span>
         </span>

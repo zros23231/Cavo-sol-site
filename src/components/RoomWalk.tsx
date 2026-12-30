@@ -101,7 +101,7 @@ export function RoomWalk({ rooms, walk }: { rooms: [string, number][]; walk: Wal
           <p className="rw-n" key={name}>
             <Italic text={t('The *{room}*', { room: name.toLowerCase(), Room: name })} />
           </p>
-          <p className="cap">{t('about {size}', { size: `${size} m²` })}</p>
+          <p className="cap">{t('about {size}', { size: t('{n} m²', { n: size }) })}</p>
         </div>
         <div className="rw-go">
           <button type="button" onClick={() => go((at - 1 + n) % n)} aria-label={t('Previous room')}>

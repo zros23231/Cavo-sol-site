@@ -6,17 +6,18 @@
 .m-win{background:var(--pine)}
 .m-cap{white-space:nowrap}
 @media(max-width:900px){
-  /* a small one stands beside the last short links; its pictures come up under a finger */
-  .m-mid{position:relative}
-  .m-pic{display:block;justify-items:stretch;position:absolute;right:0;top:calc(100%*7/9 + 10px);margin:0;width:clamp(76px,25vw,112px)}
-  .m-frame{padding:5px 5px 0}
-  .m-win{width:100%;height:auto;aspect-ratio:2/3}
+  /* a small one stands beside the last two links, the short ones. It begins under the seventh link (nine links stand around the
+     middle, 1.04 of their size high and 4px apart) and grows no lower than the languages; its pictures come up under a finger */
+  .m-mid{position:relative;align-self:stretch;align-content:center}
+  .m-pic{--w:clamp(76px,25vw,112px);display:block;position:absolute;right:0;top:calc(50% + 2.6*var(--mf) + 18px);bottom:6px;margin:0}
+  .m-frame{height:min(100%,(var(--w) - 10px)*1.5 + 5px);padding:5px 5px 0}
+  .m-win{height:100%;aspect-ratio:2/3}
   /* two turns wide and three high, down to the threshold of the pink door */
   /*rtl:begin:ignore*/
   .m-lin{width:200%;height:auto;max-width:none;inset:auto;left:-100%;top:-33.34%}
   /*rtl:end:ignore*/
   .m-cap{display:none}
-  html[lang=el] .m-pic{width:clamp(68px,20vw,90px)}
+  html[lang=el] .m-pic{--w:clamp(68px,20vw,90px)}
 }
 @media(max-width:900px) and (max-height:640px){.m-pic{display:none}}
 
@@ -39,7 +40,7 @@
 .tn-bd{fill:var(--leaf)}
 .tn-ln{fill:none;stroke:var(--pine);stroke-width:2.55}
 .tn-dt{fill:var(--pine)}
-.tn-tx{font:500 13.92px var(--f-sans),sans-serif;fill:var(--pine);dominant-baseline:central}
+.tn-tx{font:500 13.92px var(--f-sans),sans-serif;letter-spacing:var(--sp);fill:var(--pine);dominant-baseline:central}
 .tn-gl{fill:var(--lemon)}
 .tn-sp{fill:none;stroke:var(--leaf);stroke-width:2.8}
 .tn-lf{fill:var(--pink)}
@@ -55,10 +56,12 @@
 .tn-door .dr-kn{width:30%}
 .tn-door .dr-l--a{transform:rotateY(84deg)}.tn-door .dr-l--b{transform:rotateY(-84deg)}
 /*rtl:end:ignore*/
-.tn-say{position:absolute;left:25%;right:25%;top:50%;bottom:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(8px,1vw,14px);padding:0 9% 2%;text-align:center}
-.tn-say p{margin:0;max-width:none;font:400 clamp(25px,2.7vw,42px)/1.08 var(--f-serif),serif;text-wrap:balance}
+/* the words in the doorway: their size follows the door's width, so they stand between the fan and the threshold on every screen */
+.tn-say{position:absolute;left:25%;right:25%;top:50%;bottom:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(6px,calc(var(--dw)*.017),14px);padding:0 6% 2%;text-align:center}
+.tn-say p{margin:0;max-width:none;font:400 clamp(16px,calc(var(--dw)*var(--say,.052)),42px)/1.08 var(--f-serif),serif;text-wrap:balance}
+html:is([lang=el],[lang=ru]) .tn{--say:.043}
 .tn-say em{display:block}
-.tn-say span{font-size:clamp(14px,1.1vw,16px);line-height:1.4}
+.tn-say span{font-size:clamp(13px,calc(var(--dw)*.0275),16px);line-height:1.4;text-wrap:balance}
 
 /* with the scroll: the page stands still and the arch turns */
 .js:not(.rm) .tn{--t:min(15vw,25svh);--gy:71svh;--k:1.5;--z:.74;--dw:min(47vw,76svh);height:calc(100svh + 360vh)}
@@ -85,13 +88,27 @@
   .js:not(.rm):is([lang=el],[lang=ru]) .tn-h{font-size:5vw}
   .js:not(.rm)[lang=ar] .tn-h{font-size:4.8vw}
 }
+/* phones: the door is wider than the screen, and its words start under the fan, clear of the bar at the foot of the screen */
 @media(max-width:700px){
-  .js:not(.rm) .tn{--t:21.5vw;--gy:63svh;--k:2.3;--z:.82;--dw:126vw;height:calc(100svh + 300vh)}
+  .js:not(.rm) .tn{--dw:140vw;--say:.041}
+  html:is([lang=el],[lang=ru]).js:not(.rm) .tn{--say:.036}
+  .js:not(.rm) .tn-say{justify-content:flex-start;padding-top:5%}
+}
+/* held upright the two halves of the title stand one above the other */
+@media(max-width:700px) and (orientation:portrait),(max-width:700px) and (min-height:501px){
+  .js:not(.rm) .tn{--t:21.5vw;--gy:63svh;--k:2.3;--z:.82;height:calc(100svh + 300vh)}
   .js:not(.rm) .tn-lb{top:calc(var(--hh,84px) + 4svh)}
   .js:not(.rm) .tn-h{bottom:auto;top:calc(var(--hh,84px) + 7.5svh);display:block;font-size:16.5vw}
   .js:not(.rm):is([lang=el],[lang=ru]) .tn-h{font-size:15.6vw}
   .js:not(.rm)[lang=ar] .tn-h{font-size:16.5vw}
   .js:not(.rm) .tn-w:last-child{text-align:right}
-  /* clear of the bar at the foot of the screen */
-  .js:not(.rm) .tn-say{justify-content:flex-start;padding-top:9%}
 }
+/* held sideways the scene takes the window, and the door is so large that one stands in front of its opening */
+@media(max-width:991px) and (max-height:500px) and (orientation:landscape){
+  .js:not(.rm) .tn-st{min-height:0}
+  .js:not(.rm) .tn{--dw:min(62vw,122svh)}
+}
+@media(max-width:700px) and (max-height:500px) and (orientation:landscape){
+  .js:not(.rm) .tn{--gy:59svh;--dw:156svh}
+}
+

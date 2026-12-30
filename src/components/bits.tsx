@@ -11,6 +11,7 @@ import { t, u } from '@/lib/i18n'
 /** Photo window. Shows the picture when there is one, otherwise a soft placeholder with its caption. */
 export function Ph({
   src,
+  tall,
   alt = '',
   caption,
   className = '',
@@ -20,6 +21,8 @@ export function Ph({
   sizes = '(max-width: 700px) 100vw, 50vw',
 }: {
   src?: string | null
+  /** the same view upright, for a window that is taller than it is wide */
+  tall?: string | null
   alt?: string
   caption?: string
   className?: string
@@ -30,14 +33,20 @@ export function Ph({
   sizes?: string
 }) {
   const set = srcSet(src)
+  // eslint-disable-next-line @next/next/no-img-element
+  const img = src ? <img className="img" src={src} srcSet={set} sizes={set ? sizes : undefined} alt={alt} loading="lazy" decoding="async" /> : null
   return (
     <figure className={`ph ${className}`} style={{ margin: 0, ...style }}>
       {video ? (
         <video className="img" src={video} autoPlay muted loop playsInline aria-hidden="true" />
-      ) : src ? (
-        // eslint-disable-next-line @next/next/no-img-element
-        <img className="img" src={src} srcSet={set} sizes={set ? sizes : undefined} alt={alt} loading="lazy" decoding="async" />
-      ) : null}
+      ) : img && tall ? (
+        <picture>
+          <source media="(orientation:portrait)" srcSet={srcSet(tall) ?? tall} sizes={sizes} />
+          {img}
+        </picture>
+      ) : (
+        img
+      )}
       {children}
       {caption && !src && !video ? <figcaption>{caption}</figcaption> : null}
     </figure>
@@ -52,7 +61,8 @@ export function Arrow({ href, children, wa, className = 'lnk' }: { href: string;
   )
 }
 
-export function Crumb({ items }: { items: [string, string?][] }) {
+/** The way here: [what the page shows, where it leads, the name for search results where that is another]. */
+export function Crumb({ items }: { items: [string, string?, string?][] }) {
   return (
     <nav className="crumb" aria-label={t('Breadcrumb')}>
       <Ld data={crumbLd(items)} />
@@ -81,10 +91,10 @@ export function Ticks({ months = 18 }: { months?: number }) {
   )
 }
 
-/** Inner page opening: breadcrumb, large title (with *italic* words) and an optional lede. */
-/** A page's opening: crumb, big title, lede, and a branch hanging in from the top right. */
+/** A page's opening: the way here (`under` = the pages between the start and this one), big title with *italic* words, lede, and a branch hanging in from the top right. */
 export function PageHead({
   crumb,
+  under = [],
   title,
   lede,
   children,
@@ -92,6 +102,7 @@ export function PageHead({
   art = 'judas-hang',
 }: {
   crumb: string
+  under?: [string, string][]
   title: ReactNode
   lede?: string
   children?: ReactNode
@@ -101,7 +112,7 @@ export function PageHead({
   return (
     <section className={`phero g ${className}`} data-bg="light">
       {art ? <Cutout art={art} at="phead" flip={art === 'bougainvillea' ? 'xy' : art.startsWith('judas') ? 'x' : ''} tilt={art === 'almond' ? -6 : -3} sway={7.5} delay={1.5} depth={0.5} eager /> : null}
-      <Crumb items={[['Cavo Sol', '/'], [crumb]]} />
+      <Crumb items={[['Cavo Sol', '/'], ...under, [crumb]]} />
       <h1 className="ptitle">{title}</h1>
       {lede ? (
         <p className="lede soft" data-r="p">

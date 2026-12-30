@@ -122,7 +122,7 @@ export function BuildStages({ stages, start }: { stages: Shown[]; start: number 
         </ol>
         <div className="bs-say">
           <div aria-live={running ? 'off' : 'polite'}>
-            <h3>{s.name}</h3>
+            <h2>{s.name}</h2>
             <p>{s.text}</p>
             <p className="cap bs-state" data-st={s.status}>
               {s.state}
