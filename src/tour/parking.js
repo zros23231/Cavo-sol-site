@@ -72,7 +72,9 @@ export function drawParking(d, no, way, words) {
     const b = t.inn[t.inn.length >> 1]
     const l = Math.hypot(a[0] - b[0], a[1] - b[1]) || 1
     const u = [(a[0] - b[0]) / l, (a[1] - b[1]) / l]
-    s += text('g-r', [a[0] + u[0] * 0.62, a[1] + u[1] * 0.62], words.radii[0]) + text('g-r', [b[0] - u[0] * 0.62, b[1] - u[1] * 0.62], words.radii[1])
+    // a figure is about 1.4 m wide and 0.7 m high on the drawing: this far out it stands clear of its line on every side
+    const off = 0.7 * Math.abs(u[0]) + 0.35 * Math.abs(u[1]) + 0.3
+    s += text('g-r', [a[0] + u[0] * off, a[1] + u[1] * off], words.radii[0]) + text('g-r', [b[0] - u[0] * off, b[1] - u[1] * off], words.radii[1])
   }
   for (const c of h.cars[out ? 'out' : 'inn']) s += shape('g-pose', c.p) + line('g-pose', c.v)
   if (out) s += line('g-back', h.back) + line('g-leave', h.go) + arrow(h.go, length(h.go) - 1.5)

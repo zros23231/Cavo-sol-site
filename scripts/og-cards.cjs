@@ -37,7 +37,7 @@ const FLOOR = ['Ground', 'First', 'Second', 'Third', 'Fourth', 'Fifth', 'Sixth',
 /** The pages are boards of the site fence: one flat colour, the page's own title in the wall's letters, and one real
  *  thing or one of our drawings, large enough for the edge to cut it. b names the picture in BOARDS, below. */
 const cards = [
-  { f: 'home', b: 'house', t: 'Your name<br>on a door<br>*in Cyprus.*' },
+  { f: 'home', b: 'house', t: 'New homes<br>*in Cyprus.*' },
   { f: 'projects', b: 'plumb', t: 'Our<br>*projects*' },
   { f: 'residences', b: 'eight', t: 'Choose<br>*a residence*' },
   { f: 'about', b: 'pattern', t: 'Who you are<br>*buying from.*' },
@@ -91,11 +91,11 @@ const INK = '#1f1a17'
 /** The wall each home's door stands on, never the colour of its frame. */
 const WALLS = { 401: 'sun', 402: 'pink', 301: 'lemon', 302: 'leaf', 201: 'pink', 202: 'pine', 101: 'leaf', 102: 'lemon' }
 const BOARDS = {
-  // the house's own door, the one that stands in the pattern, with a plate for a name beside it
+  // the house's own door, the one that stands in the pattern, with the building's plate beside it
   house: { g: 'sun', c: '#fff', at: 92, html: (_, doors) => `
     <span class="mosaic" style="position:absolute;inset:auto 0 0;height:${FLOOR_H}px"></span>
     <div class="dw" style="--dw:336px;position:absolute;left:652px;bottom:${FLOOR_H}px">${doors.house}</div>
-    <div class="pl" style="left:1012px;top:262px;width:138px;height:50px;font-size:23px"><em>Your name</em></div>
+    <div class="pl" style="left:1012px;top:262px;width:138px;height:50px;font-size:23px"><em>Sol Marina</em></div>
     ${img('things/geranium.webp', `left:1016px;bottom:${FLOOR_H - 14}px;width:128px;filter:drop-shadow(0 8px 7px rgba(40,20,10,.28))`)}` },
   // the door of the home that can be walked through, open, with its living room behind it
   open: { g: 'sun', c: '#fff', size: 96, html: (c, doors) => `
@@ -111,7 +111,7 @@ const BOARDS = {
     <i class="string" style="left:987px;top:0;height:92px"></i>
     ${img('things/plumb.webp', 'left:870px;top:58px;width:240px;filter:drop-shadow(30px 14px 14px rgba(20,30,10,.34))')}` },
   // the drawing of the building cut open, from the first floor to the roof
-  rooms: { g: 'white', html: (c) => img(`drawings/${c.slug}-cut-open.webp`, 'right:-64px;top:-14px;width:806px') },
+  rooms: { g: 'white', html: (c) => img(`drawings/${c.slug}-cut-open.webp`, 'right:-62px;top:-4px;width:782px') },
   building: { g: 'white', html: () => img('construction/frame.webp', 'right:14px;bottom:-14px;width:786px') },
   // the eight front doors, each on its own wall
   eight: { g: 'white', html: (_, doors) => `<div class="eight">${doors.homes.map(([wall, d]) => `<div style="background:var(--d-${wall})"><span class="mosaic"></span>${d}</div>`).join('')}</div>` },

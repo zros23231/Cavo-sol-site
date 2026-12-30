@@ -5,15 +5,16 @@ import type { CSSProperties } from 'react'
 import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 
-import { Pins, Prefill, Strip } from '@/components/Client'
+import { Pins, Prefill } from '@/components/Client'
 import { Arrow, CircleLink, Crumb, Note, Ph, Ticks, TypeSlider } from '@/components/bits'
 import { CoastMap, type MapStop } from '@/components/CoastMap'
 import { Cutout } from '@/components/Cutout'
 import { Dapple, Glance } from '@/components/Layers'
 import { Landing } from '@/components/Landing'
 import { Lockup } from '@/components/marks'
+import { Pictures } from '@/components/Pictures'
 import { Italic } from '@/lib/text'
-import { CGI, STATUS, announcedProjects, bedsArea, eur, floorName, floorWord, getProject, homesOf, inWords, pages, priceText } from '@/lib/content'
+import { CGI, STATUS, announcedProjects, bedsArea, eur, floorName, floorWord, getProject, homesOf, inWords, pages, priceAlone } from '@/lib/content'
 import { Ar, Icon, iconFor } from '@/components/icons'
 import { StegaVerified } from '@/components/StegaServices'
 import { StegaLinks } from '@/components/StegaLinks'
@@ -21,6 +22,7 @@ import { stegaPlaceLinks } from '@/lib/stegaPaths'
 import { stegaTwin } from '@/lib/stega'
 import { StegaTwin } from '@/components/StegaTwin'
 import { srcSet } from '@/lib/img'
+import { picturesOf, smallPrint } from '@/lib/pictures'
 import { seo } from '@/lib/seo'
 import { Ld, projectLd } from '@/components/Ld'
 import { t, u } from '@/lib/i18n'
@@ -48,18 +50,17 @@ export default async function ProjectPage({ params }: Props) {
   const hs = homesOf(p.slug).sort((a, b) => a.floor - b.floor || a.code.localeCompare(b.code))
   const pay = p.payment
   const view = (i: number) => p.amenityViews?.[i] ?? null
-  // real photographs first, then renders (each marked CGI): exterior and aerial, then interiors
-  const order = { aerial: 0, exterior: 1, interior: 2 } as const
+  // real photographs first, then renders (each marked CGI)
   const pics = [
-    ...(p.gallery ?? []).filter((g): g is { image: string; caption: string } => !!g.image),
-    ...[...(p.renders ?? [])].sort((a, b) => order[a.kind] - order[b.kind]).map((r) => ({ image: r.image, caption: t('{caption} (CGI)', { caption: r.caption }) })),
+    ...(p.gallery ?? []).flatMap((g) => (g.image ? [{ src: g.image, title: g.caption, alt: g.caption }] : [])),
+    ...picturesOf(p.renders ?? [], tour),
   ]
   return (
     <>
       <Ld data={projectLd(p, homesOf(p.slug).length)} />
       <section className="phero g" data-bg="light">
         <Cutout art="judas-hang" at="pjhero" flip="x" tilt={3} sway={7} depth={0.5} eager />
-        <Crumb items={[['Cavo Sol', '/'], [t('Projects'), '/projects/'], [`N°${p.number}`]]} />
+        <Crumb items={[['Cavo Sol', '/'], [t('Projects'), '/projects/'], [`N°${p.number}`, undefined, p.name]]} />
         <h1 className="pmark" style={{ margin: '28px 0 0' }}>
           <Lockup emblem={p.emblem} name={p.name} sub={p.byline} />
         </h1>
@@ -145,7 +146,7 @@ export default async function ProjectPage({ params }: Props) {
       </section>
 
       {p.glance ? (
-        <Glance name={p.name} title={<Italic text={p.glance.title} />} image={p.glance.image} alt={p.glance.alt} note={p.glance.note} facts={p.glance.facts}>
+        <Glance name={p.name} title={<Italic text={p.glance.title} />} image={p.glance.image} tall={p.glance.tall} alt={p.glance.alt} note={p.glance.note} facts={p.glance.facts}>
           {p.glance.link ? <Arrow href={p.glance.link.href}>{p.glance.link.label}</Arrow> : null}
         </Glance>
       ) : null}
@@ -157,6 +158,18 @@ export default async function ProjectPage({ params }: Props) {
             <Arrow href={u(`/projects/${p.slug}/explore/`)}>{t('Choose a residence in 3D')}</Arrow>
           </div>
           <StegaTwin project={p.slug} height={620} loadLabel={t('Explore {name} in 3D', { name: p.name })} />
+        </section>
+      ) : null}
+
+      {pics.length ? (
+        <section className="sec g" data-bg="light" id="pictures" aria-labelledby="pics-t">
+          <div className="sechead bighead">
+            <h2 className="bigt bigt-s" id="pics-t"><Italic text={t('In *pictures*')} /></h2>
+            {tour ? <Arrow href={u(tour.path)}>{t('See the rooms of No. {code} in 3D', { code: tour.home.code })}</Arrow> : null}
+          </div>
+          <Pictures items={pics} label={t('Gallery')}>
+            {p.renders?.length ? <p className="cgi">{t('Pictures marked CGI: {cgi}. Finishes, furniture and views may differ.', { cgi: CGI.toLowerCase() })}</p> : null}
+          </Pictures>
         </section>
       ) : null}
 
@@ -253,7 +266,7 @@ export default async function ProjectPage({ params }: Props) {
                   <i aria-hidden="true" />
                   <span data-st-text="">{STATUS[h.status]}</span>
                 </span>
-                <span className="x">{priceText(h)}</span>
+                <span className="x">{priceAlone(h)}</span>
                 <span className="hl-go" aria-hidden="true"><Icon name="arrow" /></span>
               </a>
             ))}
@@ -308,7 +321,7 @@ export default async function ProjectPage({ params }: Props) {
               ))}
               {p.amenities.map((a, i) => (
                 <figcaption key={a} className={i ? '' : 'on'}>
-                  {view(i) ? CGI : a}
+                  {view(i) ? smallPrint(p.renders?.find((r) => r.image === view(i)!.image)) : a}
                 </figcaption>
               ))}
             </Ph>
@@ -356,22 +369,18 @@ export default async function ProjectPage({ params }: Props) {
         </section>
       ) : null}
 
-      {pics.length ? (
-        <section className="g sandb" style={{ paddingBlock: 'clamp(72px,12vw,180px)' }} data-bg="sand">
-          <h2 className="bigt bigt-s sech"><Italic text={t('In *pictures*')} /></h2>
-          <Strip items={pics} label={t('Gallery')} />
-          {p.renders?.length ? <p className="cgi">{t('Pictures marked CGI: {cgi}. Finishes, furniture and views may differ.', { cgi: CGI.toLowerCase() })}</p> : null}
-        </section>
-      ) : null}
-
       <section className="g" id="viewing" style={{ paddingBottom: 'clamp(16px,3vw,48px)' }} data-bg="light">
         <Cutout art="almond" at="viewing" tilt={6} sway={8} delay={2} depth={0.8} />
         <div className="big2" data-dim="">
           <Prefill className="dimi" project={p.name} msg={t('Please send me the {name} brochure.', { name: p.name })}>
             <Icon name="brochure" className="bi" />
-            <h3>{t('Get the brochure')}{' '}<Ar />
+            <h3>{p.brochure ? t('Get the brochure') : t('Ask for the brochure')}{' '}<Ar />
             </h3>
-            <p className="soft">{t('The plans, the sizes and the payment terms in one PDF.')}</p>
+            <p className="soft">
+              {p.brochure
+                ? t('The plans, the sizes and the payment terms in one PDF.')
+                : t('We are still finishing it. Write to us and we will send it when it is ready.')}
+            </p>
           </Prefill>
           <Prefill className="dimi" project={p.name} msg={t("I'd like to book a viewing at {name}.", { name: p.name })}>
             <Icon name="calendar" className="bi" />

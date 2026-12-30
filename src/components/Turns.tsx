@@ -1,4 +1,4 @@
-import type { ReactNode } from 'react'
+import type { CSSProperties, ReactNode } from 'react'
 
 import { FrontDoor, HOUSE_DOOR } from './FrontDoor'
 import { Knocker } from './Knocker'
@@ -26,6 +26,9 @@ const Glyph = ({ children }: { children: ReactNode }) => (
   </svg>
 )
 
+/** The space between the letters of a line in the band. Firefox does not know textLength on a path, so it is given as well. */
+const space = (px: number) => ({ '--sp': `${px}px` }) as CSSProperties
+
 /** On its left side: the line of the pattern's small print runs round the band. */
 const C = () => (
   <Glyph>
@@ -33,14 +36,14 @@ const C = () => (
       <path className="tn-bd" d={BAND} />
       <path id="tn-p1" d="M116 29a87 87 0 0 1 87 87v91.6" fill="none" />
       <path id="tn-p2" d="M116 29a87 87 0 0 0-87 87v91.6" fill="none" />
-      <text className="tn-tx">
-        <textPath href="#tn-p1" startOffset="11.6" textLength="208.8" lengthAdjust="spacing">
-          YOUR NAME ON A DOOR
+      <text className="tn-tx" style={space(2.67)}>
+        <textPath href="#tn-p1" startOffset="11.6" textLength="211.5" lengthAdjust="spacing">
+          NEW HOMES IN CYPRUS
         </textPath>
       </text>
-      <text className="tn-tx">
-        <textPath href="#tn-p2" startOffset="11.6" textLength="208.8" lengthAdjust="spacing">
-          IN CYPRUS · CAVO SOL
+      <text className="tn-tx" style={space(4.16)}>
+        <textPath href="#tn-p2" startOffset="11.6" textLength="213" lengthAdjust="spacing">
+          CAVO SOL · NICOSIA
         </textPath>
       </text>
     </g>

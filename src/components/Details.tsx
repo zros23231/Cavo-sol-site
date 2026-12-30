@@ -4,12 +4,13 @@
 // short messages ("saved", "copied"), the saved-homes count in the header and menu,
 // copy and share buttons, the phone's browser bar following the section colour,
 // pictures arriving softly, the booking bar stepping aside while you type, the footer seal's
-// lift button and the tab's word while the visitor is away.
+// lift button, pictures on paper and the tab's word while the visitor is away.
 // Everything here attaches to plain server-rendered HTML through data attributes.
 
 import { useEffect, useRef } from 'react'
 
 import { bare, t, u } from '@/lib/i18n'
+import { SAVED, savedHomes } from '@/lib/saved'
 import { ICONS, type IconName } from './icons'
 
 export type ToastDetail = {
@@ -28,7 +29,6 @@ export type ToastDetail = {
 /** Show a short message at the foot of the screen. */
 export const toast = (d: ToastDetail) => dispatchEvent(new CustomEvent<ToastDetail>('cs:toast', { detail: d }))
 
-const HOMES = 'cs-homes'
 // the section colours the header follows (data-bg values), as the browser bar should show them
 const BAR: Record<string, string> = { light: '#ffffff', warm: '#fbf6f0', sand: '#efe5d8', peach: '#f6d8c2', sun: '#ef7f3e', dark: '#1a1411' }
 
@@ -128,11 +128,7 @@ export function Details({ away }: { away?: string }) {
     /* ---------- saved homes: the count in the header and the menu ---------- */
     let known = -1
     const count = () => {
-      let n = 0
-      try {
-        const v = JSON.parse(localStorage.getItem(HOMES) || '[]')
-        n = Array.isArray(v) ? v.length : 0
-      } catch {}
+      const n = savedHomes().length
       for (const el of document.querySelectorAll<HTMLElement>('[data-saved]')) {
         el.hidden = n === 0
         const b = el.querySelector('[data-saved-n]')
@@ -156,7 +152,7 @@ export function Details({ away }: { away?: string }) {
     count()
     on(window, 'cs:saved', count)
     on(window, 'storage', ((e: StorageEvent) => {
-      if (e.key === HOMES) {
+      if (e.key === SAVED) {
         count()
         dispatchEvent(new Event('cs:saved'))
       }
@@ -270,6 +266,18 @@ export function Details({ away }: { away?: string }) {
     }
     on(document, 'focusin', typing)
     on(document, 'focusout', typing)
+
+    /* ---------- on paper a picture stays the one on the screen: a sheet stands upright, so the browser would ask for the upright
+       version at the last moment and leave its place empty ---------- */
+    const held: [HTMLSourceElement, string][] = []
+    on(window, 'beforeprint', () => {
+      if (held.length) return
+      for (const s of document.querySelectorAll<HTMLSourceElement>('picture source[media]')) {
+        held.push([s, s.media])
+        s.media = matchMedia(s.media).matches ? 'all' : 'not all'
+      }
+    })
+    on(window, 'afterprint', () => held.splice(0).forEach(([s, media]) => (s.media = media)))
 
     /* ---------- the tab says a word while the visitor is away, and gives the page's title back on return ---------- */
     let title = ''

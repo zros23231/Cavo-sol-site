@@ -4,8 +4,10 @@ import { notFound } from 'next/navigation'
 import { Prefill } from '@/components/Client'
 import { FloorKey } from '@/components/FloorKey'
 import { Arrow, Crumb, Ph } from '@/components/bits'
-import { PlanViewer, SaveButton, type Shot } from '@/components/Residences'
+import { Pictures } from '@/components/Pictures'
+import { PlanViewer, SaveButton } from '@/components/Residences'
 import { MarkSeen } from '@/components/Seen'
+import type { Shot } from '@/components/Viewer'
 import {
   CGI,
   STATUS,
@@ -17,7 +19,7 @@ import {
   homesOf,
   inWords,
   onFloor,
-  priceText,
+  priceAlone,
   sqm,
   type Home,
 } from '@/lib/content'
@@ -30,11 +32,11 @@ import { StegaServices } from '@/components/StegaServices'
 import { StegaLinks } from '@/components/StegaLinks'
 import { stegaHomeLinks } from '@/lib/stegaPaths'
 import { stegaTwin } from '@/lib/stega'
+import { picturesNote, picturesOf } from '@/lib/pictures'
 import { tourNote, tourOf } from '@/lib/tour'
-import { Strip } from '@/components/Client'
 import { SITE, seo } from '@/lib/seo'
 import { Ld, homeLd } from '@/components/Ld'
-import { t, u } from '@/lib/i18n'
+import { COMMA, t, u } from '@/lib/i18n'
 import { Italic } from '@/lib/text'
 
 const FACT_ICON: Record<string, IconName> = {
@@ -58,7 +60,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return seo({
     path: `/residences/${h.id}/`,
     title: t('{name} No. {code}, apartment for sale in Limassol', { code: h.code, name: h.p.name }),
-    description: t('{beds}, about {area} m² {floor} of {name}, {place}. Plan, rooms and viewing requests.', { beds: t('{count} bedrooms', { count: h.l.beds, n: h.l.beds }), area: h.l.area, floor: onFloor(h.floor), name: h.p.name, place: h.p.location }),
+    description: t('No. {code}: {beds}, about {area} m² {floor} of {name}, {place}. Plan, rooms and viewing requests.', { code: h.code, beds: t('{count} bedrooms', { count: h.l.beds, n: h.l.beds }), area: h.l.area, floor: onFloor(h.floor), name: h.p.name, place: h.p.location }),
     card: `residence-${h.project}-${h.code}`,
   })
 }
@@ -103,7 +105,7 @@ export default async function ResidencePage({ params }: Props) {
           {
             src: l.plan,
             title: t('This home'),
-            alt: t('Floor plan of residence {code}: {rooms}.', { code: h.code, rooms: l.rooms.map(([r, a]) => `${r.toLowerCase()} ${sqm(a)}`).join(', ') }),
+            alt: t('Floor plan of residence {code}: {rooms}.', { code: h.code, rooms: l.rooms.map(([r, a]) => `${r.toLowerCase()} ${sqm(a)}`).join(COMMA) }),
           },
         ]
       : []),
@@ -126,10 +128,10 @@ export default async function ResidencePage({ params }: Props) {
     ['Balconies', t('about {size}', { size: sqm(l.balcony) })],
     ['Floor', t('{floor} of {floors}', { floor: floorWord(h.floor), floors: inWords(floors) })],
     ['Layout', l.name],
-    ['Price', h.status !== 'sold' && !(h.showPrice && h.price) ? t('Contact us') : priceText(h)],
+    ['Price', priceAlone(h)],
   ]
   const sim = neighbours(h)
-  const inside = (p.renders ?? []).filter((r) => r.kind === 'interior' && (!r.layout || r.layout === l.key))
+  const inside = (p.renders ?? []).filter((r) => r.kind === 'interior' && (!r.layout || r.layout === l.key) && (!r.homes || r.homes.includes(h.code)))
   const lead = inside[0]
   const msg = t("I'd like to view residence No. {code} at {name}.", { code: h.code, name: p.name })
   const tour = tourOf(p.slug)
@@ -150,7 +152,7 @@ export default async function ResidencePage({ params }: Props) {
             </h1>
             <p className="rz-sub" data-r="p">{t('{beds} and {baths} {floor}, the {side} home of two.', { beds: t('{count} bedrooms', { count: inWords(l.beds), n: l.beds }).replace(/^./, (c) => c.toUpperCase()), baths: t('{count} bathrooms', { count: inWords(l.baths), n: l.baths }), floor: onFloor(h.floor), side })}</p>
           </div>
-          {lead ? (
+          {lead && !h.door ? (
             <div className="rz-pic" data-px-w="">
               <Ph className="arch" src={lead.image} alt={lead.caption} />
               <p className="cap">
@@ -158,7 +160,7 @@ export default async function ResidencePage({ params }: Props) {
               </p>
             </div>
           ) : h.door ? (
-            // until there are pictures of the rooms, the home shows its front door: it opens when the page does
+            // the home shows its front door: it opens when the page does
             <div className="rz-pic rz-front dr-go">
               {/* a lemon lantern would not show its own light */}
               <Lamp tone={h.door.frame === 'lemon' ? 'sun' : h.door.frame} />
@@ -168,7 +170,7 @@ export default async function ResidencePage({ params }: Props) {
               </DoorWay>
               {tour && inTour ? (
                 // through the open door one sees the living room, and walks in
-                <a className="rz-in" href={`${u(tour.path)}?room=${tour.rooms[0].id}`} aria-label={t('See the rooms in 3D')}>
+                <a className="rz-in" href={`${u(tour.path)}?room=${tour.rooms[0].id}`}>
                   <span>
                     {t('3D tour')}
                     <i />
@@ -193,7 +195,7 @@ export default async function ResidencePage({ params }: Props) {
             </div>
           ) : null}
         </div>
-        {!lead && h.door ? (
+        {h.door ? (
           // the landing's mosaic floor
           <span className="mosaic rz-floor" aria-hidden="true" />
         ) : null}
@@ -302,8 +304,10 @@ export default async function ResidencePage({ params }: Props) {
       {inside.length > 1 ? (
         <section className="g sandb rz-renders" data-bg="sand" aria-labelledby="in-t">
           <h2 className="bigt bigt-s sech" id="in-t"><Italic text={t('Inside *No. {code}*', { code: h.code })} /></h2>
-          <Strip items={inside.map((r) => ({ image: r.image, caption: r.caption }))} label={t('Inside residence {code}', { code: h.code })} />
-          <p className="cgi">{t('{cgi}. Finishes, furniture and views may differ.', { cgi: CGI })}</p>
+          {picturesNote(h) ? <p className="pics-note">{picturesNote(h)}</p> : null}
+          <Pictures items={picturesOf(inside, tour)} label={t('Inside residence {code}', { code: h.code })}>
+            <p className="cgi">{t('{cgi}. Finishes, furniture and views may differ.', { cgi: CGI })}</p>
+          </Pictures>
         </section>
       ) : null}
 

@@ -7,12 +7,15 @@
 // if it still arrives while that screen is up, the door opens by itself. The viewer must drop a picture that arrives for a
 // room the visitor has already left (count the calls of swap and show only the newest).
 // Every word comes in through cfg.words (Tour.tsx), so that the page can be in any language.
+import { onBack } from '@/lib/onBack'
+import { opener, returnTo } from '@/lib/opener'
 import { drawParking } from './parking'
 
 export const createLayer = () => {
   let root, cfg, cur = '', lastYaw = 0, wall, hole, rim, feet, say, plate, thing, note, noteFor = '', tieEl, plan, veil, cone, busy = false
   let park = null, parkVeil = null, parkFrom = null, parkNo = '', parkWay = 'in'
   let walks = 0, turn = 0, nudge = null, nbox = null, nudged = false, shown = null
+  let offBack = () => {} // Back on an Android phone closes the plan or the parking card (onBack)
   const pos = new Map(), off = new Map(), over = new Set(), FAR = 240
   const T = (k) => cfg.words[k]
   const el = (html) => { const t = document.createElement('template'); t.innerHTML = html.trim(); return t.content.firstChild }
@@ -100,10 +103,13 @@ export const createLayer = () => {
     row.classList.remove('cs-tight', 'cs-more'); row.style.removeProperty('--dw'); row.style.removeProperty('--dg')
     const pl = px(start), g0 = px('--dgap') || 10
     if (wide()) {
-      // wide screens: doors keep their size; first the small names leave the row (each shows over its door on hover), then the row scrolls
+      // wide screens: doors keep their size; first the small names leave the row (each shows over its door on hover),
+      // then the doors get narrower, so that all of them stay in view, and only then the row scrolls
       const room = row.clientWidth - pl - px(end), need = (g) => { let t = (n - 1) * g + dots; for (const li of row.children) t += li.offsetWidth; return t }
       if (need(10) <= room + 0.5) return
       row.classList.add('cs-tight'); if (need(g0) <= room + 0.5) return
+      const slim = (room - dots - (n - 1) * 5) / n
+      if (slim >= 28) { row.style.setProperty('--dw', Math.min(slim, 44).toFixed(2) + 'px'); return row.style.setProperty('--dg', '5px') }
       row.classList.add('cs-more')
       const w = row.querySelector('li').offsetWidth, V = row.clientWidth - px(start)
       let k = Math.floor(V / (w + g0)); while (k > 1 && (V - (k + 0.5) * w) / k < g0) k--
@@ -164,6 +170,7 @@ export const createLayer = () => {
     const size = () => root.style.setProperty('--csh', root.clientHeight + 'px')
     const again = () => { size(); rowfit(); fit(); if (wall.classList.contains('on')) draw(1); tuck(); off.clear(); reach(); pill(); if (plan && !veil && !wide()) shut() }
     addEventListener('resize', again, { signal: c.signal })
+    c.signal.addEventListener('abort', () => offBack())
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { geoKey = ''; again() })
     if (!document.fullscreenEnabled || !root.requestFullscreen) root.querySelector('[data-a=full]').hidden = true
     size(); rowfit(); fit(); if (wide()) open()
@@ -305,7 +312,7 @@ export const createLayer = () => {
   // Whose maps the neighbourhood is modelled from stands on the plans of the building; the home's own is too tall for one more line.
   function open() {
     plan = el('<section class="cs-plan" aria-label="' + T('floorPlan') + '"></section>')
-    if (!wide()) { veil = el('<div class="cs-veil" data-a="shut"></div>'); root.append(veil) }
+    if (!wide()) { veil = el('<div class="cs-veil" data-a="shut"></div>'); root.append(veil); offBack = onBack(shut) }
     root.append(plan); sheet(floorOf(find(cur)))
   }
   function sheet(f) {
@@ -314,7 +321,7 @@ export const createLayer = () => {
       '<h2 class="cs-h">' + (f.id ? f.title : '<small>' + T('noShort') + '</small>' + h.no) + '</h2><p class="cs-soft">' + (f.id ? f.text || '' : h.facts) + '</p>' +
       '<div class="cs-map" style="--r:' + f.ratio + '"><img src="' + f.src + '" alt="">' +
       '<svg class="cs-cone" viewBox="-50 -50 100 100" aria-hidden="true"><path d="M-9.9 -9.9L-35.36 -35.36A50 50 0 0 1 35.36 -35.36L9.9 -9.9A14 14 0 0 0 -9.9 -9.9Z"/></svg>' +
-      cfg.rooms.map((r, i) => (r.pt && floorOf(r) === f ? '<button class="cs-pt" data-go="' + r.id + '"' + (r.id === cur ? ' aria-current="true"' : '') + ' style="left:' + r.pt[0] * 100 + '%;top:' + r.pt[1] * 100 + '%" aria-label="' + (i + 1) + ', ' + r.name.join('') + '">' + (i + 1) + '</button>' : '')).join('') +
+      cfg.rooms.map((r, i) => (r.pt && floorOf(r) === f ? '<button class="cs-pt" data-go="' + r.id + '"' + (r.id === cur ? ' aria-current="true"' : '') + ' style="left:' + r.pt[0] * 100 + '%;top:' + r.pt[1] * 100 + '%" aria-label="' + (i + 1) + ', ' + r.name.join('') + '">' + (i + 1) + (r.short ? '<span aria-hidden="true">' + r.short + '</span>' : '') + '</button>' : '')).join('') +
       '</div>' + (cfg.floors.length > 1 ? '<div class="cs-floors">' + cfg.floors.map((x, i) => '<button data-f="' + i + '" aria-pressed="' + (x === f) + '">' + (x.title || h.floor) + '</button>').join('') + '</div>' : '') +
       book('') + (f.id && cfg.credit ? '<p class="cs-credit">' + cfg.credit + '</p>' : '') + '<button class="cs-x" data-a="shut" aria-label="' + T('closePlan') + '">' + X + '</button>'
     cone = plan.querySelector('.cs-cone'); stand(); fit(); yaw(lastYaw); reach()
@@ -326,7 +333,7 @@ export const createLayer = () => {
     cone.style.display = at ? '' : 'none'
     if (at) { cone.style.left = at[0] * 100 + '%'; cone.style.top = at[1] * 100 + '%' }
   }
-  function shut() { if (plan) plan.remove(); if (veil) veil.remove(); plan = veil = cone = shown = null; if (root) reach() }
+  function shut() { offBack(); if (plan) plan.remove(); if (veil) veil.remove(); plan = veil = cone = shown = null; if (root) reach() }
   function yaw(rad) { lastYaw = rad; if (cone) cone.style.transform = 'rotate(' + rad + 'rad)' }
 
   // The parking under the building: the space of one home, the way in and the way out with the turning circles a car needs.
@@ -335,7 +342,8 @@ export const createLayer = () => {
   function parking(no = cfg.home.no, linked) {
     if (park || busy) return
     unnote(); if (!wide()) shut()
-    parkFrom = document.activeElement
+    parkFrom = opener()
+    if (!linked) offBack = onBack(unpark) // whoever came by a link goes back to where it stood
     parkVeil = el('<div class="cs-veil cs-gveil" data-a="unpark"></div>')
     park = el('<section class="cs-gsheet" role="dialog" aria-modal="true" aria-label="' + T('parking') + '">' +
       '<div class="cs-ghead"><p class="cs-lab cs-soft">' + lab([cfg.project, T('ground')]) + '</p><h2 class="cs-h" aria-live="polite"></h2><p class="cs-soft cs-gfact"></p>' +
@@ -366,9 +374,10 @@ export const createLayer = () => {
   }
   function unpark() {
     if (!park) return
+    offBack()
     park.remove(); parkVeil.remove(); park = parkVeil = null
     for (const n of root.children) n.inert = false
-    if (parkFrom && parkFrom.isConnected) parkFrom.focus({ preventScroll: true })
+    returnTo(parkFrom)
     parkFrom = null
     cfg.parking.chosen?.('')
   }

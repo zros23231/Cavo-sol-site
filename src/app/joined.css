@@ -20,14 +20,19 @@
 .js:not(.rm) .wl{height:calc(100svh + var(--d,260vh))}
 .wl-st{position:relative;height:100svh;min-height:540px;overflow:clip}
 .js:not(.rm) .wl-st{position:sticky;top:0}
-/* the letters stand behind the boards: their feet are hidden, so they are cut a little below the top edge */
+/* the title stands on the wall. Its lines are struts with the letters on their feet, so that no browser moves them by its
+   own idea of a font's height: the last baseline is --lift above the top edge */
+.wl{--line:1em;--lift:calc(var(--F)*.065)}
 .wl-sky{position:absolute;inset:0 0 auto;height:calc(var(--top) + var(--F)*.3);overflow:hidden;z-index:1}
-.wl-t{position:absolute;left:var(--in);top:calc(var(--top) - var(--F)*.925);font:400 var(--F)/1 var(--f-display),serif;letter-spacing:-.02em;white-space:nowrap}
+.wl-t{position:absolute;left:var(--in);bottom:calc(var(--F)*.3 + var(--lift));font:400 var(--F)/0 var(--f-display),serif;letter-spacing:-.02em;white-space:nowrap}
+.wl-t::before,.wl-t em::before{content:"";display:inline-block;height:var(--line)}
 .wl-t em{font-family:var(--f-serif),serif;font-style:italic;letter-spacing:-.03em}
-/* longer in Greek, Russian and Arabic: the whole title still stands on the wall, on its baseline */
-html:is([lang=el],[lang=ru]) .wl{--F:min(11vw,21svh)}
-html[lang=ar] .wl{--F:min(9.8vw,21svh)}
-html[lang=ar] .wl-t{line-height:1.35;top:calc(var(--top) - var(--F)*1.28)} /* a little higher: the dots under its letters stay in sight */
+/* longer in Greek, Russian and Arabic: the whole title still stands on the wall and ends before the cat.
+   In Greek and Arabic it stands a little higher: the tails and the dots under the letters stay in sight */
+html[lang=el] .wl{--F:min(11vw,16.4svh);--lift:calc(var(--F)*.25)}
+html[lang=ru] .wl{--F:min(11vw,17.6svh)}
+html[lang=ar] .wl{--F:min(9.8vw,17svh);--lift:calc(var(--F)*.245)}
+html[lang=ar] h2.wl-t{line-height:0}
 .wl-view{position:absolute;inset:0;z-index:2;overflow-x:auto;overflow-y:hidden;scrollbar-width:none}
 .js:not(.rm) .wl-view{overflow:visible}
 .wl-row{position:absolute;left:0;top:var(--top);height:var(--H);display:flex;width:max-content;padding-left:var(--in);clip-path:inset(-60svh 0 calc(var(--foot)*-1) 0)}
@@ -80,13 +85,13 @@ html[lang=ar] .wl-car{scale:-1 1}
 .wl-wh--f{left:81.45%;top:68.6%;background-position:89.23% 91.49%}
 /*rtl:end:ignore*/
 @media(max-width:700px){
-  .wl{--H:51svh;--top:36svh;--F:min(24vw,13svh)}
-  .wl-t{white-space:normal;top:calc(var(--top) - var(--F)*1.745);line-height:.88}
+  /* two lines under the seal, and below them the gap in which the cat lies; on a short screen the wall is lower,
+     and the taxi's wheels stay above the bar with the two buttons */
+  .wl{--F:min(22vw,12svh);--line:.88em;--lift:calc(3.5svh + 4px);--two:1.62;--top:max(36svh,calc(112px + var(--F)*var(--two) + var(--lift)));--H:min(calc(87svh - var(--top)),calc((100svh - 80px - var(--top))/1.06))}
   .wl-t em{display:block}
-  html[lang=el] .wl{--F:min(19.4vw,13svh)}
+  html[lang=el] .wl{--F:min(19.4vw,13svh);--lift:calc(3.5svh + 4px)}
   html[lang=ru] .wl{--F:min(18.4vw,13svh)}
-  html[lang=ar] .wl{--F:min(17.8vw,13svh)}
-  html[lang=ar] .wl-t{line-height:1.15;top:calc(var(--top) - var(--F)*2.33)}
+  html[lang=ar] .wl{--F:min(17.8vw,13svh);--line:1.15em;--lift:calc(3.5svh + 4px + var(--F)*.25);--two:1.9}
   .wl-cat{width:calc(var(--H)*.36);left:calc(var(--in) + var(--F)*2.5);top:calc(var(--H)*-.0677)}
   .wl-car{width:calc(var(--H)*.72)}
   .wl-end{width:74vw;margin-left:8vw}
@@ -105,15 +110,17 @@ html[lang=ar] .wl-car{scale:-1 1}
 .rc[data-ground=pine] .rc-pl{filter:invert(1);mix-blend-mode:screen}
 .rc-th{position:absolute;z-index:3;pointer-events:none;width:var(--tw);transition:translate .9s var(--e),rotate .9s var(--e)}
 .rc-th img{display:block;width:100%;height:auto;filter:drop-shadow(0 12px 10px rgba(40,20,10,.26))}
-.rc-th--judas{--tw:66%;top:-13%;right:-15%}
+/* on a very wide screen the card grows and its picture's height does not: the tall ones stay as large as on a usual one, off the heart and off the card above */
+.rc-th--judas{--tw:min(66%,345px);top:-13%;right:-15%}
 .rc-th--judas img{scale:-1 1}
 .rc-th--orange{--tw:45%;left:-3%;bottom:-5%}
 .rc-th--turtle{--tw:66%;right:-9%;bottom:-6%}
-.rc-th--surfboard{--tw:25%;right:3%;bottom:-5%;rotate:5deg}
-.rc-th--chair{--tw:42%;right:-2%;bottom:-6%}
-.rc-th--flamingo{--tw:50%;right:-4%;bottom:-6%}
+.rc-th--surfboard{--tw:min(25%,130px);right:3%;bottom:-5%;rotate:5deg}
+.rc-th--chair{--tw:min(42%,218px);right:-2%;bottom:-6%}
+.rc-th--flamingo{--tw:min(50%,260px);right:-4%;bottom:-6%}
 .rc-th--taxi{--tw:84%;left:-8%;bottom:-6%}
 .rc-th--cat{--tw:80%;left:15%;bottom:-16%}
+@media(min-width:2100px){.rc-th--judas{top:-5%}}
 @media(hover:hover){
   .rc[data-ground]:hover{translate:0 -6px}
   .rc:hover .rc-th--turtle{translate:-14% 0}.rc:hover .rc-th--taxi{translate:12% 0}.rc:hover .rc-th--orange{rotate:-60deg}.rc:hover .rc-th--judas{rotate:-4deg}.rc:hover .rc-th--surfboard{rotate:-3deg}
@@ -154,13 +161,14 @@ html[lang=ar] .wl-car{scale:-1 1}
 .cop-head p{margin:0}
 .cop-pic{position:relative;width:min(92vw,1320px);margin:0 auto}
 .cop-pic img{display:block;width:100%;height:auto;mix-blend-mode:multiply}
-.cop-f{position:absolute;left:17.2%;width:67%;top:var(--y);height:var(--h);transition:background-color .5s var(--e)}
-.cop-n{position:absolute;right:15.6%;top:0;font:400 clamp(20px,3.5vw,50px)/1 var(--f-display),serif;color:var(--ink);transition:translate .5s var(--e)}
+/* the drawing is the same in every language, so its floors and numbers are not mirrored in Arabic */
+.cop-f{position:absolute;/*rtl:ignore*/left:17.2%;width:67%;top:var(--y);height:var(--h);transition:background-color .5s var(--e)}
+.cop-n{position:absolute;/*rtl:ignore*/right:15.6%;top:0;font:400 clamp(20px,3.5vw,50px)/1 var(--f-display),serif;color:var(--ink);transition:translate .5s var(--e)}
 @media(hover:hover){.cop-pic:has(.cop-f:hover) .cop-f:not(:hover){background:rgba(255,255,255,.62)}.cop-f:hover .cop-n{translate:0 -4px}}
 .cop-note{margin-top:6px}
 @media(max-width:700px){
   .cop-head{grid-template-columns:minmax(0,1fr)}
-  .cop-view{overflow-x:auto;scrollbar-width:none;margin-top:10px}
+  .cop-view{overflow-x:auto;scrollbar-width:none;margin-top:10px;/*rtl:ignore*/direction:ltr}
   /* the building fills the screen; the street goes on to both sides (era.ts opens it on the building) */
   .cop-pic{width:145vw;margin:0}
   .cop-n{font-size:5.4vw}

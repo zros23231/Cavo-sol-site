@@ -4,6 +4,8 @@ import { useCallback, useEffect, useRef, useState } from 'react'
 
 import { HOME_THINGS } from '@/lib/homeThings'
 import { t } from '@/lib/i18n'
+import { onBack } from '@/lib/onBack'
+import { opener, returnTo } from '@/lib/opener'
 import { Italic } from '@/lib/text'
 
 import { Enquire } from './Enquire'
@@ -80,11 +82,16 @@ export function EnquireModal({ email, replyTime }: { email: string; replyTime: s
       await press(seal)
     }
 
+    // Back closes the letter too, only not while it is being posted
+    let offBack = () => {}
+    const listen = () => (offBack = onBack(() => (state === 'posting' ? listen() : hide())))
+
     const show = async () => {
       if (state !== 'shut') return
       const me = ++turn
       state = 'opening'
-      back = document.activeElement as HTMLElement
+      back = opener()
+      listen()
       setLined(true)
       el.hidden = false
       el.scrollTop = 0
@@ -130,6 +137,7 @@ export function EnquireModal({ email, replyTime }: { email: string; replyTime: s
       const was = state
       const me = ++turn
       state = 'leaving'
+      offBack()
       el.getAnimations({ subtree: true }).forEach((a) => a.effect?.getTiming().iterations === 1 && a.finish())
       if (!still()) {
         if (was === 'open') await pack()
@@ -142,7 +150,7 @@ export function EnquireModal({ email, replyTime }: { email: string; replyTime: s
       state = 'shut'
       lenis()?.start()
       document.documentElement.classList.remove('locked')
-      back?.focus?.({ preventScroll: true })
+      returnTo(back)
     }
 
     // called by the form once the enquiry is accepted; the form is cleared after the letter is out of sight
