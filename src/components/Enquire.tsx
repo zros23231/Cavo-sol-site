@@ -6,6 +6,7 @@ import { useCallback, useEffect, useRef, useState, type FormEvent, type ReactNod
 import { announcedProjects, settings } from '@/lib/content'
 import { HOME_THINGS } from '@/lib/homeThings'
 import { t, u } from '@/lib/i18n'
+import { returnTo } from '@/lib/opener'
 
 import { EnvelopeBeside } from './EnvelopeBeside'
 import { NOBODY, still, type Posted } from './EnvelopeParts'
@@ -134,8 +135,17 @@ export function Enquire({
   // on a phone the note stands under the button, which may itself be the last thing in the window
   const failed = useRef<HTMLSpanElement>(null)
   useEffect(() => {
-    if (errs.send) failed.current?.scrollIntoView({ block: 'nearest', behavior: still() ? 'instant' : 'smooth' })
+    if (!errs.send) return
+    failed.current?.scrollIntoView({ block: 'nearest', behavior: still() ? 'instant' : 'smooth' })
+    // Safari takes the focus off a button that is clicked: Send gets it back, so trying again is one key away
+    const on = document.activeElement
+    if (!on || on === document.body) returnTo(form.current?.querySelector<HTMLElement>('[type=submit]') ?? null)
   }, [errs.send])
+  // sent: the form folds up with the button that had the focus, so the thank-you takes it and is read out
+  const thanks = useRef<HTMLHeadingElement>(null)
+  useEffect(() => {
+    if (state === 'sent') thanks.current?.focus({ preventScroll: true })
+  }, [state])
 
   const field = (k: string) => form.current?.elements.namedItem(k) as (HTMLInputElement & HTMLTextAreaElement) | null
   const sync = () => {
@@ -247,6 +257,7 @@ export function Enquire({
 
   async function submit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault()
+    if (state === 'sending') return
     const f = e.currentTarget
     const data = Object.fromEntries(new FormData(f)) as Record<string, string>
     const bad: Errs = {
@@ -469,7 +480,8 @@ export function Enquire({
         </span>
       </label>
       <div className="send">
-        <button type="submit" disabled={state === 'sending'} aria-busy={state === 'sending' ? true : undefined} className="ab ab--ink">
+        {/* never `disabled`: that would take the focus away, and whoever hears the page would lose their place */}
+        <button type="submit" aria-disabled={state === 'sending' ? true : undefined} aria-busy={state === 'sending' ? true : undefined} className="ab ab--ink">
           <span className="ab-fill" aria-hidden="true" />
           <span className="ab-t">{state === 'sending' ? t('Sending…') : t('Send')}</span>
           <Door />
@@ -497,13 +509,20 @@ export function Enquire({
               <path className="ty-arch" d="M2,90 V32 A30,30 0 0 1 62,32 V90" pathLength="1" />
               <path className="ty-hz" d="M2,64 H62" pathLength="1" />
             </svg>
-            <h3>{who ? t('Thank you, {name}. We have your message.', { name: who }) : t('Thank you. We have your message.')}</h3>
+            <h3 ref={thanks} tabIndex={-1}>{who ? t('Thank you, {name}. We have your message.', { name: who }) : t('Thank you. We have your message.')}</h3>
             <ol className="ty-next">
               <li>{replyTime}</li>
               <li>{t('We send you the plans and the payment terms.')}</li>
               <li>{t('We arrange a viewing on site, at our office or by video call.')}</li>
             </ol>
-            <button type="button" className="lnk" onClick={() => setState('idle')}>
+            <button
+              type="button"
+              className="lnk"
+              onClick={() => {
+                setState('idle')
+                requestAnimationFrame(() => field('name')?.focus())
+              }}
+            >
               <span className="lt">{t('Send another message')}</span> <Ar />
             </button>
           </>

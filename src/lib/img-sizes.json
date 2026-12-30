@@ -9,8 +9,13 @@
    [
     "/media/mood/01-hero-day-1280.webp",
     1280
+   ],
+   [
+    "/media/mood/01-hero-day-1920.webp",
+    1920
    ]
-  ]
+  ],
+  "t": "/media/mood/01-hero-day-tall.webp"
  },
  "/media/mood/02-hero-dusk.webp": {
   "w": 2560,
@@ -22,8 +27,13 @@
    [
     "/media/mood/02-hero-dusk-1280.webp",
     1280
+   ],
+   [
+    "/media/mood/02-hero-dusk-1920.webp",
+    1920
    ]
-  ]
+  ],
+  "t": "/media/mood/02-hero-dusk-tall.webp"
  },
  "/media/mood/03-collage-olive.webp": {
   "w": 1120,
@@ -112,6 +122,10 @@
    [
     "/media/mood/12-gallery-marina-720.webp",
     720
+   ],
+   [
+    "/media/mood/12-gallery-marina-1000.webp",
+    1000
    ]
   ]
  },
@@ -121,6 +135,10 @@
    [
     "/media/mood/13-gallery-linen-720.webp",
     720
+   ],
+   [
+    "/media/mood/13-gallery-linen-1000.webp",
+    1000
    ]
   ]
  },
@@ -130,6 +148,10 @@
    [
     "/media/mood/14-gallery-promenade-720.webp",
     720
+   ],
+   [
+    "/media/mood/14-gallery-promenade-1000.webp",
+    1000
    ]
   ]
  },
@@ -139,6 +161,10 @@
    [
     "/media/mood/15-gallery-terrace-720.webp",
     720
+   ],
+   [
+    "/media/mood/15-gallery-terrace-1000.webp",
+    1000
    ]
   ]
  },
@@ -148,6 +174,10 @@
    [
     "/media/mood/16-gallery-harbour-720.webp",
     720
+   ],
+   [
+    "/media/mood/16-gallery-harbour-1000.webp",
+    1000
    ]
   ]
  },
@@ -162,7 +192,8 @@
     "/media/mood/17-limassol-sea-1280.webp",
     1280
    ]
-  ]
+  ],
+  "t": "/media/mood/17-limassol-sea-tall.webp"
  },
  "/media/mood/18-limassol-marina.webp": {
   "w": 2000,
@@ -175,7 +206,8 @@
     "/media/mood/18-limassol-marina-1280.webp",
     1280
    ]
-  ]
+  ],
+  "t": "/media/mood/18-limassol-marina-tall.webp"
  },
  "/media/mood/19-limassol-old-town.webp": {
   "w": 2000,
@@ -188,7 +220,8 @@
     "/media/mood/19-limassol-old-town-1280.webp",
     1280
    ]
-  ]
+  ],
+  "t": "/media/mood/19-limassol-old-town-tall.webp"
  },
  "/media/mood/20-limassol-market.webp": {
   "w": 2000,
@@ -201,7 +234,8 @@
     "/media/mood/20-limassol-market-1280.webp",
     1280
    ]
-  ]
+  ],
+  "t": "/media/mood/20-limassol-market-tall.webp"
  },
  "/media/mood/21-limassol-mountains.webp": {
   "w": 2000,
@@ -214,7 +248,8 @@
     "/media/mood/21-limassol-mountains-1280.webp",
     1280
    ]
-  ]
+  ],
+  "t": "/media/mood/21-limassol-mountains-tall.webp"
  },
  "/media/journal/agios-ioannis.webp": {
   "w": 2000,

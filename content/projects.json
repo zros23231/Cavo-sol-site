@@ -17,7 +17,7 @@
     ],
     "heroImage": "/media/renders/sol-marina/15-exterior.webp",
     "heroTall": "/media/renders/sol-marina/03-exterior.webp",
-    "cardImage": "/media/mood/07-sol-marina-table.webp",
+    "cardImage": "/media/renders/sol-marina/18-aerial.webp",
     "heroCaption": "The building from the corner of the street. Computer-generated image, indicative only.",
     "heroMood": "/media/mood/17-limassol-sea.webp",
     "heroMoodCaption": "Mood picture: the Limassol shore at sunset, about 1.2 km from the site.",
@@ -213,7 +213,7 @@
         },
         "floorPlan": "/media/plans/sol-marina/floor-a.webp",
         "side": "left",
-        "mood": "/media/mood/08-residence-a.webp"
+        "mood": "/media/renders/sol-marina/19-inside-a.webp"
       },
       {
         "key": "B",
@@ -283,7 +283,7 @@
         "floorPlan": "/media/plans/sol-marina/floor-b.webp",
         "side": "right",
         "note": "Mirror of Residence A",
-        "mood": "/media/mood/06-collage-linen.webp"
+        "mood": "/media/renders/sol-marina/19-inside-b.webp"
       }
     ],
     "building": {
@@ -301,6 +301,7 @@
       "title": "At a *glance*",
       "image": "/media/renders/sol-marina/16-aerial.webp",
       "tall": "/media/renders/sol-marina/18-aerial.webp",
+      "alt": "The building and its roof gardens from above",
       "facts": [
         {
           "k": "Residences",
@@ -421,7 +422,7 @@
         "kind": "interior",
         "size": [2560, 1830],
         "tour": "roof",
-        "outside": "model",
+        "outside": "ai",
         "homes": ["401", "402"]
       },
       {
@@ -430,7 +431,7 @@
         "kind": "interior",
         "size": [2120, 2560],
         "tour": "roof",
-        "outside": "model",
+        "outside": "ai",
         "homes": ["401", "402"]
       },
       {

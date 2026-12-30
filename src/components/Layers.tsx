@@ -1,5 +1,6 @@
 import type { CSSProperties, ReactNode } from 'react'
 import { Ph } from '@/components/bits'
+import { FULL, onPhone, upright } from '@/lib/img'
 
 // Layers drawn from the studio behind Era (Lenval, Gifford Hill, Nabil Issa, Horizonte), redrawn for Cavo Sol:
 // sun through leaves on the walls, an arch window that opens onto the whole picture, and a pinned
@@ -40,7 +41,7 @@ export function ArchOpen({
     <section className="aop" data-bg="sand" aria-labelledby="aop-h">
       <div className="aop-st">
         <div className="aop-pic">
-          <Ph src={image} alt={alt} sizes="100vw" />
+          <Ph src={image} tall={upright(image)} tallAt="(max-aspect-ratio: 3/4)" alt={alt} sizes={FULL} />
         </div>
         <span className="aop-arch" aria-hidden="true" />
         <h2 className="aop-w" id="aop-h">
@@ -148,7 +149,7 @@ export function Glance({
       <div className="gla-st">
         <div className="gla-pic">
           {/* on a phone it is as high as the window, and wider than it */}
-          <Ph src={image} tall={tall} alt={alt} sizes={tall ? '100vw' : '(max-width: 700px) and (orientation: portrait) 142vh, 100vw'} />
+          <Ph src={image} tall={tall} alt={alt} sizes={tall ? FULL : '(max-width: 700px) and (orientation: portrait) 142vh, 100vw'} />
         </div>
         <div className="gla-head">
           <p className="gla-name" aria-hidden="true">
@@ -258,7 +259,7 @@ export function ProjectDoor({
     <section className="pdr" data-bg="sand" aria-label={`N°${n} ${name}`}>
       <div className="pdr-st">
         <div className="pdr-pic">
-          <Ph src={image} tall={tall} sizes="100vw" />
+          <Ph src={image} tall={tall} sizes={FULL} />
         </div>
         <svg className="pdr-mk" viewBox={markVb} aria-hidden="true" dangerouslySetInnerHTML={{ __html: mark }} />
         <span className="pdr-rim" aria-hidden="true" />
@@ -294,11 +295,14 @@ const THINGS = {
   surfboard: { w: 420, h: 1500, s: 240 },
   sunglasses: { w: 1000, h: 364, s: 520 },
   fig: { w: 600, h: 831, s: 320 },
-  flipflops: { w: 850, h: 1000, s: 440 },
+  flipflops: { w: 850, h: 1000, s: 560 },
   orange: { w: 800, h: 810, s: 400 },
   chapel: { w: 1200, h: 1223, s: 640 },
   mosque: { w: 1300, h: 1438, s: 640 },
 } as const
+
+/** How wide a thing of the packing list lies on the page, on a phone and on anything wider: .pk-i--<art> in more.css. */
+const LIES: Record<string, [number, string]> = { surfboard: [21, '13vw'], sunglasses: [50, '30vw'], fig: [22, '10vw'], flipflops: [34, '16vw'] }
 
 /** A cut-out object from public/media/objects (transparent, with a half-size copy). Decorative: the words carry it. */
 function Thing({ art, sizes }: { art: keyof typeof THINGS; sizes: string }) {
@@ -344,17 +348,21 @@ export function Pack({
           </span>
         </div>
         <ul className="pk-l">
-          {items.map((it) => (
-            <li className={`pk-i pk-i--${it.art}`} key={it.art}>
-              <span className="pk-m">
-                <Thing art={it.art as keyof typeof THINGS} sizes="(max-width: 700px) 50vw, 28vw" />
-              </span>
-              <p>
-                <b>{it.name}</b>
-                <span>{it.note}</span>
-              </p>
-            </li>
-          ))}
+          {items.map((it) => {
+            const art = it.art as keyof typeof THINGS
+            const [phone, wide] = LIES[art] ?? [50, '28vw']
+            return (
+              <li className={`pk-i pk-i--${art}`} key={art}>
+                <span className="pk-m">
+                  <Thing art={art} sizes={`${onPhone(phone, THINGS[art].s)}, ${wide}`} />
+                </span>
+                <p>
+                  <b>{it.name}</b>
+                  <span>{it.note}</span>
+                </p>
+              </li>
+            )
+          })}
         </ul>
         <div className="pk-end">
           <p>{line}</p>

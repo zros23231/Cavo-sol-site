@@ -21,7 +21,7 @@ import { StegaLinks } from '@/components/StegaLinks'
 import { stegaPlaceLinks } from '@/lib/stegaPaths'
 import { stegaTwin } from '@/lib/stega'
 import { StegaTwin } from '@/components/StegaTwin'
-import { srcSet } from '@/lib/img'
+import { FULL, srcSet } from '@/lib/img'
 import { picturesOf, smallPrint } from '@/lib/pictures'
 import { seo } from '@/lib/seo'
 import { Ld, projectLd } from '@/components/Ld'
@@ -107,7 +107,7 @@ export default async function ProjectPage({ params }: Props) {
         )}
         <Ph
           className={`arch pinned${p.heroImage ? ' cgi-hero' : p.heroMood ? ' mood' : ''}`}
-          sizes="100vw"
+          sizes={FULL}
           src={p.heroImage ?? p.heroMood}
           caption={p.heroImage ? p.heroCaption : (p.heroMoodCaption ?? p.heroCaption)}
           style={{ height: p.heroImage ? undefined : 'clamp(320px,70vh,820px)', marginTop: 'clamp(24px,3vw,40px)' }}
@@ -259,7 +259,10 @@ export default async function ProjectPage({ params }: Props) {
                   <span className="hl-d"><FrontDoor door={h.door} leaves /></span>
                   <span><span className="sr">{t('Residence')}{' '}</span>{h.code}</span>
                 </span>
-                <span>{floorWord(h.floor)}</span>
+                <span>
+                  <span aria-hidden="true">{floorWord(h.floor)}</span>
+                  <span className="sr">{floorName(h.floor)}</span>
+                </span>
                 <span className="x">{h.l.name}</span>
                 <span>{bedsArea(h.l.beds, h.l.area)}</span>
                 <span className="x hl-st">

@@ -1,6 +1,7 @@
 import type { CSSProperties } from 'react'
 
 import { DIR, RTL } from '@/lib/i18n'
+import { onPhone } from '@/lib/img'
 
 // Branches that hang into the page: Cypriot blossom, almond and bougainvillea cut out on transparent
 // pictures. Each placement turns, tilts and sizes the branch its own way (CSS: .cut--<at>); era.ts moves
@@ -70,7 +71,7 @@ export function Cutout({
               className="cut-img"
               src={`/media/cutouts/${art}-1200.webp`}
               srcSet={`/media/cutouts/${art}-640.webp 640w, /media/cutouts/${art}-1200.webp ${Math.min(1200, a.w)}w`}
-              sizes="(max-width: 700px) 55vw, 34vw"
+              sizes={`${onPhone(58, 640)}, 34vw`}
               width={a.w}
               height={a.h}
               alt=""

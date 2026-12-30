@@ -3,6 +3,7 @@ import type { CSSProperties, ReactNode } from 'react'
 import { STATUS, floorName, type Home } from '@/lib/content'
 import { HOME_THINGS } from '@/lib/homeThings'
 import { COMMA, t, u } from '@/lib/i18n'
+import { onPhone } from '@/lib/img'
 
 /** Where each floor lies in the drawing, in percent of its height: top edge and height of the rooms. */
 const FLOORS: Record<number, [number, number]> = { 4: [22.2, 13.3], 3: [37.7, 13.1], 2: [52.9, 13.1], 1: [68.2, 13.1] }
@@ -26,7 +27,7 @@ export function CutOpen({ title, text, note, homes }: { title: ReactNode; text: 
           <img
             src="/media/drawings/sol-marina-cut-open.webp"
             srcSet="/media/drawings/sol-marina-cut-open-s.webp 1400w, /media/drawings/sol-marina-cut-open.webp 2800w"
-            sizes="(max-width: 700px) 145vw, min(92vw, 1320px)"
+            sizes={`${onPhone(145, 1400, 500)}, (max-width: 700px) 145vw, min(92vw, 1320px)`}
             width={2800}
             height={2291}
             alt={t('The building drawn with its side wall taken off: people cook, read and work on four floors, there are sunbeds on the roof, and an old taxi waits in the street.')}

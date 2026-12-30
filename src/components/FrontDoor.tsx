@@ -80,13 +80,14 @@ export function FrontDoor({ door, leaves = false, className = '', hung, children
   )
 }
 
-/** The door with the home's own thing in front of it, and `children` seen through it. The place it stands in sets --dw, the door's width. */
-export function DoorWay({ code, door, sizes, className = '', children }: { code: string; door?: DoorData; sizes: string; className?: string; children?: ReactNode }) {
+/** The door with the home's own thing in front of it, and `children` seen through it. The place it stands in sets --dw, the door's width;
+ *  `phone` and `sizes` say the same in hundredths of the window, on a phone and on anything wider. */
+export function DoorWay({ code, door, phone, sizes, className = '', children }: { code: string; door?: DoorData; phone: number; sizes: string; className?: string; children?: ReactNode }) {
   if (!door) return null
   return (
     <span className={`dw ${className}`} data-stand={door.stand} aria-hidden="true">
       <FrontDoor door={door} leaves>{children}</FrontDoor>
-      <HomeThing code={code} cls="dw-th" sizes={sizes} />
+      <HomeThing code={code} cls="dw-th" at="door" phone={phone} sizes={sizes} />
     </span>
   )
 }

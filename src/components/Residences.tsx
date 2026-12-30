@@ -375,10 +375,10 @@ export function ResidenceGrid({
                       {it.c.plan ? <img className="rc-pl" src={it.c.plan} alt="" loading="lazy" decoding="async" /> : null}
                       {it.c.mood ? (
                         // eslint-disable-next-line @next/next/no-img-element
-                        <img className="rc-mood" src={it.c.mood} srcSet={srcSet(it.c.mood)} sizes="(max-width: 700px) 92vw, 30vw" alt="" loading="lazy" decoding="async" />
+                        <img className="rc-mood" src={it.c.mood} srcSet={srcSet(it.c.mood)} sizes="(max-width: 700px) 50vw, 20vw" alt="" loading="lazy" decoding="async" />
                       ) : null}
                     </FrontDoor>
-                    <HomeThing code={it.c.code} cls="rc-th" sizes="(max-width: 700px) 60vw, 20vw" />
+                    <HomeThing code={it.c.code} cls="rc-th" at="card" phone={80} sizes="27vw" />
                   </span>
                   <span className="rc-meta">
                     <b>{bedsArea(it.c.beds, it.c.area)}</b>

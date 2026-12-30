@@ -947,6 +947,9 @@ export function Motion({ places = {} }: { places?: Record<string, string> }) {
           ease: 'none',
           scrollTrigger: { trigger: a, start: 'top 95%', end: 'top 35%', scrub: 0.6 },
         })
+        // its caption stays inside the opening: on an upright tablet the page starts with the arch half open
+        const cap = a.querySelector('.cgi-hero>.mood-cap')
+        if (cap) G.fromTo(cap, { x: () => (a.clientWidth > 600 ? DIR * a.clientWidth * 0.24 : 0) }, { x: 0, ease: 'none', scrollTrigger: { trigger: a, start: 'top 95%', end: 'top 35%', scrub: 0.6, invalidateOnRefresh: true } })
         const img = a.querySelector('.img')
         if (img) G.fromTo(img, { yPercent: -6 }, { yPercent: 6, ease: 'none', scrollTrigger: { trigger: a, start: 'top bottom', end: 'bottom top', scrub: true } })
       }

@@ -147,7 +147,7 @@
         "eye": 1.55,
         "yaw": 0.02,
         "tall": [0.02, -0.16, 1.55],
-        "wide": [-0.25, -0.1, 1.75],
+        "wide": [-0.5, -0.16, 2.0],
         "plan": [0.5535, 0.3176],
         "fine": [
           "Computer-generated image"
@@ -160,7 +160,7 @@
         ],
         "notes": [
           {
-            "at": [-14.6, 11.0, 1.45],
+            "at": [-14.6, 10.65, 1.45],
             "title": "Laundry",
             "text": "A washing machine and a dryer, one above the other, behind two flush panels.",
             "pic": "laundry-open",
@@ -203,8 +203,8 @@
         "at": [-12.7, 14.25],
         "eye": 1.55,
         "yaw": -0.08,
-        "tall": [0.3, -0.42, 1.8],
-        "wide": [-0.12, -0.2, 1.85],
+        "tall": [0.27, -0.62, 1.85],
+        "wide": [0.02, -0.62, 1.95],
         "plan": [0.7044, 0.2235],
         "fine": [
           "Computer-generated image"
@@ -254,8 +254,8 @@
         "at": [-12.65, 12.35],
         "eye": 1.55,
         "yaw": 1.45,
-        "tall": [1.42, -0.42, 1.85],
-        "wide": [1.5, -0.22, 1.8],
+        "tall": [1.38, -0.62, 1.88],
+        "wide": [1.35, -0.6, 1.95],
         "plan": [0.7107, 0.3353],
         "fine": [
           "Computer-generated image"

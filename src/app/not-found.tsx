@@ -23,7 +23,8 @@ export default function NotFound() {
             <b />
           </span>
         </FrontDoor>
-        <img className="lost-ff" src="/media/things/flipflop.webp" alt="" width={223} height={560} draggable={false} />
+        {/* lazy, or every page of the website would load this one ahead */}
+        <img className="lost-ff" src="/media/things/flipflop.webp" alt="" width={223} height={560} loading="lazy" draggable={false} />
       </div>
       <span className="mosaic lost-f" aria-hidden="true" />
     </section>

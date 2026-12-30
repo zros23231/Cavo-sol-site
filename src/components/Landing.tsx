@@ -109,7 +109,7 @@ export function Landing({ homes, name, title, text }: { homes: LandingHome[]; na
                     ring(h)
                   }}
                 >
-                  <DoorWay code={h.code} door={h.door} sizes="(max-width: 700px) 40vw, 24vw" />
+                  <DoorWay code={h.code} door={h.door} phone={29} sizes="(max-width: 900px) 27vw, 17vw" />
                   <span className="lan-p">{h.code}</span>
                 </a>
               ))}

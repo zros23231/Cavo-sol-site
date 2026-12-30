@@ -1,8 +1,9 @@
 // The only server code on the site: POST /api/enquire and GET /api/homes.
 // Every enquiry is saved to D1 first (so none is lost), then emailed to the
 // team when the email binding is switched on, and sent on to Cavo Sol's CRM in
-// Stega when the Stega secrets are set. Everything else is static and served
-// from ./out by the assets binding.
+// Stega when the Stega secrets are set. Once an hour whatever did not go
+// through is sent again. Everything else is static and served from ./out by
+// the assets binding.
 //
 // Stega (Cavo Sol's own platform, its technology partner) is OFF until both are set:
 //   wrangler secret put STEGA_API_KEY      (a Stega CRM API key, scopes leads:write + units:read)
@@ -29,6 +30,9 @@ type Env = {
 const FIELDS = ['name', 'email', 'phone', 'via', 'interest', 'residence', 'message', 'page', 'utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term'] as const
 type Field = (typeof FIELDS)[number]
 const MAX: Partial<Record<Field, number>> = { name: 120, email: 200, phone: 40, message: 4000, page: 500 }
+
+const ENQUIRIES = `CREATE TABLE IF NOT EXISTS enquiries (id TEXT PRIMARY KEY, created_at TEXT NOT NULL, name TEXT, email TEXT, phone TEXT, via TEXT, interest TEXT, residence TEXT, message TEXT, page TEXT, utm TEXT, country TEXT, emailed INTEGER DEFAULT 0)`
+const STEGA_LEADS = `CREATE TABLE IF NOT EXISTS stega_leads (enquiry_id TEXT PRIMARY KEY, sent_at TEXT NOT NULL, status INTEGER, lead_id TEXT, error TEXT)`
 
 const json = (body: unknown, status = 200) => Response.json(body, { status, headers: { 'cache-control': 'no-store' } })
 const esc = (s: string) => s.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]!)
@@ -64,9 +68,7 @@ async function enquire(req: Request, env: Env, ctx: ExecutionContext) {
 
   const id = crypto.randomUUID()
   const at = new Date().toISOString()
-  await env.D1.prepare(
-    `CREATE TABLE IF NOT EXISTS enquiries (id TEXT PRIMARY KEY, created_at TEXT NOT NULL, name TEXT, email TEXT, phone TEXT, via TEXT, interest TEXT, residence TEXT, message TEXT, page TEXT, utm TEXT, country TEXT, emailed INTEGER DEFAULT 0)`,
-  ).run()
+  await env.D1.prepare(ENQUIRIES).run()
   const utm = JSON.stringify(Object.fromEntries(FIELDS.filter((k) => k.startsWith('utm_') && d[k]).map((k) => [k, d[k]])))
   const country = (req as Request & { cf?: { country?: string } }).cf?.country ?? ''
   await env.D1.prepare(`INSERT INTO enquiries (id, created_at, name, email, phone, via, interest, residence, message, page, utm, country) VALUES (?,?,?,?,?,?,?,?,?,?,?,?)`)
@@ -80,10 +82,11 @@ async function enquire(req: Request, env: Env, ctx: ExecutionContext) {
   return json({ ok: true, id })
 }
 
-/** The alert to the team for one enquiry. Pressing reply answers the visitor. */
-async function alertTeam(mail: Email, env: Env, id: string, d: Record<Field, string>, country: string) {
+/** The alert to the team for one enquiry. Pressing reply answers the visitor. `late` is when a delayed one came in. */
+async function alertTeam(mail: Email, env: Env, id: string, d: Record<Field, string>, country: string, late = '') {
   const line = (s: string) => s.replace(/\s+/g, ' ') // a subject or a name must stay on one line
   const rows: [string, string][] = [
+    ['Received', late && new Date(late).toLocaleString('en-GB', { timeZone: 'Asia/Nicosia', dateStyle: 'long', timeStyle: 'short' })],
     ['Name', d.name],
     ['Email', d.email],
     ['Phone', d.phone],
@@ -96,12 +99,16 @@ async function alertTeam(mail: Email, env: Env, id: string, d: Record<Field, str
   ].filter((r): r is [string, string] => !!r[1])
   const about = d.residence || d.interest
   const subject = line(`New enquiry: ${d.name}${about ? ', ' + about : ''}`)
-  const hint = `Reply to this email to answer ${line(d.name)}.`
+  const hint = late ? `Write to ${line(d.email)} to answer ${line(d.name)}.` : `Reply to this email to answer ${line(d.name)}.`
   const text = `${rows.map(([k, v]) => `${k}: ${v}`).join('\n')}\n\n${hint}`
   const html = `<table style="font:15px/1.5 system-ui,sans-serif;border-collapse:collapse">${rows
     .map(([k, v]) => `<tr><td style="padding:6px 16px 6px 0;color:#777;vertical-align:top">${k}</td><td style="padding:6px 0;white-space:pre-wrap">${esc(v)}</td></tr>`)
     .join('')}</table><p style="font:15px/1.5 system-ui,sans-serif">${esc(hint)}</p>`
-  await mail.send({ from: { email: env.MAIL_FROM, name: 'Cavo Sol website' }, to: env.MAIL_TO, replyTo: { email: d.email, name: line(d.name) }, subject, text, html })
+  const letter = { from: { email: env.MAIL_FROM, name: 'Cavo Sol website' }, to: env.MAIL_TO, subject, text, html }
+  const send = async (m: Record<string, unknown>) => mail.send(m)
+  const sent = send({ ...letter, replyTo: { email: d.email, name: line(d.name) } })
+  // perhaps the first try failed because the mail service takes no replies to such an address: then it goes without
+  await (late ? sent.catch(() => send(letter)) : sent)
   await env.D1.prepare('UPDATE enquiries SET emailed = 1 WHERE id = ?').bind(id).run()
 }
 
@@ -126,7 +133,7 @@ function projectFor(d: Record<Field, string>): { slug: string | null; code: stri
 }
 
 async function toStega(stega: StegaEnv, env: Env, id: string, at: string, d: Record<Field, string>, language: string) {
-  await env.D1.prepare(`CREATE TABLE IF NOT EXISTS stega_leads (enquiry_id TEXT PRIMARY KEY, sent_at TEXT NOT NULL, status INTEGER, lead_id TEXT, error TEXT)`).run()
+  await env.D1.prepare(STEGA_LEADS).run()
   const { slug, code } = projectFor(d)
   const projectId = slug ? stegaProjectId(slug) : null
   const unitId = slug && code && projectId ? stegaUnitId(slug, code) : null
@@ -169,6 +176,43 @@ async function toStega(stega: StegaEnv, env: Env, id: string, at: string, d: Rec
     .bind(id, new Date().toISOString(), res.status, leadId, res.ok ? null : (reply.error?.code ?? 'http_' + res.status))
     .run()
   if (!res.ok) console.error('stega lead refused', id, res.status, reply.error?.code)
+  return res.ok
+}
+
+// ---------------------------------------------------------------- what did not go through
+
+/**
+ * Once an hour (`triggers` in wrangler.jsonc): an enquiry whose alert or whose lead did not go through is sent again, until it
+ * does or is two weeks old. The mail service or Stega may be down for a while, and without this such an enquiry would stay
+ * unseen in the database.
+ */
+async function sendAgain(env: Env) {
+  await env.D1.batch([env.D1.prepare(ENQUIRIES), env.D1.prepare(STEGA_LEADS)])
+  // Ten minutes leave the first try time to end. Previews write into the same table: only the live pages count.
+  const open = (what: string) =>
+    env.D1.prepare(
+      `SELECT e.* FROM enquiries e LEFT JOIN stega_leads l ON l.enquiry_id = e.id WHERE e.created_at > ? AND e.created_at < ? AND e.page LIKE ? AND ${what} ORDER BY l.sent_at, e.created_at LIMIT 10`,
+    )
+      .bind(new Date(Date.now() - 14 * 864e5).toISOString(), new Date(Date.now() - 6e5).toISOString(), `${env.SITE_URL}/%`)
+      .all<Record<string, string>>()
+  // the form's fields again, out of the saved row
+  const fields = (r: Record<string, string>) => {
+    const utm = JSON.parse(r.utm || '{}') as Record<string, string>
+    return Object.fromEntries(FIELDS.map((k) => [k, r[k] ?? utm[k] ?? ''])) as Record<Field, string>
+  }
+
+  if (env.EMAIL)
+    for (const r of (await open('e.emailed = 0')).results)
+      await alertTeam(env.EMAIL, env, r.id, fields(r), r.country, r.created_at).catch((e) => console.error('enquiry email failed again', r.id, e))
+
+  const stega = stegaEnv(env)
+  if (!stega) return
+  // what Stega has read and refused (400, 409, 422) would only be refused again
+  for (const r of (await open('(l.status IS NULL OR (l.status NOT BETWEEN 200 AND 299 AND l.status NOT IN (400, 409, 422)))')).results) {
+    const language = new URL(r.page).pathname.match(/^\/(el|ru|ar)\//)?.[1] ?? 'en'
+    const taken = await toStega(stega, env, r.id, r.created_at, fields(r), language).catch((e) => console.error('stega lead failed again', r.id, e))
+    if (!taken) break // most likely still down: the others come first in the next hour
+  }
 }
 
 /** GET /api/homes?project=<slug>: live status of each residence from Stega, by residence code. Ids and status only; cached 60 s. */
@@ -300,4 +344,5 @@ export default {
     if (pathname.startsWith('/api/')) return json({ ok: false, error: 'not found' }, 404)
     return env.ASSETS.fetch(req)
   },
+  scheduled: (_, env) => sendAgain(env),
 } satisfies ExportedHandler<Env>

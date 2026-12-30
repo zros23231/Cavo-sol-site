@@ -6,6 +6,7 @@ import { PostStamp } from '@/components/Seen'
 import { CATEGORY, monthYear } from '@/lib/content'
 import { livePosts as posts } from '@/lib/posts'
 import { Icon } from '@/components/icons'
+import { small } from '@/lib/img'
 import { seo } from '@/lib/seo'
 import { t, u } from '@/lib/i18n'
 
@@ -22,7 +23,7 @@ export default function Journal() {
       <section className="g sec" style={{ paddingTop: 'clamp(24px,3vw,40px)' }} data-bg="light">
         <div className="idx idx--st" id="jfull" data-dim="">
           {posts.map((j) => (
-            <a href={u(`/journal/${j.slug}/`)} data-k={j.category} key={j.slug} data-hov={j.cover ?? ''} data-dim-item="">
+            <a href={u(`/journal/${j.slug}/`)} data-k={j.category} key={j.slug} data-hov={small(j.cover) ?? ''} data-dim-item="">
               <PostStamp slug={j.slug} cover={j.cover} />
               <span className="cap d">{monthYear(j.date)}</span>
               <span className="t">{j.title}</span>

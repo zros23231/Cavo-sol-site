@@ -47,14 +47,16 @@ export const createLayer = () => {
   const held = () => {
     const W = root.clientWidth, H = root.clientHeight, key = W + ' ' + H + ' ' + say.childElementCount + ' ' + say.textContent.length
     if (key === geoKey) return geo
-    wall.classList.remove('side'); say.style.left = '0'; say.style.width = ''
+    wall.classList.remove('side'); say.style.left = '0'; say.style.width = say.style.maxWidth = ''
     const S = say.offsetHeight
     let w = Math.min(W * 0.56, H * 0.3, 310), top = Math.max(H * 0.13, 92), cx = W / 2, side = false, col = 0
     if (top + w * 1.5 + 44 + S > H) {
-      if (W >= 760 && W > H * 1.2) {
-        side = true; w = Math.min((H - 96) / 1.5, 310, W * 0.26); top = (H - w * 1.5) / 2 + 6
-        col = Math.min(440, W - w * 1.42 - 128); cx = Math.max((W - w - 104 - col) / 2 + w / 2, w * 0.92 + 14)
-      } else { top = Math.max(H * 0.1, 64); w = Math.max((H - top - 44 - S) / 1.5, 72) }
+      if (W >= 560 && W > H * 1.2) {
+        side = true; w = Math.min((H - 96) / 1.5, 310, W * (W < 640 ? 0.22 : 0.26)); top = (H - w * 1.5) / 2 + 6
+        // the words take the width they need, so that door and words stand in the middle together
+        wall.classList.add('side'); say.style.width = 'max-content'; say.style.maxWidth = (col = Math.min(440, W - w * 1.42 - 128)) + 'px'
+        cx = Math.max((W - w - 104 - say.getBoundingClientRect().width) / 2 + w / 2, w * 0.92 + 14)
+      } else { top = H < 500 ? 40 : Math.max(H * 0.1, 64); w = Math.max((H - top - 44 - S) / 1.5, 72) }
     } else top += Math.max(0, (H - top * 2 - w * 1.5 - 30 - S) / 2)
     geoKey = key
     return (geo = { W, H, cx, by: top + w * 1.5, w, h: w * 1.5, side, col })
@@ -68,8 +70,8 @@ export const createLayer = () => {
     feet[0].setAttribute('cx', g.cx - w / 2 - 10); feet[1].setAttribute('cx', g.cx + w / 2 + 10)
     feet[0].setAttribute('cy', by); feet[1].setAttribute('cy', by)
     wall.classList.toggle('side', g.side)
-    say.style.left = g.side ? g.cx + g.w / 2 + 104 + 'px' : '0'; say.style.width = g.side ? g.col + 'px' : ''
-    say.style.top = (g.side ? Math.max(16, (g.H - say.offsetHeight) / 2) : g.by + 30) + 'px'
+    say.style.left = g.side ? g.cx + g.w / 2 + 104 + 'px' : '0'; say.style.width = g.side ? 'max-content' : ''; say.style.maxWidth = g.side ? g.col + 'px' : ''
+    say.style.top = (g.side ? Math.max(10, (g.H - say.offsetHeight) / 2) : g.by + 30) + 'px'
     plate.style.left = g.cx + g.w / 2 + 18 + 'px'; plate.style.top = g.by - g.h * 0.6 + 'px'
     const a = cfg.home.thingAt || [0, 0, 1]
     thing.style.width = g.w * a[2] + 'px'; thing.style.left = g.cx + g.w * a[0] + 'px'; thing.style.top = g.by - g.h + g.w * a[1] + 'px'

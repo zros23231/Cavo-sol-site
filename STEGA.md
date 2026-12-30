@@ -8,7 +8,7 @@ the CRM and the 3D digital twin. Everything below is OFF until the steps at the 
 
 | Piece | How | Off until |
 | --- | --- | --- |
-| Enquiries into Stega's CRM | `worker/index.ts`: after the D1 save, `POST <stega>/api/crm/v1/leads` with the visitor's consent words (`src/lib/consent.ts`), project and home ids, UTM. Idempotency-Key = enquiry id. Result logged in D1 table `stega_leads`. | `STEGA_API_BASE` and `STEGA_API_KEY` are set |
+| Enquiries into Stega's CRM | `worker/index.ts`: after the D1 save, `POST <stega>/api/crm/v1/leads` with the visitor's consent words (`src/lib/consent.ts`), project and home ids, UTM. Idempotency-Key = enquiry id. Result logged in D1 table `stega_leads`. While Stega is down nothing is lost: once an hour what it has not taken is sent again, for two weeks. | `STEGA_API_BASE` and `STEGA_API_KEY` are set |
 | Live home status | `GET /api/homes?project=sol-marina` returns `{homes: {"101": {status, changedAt}}}` from `<stega>/api/crm/v1/units`, published homes only, cached 60 s. No prices. | the secrets, plus ids in `content/stega.json` |
 | 3D digital twin | `src/components/StegaTwin.tsx` loads `<stega>/v1/loader.js` and Stega's frame for the project's embed id. Click to load (nothing goes to Stega before). Talks to the page by home code. Prices never in the frame. | `content/stega.json`: `origin`, the project's `embedId`, and `twin: "stega"` (owner clears the model first) |
 | "Powered by" credit | `src/components/StegaMark.tsx`: the stega / στέγη logo (outlined, from Stega's `packages/design-tokens/wordmark.svg`), links to Stega | `origin` set (shows the logo without a link before) |

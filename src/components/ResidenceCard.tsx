@@ -32,9 +32,9 @@ export function ResidenceCard({ h, i = 0, save = false, project = false }: { h: 
             {/* eslint-disable-next-line @next/next/no-img-element */}
             {h.l.plan ? <img className="rc-pl" src={h.l.plan} alt="" loading="lazy" decoding="async" /> : null}
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            {h.l.mood ? <img className="rc-mood" src={h.l.mood} srcSet={srcSet(h.l.mood)} sizes="(max-width: 700px) 92vw, 30vw" alt="" loading="lazy" decoding="async" /> : null}
+            {h.l.mood ? <img className="rc-mood" src={h.l.mood} srcSet={srcSet(h.l.mood)} sizes="(max-width: 700px) 50vw, 20vw" alt="" loading="lazy" decoding="async" /> : null}
           </FrontDoor>
-          <HomeThing code={h.code} cls="rc-th" sizes="(max-width: 700px) 60vw, 20vw" />
+          <HomeThing code={h.code} cls="rc-th" at="card" phone={80} sizes="27vw" />
         </span>
         <span className="rc-meta">
           <b>{bedsArea(h.l.beds, h.l.area)}</b>
