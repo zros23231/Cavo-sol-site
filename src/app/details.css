@@ -149,6 +149,8 @@ html:not(.js) .copybtn,html:not(.js) .sharebtn{display:none}
 .consent .err{flex-basis:100%;min-height:0;margin:-4px 0 0 30px}
 .consent.bad input{outline:1px solid #c2410c;outline-offset:2px}
 .send .err:empty{display:none}
+.send .err{scroll-margin-bottom:24px}
+.send .err a{white-space:nowrap}
 /* while it sends, the sun in the button's door rises and sets */
 @keyframes door-wait{0%,100%{transform:translate(-50%,100%)}50%{transform:translate(-50%,22%)}}
 .ab[aria-busy=true] .door-sun{animation:door-wait 1.4s var(--w) infinite}

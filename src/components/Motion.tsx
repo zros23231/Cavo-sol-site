@@ -15,6 +15,7 @@ import { doorLine } from '@/lib/doorLine'
 import { duskNow } from '@/lib/dusk'
 import { DIR, LOCALE, bare, localeOf, t as tr } from '@/lib/i18n'
 import { onBack } from '@/lib/onBack'
+import { returnTo } from '@/lib/opener'
 
 import * as era from './era'
 
@@ -190,7 +191,7 @@ export function Motion({ places = {} }: { places?: Record<string, string> }) {
           era.blocks(menu.querySelectorAll('.bot > *'), 'reveal', 0.5)
         }
         setTimeout(() => mclose.focus(), 50)
-      } else if (refocus) mopen.focus()
+      } else if (refocus) returnTo(mopen)
     }
     function loadPics(which = '.m-win [data-src]') {
       for (const im of menu.querySelectorAll<HTMLImageElement>(which)) {

@@ -412,7 +412,7 @@
         "kind": "interior",
         "size": [2560, 1830],
         "tour": "balcony",
-        "outside": "model",
+        "outside": "ai",
         "homes": ["401", "402"]
       },
       {

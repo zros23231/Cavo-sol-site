@@ -45,6 +45,10 @@ html[lang=ar] .call-l{writing-mode:horizontal-tb;display:grid;place-items:center
 html[lang=ar] .call-l>span{rotate:90deg}
 html[lang=ar] :is(h1,h2,h3,h4,.ptitle,.hbig,.lede,.statement){line-height:1.35}
 html[lang=ar] body{line-height:1.8}
+/* the menu's words stand in a window of their own: deep enough for the two dots under the tail of في */
+html[lang=ar] .menu nav .ml{padding-bottom:.28em;margin-bottom:-.28em}
+/* and so do the lines that come up one after the other */
+html[lang=ar] :is(.line-mask,.sl-mask){padding-bottom:.3em;margin-bottom:-.3em}
 html[lang=ar] svg{/*rtl:ignore*/direction:ltr}
 /* a phone number reads left to right, but stands on the right like the other answers, clear of the tick */
 html[lang=ar] input[type=tel]{/*rtl:ignore*/text-align:right}

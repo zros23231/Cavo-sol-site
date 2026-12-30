@@ -1435,13 +1435,13 @@ export function once(lenis: Lenis | null) {
       ml.dataset.rolled = '1'
       const c1 = SplitText.create(a, { ...WORDS, type: BIT, [`${BIT}Class`]: 'rc1' })[BIT]
       const c2 = SplitText.create(b, { ...WORDS, type: BIT, [`${BIT}Class`]: 'rc2' })[BIT]
-      gsap.set(c2, { yPercent: 115 })
+      gsap.set(c2, { yPercent: 135 })
       b.style.visibility = 'visible'
       const host = ml.closest('a')!
       const go = (on: boolean) => {
         const v = { duration: D.s + 0.1, ease: 'csInOut', stagger: 0.022, overwrite: true }
-        gsap.to(c1, { yPercent: on ? -115 : 0, ...v })
-        gsap.to(c2, { yPercent: on ? 0 : 115, ...v })
+        gsap.to(c1, { yPercent: on ? -135 : 0, ...v })
+        gsap.to(c2, { yPercent: on ? 0 : 135, ...v })
       }
       host.addEventListener('pointerenter', () => go(true))
       host.addEventListener('pointerleave', () => go(false))
