@@ -37,7 +37,7 @@ const FLOOR = ['Ground', 'First', 'Second', 'Third', 'Fourth', 'Fifth', 'Sixth',
 /** The pages are boards of the site fence: one flat colour, the page's own title in the wall's letters, and one real
  *  thing or one of our drawings, large enough for the edge to cut it. b names the picture in BOARDS, below. */
 const cards = [
-  { f: 'home', b: 'house', t: 'New homes<br>*in Cyprus.*' },
+  { f: 'home', b: 'house', t: 'Curating<br>your *island<br>home.*' },
   { f: 'projects', b: 'plumb', t: 'Our<br>*projects*' },
   { f: 'residences', b: 'eight', t: 'Choose<br>*a residence*' },
   { f: 'about', b: 'pattern', t: 'Who you are<br>*buying from.*' },

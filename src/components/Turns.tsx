@@ -36,14 +36,14 @@ const C = () => (
       <path className="tn-bd" d={BAND} />
       <path id="tn-p1" d="M116 29a87 87 0 0 1 87 87v91.6" fill="none" />
       <path id="tn-p2" d="M116 29a87 87 0 0 0-87 87v91.6" fill="none" />
-      <text className="tn-tx" style={space(2.67)}>
-        <textPath href="#tn-p1" startOffset="11.6" textLength="211.5" lengthAdjust="spacing">
-          NEW HOMES IN CYPRUS
+      <text className="tn-tx" style={space(8.33)}>
+        <textPath href="#tn-p1" startOffset="11.6" textLength="217.1" lengthAdjust="spacing">
+          CURATING YOUR
         </textPath>
       </text>
-      <text className="tn-tx" style={space(4.16)}>
-        <textPath href="#tn-p2" startOffset="11.6" textLength="213" lengthAdjust="spacing">
-          CAVO SOL · NICOSIA
+      <text className="tn-tx" style={space(2.66)}>
+        <textPath href="#tn-p2" startOffset="11.6" textLength="211.5" lengthAdjust="spacing">
+          ISLAND HOME · CYPRUS
         </textPath>
       </text>
     </g>

@@ -94,3 +94,7 @@ html[lang=el] .hs-title{font-size:clamp(56px,10vw,166px)}
 @media(max-width:700px){html:is([lang=el],[lang=ru]) .phero:has(.cut) .lede{max-width:calc(100% - 64px)}}
 /* "строится" stays whole beside the drawing */
 @media(min-width:701px){html[lang=ru] .bt-t .bigt-s{font-size:clamp(46px,7.3vw,140px)}}
+/* the longest title of the start page: on small phones it keeps its two lines, on small tablets it ends before the text beside it */
+@media(max-width:374px){html[lang=el] .heroline h1{font-size:8.9vw}}
+@media(min-width:701px) and (max-width:780px){html[lang=el] .heroline h1{font-size:4.2vw}}
+@media(max-width:340px){html[lang=el] footer .fb-sub{letter-spacing:.2em}}
