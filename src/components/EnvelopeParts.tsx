@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react'
 
-import { LANGUAGE, LOCALE, t } from '@/lib/i18n'
+import { today } from '@/lib/content'
+import { t } from '@/lib/i18n'
 
 /* The envelope itself, drawn once: the paper, the way it moves and what is written on it. It is used by the letter
    that opens over the page (Envelope.tsx) and by the envelope beside the form at the foot of a page (EnvelopeBeside.tsx). */
@@ -49,7 +50,7 @@ export const sealOf = (home: string) => `/media/envelope/${home ? `stamp-${home}
 /** The paper: seen from its back with the letter in it (`children`), and its front once it is on its way. */
 export function EnvelopeParts({ home, load, who, children }: { home: string; load: 'eager' | 'lazy'; who: string; children: ReactNode }) {
   const seal = sealOf(home)
-  const day = who ? new Intl.DateTimeFormat(LANGUAGE[LOCALE].og.replace('_', '-'), { day: 'numeric', month: 'long', year: 'numeric' }).format(new Date()) : ''
+  const day = who ? today() : ''
   return (
     <>
       <div className="ev-back" aria-hidden="true" />

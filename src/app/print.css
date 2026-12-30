@@ -150,6 +150,7 @@
 
   /* the project: the picture from above beside its facts, the list of what comes with it, the plan of a floor */
   .phero .ph.arch.cgi-hero{width:100%!important;margin:5mm 0 0!important}
+  html[lang=ar] .phero .ph.arch.cgi-hero>.img{height:76mm!important} /* Firefox needs more room for the Arabic lines below it */
   .gla-st,.arw-sticky{position:static!important;display:grid!important;grid-template-columns:80mm minmax(0,1fr);gap:4mm 10mm;height:auto!important;min-height:0!important;overflow:visible!important;break-inside:avoid}
   .gla-pic{position:static!important;height:auto!important}
   .gla-pic::after{content:none!important}
@@ -261,14 +262,21 @@
   .bs-note{margin:2mm 0 0!important;text-align:start!important}
   .su-none img{width:60mm!important;margin:0!important}
 
-  /* an article: a lower picture, smaller type and closer lines, three sheets instead of four; the marks before a line as lines, and where a source is named, its address */
-  main section:has(.post-body){padding-bottom:2mm!important}
-  .post-cover{width:100%!important;height:72mm!important;aspect-ratio:auto!important}
+  /* an article: a lower picture, smaller type and closer lines, three sheets instead of four; the marks before a line as lines, and where a source is named, its address, kept left to right inside an Arabic line */
+  main .post{padding-bottom:4mm!important}
+  .post-cover{width:100%!important;height:70mm!important;margin-bottom:5mm!important;aspect-ratio:auto!important}
   .post-t+div{margin-top:7mm!important}
   .post-body{margin:0!important;max-width:none!important}
   .post-body,.post-body :is(p,li,th,td):not(.post-lede){font-size:15px!important;line-height:1.5!important}
+  /* Greek and Russian words are longer: a lower picture still and smaller type, so that the address does not need a sheet of its own */
+  html:is([lang=el],[lang=ru]) .post-cover{height:56mm!important}
+  html:is([lang=el],[lang=ru]) :is(.post-body,.post-body :is(p,li,th,td):not(.post-lede)){font-size:14px!important;line-height:1.4!important}
+  html:is([lang=el],[lang=ru]) .post-body :is(th,td){padding-block:1.5mm!important}
   .post-body p:not(.post-lede){margin-bottom:2.8mm!important}
   .post-body h2{--room:16mm;margin-top:6mm!important}
+  html:is([lang=el],[lang=ru]) .post-body h2{margin-top:4.6mm!important}
+  html:is([lang=el],[lang=ru]) .post-body p:not(.post-lede){margin-bottom:2.2mm!important}
+  html:is([lang=el],[lang=ru]) .post-body ul{margin-block:1.5mm 2.5mm!important}
   .post-body h2:has(+table){--room:62mm}
   .post-body .post-short{margin:6mm 0!important;padding:4mm 0 2mm!important}
   .post-body :is(.post-short,.post-src) h2{margin:0 0 2mm!important}
@@ -277,5 +285,5 @@
   .post-body .post-src :is(p,li){font-size:13px!important}
   .post-body .post-src li{padding-block:.15em!important}
   .post-body li::before{height:0!important;border-top:1px solid var(--sun)}
-  .post-body a[href^="http"]::after{content:" (" attr(href) ")";font-size:8pt;color:var(--soft)}
+  .post-body a[href^="http"]::after{content:" (\2066" attr(href) "\2069)";font-size:8pt;color:var(--soft)}
 }

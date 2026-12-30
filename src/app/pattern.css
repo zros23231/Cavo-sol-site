@@ -61,7 +61,7 @@
 .tn-say p{margin:0;max-width:none;font:400 clamp(16px,calc(var(--dw)*var(--say,.052)),42px)/1.08 var(--f-serif),serif;text-wrap:balance}
 html:is([lang=el],[lang=ru]) .tn{--say:.043}
 .tn-say em{display:block}
-.tn-say span{font-size:clamp(13px,calc(var(--dw)*.0275),16px);line-height:1.4;text-wrap:balance}
+.tn-say span{max-width:86%;font-size:clamp(13px,calc(var(--dw)*.0275),16px);line-height:1.4;text-wrap:balance}
 
 /* with the scroll: the page stands still and the arch turns */
 .js:not(.rm) .tn{--t:min(15vw,25svh);--gy:71svh;--k:1.5;--z:.74;--dw:min(47vw,76svh);height:calc(100svh + 360vh)}

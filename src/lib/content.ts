@@ -312,6 +312,8 @@ const TAG = { en: 'en-GB', el: 'el-GR', ru: 'ru-RU', ar: 'ar-EG-u-nu-latn' }[LOC
 const day = (iso: string, o: Intl.DateTimeFormatOptions) => new Intl.DateTimeFormat(TAG, { ...o, timeZone: 'UTC' }).format(new Date(`${iso.slice(0, 10)}T12:00:00Z`)).replace('Sept', 'Sep')
 export const monthYear = (iso: string) => day(iso, { month: 'short', year: 'numeric' })
 export const longDate = (iso: string) => day(iso, { day: 'numeric', month: 'short', year: 'numeric' })
+/** The visitor's own day, for the front of an envelope. */
+export const today = () => new Intl.DateTimeFormat(TAG, { day: 'numeric', month: 'long', year: 'numeric' }).format(new Date())
 const euros = new Intl.NumberFormat(TAG, { style: 'currency', currency: 'EUR', maximumFractionDigits: 0 })
 export const eur = (n: number) => euros.format(Math.round(n))
 export const words = ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve', 'thirteen', 'fourteen', 'fifteen', 'sixteen', 'seventeen', 'eighteen', 'nineteen', 'twenty', 'twenty-one', 'twenty-two', 'twenty-three', 'twenty-four']

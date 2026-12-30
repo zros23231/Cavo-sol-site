@@ -38,7 +38,7 @@
   .wl{--line:1em;--lift:calc(var(--F)*.065);--top:max(32svh,122px);--H:min(57svh,calc(100svh - var(--top) - 20px));--F:min(8.4vw,14.6svh)}
   html[lang=el] .wl{--F:min(6.6vw,11.4svh);--lift:calc(var(--F)*.25)}
   html[lang=ru] .wl{--F:min(6.6vw,12.3svh)}
-  html[lang=ar] .wl{--line:1em;--F:min(6.6vw,11.8svh);--lift:calc(var(--F)*.245)}
+  html[lang=ar] .wl{--line:1em;--F:min(6.6vw,10.6svh);--lift:calc(var(--F)*.46)}
   .wl-t em{display:inline}
   .wl-cat{width:calc(var(--H)*.5);left:calc(var(--in) + var(--H) + var(--pw)*1.9);top:calc(var(--H)*-.094)}
   .wl-car{width:calc(var(--H)*.98)}

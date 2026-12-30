@@ -131,6 +131,11 @@ export function Enquire({
 
   useEffect(() => onHome?.(residence), [onHome, residence])
   useEffect(() => onState?.(state), [onState, state])
+  // on a phone the note stands under the button, which may itself be the last thing in the window
+  const failed = useRef<HTMLSpanElement>(null)
+  useEffect(() => {
+    if (errs.send) failed.current?.scrollIntoView({ block: 'nearest', behavior: still() ? 'instant' : 'smooth' })
+  }, [errs.send])
 
   const field = (k: string) => form.current?.elements.namedItem(k) as (HTMLInputElement & HTMLTextAreaElement) | null
   const sync = () => {
@@ -289,7 +294,8 @@ export function Enquire({
       if (!modal) setResidence(home)
     } catch {
       setState('idle')
-      setErrs({ send: t("This didn't go through. Try again, or email us at {email}.", { email }) })
+      // an email instead, with what was written already in it
+      setErrs({ send: `mailto:${email}${data.message ? `?body=${encodeURIComponent(data.message.replace(/\r?\n/g, '\r\n'))}` : ''}` })
     }
   }
 
@@ -468,8 +474,11 @@ export function Enquire({
           <span className="ab-t">{state === 'sending' ? t('Sending…') : t('Send')}</span>
           <Door />
         </button>
-        <span className="err" role="alert">
-          {errs.send}
+        <span className="err" role="alert" ref={failed}>
+          {errs.send &&
+            t("This didn't go through. Try again, or email us at {email}.")
+              .split('{email}')
+              .map((w, i) => (i ? [<a key="m" href={errs.send} className="ul">{email}</a>, w] : w))}
         </span>
       </div>
       <div className="thanks" role="status">

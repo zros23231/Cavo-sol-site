@@ -28,10 +28,10 @@
 .wl-t::before,.wl-t em::before{content:"";display:inline-block;height:var(--line)}
 .wl-t em{font-family:var(--f-serif),serif;font-style:italic;letter-spacing:-.03em}
 /* longer in Greek, Russian and Arabic: the whole title still stands on the wall and ends before the cat.
-   In Greek and Arabic it stands a little higher: the tails and the dots under the letters stay in sight */
+   In Greek and Arabic it stands higher: the tails, and in Arabic the two dots under the tail of في, stay in sight */
 html[lang=el] .wl{--F:min(11vw,16.4svh);--lift:calc(var(--F)*.25)}
 html[lang=ru] .wl{--F:min(11vw,17.6svh)}
-html[lang=ar] .wl{--F:min(9.8vw,17svh);--lift:calc(var(--F)*.245)}
+html[lang=ar] .wl{--F:min(9.8vw,14.4svh);--lift:calc(var(--F)*.46)}
 html[lang=ar] h2.wl-t{line-height:0}
 .wl-view{position:absolute;inset:0;z-index:2;overflow-x:auto;overflow-y:hidden;scrollbar-width:none}
 .js:not(.rm) .wl-view{overflow:visible}

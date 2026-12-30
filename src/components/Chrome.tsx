@@ -1,3 +1,5 @@
+import type { CSSProperties } from 'react'
+
 import { announcedProjects, homes, playable, settings, pages } from '@/lib/content'
 import { livePosts } from '@/lib/posts'
 
@@ -117,7 +119,7 @@ export function Header() {
           </button>
         </div>
       </header>
-      <div className="menu" id="menu" role="dialog" aria-modal="true" aria-label={t('Menu')}>
+      <div className="menu" id="menu" role="dialog" aria-modal="true" aria-label={t('Menu')} style={{ '--n': nav().length } as CSSProperties}>
         <div className="top">
           <span className="hseal">
             <Badge uid="mcirc">
