@@ -3,7 +3,8 @@
 // What a new home costs on top of its price, under the rules in content (pages.buying.costs).
 // VAT on a new home is 19%. For a main, permanent home of 190 m² or less worth €475,000 or
 // less in all, the reduced 5% applies to the first 130 m² and the first €350,000 of value,
-// and 19% to the rest. With VAT, no transfer fees; stamp duty
+// and 19% to the rest. Over 130 m² the €350,000 shrinks in proportion too (130/m2 of it), as in the
+// Tax Department's circular 11/2023. With VAT, no transfer fees; stamp duty
 // was repealed from 1 January 2026. Everything here is an estimate a lawyer confirms.
 import { useId, useState } from 'react'
 
@@ -14,7 +15,7 @@ export type CostRules = { vat: number; reduced: number; reducedM2: number; maxM2
 
 export function vatFor(price: number, m2: number, main: boolean, r: CostRules) {
   const share = m2 > 0 ? Math.min(1, r.reducedM2 / m2) : 1
-  const low = Math.min(price * share, r.reducedCap)
+  const low = Math.min(price, r.reducedCap) * share
   const ok = main && m2 <= r.maxM2 && price <= r.totalCap
   return ok ? { vat: low * r.reduced + (price - low) * r.vat, reduced: true, low } : { vat: price * r.vat, reduced: false, low: 0 }
 }

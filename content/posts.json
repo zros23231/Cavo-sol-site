@@ -221,7 +221,7 @@
       {
         "h": "VAT: 19%, or 5% on your main home"
       },
-      "The standard rate on a new home is 19%. A lower rate of 5% exists for people who will live in the home as their main, permanent residence in Cyprus. You must be over 18. Your nationality does not matter, but how you use the home does. Companies, holiday homes and homes bought to rent out pay 19%.",
+      "The standard rate on a new home is 19%. A lower rate of 5% exists for people who will live in the home as their main, permanent residence in Cyprus. You must be at least 18 and not already own another home in Cyprus bought at the reduced rate. Your nationality does not matter, but how you use the home does. Companies, holiday homes and homes bought to rent out pay 19%.",
       "The 5% rate has limits:",
       {
         "list": [
@@ -230,7 +230,7 @@
           "if the home is larger than 190 m² or costs more than €475,000, all of it is taxed at 19%"
         ]
       },
-      "Areas are measured from the building plans, not from the brochure. The limits are wider for some families with four or more children and for buyers with a disability.",
+      "If the home is over 130 m², the 5% share shrinks in proportion. At 160 m² and €370,000, for example, 5% covers about €284,000 and the rest is taxed at 19%. Areas are measured from the building plans, not from the brochure. The limits are wider for some families with four or more children and for buyers with a disability.",
       {
         "table": {
           "caption": "Two examples, for homes under 130 m²",
@@ -257,12 +257,12 @@
       {
         "h": "The ten-year condition"
       },
-      "The 5% rate comes with a promise to live there for ten years. If you sell or rent the home out sooner, you must tell the Tax Department within 30 days and pay back part of what you saved, in proportion to the years left. Leave after six years, for example, and you repay four tenths of the difference. If you may move on in a few years, do the sums at 19% too.",
-      "You apply to the Tax Department yourself, or through your lawyer or accountant, after signing and before you take the keys.",
+      "The 5% rate comes with a promise to live there for ten years. If you sell the home, rent it out or stop living there sooner, you must tell the Tax Department within 30 days and pay back part of what you saved, in proportion to the years left. Leave after six years, for example, and you repay four tenths of the difference. If you may move on in a few years, do the sums at 19% too.",
+      "You apply to the Tax Department online, yourself or through your lawyer or accountant, after signing and before you take the keys. Until the approval arrives, the seller has to charge you 19%, so apply early.",
       {
         "h": "Land Registry fees and stamp duty"
       },
-      "On a resale home with no VAT, the buyer pays transfer fees of 3% on the first €85,000, 5% up to €170,000 and 8% above that, normally cut by half. On a €300,000 resale that comes to €8,600.",
+      "A nearly new home can still carry VAT: since 1 September 2026, a home counts as new until it has been in regular use for 18 months. On a resale home with no VAT, the buyer pays transfer fees of 3% on the first €85,000, 5% up to €170,000 and 8% above that, normally cut by half. On a €300,000 resale that comes to €8,600.",
       "On a new home sold with VAT, those transfer fees are not charged. Some small Land Registry charges remain, such as €50 to deposit your contract. Lawyers also mention an extra charge at transfer on contracts that were deposited, so ask yours for a written figure.",
       "Stamp duty used to be a standard line on every buyer's list. It was abolished for documents signed from 1 January 2026. If someone still quotes it to you on a new contract, ask why.",
       {
@@ -301,12 +301,16 @@
         "https://www.gov.cy/oikonomia/anakoinosi-tou-tmimatos-forologias-gia-symmorfosi-os-pros-tis-diataxeis-tis-peri-forou-prostithemenis-axias-nomothesias-anaforika-me-tin-epivoli-meiomenou-syntelesti-fpa-5-gia-agora-anegersi-kyrias-ka/"
       ],
       [
-        "Tax Department: how to apply for the 5% rate",
-        "https://www.gov.cy/mof-tax/en/documents/5-reduced-vat-rate/"
+        "Tax Department: VAT on property, with the 5% limits (in Greek)",
+        "https://www.gov.cy/mof-tax/documents/f-p-a-kai-akiniti-idioktisia/"
       ],
       [
-        "GK Law Firm: the 5% VAT rules",
-        "https://gk-lawfirm.com/publications/new-reduced-scheme-5-vat-on-property-cyprus/"
+        "Tax Department: rights and obligations, with the ten-year rule (in Greek)",
+        "https://www.gov.cy/mof-tax/documents/dikaiomata-kai-ypochreoseis/"
+      ],
+      [
+        "Tax Department: how to apply for the 5% rate",
+        "https://www.gov.cy/mof-tax/en/documents/5-reduced-vat-rate/"
       ],
       [
         "Cyprus Mail, April 2026: taxes and costs for buyers",
@@ -314,11 +318,11 @@
       ]
     ],
     "ask": {
-      "text": "Want the full cost of one of our homes on paper?",
-      "label": "Ask for a cost breakdown",
-      "msg": "Please send me a full cost breakdown, including VAT."
+      "text": "Not sure which of these costs apply to you?",
+      "label": "Ask about costs",
+      "msg": "I have a question about the costs of buying: "
     },
-    "checked": "2026-12-27",
+    "checked": "2026-12-29",
     "note": "General information, not legal or tax advice. We build homes; we are not your lawyers. Rules change, so have an independent lawyer in Cyprus confirm what applies to you before you pay anything."
   },
   {
