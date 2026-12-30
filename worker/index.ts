@@ -5,11 +5,12 @@
 // from ./out by the assets binding.
 //
 // Stega (Cavo Sol's own platform, its technology partner) is OFF until both are set:
-//   wrangler secret put STEGA_API_KEY      (a Stega CRM API key, scopes leads:write + units:read)
+//   wrangler secret put STEGA_API_KEY      (a Stega CRM API key, scopes leads:write + units:read;
+//                                          add tasks:write so viewing requests also become tasks)
 //   STEGA_API_BASE var                     (Stega's site origin, e.g. https://<stega host>)
 // With either missing, enquiries stay in D1 + email only and /api/homes answers 404.
 
-import { CONSENT_TEXT } from '../src/lib/consent'
+import { consentText, wantsViewing } from '../src/lib/consent'
 import { stegaBuyerLinks, stegaParcelId, stegaProject, stegaProjectId, stegaUnitId } from '../src/lib/stega'
 
 type Email = { send(m: Record<string, unknown>): Promise<{ messageId: string }> }
@@ -137,12 +138,13 @@ async function toStega(stega: StegaEnv, env: Env, id: string, at: string, d: Rec
     d.page && `Sent from: ${d.page}`,
   ].filter(Boolean)
   const utm = Object.fromEntries((['source', 'medium', 'campaign', 'content', 'term'] as const).filter((k) => d[`utm_${k}`]).map((k) => [k, d[`utm_${k}`]]))
+  const lang = /^[a-z]{2}$/i.test(language) ? language.toLowerCase() : 'en'
   const body: Record<string, unknown> = {
     name: d.name,
     email: d.email,
     message: [d.message, extra.length ? '\n---\n' + extra.join('\n') : ''].join('').trim() || null,
-    language: /^[a-z]{2}$/i.test(language) ? language.toLowerCase().slice(0, 2) : 'en',
-    consent: { text: CONSENT_TEXT, given_at: at },
+    language: lang,
+    consent: { text: consentText(lang), given_at: at },
     ...(projectId ? { project_id: projectId } : {}),
     ...(unitId ? { unit_ids: [unitId] } : {}),
     ...(Object.keys(utm).length ? { utm } : {}),
@@ -169,6 +171,23 @@ async function toStega(stega: StegaEnv, env: Env, id: string, at: string, d: Rec
     .bind(id, new Date().toISOString(), res.status, leadId, res.ok ? null : (reply.error?.code ?? 'http_' + res.status))
     .run()
   if (!res.ok) console.error('stega lead refused', id, res.status, reply.error?.code)
+  // A viewing request also becomes a task on the lead, so it shows on the team's to-do list in Stega.
+  // Needs the key's tasks:write scope; without it Stega answers 403 and only the lead stays (logged, never retried).
+  if (res.ok && leadId && wantsViewing(d.message)) {
+    const due = new Date(Date.now() + 24 * 3600 * 1000).toISOString()
+    const t = await fetch(`${stega.base}/api/crm/v1/tasks`, {
+      method: 'POST',
+      headers: { authorization: `Bearer ${stega.key}`, 'content-type': 'application/json', 'idempotency-key': `${id}-viewing` },
+      body: JSON.stringify({
+        title: `Book a viewing with ${d.name || 'website visitor'}`.slice(0, 200),
+        detail: [d.residence && `Residence: ${d.residence}`, d.interest && `Project: ${d.interest}`, d.via && `Reply by: ${d.via}`, 'From the Cavo Sol website.'].filter(Boolean).join('\n'),
+        due_at: due,
+        priority: 'high',
+        lead_id: leadId,
+      }),
+    }).catch((e) => (console.error('stega task failed', id, e), null))
+    if (t && !t.ok) console.error('stega task refused', id, t.status)
+  }
 }
 
 /** GET /api/homes?project=<slug>: live status of each residence from Stega, by residence code. Ids and status only; cached 60 s. */
