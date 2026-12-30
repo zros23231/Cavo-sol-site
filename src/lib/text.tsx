@@ -1,6 +1,7 @@
 import { Fragment, type ReactNode } from 'react'
 
 import { Emblem } from '@/components/marks'
+import { u } from '@/lib/i18n'
 
 /** "Homes that face *the sun.*" → Homes that face <em>the sun.</em> */
 export function Italic({ text }: { text: string }): ReactNode {
@@ -29,7 +30,7 @@ export function Linked({ text }: { text: string }): ReactNode {
     if (!m) return <Fragment key={i}>{p}</Fragment>
     const out = /^https?:/.test(m[2])
     return (
-      <a key={i} href={m[2]} {...(out ? { target: '_blank', rel: 'noopener' } : {})}>
+      <a key={i} href={u(m[2])} {...(out ? { target: '_blank', rel: 'noopener' } : {})}>
         {m[1]}
       </a>
     )

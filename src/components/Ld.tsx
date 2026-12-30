@@ -97,8 +97,8 @@ export const postLd = (p: Post) => ({
   image: `${SITE}/og/journal-${p.slug}.jpg`,
   datePublished: p.date,
   dateModified: p.checked ?? p.date,
-  inLanguage: 'en',
-  mainEntityOfPage: `${SITE}/journal/${p.slug}/`,
+  inLanguage: p.lang,
+  mainEntityOfPage: SITE + (p.lang === 'en' ? '' : `/${p.lang}`) + `/journal/${p.slug}/`,
   author: { '@id': ORG },
   publisher: { '@id': ORG },
 })

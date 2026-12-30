@@ -2,7 +2,8 @@
 // Lists the English sentences each language still lacks, and translations no page uses any more.
 //   pnpm i18n:check           counts, and exits 1 when something is missing
 //   pnpm i18n:check el        prints the missing sentences for Greek as JSON, ready to fill in
-// Journal articles are left out: they are translated once their English is final (see README).
+// Journal articles have dictionaries of their own (content/i18n/journal/) and are counted on their own line: an
+// article with a sentence missing shows in English, whole.
 import { readFileSync, readdirSync, statSync } from 'node:fs'
 import { join } from 'node:path'
 import ts from 'typescript'
@@ -36,6 +37,16 @@ const words = (v, key = '') => {
 }
 for (const f of ['pages', 'projects', 'residences', 'settings', 'construction', 'tours']) words(json(`content/${f}.json`))
 
+// 3. the journal, with the same rules as src/lib/journal.ts
+const journal = new Set()
+const skip = new Set(['slug', 'date', 'category', 'cover', 'checked', 'sample'])
+const said = (v, key = '') => {
+  if (skip.has(key)) return
+  if (typeof v === 'string') { if (!/^https?:/.test(v)) journal.add(v) } else if (v && typeof v === 'object') for (const [k, x] of Object.entries(v)) said(x, Array.isArray(v) ? key : k)
+}
+said(json('content/posts.json'))
+const links = (s) => (s.match(/\]\([^)]*\)/g) ?? []).join()
+
 const only = process.argv[2]
 let bad = 0
 for (const l of json('content/settings.json').languages.filter((x) => x !== 'en' && (!only || x === only))) {
@@ -55,5 +66,17 @@ for (const l of json('content/settings.json').languages.filter((x) => x !== 'en'
     for (const k of unused) console.log('  unused:', k)
   }
   bad += missing.length + broken.length
+
+  const own = json(`content/i18n/journal/${l}.json`)
+  const without = [...journal].filter((k) => !(k in own))
+  const old = Object.keys(own).filter((k) => !journal.has(k))
+  const cut = Object.entries(own).filter(([k, w]) => links(k) !== links(w)) // a link lost or changed
+  if (only) console.log(JSON.stringify(Object.fromEntries(without.map((k) => [k, ''])), null, 1))
+  else {
+    console.log(`${l}, journal: ${journal.size - without.length} of ${journal.size} translated, ${without.length} missing, ${old.length} unused, ${cut.length} broken`)
+    for (const [k] of cut) console.log('  broken:', k)
+    for (const k of old) console.log('  unused:', k)
+  }
+  bad += without.length + cut.length
 }
 if (!only && bad) process.exit(1)

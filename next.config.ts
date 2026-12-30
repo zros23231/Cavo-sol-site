@@ -19,6 +19,7 @@ const nextConfig: NextConfig = {
     // only this language's words and typefaces go into the build
     resolveAlias: {
       '@dict': `./content/i18n/${locale}.json`,
+      '@dict-journal': `./content/i18n/journal/${locale}.json`,
       '@fonts': `./src/fonts/${locale}.ts`,
     },
   },

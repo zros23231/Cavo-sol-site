@@ -5,21 +5,23 @@ import { Crumb, Note, Ph } from '@/components/bits'
 import { Prefill } from '@/components/Client'
 import { Ld, postLd } from '@/components/Ld'
 import { MarkSeen, PostStamp } from '@/components/Seen'
-import { CATEGORY, getPost, longDate, posts, type PostBlock } from '@/lib/content'
+import { CATEGORY, longDate, type Post as PostType, type PostBlock } from '@/lib/content'
+import { getPost, posts } from '@/lib/posts'
 import { Ar } from '@/components/icons'
+import { languagesOf } from '@/lib/journal-languages'
 import { seo } from '@/lib/seo'
 import { Linked } from '@/lib/text'
 import { LOCALE, t, u } from '@/lib/i18n'
 
-// the articles are written in English; on the other languages' pages say so and mark the text as English
-const EN = LOCALE === 'en' ? {} : ({ lang: 'en', dir: 'ltr' } as const)
+// an article that is not translated yet: say so, and mark its text as English
+const own = (p: PostType) => (p.lang === LOCALE ? {} : ({ lang: 'en', dir: 'ltr' } as const))
 
 export const dynamicParams = false
 export const generateStaticParams = () => posts.map((p) => ({ slug: p.slug }))
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const p = getPost((await params).slug)
-  return p ? seo({ path: `/journal/${p.slug}/`, title: p.title, description: p.excerpt, card: p.sample ? 'journal' : `journal-${p.slug}`, hide: !!p.sample, englishOnly: true }) : {}
+  return p ? seo({ path: `/journal/${p.slug}/`, title: p.title, description: p.excerpt, card: p.sample ? 'journal' : `journal-${p.slug}`, hide: !!p.sample, languages: languagesOf(p.slug) }) : {}
 }
 
 function Block({ b, lede }: { b: PostBlock; lede: boolean }) {
@@ -84,18 +86,18 @@ export default async function Post({ params }: { params: Promise<{ slug: string 
           <span>{CATEGORY[p.category]}</span>
           <span>{longDate(p.date)}</span>
         </p>
-        <h1 className="ptitle post-t" {...EN}>{p.title}</h1>
+        <h1 className="ptitle post-t" {...own(p)}>{p.title}</h1>
         <div data-px-w="">
           <Ph className="flat post-cover" sizes="(max-width: 700px) 100vw, 80vw" src={p.cover} caption={t('Photograph to come')} />
         </div>
-        {LOCALE !== 'en' && <Note>{t('This article is in English for now.')}</Note>}
-        <div className="post-body" {...EN}>
+        {p.lang !== LOCALE && <Note>{t('This article is in English for now.')}</Note>}
+        <div className="post-body" {...own(p)}>
           {p.body.slice(0, 1).map((b, k) => (
             <Block b={b} lede key={k} />
           ))}
           {p.short?.length ? (
             <section className="post-short" aria-labelledby="post-short">
-              <h2 id="post-short">In short</h2>
+              <h2 id="post-short">{t('In short')}</h2>
               <ul>
                 {p.short.map((t) => (
                   <li key={t}>{t}</li>
@@ -116,7 +118,7 @@ export default async function Post({ params }: { params: Promise<{ slug: string 
           )}
           {p.sources?.length ? (
             <section className="post-src" aria-labelledby="post-src">
-              <h2 id="post-src">Where to check</h2>
+              <h2 id="post-src">{t('Where to check')}</h2>
               <ul>
                 {p.sources.map(([t, u]) => (
                   <li key={u}>
@@ -126,7 +128,7 @@ export default async function Post({ params }: { params: Promise<{ slug: string 
                   </li>
                 ))}
               </ul>
-              {p.checked && <p>Last checked {longDate(p.checked)}.</p>}
+              {p.checked && <p>{t('Last checked {date}.', { date: longDate(p.checked) })}</p>}
               {p.note && <p>{p.note}</p>}
             </section>
           ) : null}
@@ -139,7 +141,7 @@ export default async function Post({ params }: { params: Promise<{ slug: string 
             <a className="nextpost-a" href={u(`/journal/${next.slug}/`)}>
               <PostStamp slug={next.slug} cover={next.cover} />
               <span className="cap">{t('Next entry')}</span>
-              <h3 {...EN}>{next.title}</h3>
+              <h3 {...own(next)}>{next.title}</h3>
               <span className="lnk">{t('Read')}{' '}<Ar />
               </span>
             </a>

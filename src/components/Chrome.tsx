@@ -1,4 +1,5 @@
-import { announcedProjects, homes, livePosts, playable, settings, pages } from '@/lib/content'
+import { announcedProjects, homes, playable, settings, pages } from '@/lib/content'
+import { livePosts } from '@/lib/posts'
 
 import { Badge, Emblem, Giant, Seal } from './marks'
 import { Sound } from './Sound'

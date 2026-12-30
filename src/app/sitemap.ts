@@ -1,7 +1,9 @@
 import type { MetadataRoute } from 'next'
 
-import { announcedProjects, homes, posts } from '@/lib/content'
+import { announcedProjects, homes } from '@/lib/content'
+import { posts } from '@/lib/posts'
 import { constructionOf } from '@/lib/construction'
+import { languagesOf } from '@/lib/journal-languages'
 import { SITE, alternates } from '@/lib/seo'
 import { stegaTwin } from '@/lib/stega'
 import { tourOf } from '@/lib/tour'
@@ -35,8 +37,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
   // every page once per language, each naming the others
   return pages.flatMap((x) => {
     const path = x.url.slice(SITE.length)
-    // articles exist in English only (see englishOnly in lib/seo.ts)
-    const languages = /^\/journal\/./.test(path) ? undefined : alternates(path)
+    const post = path.match(/^\/journal\/(.+)\/$/)?.[1]
+    const languages = alternates(path, post ? languagesOf(post) : undefined)
     if (!languages) return [x]
     const { 'x-default': _, ...own } = languages as Record<string, string>
     return Object.values(own).map((url) => ({ ...x, url, alternates: { languages } }))
