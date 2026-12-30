@@ -258,7 +258,9 @@
   .bs-doors button{display:grid!important;grid-template-columns:minmax(0,1fr)!important;justify-items:center;align-items:start!important;gap:1.5mm!important;padding:0!important;text-align:center!important}
   .bs-name{display:block!important;color:var(--ink)!important;font-size:9pt!important}
   .bs-say{margin-top:3mm!important}
-  .bs-say>div{min-height:0!important;margin-bottom:3mm!important}
+  .bs-what,.bs-step p{min-height:0!important}
+  .bs-step{display:block!important;margin:2mm 0!important;padding:2mm 0!important}
+  .bs-step p{text-align:start!important}
   .bs-note{margin:2mm 0 0!important;text-align:start!important}
   .su-none img{width:60mm!important;margin:0!important}
 
