@@ -6,6 +6,8 @@
   html{--head:80px;--card:72px;--from:calc(max(4vw,16px) + 124px)}
   .bvp{bottom:12px;gap:10px;padding:5px 18px 5px 10px}
   .bvp-t small{display:none}
+  /* on the widest phones the header's three links do not fit above the page; the menu and the card hold them, as on every other phone */
+  .hr-main{display:none}
   html.js:not(.rm) :is(.aop-st,.pdr-st,.gla-st,.wl-st){height:100svh;min-height:0}
 
   /* Yours to come back to */
@@ -45,8 +47,9 @@
   .wl-end{align-self:start;width:clamp(250px,27vw,420px);margin-left:clamp(36px,5vw,90px)}
   .wl-line{font-size:clamp(20px,6.6svh,28px)}
 
-  /* the construction page: the drawing beside the doors, the arrows and the film's button. It stays while the words move */
-  .bs{grid-template-columns:minmax(0,1fr) calc((100svh - 8px - var(--card))*1.19);gap:0 clamp(16px,3vw,40px);align-items:start;margin-top:0}
+  /* the construction page: the drawing beside the doors, the arrows and the film's button. It stays while the words move.
+     --sky: the drawing begins that far down, so that the crane stands clear of the language and menu buttons */
+  .bs{--sky:57px;grid-template-columns:minmax(0,1fr) calc((100svh - var(--sky) - var(--card))*1.19);gap:0 clamp(16px,3vw,40px);align-items:start;margin-top:0}
   .bs-side{display:grid;grid-template-columns:44px 44px minmax(0,1fr);gap:12px;align-items:center;padding-top:var(--head)}
   .bs-say,.bs-step{display:contents}
   .bs-doors,.bs-step p,.bs-what{grid-column:1/-1}
@@ -59,7 +62,7 @@
   .bs-play{order:2;justify-self:start;padding:0 12px;line-height:1.1}
   .bs-say .bs-step p{order:3;justify-items:start;min-height:0;text-align:start}
   .bs-what{order:4}
-  .bs-view{order:0;position:sticky;top:8px;margin:0;overflow:visible}
+  .bs-view{order:0;position:sticky;top:var(--sky);margin:0;overflow:visible}
   .bs-stack{width:100%;min-width:0;margin:0}
 
   /* the projects page: the name in one line beside the arch, then the facts in one row */

@@ -67,6 +67,8 @@ export type Render = {
   layout?: string
   /** the only homes whose pages show it, for what the others do not have: the round stair, the roof garden */
   homes?: string[]
+  /** the home it shows, where that is not the one of `rendersHome`: this home's page puts it first and says so */
+  shows?: string
   /** the view of the 3D tour that stands in the same place */
   tour?: string
   /** what one sees through the windows or beyond the balcony: a picture made with AI, or modelled */

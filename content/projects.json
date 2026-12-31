@@ -357,6 +357,15 @@
         "homes": ["401", "402"]
       },
       {
+        "image": "/media/renders/sol-marina/21-interior.webp",
+        "caption": "Main bedroom of No. 402",
+        "kind": "interior",
+        "size": [2560, 1830],
+        "outside": "ai",
+        "homes": ["402"],
+        "shows": "402"
+      },
+      {
         "image": "/media/renders/sol-marina/05-interior.webp",
         "caption": "Kitchen",
         "kind": "interior",
@@ -380,8 +389,17 @@
         "outside": "ai"
       },
       {
-        "image": "/media/renders/sol-marina/08-interior.webp",
+        "image": "/media/renders/sol-marina/20-interior.webp",
         "caption": "Main bedroom",
+        "kind": "interior",
+        "size": [2560, 1830],
+        "tour": "bedroom",
+        "outside": "ai",
+        "homes": ["101", "102", "201", "202", "301", "302", "401"]
+      },
+      {
+        "image": "/media/renders/sol-marina/08-interior.webp",
+        "caption": "Main bedroom and walk-in wardrobe",
         "kind": "interior",
         "size": [2560, 1830],
         "tour": "bedroom"

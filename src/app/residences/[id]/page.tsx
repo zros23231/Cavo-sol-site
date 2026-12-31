@@ -131,7 +131,10 @@ export default async function ResidencePage({ params }: Props) {
     ['Price', priceAlone(h)],
   ]
   const sim = neighbours(h)
-  const inside = (p.renders ?? []).filter((r) => r.kind === 'interior' && (!r.layout || r.layout === l.key) && (!r.homes || r.homes.includes(h.code)))
+  const inside = (p.renders ?? [])
+    .filter((r) => r.kind === 'interior' && (!r.layout || r.layout === l.key) && (!r.homes || r.homes.includes(h.code)))
+    .sort((a, b) => Number(b.shows === h.code) - Number(a.shows === h.code)) // a picture of this very home first
+  const note = picturesNote(h, inside[0]?.shows === h.code)
   const lead = inside[0]
   const msg = t("I'd like to view residence No. {code} at {name}.", { code: h.code, name: p.name })
   const tour = tourOf(p.slug)
@@ -304,7 +307,7 @@ export default async function ResidencePage({ params }: Props) {
       {inside.length > 1 ? (
         <section className="g sandb rz-renders" data-bg="sand" aria-labelledby="in-t">
           <h2 className="bigt bigt-s sech" id="in-t"><Italic text={t('Inside *No. {code}*', { code: h.code })} /></h2>
-          {picturesNote(h) ? <p className="pics-note">{picturesNote(h)}</p> : null}
+          {note ? <p className="pics-note">{note}</p> : null}
           <Pictures items={picturesOf(inside, tour)} label={t('Inside residence {code}', { code: h.code })}>
             <p className="cgi">{t('{cgi}. Finishes, furniture and views may differ.', { cgi: CGI })}</p>
           </Pictures>
