@@ -548,5 +548,31 @@
     720
    ]
   ]
+ },
+ "/media/renders/sol-marina/20-interior.webp": {
+  "w": 2560,
+  "v": [
+   [
+    "/media/renders/sol-marina/20-interior-720.webp",
+    720
+   ],
+   [
+    "/media/renders/sol-marina/20-interior-1280.webp",
+    1280
+   ]
+  ]
+ },
+ "/media/renders/sol-marina/21-interior.webp": {
+  "w": 2560,
+  "v": [
+   [
+    "/media/renders/sol-marina/21-interior-720.webp",
+    720
+   ],
+   [
+    "/media/renders/sol-marina/21-interior-1280.webp",
+    1280
+   ]
+  ]
  }
 }

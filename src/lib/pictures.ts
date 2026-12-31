@@ -26,11 +26,16 @@ export const picturesOf = (renders: Render[], tour?: Tour): Picture[] =>
     }
   })
 
-/** What a home's page says when its pictures show another home of the building: one with the same plan, or its mirror image. */
-export function picturesNote(h: Home): string {
+/** What a home's page says when its pictures show another home of the building: one with the same plan, or its mirror image.
+ *  `own`: the first of them shows this very home. */
+export function picturesNote(h: Home, own = false): string {
   const code = h.p.rendersHome
   const shown = homesOf(h.project).find((x) => x.code === code)
   if (!code || !shown || shown.id === h.id) return ''
+  if (own)
+    return h.layout === shown.layout
+      ? t('The first picture shows this home. The others show No. {code}, which has the same plan.', { code })
+      : t('The first picture shows this home. The others show No. {code}, its mirror image.', { code })
   return h.layout === shown.layout
     ? t('The pictures show No. {code}, which has the same plan.', { code })
     : t('The pictures show No. {code}, the mirror image of this home.', { code })
